@@ -95,29 +95,64 @@ export class PoseLibrary {
         if (!db.objectStoreNames.contains('images')) db.createObjectStore('images');
         if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE);
       };
-      request.onsuccess = () => { this._db = request.result; resolve(this._db); };
+      request.onsuccess = () => {
+        const db = request.result;
+        /* Aynı adlı veritabanı başka bir yerden (durum DB geçişi)
+           yükseltilirse Chromium bu bağlantıyı kapatır: yakalamazsak
+           sonraki her işlem "database connection is closing" ile
+           düşer (poz kaydet/oku tamamen çalışmaz oluyor). */
+        db.onversionchange = () => {
+          try { db.close(); } catch { /* zaten kapalı */ }
+          this._db = null;
+          this._opening = null;
+        };
+        db.onclose = () => {
+          if (this._db === db) { this._db = null; this._opening = null; }
+        };
+        this._db = db;
+        resolve(db);
+      };
       request.onerror = () => reject(request.error);
     });
     return this._opening;
   }
 
+  /* Kapatılmış/çökmüş bağlantı bir kez tazelenip işlem yeniden denenir. */
+  static _retryable(error) {
+    return !!error && (error.name === 'InvalidStateError' || error.name === 'TransactionInactiveError');
+  }
+
   async _read() {
-    const db = await this.open();
-    return new Promise((resolve, reject) => {
-      const request = db.transaction(STORE, 'readonly').objectStore(STORE).get(KEY);
-      request.onsuccess = () => resolve(request.result);
-      request.onerror = () => reject(request.error);
-    });
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const db = await this.open();
+      try {
+        return await new Promise((resolve, reject) => {
+          const request = db.transaction(STORE, 'readonly').objectStore(STORE).get(KEY);
+          request.onsuccess = () => resolve(request.result);
+          request.onerror = () => reject(request.error);
+        });
+      } catch (error) {
+        if (attempt === 0 && PoseLibrary._retryable(error)) { this._db = null; this._opening = null; continue; }
+        throw error;
+      }
+    }
   }
 
   async _write(items) {
-    const db = await this.open();
-    return new Promise((resolve, reject) => {
-      const tx = db.transaction(STORE, 'readwrite');
-      tx.objectStore(STORE).put(items, KEY);
-      tx.oncomplete = () => resolve();
-      tx.onerror = () => reject(tx.error);
-    });
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const db = await this.open();
+      try {
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE, 'readwrite');
+          tx.objectStore(STORE).put(items, KEY);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (error) {
+        if (attempt === 0 && PoseLibrary._retryable(error)) { this._db = null; this._opening = null; continue; }
+        throw error;
+      }
+    }
   }
 
   /* --- CRUD --- */

@@ -198,7 +198,58 @@ export class PosingController {
     /* Her modda halkayı kemiğin dünya rotasyonuna hizala: local gizmo
        eksenleri (X/Y/Z whatever the controller points) doğru olsun. */
     this.syncHandleRotation(handle);
+    /* İLK SÜRÜKLEME KAYBOLUYORDU: TransformControls kendi pointerdown'ını
+       bizden ÖNCE kaydettiği için ilk basışta henüz bir halka bağlı
+       değildi (this.object === undefined) ve olayı yutuyordu; kullanıcı
+       ikinci tıklamaya kadar hiçbir şey yapamıyordu. Bağlama tamamlandıktan
+       sonra aynı olayı ilet — böylece tek tıkla sürükleme başlar. */
+    this.forwardPointerToGizmo(event);
     return handle;
+  }
+
+  /* Fare olayını TransformControls'e ilet (NDC dönüşümü + hover + down).
+     TransformControls kendi DOM dinleyicisini bizden önce kurar ve ilk
+     tıklamada halka henüz bağlı olmadığı için pointermove dinleyicisini
+     hiç eklemez — bu yüzden sürükleme olaylarını da kendi iletimimizle
+     sürdürmemiz gerekir. */
+  forwardPointerToGizmo(event) {
+    const controls = this.gizmo?.controls;
+    if (!controls || typeof controls.pointerHover !== 'function' || typeof controls.pointerDown !== 'function') return;
+    const rect = this.canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const ndc = ev => ({
+      x: ((ev.clientX - rect.left) / rect.width) * 2 - 1,
+      y: -((ev.clientY - rect.top) / rect.height) * 2 + 1,
+      button: ev.button ?? 0,
+    });
+    const pointer = ndc(event);
+    /* Gizmo eksenleri bu karede taşınmadı: matrisleri tazelemeden
+       pointerHover ışını bayat konumdaki picker'ı arar.
+       (r170'te updateMatrixWorld TransformControls üzerinde yok; yardımcı
+        kökte tanımlı — varlığını kontrol et.) */
+    if (typeof controls.updateMatrixWorld === 'function') controls.updateMatrixWorld();
+    controls.pointerHover(pointer);
+    if (!controls.axis) {
+      /* Halkanın tam ortasına basılınca ışın hiçbir eksene değmiyordu
+         (rotate gizmosunda merkez picker yok): varsayılan eksen ver.
+         Rotate → görüş ekseni 'E' (ekran düzleminde öteleme), diğer
+         modlarda serbest 'XYZ'. */
+      controls.axis = controls.mode === 'rotate' ? 'E' : 'XYZ';
+    }
+    controls.pointerDown(pointer);
+    if (!controls.dragging) return; /* boşluğa tıklama: gerek yok */
+
+    /* Sürükleme boyunca hareket/bitiş olaylarını ilet. */
+    const onMove = ev => controls.pointerMove(ndc(ev));
+    const onUp = ev => {
+      controls.pointerUp(ndc(ev));
+      this.canvas.removeEventListener('pointermove', onMove);
+      this.canvas.removeEventListener('pointerup', onUp);
+      this.canvas.removeEventListener('pointercancel', onUp);
+    };
+    this.canvas.addEventListener('pointermove', onMove);
+    this.canvas.addEventListener('pointerup', onUp);
+    this.canvas.addEventListener('pointercancel', onUp);
   }
 
   handleDragging(active) {
@@ -237,8 +288,29 @@ export class PosingController {
       this.solveIK(data.chain, data.target, data.pole ? data.pole.getWorldPosition(new THREE.Vector3()) : null);
     } else {
       const limb = this.handles.find(handle => handle.userData.pole === data.bone);
-      if (limb?.userData.chain) this.solveIK(limb.userData.chain, limb.userData.target || data.target, data.target);
-      else if (data.bone.parent) data.bone.position.copy(data.bone.parent.worldToLocal(data.target));
+      if (limb?.userData.chain) {
+        if (limb.userData.target) {
+          this.solveIK(limb.userData.chain, limb.userData.target, data.target);
+        } else {
+          /* İlk kez dirsek/diz halkasını sürüklüyor: henüz canlı bir IK
+             hedefi (el/ayak konumu) yok. Zinciri dirseğin KENDİ konumuna
+             çözmek kol/bacağı anında katlıyordu ("rig bozuluyor").
+             Bunun yerine uzvu sürüklenen yöne döndür — kullanıcı dirseği
+             nereye götürdüyse uzuv o yöne kıvrılır, toplam uzunluk korunur. */
+          this.applyPole(limb.userData.chain, data.target);
+        }
+      } else if (data.bone.parent) {
+        /* Parmak/baş gibi zincirsiz kemiklerde taşıma: iskelet kalıcı
+           deformasyona uğruyor, kemik gövdeye çakılabiliyordu. Taban
+           konumundan makak bir yarıçap içinde tut (⟲ ile toparlanır). */
+        const local = data.bone.parent.worldToLocal(data.target.clone());
+        const base = this.rig.basePositions?.get(data.bone.uuid);
+        if (base) {
+          const drift = local.distanceTo(base);
+          if (drift > 0.06) local.sub(base).clampLength(0, 0.06).add(base);
+        }
+        data.bone.position.copy(local);
+      }
     }
     this.viewport.invalidate();
   }
@@ -431,7 +503,12 @@ export class PosingController {
     const desired = poleTarget.clone().sub(start);
     desired.sub(axis.clone().multiplyScalar(desired.dot(axis))).normalize();
     if (!current.length() || !desired.length()) return;
-    const angle = Math.atan2(axis.dot(current.clone().cross(desired)), current.dot(desired));
+    let angle = Math.atan2(axis.dot(current.clone().cross(desired)), current.dot(desired));
+    /* Ani 180° flip koruması: desired, current'un tam tersine geçtiğinde
+       atan2 ±π'ye sıçrıyor ve uzuv bir anda ters dönüyordu ("rig kendi
+       kafasına bozuluyor"). Açıyı en kısa yoldan ve sınırlı taşı. */
+    const MAX_STEP = Math.PI * 0.9;
+    if (Math.abs(angle) > MAX_STEP) angle = Math.sign(angle) * MAX_STEP;
     const worldQuat = chain[0].getWorldQuaternion(new THREE.Quaternion());
     worldQuat.premultiply(new THREE.Quaternion().setFromAxisAngle(axis, angle));
     if (chain[0].parent) worldQuat.premultiply(chain[0].parent.getWorldQuaternion(new THREE.Quaternion()).invert());

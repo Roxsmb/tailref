@@ -5,6 +5,66 @@ Format bu repo için sadeleştirilmiş Keep a Changelog'dur; sürümler
 
 ## [Unreleased]
 
+## [1.4.5] — 2026-12-03
+
+### Fixed — 3B pozlama: ilk sürükleme, rig bütünlüğü ve doğru kemiğe bağlama
+
+- **İlk sürükleme artık kaybolmuyor:** Halkaya ilk tıklamada sürükleme
+  başlamıyor; kullanıcı ikinci tıklamaya kadar hiçbir şey yapamıyordu
+  (`TransformControls` dinleyicisi halka bağlanmadan önce çalışıyordu).
+  Bağlama sonrası aynı fare olayı iletiliyor; hareket/bitiş olayları da
+  sürükleme boyunca aktarılıyor. Merkez tıklamada eksen seçilemiyordu —
+  varsayılan eksen atanıyor.
+- **"El R" kontrolcüsü sol yüzük parmağına bağlıydı:** `findBone`
+  alt-dizi eşleşmesinde `hand.R` anahtarı `LeftHandRing1`'e takılıyordu;
+  sağ eli tutup sürükleyen kullanıcı sol elinin parmağını büküyordu.
+  Uzuv eşleşmesinde parmak kemikleri artık öne çıkarılmıyor.
+- **Kol dirsek yönü kontrolsüzdü:** Mixamo isimleriyle pole kemiği
+  (`LeftForeArm`) eşleşmiyordu; dirsek serbestçe ters kıvrılabiliyordu.
+  `poleKeys` düzeltildi (bacaklar çalışıyordu, kollar çalışmıyordu).
+- **Dirsek/diz halkası ilk sürüklemede uzvu katlıyordu:** Henüz canlı IK
+  hedefi (el/ayak konumu) yokken zincir dirseğin kendi konumuna
+  çözülüyordu — kol/bacak anında çöküyordu. Artık uzvu sürüklenen yöne
+  döndürüyor.
+- **Zincirsiz kemiklerde konum taşıması sınırlandı:** Parmak/baş gibi
+  kemiklere uygulanan taşıma iskeleti kalıcı deformasyona uğruyor,
+  kemikleri gövdeye çakılabiliyordu; taban konumdan makul yarıçap
+  içinde tutuluyor.
+- **Pole dönüşümünde ani 180° flip koruması:** Dirsek/diz hedefi,
+  mevcut yönün tersine geçtiğinde uzuv bir anda ters dönüyordu; açı
+  sınırlandırıldı.
+- **Poz kayıt yüklemede NaN koruması:** Quaternion'lar için
+  NaN/Infinity ve birim-uzunluk denetimi eklendi; bozuk kayıt tüm
+  eklemleri patlatıp karakteri ekrandan uçarıyordu.
+- **Poz kütüphanesi (IndexedDB) dayanıklılığı:** Aynı adlı veritabanı
+  başka bir yerden yükseltildiğinde bağlantı kapanıyor ve sonraki her
+  kaydet/oku "database connection is closing" ile düşüyordu.
+  `versionchange`/`onclose` yakalanıp işlem bir kez tazelenerek
+  yeniden deneniyor.
+
+### Fixed — 3B görünüm: şeffaf arka plan
+
+- **Şeffaf kipte zemin gölgesi ve grid çiziliyordu:** Köşe piksellerinde
+  alfa kaçırıyordu (gölge `ShadowMaterial` + grid opaklığı). Şeffaf kipte
+  gizlenip diğer kiplerde kullanıcının son görünürlüğüne dönülüyor.
+- **Şeffaf PNG yakalamada zemin lekesi:** Saydam beauty karesinde zemin
+  gölgesi de alfa taşıyordu; artık yakalama sırasında gizleniyor.
+
+### Tests
+
+- **`tests/pose3d-torture.js` (yeni):** Gerçek fare olaylarıyla 3B pozlama
+  işkence testi — ilk sürükleme, halka-kemik bağlama doğruluğu, dirsek
+  sürüklemesi, 24 tur rastgele sürükleme sonrası rig bütünlüğü
+  (NaN/quaternion/uzuv çökmesi), undo/redo fırtınası, karakter değişimi,
+  ölçek değişimi, boşta hareket, konsol hataları.
+- **`tests/pose3d-smoke.js` Linux desteği:** Electron aday listesine
+  Linux binary ve `TAILREF_ELECTRON` ortam değişkeni eklendi; test hiçbir
+  Linux ortamında koşamıyordu. Paketlenmiş binary ile koşulduğunda
+  port/veri klasörü geçersiz kalıyordu (`TailRef_E2E=1` kapağı artık
+  açılıyor).
+- Şeffaf arka plan kontrolü hata mesajına teşhis (katman görünürlüğü)
+  bilgisi eklendi.
+
 ## [1.4.4] — 2026-11-24
 
 ### Added — macOS desteği

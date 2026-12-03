@@ -59,9 +59,28 @@ export class Rig {
         if (!wanted.includes(expanded)) wanted.push(expanded);
       });
     });
-    return this.bones.find(bone => wanted.includes(cleanName(bone.name)))
-      || this.bones.find(bone => wanted.some(key => cleanName(bone.name).includes(key)))
-      || null;
+    const exact = this.bones.find(bone => wanted.includes(cleanName(bone.name)));
+    if (exact) return exact;
+    /* Alt-dizi eşleşmesinde UZUV olmayan adayları öne al. Yoksa
+       'hand.R' gibi anahtarlar 'mixamorigLeftHandRing1' gibi parmak
+       kemiklerine takılıyordu: sağ el kontrolcüsü sol yüzük parmağına
+       bağlanıp o parmak bükülüyordu (rig "kendi kafasına" bozuluyordu). */
+    const substringMatches = this.bones
+      .filter(bone => wanted.some(key => cleanName(bone.name).includes(key)));
+    /* Yalnızca anahtarın kendisi uzva özgüyse (el/ayak/baş…) parmak
+       adaylarını ele. Parmak anahtarları için değişmez davranış. */
+    const fingerish = key => /(index|middle|ring|pinky|thumb|toe)/.test(cleanName(key));
+    const wantsLimb = wanted.some(key => !fingerish(key));
+    if (wantsLimb) {
+      const nonFinger = substringMatches.find(bone => !Rig.isFingerBone(bone.name));
+      if (nonFinger) return nonFinger;
+    }
+    return substringMatches[0] || null;
+  }
+
+  /* Parmak/ayak parmağı kemiği mi? Uzuv eşleşmesinde ayırt eder. */
+  static isFingerBone(name) {
+    return /(index|middle|ring|pinky|thumb|toe)/.test(cleanName(name));
   }
 
   /* Omuz/kol bacak gibi zincirleri role göre çözer. */
@@ -78,12 +97,14 @@ export class Rig {
       {
         keys: ['hand.L', 'lefthand', 'hand.l', 'mixamoriglefthand'], label: 'El L', color: 0xff8ab8,
         chainKeys: [['upperarm.l', 'leftarm', 'leftupperarm', 'mixamorigleftarm'], ['lowerarm.l', 'leftforearm', 'mixamorigleftforearm'], ['hand.l', 'lefthand', 'mixamoriglefthand']],
-        poleKeys: ['armstretch.l', 'leftelbow'],
+        /* Mixamo'da dirsek kemiği LeftForeArm: 'leftelbow' hiç eşleşmiyordu,
+           pole boş kalıp dirsek yönü kontrolsüz oluyordu (kol ters kıvrılıyordu). */
+        poleKeys: ['armstretch.l', 'leftelbow', 'leftforearm', 'mixamorigleftforearm'],
       },
       {
         keys: ['hand.R', 'righthand', 'hand.r', 'mixamogrighthand'], label: 'El R', color: 0xff8ab8,
         chainKeys: [['upperarm.r', 'rightarm', 'rightupperarm', 'mixamorigrightarm'], ['lowerarm.r', 'rightforearm', 'mixamorigrightforearm'], ['hand.r', 'righthand', 'mixamogrighthand']],
-        poleKeys: ['armstretch.r', 'rightelbow'],
+        poleKeys: ['armstretch.r', 'rightelbow', 'rightforearm', 'mixamorigrightforearm'],
       },
       {
         keys: ['footcontroller.L', 'leftfootcontroller', 'leftankle', 'leftfoot', 'lefttoe', 'foot.l'], label: 'Ayak L', color: 0x72d6ff,
@@ -203,7 +224,13 @@ export class Rig {
     const resolved = [];
     entries.forEach(entry => {
       const bone = this.resolveBone(entry);
-      if (!bone || !Array.isArray(entry.q)) return;
+      if (!bone || !Array.isArray(entry.q) || entry.q.length < 4) return;
+      /* NaN/Infinity quaternion: bozuk kayıt tüm eklemleri patlatıp
+         karakteri ekrandan uçarıyordu. Bozuk eklemi atla. */
+      const q = entry.q;
+      if (!q.every(v => Number.isFinite(v))) return;
+      const len = Math.hypot(q[0], q[1], q[2], q[3]);
+      if (!(len > 0.1 && len < 10)) return;
       resolved.push({ bone, entry });
     });
     if (!resolved.length) return 0;

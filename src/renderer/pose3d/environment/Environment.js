@@ -6,10 +6,14 @@ import { RGBELoader } from '../../vendor/RGBELoader.js';
 const MODES = new Set(['gradient', 'solid', 'transparent', 'hdri']);
 
 export class Environment {
-  constructor({ viewport }) {
+  constructor({ viewport, sceneExtras = null }) {
     this.viewport = viewport;
     this.scene = viewport.scene;
     this.renderer = viewport.renderer;
+    /* Zemin/grid gibi "sahne mobilyaları": şeffaf kipte gizlenir,
+       diğer kiplerde kullanıcının son görünürlüğüne döner. */
+    this.extras = sceneExtras;
+    this._extrasSnapshot = null;
 
     this.mode = 'gradient';
     this.rotation = 0;       // derece
@@ -171,6 +175,7 @@ export class Environment {
       this.scene.background = this.hdri || this.gradient;
       this.scene.environment = this.envTexture;
       this.renderer.setClearAlpha(1);
+      this.setExtrasVisible(true);
       return;
     }
 
@@ -178,12 +183,37 @@ export class Environment {
     if (this.mode === 'transparent') {
       this.scene.background = null;
       this.renderer.setClearAlpha(0);
+      /* Zemin gölgesi (ShadowMaterial) ve grid, saydam kipte de
+         çiziliyordu: köşe piksellerinde alfa kaçırıyordu (gölge
+         zemininin opaklığı + grid çizgisinin alfası). Şeffaf kare
+         yalnızca modeli içermeli. */
+      this.setExtrasVisible(false);
     } else if (this.mode === 'solid') {
       this.scene.background = this.themeColor();
       this.renderer.setClearAlpha(1);
+      this.setExtrasVisible(true);
     } else {
       this.scene.background = this.gradient;
       this.renderer.setClearAlpha(1);
+      this.setExtrasVisible(true);
+    }
+  }
+
+  /* Zemin + grid görünürlüğü: şeffaf kipte gizle, çıkışta kullanıcının
+     son durumuna (checkbox'lar) geri dön. */
+  setExtrasVisible(visible) {
+    const extras = this.extras;
+    if (!extras || !extras.floor || !extras.grid) return;
+    if (!visible) {
+      if (!this._extrasSnapshot) {
+        this._extrasSnapshot = { floor: extras.floor.visible, grid: extras.grid.visible };
+      }
+      extras.floor.visible = false;
+      extras.grid.visible = false;
+    } else if (this._extrasSnapshot) {
+      extras.floor.visible = this._extrasSnapshot.floor;
+      extras.grid.visible = this._extrasSnapshot.grid;
+      this._extrasSnapshot = null;
     }
   }
 

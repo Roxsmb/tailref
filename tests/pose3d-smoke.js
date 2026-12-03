@@ -21,12 +21,18 @@ const APP_PORT = 5199;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 function electronPath() {
+  /* Linux adayı eksikti: Windows/macOS node_modules kurulumlarında
+     dışarıda kalıyordu, smoke test hiçbir Linux ortamında çalışmıyordu.
+     TAILREF_ELECTRON ile açık bir binary de verilebilir. */
   const candidates = [
-    path.join(ROOT, 'node_modules', 'electron', 'dist', 'electron.exe'),
-    path.join(ROOT, 'node_modules', 'electron', 'dist', 'Electron.app', 'Contents', 'MacOS', 'Electron'),
-  ];
+    process.env.TAILREF_ELECTRON,
+    path.join(ROOT, 'node_modules', 'electron', 'dist', 'electron'),      // Linux
+    path.join(ROOT, 'node_modules', 'electron', 'dist', 'electron.exe'),   // Windows
+    path.join(ROOT, 'node_modules', 'electron', 'dist', 'Electron.app', 'Contents', 'MacOS', 'Electron'), // macOS
+    path.join(ROOT, 'dist', 'linux-unpacked', 'tailref'),                  // yerel Linux paketi
+  ].filter(Boolean);
   const found = candidates.find(p => fs.existsSync(p));
-  if (!found) throw new Error('electron bulunamadı (npm install)');
+  if (!found) throw new Error('electron bulunamadı (npm install veya TAILREF_ELECTRON)');
   return found;
 }
 
@@ -85,6 +91,11 @@ async function waitForTarget(deadlineMs = 25000) {
     TailRef_USER_DATA: userDataDir,
     TailRef_PORT: String(APP_PORT),
     TailRef_TEST_SCREEN: process.env.TailRef_TEST_SCREEN || '3',
+    /* Paketlenmiş binary ile koşulduğunda port/veri klasörü geçersiz
+       kalıyordu (Windows'ta paketsiz electron ile koşulduğu için
+       fark edilmemişti). E2E kapağı bunun resmi kaçış kapısıdır
+       (bkz. src/main/main.js:69-74). */
+    TailRef_E2E: '1',
   };
   delete env.ELECTRON_RUN_AS_NODE;
 
@@ -879,11 +890,28 @@ async function waitForTarget(deadlineMs = 25000) {
       mode.value = 'gradient';
       mode.dispatchEvent(new Event('change', { bubbles: true }));
       d.viewport.invalidate();
-      return JSON.stringify({ transparent, ssao, dof });
+      /* Teşhis: alfa 0 değilse neyin bastığını gör (floor/grid/clearAlpha/bg). */
+      mode.value = 'transparent';
+      mode.dispatchEvent(new Event('change', { bubbles: true }));
+      d.viewport.renderFrame();
+      const diag = {
+        clearAlpha: d.renderer.getClearAlpha(),
+        bg: d.scene.background ? (d.scene.background.isColor ? 'color' : 'texture') : 'null',
+        floorVisible: d.lighting.floor.visible,
+        gridVisible: d.lighting.grid.visible,
+        floorOpacity: d.lighting.floorOpacity,
+        gridOpacity: d.lighting.grid.material.opacity,
+        pixelAlpha: pixel[3],
+        pixelRgba: [pixel[0], pixel[1], pixel[2], pixel[3]],
+      };
+      mode.value = 'gradient';
+      mode.dispatchEvent(new Event('change', { bubbles: true }));
+      return JSON.stringify({ transparent, ssao, dof, diag });
     })()`));
     check('saydam arka planda alfa korunuyor',
       alpha.transparent === 0 && alpha.ssao === 0 && alpha.dof === 0,
-      `temel=${alpha.transparent} ssao=${alpha.ssao} dof=${alpha.dof}`);
+      `temel=${alpha.transparent} ssao=${alpha.ssao} dof=${alpha.dof}` +
+      (alpha.diag ? ` | diag=${JSON.stringify(alpha.diag)}` : ''));
     check('ışık & görünüm panelleri', composer.lightRows >= 4 && composer.viewRows >= 4,
       `${composer.lightRows}+${composer.viewRows} denetim`);
 

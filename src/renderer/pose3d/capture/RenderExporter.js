@@ -281,6 +281,10 @@ export class RenderExporter {
       });
       this.renderer.shadowMap.enabled = false;
       scene.overrideMaterial = this.materials[pass] || this.materials.normal;
+    } else if (settings.background === 'transparent') {
+      /* Saydam beauty karesinde zemin gölgesi de alfa taşıyordu:
+         "şeffaf PNG" çıktısında karakterin altında gri bir leke oluyordu. */
+      this._hide(this.lighting?.floor);
     }
 
     /* Arka plan. */

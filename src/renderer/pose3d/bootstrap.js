@@ -24,8 +24,8 @@ export async function boot() {
   if (!panel || !canvas) throw new Error('3D Pose panel bulunamadı');
 
   const viewport = new Viewport({ canvas });
-  const environment = new Environment({ viewport });
   const lighting = new LightingRig({ viewport });
+  const environment = new Environment({ viewport, sceneExtras: lighting });
   const camera = new CameraManager({ viewport });
   const sceneGraph = new SceneGraph({ viewport });
   const pipeline = new RenderPipeline({ viewport, sceneGraph, lighting });
