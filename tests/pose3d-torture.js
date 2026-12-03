@@ -375,6 +375,41 @@ async function main() {
     const fatal = client.events.filter(e => e[0] === 'exception');
     check('T9 sayfa istisnası yok', fatal.length === 0, fatal.slice(0, 2).map(e => e[1]).join(' | '));
 
+    /* --- T10: küçük ekranda 3D açılışı (kullanıcı raporu) --- */
+    try {
+      await client.send('Emulation.setDeviceMetricsOverride', { width: 720, height: 540, deviceScaleFactor: 1, mobile: false });
+      await sleep(600);
+      /* sekmeyle kapat-aç (gerçek kullanıcı yolu) */
+      await client.eval(`document.getElementById('mode3dBtn').click(); 1`);
+      await sleep(900);
+      await client.eval(`document.getElementById('mode3dBtn').click(); 1`);
+      await sleep(2500);
+      const small = JSON.parse(await client.eval(`(() => {
+        const panel = document.querySelector('#pose3dPanel');
+        const canvas = document.querySelector('#pose3dCanvas');
+        const pr = panel.getBoundingClientRect(), cr = canvas.getBoundingClientRect();
+        const overlay = document.elementFromPoint(cr.left + cr.width/2, cr.top + cr.height/2);
+        return JSON.stringify({
+          panelW: Math.round(pr.width), panelH: Math.round(pr.height), hidden: panel.hidden,
+          canvasW: Math.round(cr.width), canvasH: Math.round(cr.height),
+          overlay: overlay ? overlay.id || overlay.tagName : 'none',
+        });
+      })()`));
+      check('T10 küçük ekranda (720×540) 3D açılıyor ve canvas görünür',
+        !small.hidden && small.canvasW > 100 && small.canvasH > 100 && small.overlay === 'pose3dCanvas',
+        `panel=${small.panelW}×${small.panelH} canvas=${small.canvasW}×${small.canvasH} üstte=${small.overlay}`);
+      const smallDrag = JSON.parse(await client.eval(`JSON.stringify(window.__pose3dDebug.posing.handles.map(h => {
+        const v = h.getWorldPosition(window.__pose3dDebug.camera.position.clone()).clone().project(window.__pose3dDebug.camera);
+        const r = document.querySelector('#pose3dCanvas').getBoundingClientRect();
+        const x = r.left + (v.x*0.5+0.5)*r.width, y = r.top + (-v.y*0.5+0.5)*r.height;
+        const el = document.elementFromPoint(x, y);
+        return el && el.id === 'pose3dCanvas' ? h.userData.label : null;
+      }).filter(Boolean))`));
+      check('T10 küçük ekranda sürüklenebilir halkalar var', smallDrag.length > 0, `${smallDrag.length} halka`);
+    } catch (e) {
+      check('T10 küçük ekran testi', false, e.message);
+    }
+
     console.log(`\nTORTURE ÖZET: ${pass} geçti, ${fail} başarısız`);
     if (fail > 0) process.exitCode = 1;
   } catch (err) {
