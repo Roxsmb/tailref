@@ -395,12 +395,16 @@ jobs:
   macos:
     name: Build and validate macOS artifacts
     needs: prepare
-    # Apple silicon runner. It can ad-hoc sign and it cross-compiles the Intel
-    # native module with clang, so both architectures come from one job.
+    # Intel runner on purpose. Apple silicon runners are frequently
+    # capacity-constrained and GitHub cancels a queued job after about 15
+    # minutes. Both architectures are still built here: node-gyp cross-compiles
+    # arm64 with clang and electron-builder packages it. The payload, arch,
+    # signature and DMG checks run for both; only the runtime smoke test covers
+    # the x64 build because an arm64 app cannot execute on an Intel host.
     # mac.identity "-" in package.json selects ad-hoc signing: no Apple
     # Developer ID is required, but the app is neither signed for distribution
     # nor notarized. See docs/MACOS.md.
-    runs-on: macos-15
+    runs-on: macos-15-intel
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -491,6 +495,14 @@ jobs:
             if [ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleDocumentTypes:0:CFBundleTypeRole' "$plist")" != "Editor" ]; then
               echo "Unexpected document role" >&2; exit 1
             fi
+            native="$(find "$app/Contents/Resources/app.asar.unpacked/native/inkcore" -name 'inkcore.node' -print -quit)"
+            if [ -z "$native" ]; then echo "Missing native inkcore module in $app" >&2; exit 1; fi
+            native_archs="$(lipo -archs "$native")"
+            echo "    inkcore: $native_archs"
+            case "$native_archs" in
+              *"$want"*) ;;
+              *) echo "Expected $want in native module ($native_archs)" >&2; exit 1 ;;
+            esac
             codesign --verify --deep --strict --verbose=2 "$app"
             codesign -dv "$app" 2>&1 | grep -q 'Signature=adhoc'
             echo "OK $app · $want · ad-hoc signed"
@@ -514,14 +526,14 @@ jobs:
             echo "OK $dmg mounts and contains TailRef Studio.app"
           done
 
-      - name: Launch the Apple silicon build (smoke)
+      - name: Launch the Intel build (smoke)
         env:
           VERSION: ${{ needs.prepare.outputs.version }}
         run: |
           set -euo pipefail
           work="$(mktemp -d)"
           mnt="$(mktemp -d)"
-          dmg="dist/macOS-TailRef-${VERSION}-arm64.dmg"
+          dmg="dist/macOS-TailRef-${VERSION}-x64.dmg"
           hdiutil attach "$dmg" -mountpoint "$mnt" -nobrowse -readonly -quiet
           cp -R "$mnt/TailRef Studio.app" "$work/"
           hdiutil detach "$mnt" -quiet

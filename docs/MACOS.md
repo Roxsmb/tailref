@@ -66,9 +66,11 @@ missing module as `OK native/inkcore · yok`.
 ### Building both architectures from one machine
 
 `scripts/build-native.js --arch=<arch>` forwards the architecture to
-`node-gyp`, so an Apple silicon machine can cross-compile the Intel module.
-Build one architecture at a time: the packaged app embeds whichever
-`inkcore.node` existed when electron-builder ran.
+`node-gyp`, so either architecture can cross-compile the other. Build one
+architecture at a time: the packaged app embeds whichever `inkcore.node` existed
+when electron-builder ran. CI uses an Intel host because Apple silicon runners
+are frequently capacity-constrained; an Intel host cannot execute the arm64 app,
+but it can build, sign and verify it.
 
 ```bash
 node scripts/build-native.js --arch=arm64
@@ -80,20 +82,23 @@ npx electron-builder --mac dmg --x64 --publish never
 
 ## Continuous integration
 
-The `macos` job in `.github/workflows/release.yml` runs on `macos-15` for every
-tagged release and:
+The `macos` job in `.github/workflows/release.yml` runs on `macos-15-intel`
+for every tagged release and:
 
 1. builds the native module for `arm64`, packages and verifies the payload,
 2. builds the native module for `x64`, packages and verifies the payload,
-3. checks the Mach-O architecture with `lipo`, the bundle identifier, the
+3. checks the Mach-O architecture of both the app executable and
+   `inkcore.node` with `lipo`, and checks the bundle identifier, the
    graphics-design category and the `.tail` document type with `PlistBuddy`,
 4. requires an ad-hoc signature (`codesign --verify --deep --strict`),
 5. mounts both disk images with `hdiutil` and checks that the app and the
    `/Applications` symlink are inside,
-6. copies the Apple silicon bundle out of the image and **launches it** with
+6. copies the Intel bundle out of the image and **launches it** with
    `scripts/launch-smoke.js`: an isolated user-data folder, a temporary port and
    a headless check that the renderer reaches `appReady` and renders the board
-   scene. A package that cannot start fails the release,
+   scene. The arm64 bundle is verified statically but cannot be launched on the
+   Intel host; test it on an Apple silicon Mac before a release if the native
+   module changed,
 7. refuses to publish `latest-mac.yml` (there is no in-app updater on macOS).
 
 Only `dmg` is produced. A `zip` target would generate an update feed that the
@@ -140,6 +145,7 @@ hdiutil detach "$MNT"
 - No automatic updates; download the new disk image.
 - No Mac App Store build (the app is unsandboxed).
 - Only `arm64` and `x64` are published.
-- The release workflow validates the bundle statically and launches the
-  packaged app once (`scripts/launch-smoke.js`); no interactive GUI test runs on
-  macOS yet, so drawing, panels and `.tail` double-click still need a human.
+- The release workflow validates both bundles statically and launches the x64
+  package once (`scripts/launch-smoke.js`); the arm64 package is not launched in
+  CI, and no interactive GUI test runs on macOS yet, so drawing, panels and
+  `.tail` double-click still need a human.
