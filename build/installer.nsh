@@ -7,6 +7,23 @@
   ${EndIf}
 !macroend
 
+; B9 nedeniyle exe'ye rcedit uygulanmıyor; exe'nin kendi simgesi Electron
+; kalıyor. Kısayolları resources\icon.ico'ya yönlendirerek Start menüsü,
+; masaüstü ve görev çubuğunun TailRef simgesini göstermesini sağla.
+!macro customInstall
+  ${If} ${FileExists} "$INSTDIR\resources\icon.ico"
+    ${If} ${FileExists} "$newStartMenuLink"
+      CreateShortCut "$newStartMenuLink" "$appExe" "" "$INSTDIR\resources\icon.ico" 0 "" "" "${APP_DESCRIPTION}"
+      WinShell::SetLnkAUMI "$newStartMenuLink" "${APP_ID}"
+    ${EndIf}
+    ${If} ${FileExists} "$newDesktopLink"
+      CreateShortCut "$newDesktopLink" "$appExe" "" "$INSTDIR\resources\icon.ico" 0 "" "" "${APP_DESCRIPTION}"
+      WinShell::SetLnkAUMI "$newDesktopLink" "${APP_ID}"
+    ${EndIf}
+    WriteRegStr SHELL_CONTEXT "${UNINSTALL_REGISTRY_KEY}" "DisplayIcon" "$INSTDIR\resources\icon.ico,0"
+  ${EndIf}
+!macroend
+
 !macro customWelcomePage
   !define MUI_WELCOMEPAGE_TITLE "TailRef Studio"
   !define MUI_WELCOMEPAGE_TITLE_3LINES

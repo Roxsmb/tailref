@@ -51,10 +51,26 @@ if (process.platform === 'linux' && process.env.FLATPAK_ID &&
     typeof app.setDesktopName === 'function') {
   app.setDesktopName(`${process.env.FLATPAK_ID}.desktop`);
 }
+/* Windows görev çubuğu: NSIS kısayolu ile pencere aynı AppUserModelID'yi
+   kullanmalı. B9 nedeniyle exe'ye rcedit uygulanmadığı için exe'nin kendi
+   simgesi Electron kalır; AUMID eşleşince Windows kısayolun TailRef simgesini
+   kullanır ve pencere doğru gruplanır. */
+if (process.platform === 'win32') {
+  app.setAppUserModelId('com.tailref.studio');
+}
 const path = require('path');
 const { fileURLToPath } = require('url');
 const fs   = require('fs');
 const { startStaticServer } = require('./static-server');
+
+/* Pencere simgesi: Windows .ico, Linux .png. Paketli sürümde extraResources,
+   geliştirmede depo kökü build/. */
+function appIconPath() {
+  const iconFile = process.platform === 'win32' ? 'icon.ico' : 'icon.png';
+  return app.isPackaged
+    ? path.join(process.resourcesPath, iconFile)
+    : path.join(__dirname, '..', '..', 'build', iconFile);
+}
 /* (Canvas Editor köprüsü kaldırıldı — ayrı pencere akışı silindi.) */
 
 /* Atomik yazım choke-point: kalıcılık dosyalarına yarım içerik asla düşmez.
@@ -347,14 +363,10 @@ function createWindow() {
 
   // Pencere ikonu: Windows .ico, Linux ve macOS .png (Electron Linux'ta .ico
   // okumaz; macOS'ta ikon paket içindeki .icns'ten gelir, bu yalnız yedek).
-  // Paketli sürümde extraResources/icon.*, geliştirmede depo kökü build/.
   const mainContents = win.webContents;
   ipcGuard.trustMain(mainContents);
 
-  const iconFile = process.platform === 'win32' ? 'icon.ico' : 'icon.png';
-  const iconPath = app.isPackaged
-    ? path.join(process.resourcesPath, iconFile)
-    : path.join(__dirname, '..', '..', 'build', iconFile);
+  const iconPath = appIconPath();
   if (fs.existsSync(iconPath)) {
     try { win.setIcon(iconPath); } catch { /* sessiz */ }
   }
@@ -463,9 +475,11 @@ let restoreTopOnFocus = false;
 
 function createSplashWindow() {
   const waTest = testScreenWorkArea();
+  const splashIcon = appIconPath();
   splashWin = new BrowserWindow({
     width: 480, height: 540, show: true, frame: false, resizable: false,
     movable: false, center: !waTest,
+    ...(fs.existsSync(splashIcon) ? { icon: splashIcon } : {}),
     /* Opak koyu arka plan: transparent pencerede Windows DWM ilk kareyi
        geç boyar (kullanıcı: "pencere çok geç açılıyor"). #060608 splash
        sayfasının arka planıyla aynı olduğundan fark görünmez. */
