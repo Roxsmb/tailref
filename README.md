@@ -20,6 +20,21 @@
 </p>
 
 <p align="center">
+  <sub>🌐
+    <strong>English</strong> ·
+    <a href="README.tr.md">Türkçe</a> ·
+    <a href="README.zh.md">简体中文</a> ·
+    <a href="README.hi.md">हिन्दी</a> ·
+    <a href="README.es.md">Español</a> ·
+    <a href="README.fr.md">Français</a> ·
+    <a href="README.ar.md">العربية</a> ·
+    <a href="README.pt.md">Português</a> ·
+    <a href="README.ru.md">Русский</a> ·
+    <a href="README.ja.md">日本語</a>
+  </sub>
+</p>
+
+<p align="center">
   <a href="#feature-showcase">Features</a> ·
   <a href="#screenshots">Screenshots</a> ·
   <a href="#installation">Installation</a> ·
@@ -515,6 +530,8 @@ follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 - **Security issues:** report privately — see [`SECURITY.md`](SECURITY.md).
 - **Licensing:** contributions are accepted under GPL-3.0-or-later
   ("inbound = outbound"). Contributors keep copyright; no CLA is required.
+- **Accessibility:** read [`ACCESSIBILITY.md`](ACCESSIBILITY.md) and report
+  barriers as issues.
 
 ## License
 
