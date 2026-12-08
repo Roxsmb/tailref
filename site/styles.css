@@ -571,6 +571,20 @@ code{
 .release-size{color:var(--muted-2);font-size:12.5px;white-space:nowrap}
 .release-note{margin-top:14px;font-size:13.5px;color:var(--muted)}
 .release-note a{color:var(--accent)}
+.release-changes{margin:16px 0 0;padding-left:22px}
+.release-changes li{margin:0 0 10px}
+.release-more{margin-top:22px;font-size:13.5px;color:var(--muted)}
+.release-more a{color:var(--accent)}
+.release-dl-list{display:grid;gap:8px;margin-top:16px}
+.release-dl-group{
+  display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+  padding:11px 14px;border:1px solid var(--line-strong);border-radius:9px;
+  font-size:14px;color:var(--ink-2);
+}
+.release-dl-group strong{min-width:78px;color:var(--ink);font-weight:650}
+.release-dl-group>span{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.release-dl-group a{color:var(--accent)}
+.release-dl-sep{color:var(--muted-2)}
 
 .post-cta{
   margin-top:46px;padding:24px 26px;

@@ -6,7 +6,7 @@
   "use strict";
 
   const REPO = "Roxsmb/tailref";
-  const FALLBACK_VERSION = "1.4.4";
+  const FALLBACK_VERSION = "1.4.5";
 
   const PRIMARY = {
     windows: { label: "Download for Windows", asset: "Windows-TailRef-{v}-Setup.exe", size: "121 MB" },

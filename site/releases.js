@@ -385,24 +385,118 @@
 
   const isAssetVisible = (name) => !/\.(yml|blockmap|json)$/i.test(name) && !/^latest/i.test(name);
 
-  function formatSize(bytes) {
-    if (!bytes) return "";
-    const mb = bytes / (1024 * 1024);
-    return mb >= 1 ? `${Math.round(mb)} MB` : `${Math.round(bytes / 1024)} KB`;
+  /* The GitHub release keeps the full technical notes. The site shows only a
+     short "what changed" list, so visitors do not have to read installation,
+     checksum and troubleshooting sections twice. */
+  const RELEASE_SUMMARIES = {
+    "v1.4.5": [
+      "**3D posing:** the first drag works, the right-hand controls stay on the right hand, and elbow/knee rings no longer collapse the limb.",
+      "**Transparent 3D view:** the ground shadow and grid no longer appear in transparent mode or in PNG captures.",
+      "**Drawing:** paint-bucket tolerance, stroke transforms, symmetric drawing with workers and GPU preview restoration are fixed.",
+      "**Windows launch (B9):** the packaged app starts normally again, without flags.",
+      "**Windows icon:** Start menu and taskbar shortcuts now show the TailRef icon instead of the stock Electron icon.",
+      "**File drops:** images with an empty MIME type, such as HEIC, now load.",
+      "**Added:** a single Lucide icon system, more 3D posing controls and more reliable detached panels.",
+      "**Localization:** about 20 new interface keys across nine languages.",
+    ],
+    "v1.4.4": [
+      "**macOS:** separate Apple silicon and Intel disk images.",
+      "**Finder:** double-clicking a `.tail` board opens it in TailRef.",
+      "**Settings:** high contrast, custom themes, cursor-anchored zoom, grid step and narrow panels now apply as labelled.",
+      "**Localization:** ten languages with no missing keys.",
+    ],
+  };
+
+  function autoHighlights(body) {
+    const lines = String(body || "").replace(/\r\n?/g, "\n").split("\n");
+    const start = lines.findIndex((line) => /^##\s+(Changelog|What'?s changed|Highlights)\s*$/i.test(line));
+    if (start < 0) return [];
+    const out = [];
+    for (let i = start + 1; i < lines.length; i += 1) {
+      if (/^##\s+/.test(lines[i])) break;
+      const heading = lines[i].match(/^###\s+(.+)$/);
+      if (!heading) continue;
+      let title = heading[1].trim();
+      if (/^(tests?|known limitations?|verification)\b/i.test(title)) continue;
+      title = title.replace(/^(?:fixed|added|changed|removed|improved)\s*[—–-]\s*/i, "").trim();
+      out.push(title);
+      if (out.length === 6) break;
+    }
+    return out;
+  }
+
+  function summaryHtml(release) {
+    const curated = RELEASE_SUMMARIES[release.tag];
+    const bullets = curated && curated.length ? curated : autoHighlights(release.body);
+    const more = `<p class="release-more">Full technical notes and installation details are on <a href="${release.url}" rel="noopener">GitHub</a>.</p>`;
+    if (!bullets.length) {
+      const text = excerpt(release.body, 320) || "See the GitHub release for the full notes.";
+      return `<h2>What changed</h2><p>${escapeHtml(text)}</p>${more}`;
+    }
+    return `<h2>What changed</h2>
+      <ul class="release-changes">${bullets.map((item) => `<li>${inline(item)}</li>`).join("")}</ul>
+      ${more}`;
+  }
+
+  function friendlyAssetName(name) {
+    const lower = name.toLowerCase();
+    if (lower.endsWith("setup.exe")) return "Installer";
+    if (lower.endsWith("portable.exe")) return "Portable";
+    if (lower.endsWith("arm64.dmg")) return "Apple silicon";
+    if (lower.endsWith("x64.dmg")) return "Intel";
+    if (lower.endsWith(".appimage")) return "AppImage";
+    if (lower.endsWith(".deb")) return "deb";
+    if (lower.endsWith(".rpm")) return "rpm";
+    if (lower === "sha256sums.txt") return "SHA-256 checksums";
+    return name;
+  }
+
+  function assetRank(name) {
+    const lower = name.toLowerCase();
+    if (lower.endsWith("setup.exe")) return 0;
+    if (lower.endsWith("portable.exe")) return 1;
+    if (lower.endsWith("arm64.dmg")) return 0;
+    if (lower.endsWith("x64.dmg")) return 1;
+    if (lower.endsWith(".appimage")) return 0;
+    if (lower.endsWith(".deb")) return 1;
+    if (lower.endsWith(".rpm")) return 2;
+    return 9;
   }
 
   function downloadsHtml(release) {
     const assets = release.assets.filter((asset) => isAssetVisible(asset.name));
     if (!assets.length) return "";
+    const groups = [
+      { label: "Windows", test: /^Windows-/i },
+      { label: "macOS", test: /^macOS-/i },
+      { label: "Linux", test: /^Linux-/i },
+    ];
+    const rows = groups
+      .map((group) => {
+        const items = assets
+          .filter((asset) => group.test.test(asset.name))
+          .sort((a, b) => assetRank(a.name) - assetRank(b.name));
+        if (!items.length) return "";
+        const links = items
+          .map(
+            (asset) =>
+              `<a href="${asset.url}" rel="noopener" title="${escapeHtml(asset.name)}">${escapeHtml(friendlyAssetName(asset.name))}</a>`
+          )
+          .join('<span class="release-dl-sep" aria-hidden="true">·</span>');
+        return `<div class="release-dl-group"><strong>${group.label}</strong><span>${links}</span></div>`;
+      })
+      .filter(Boolean);
+    const sums = assets.find((asset) => /^SHA256SUMS\.txt$/i.test(asset.name));
+    if (sums) {
+      rows.push(
+        `<div class="release-dl-group"><strong>Checksums</strong><span><a href="${sums.url}" rel="noopener">SHA-256</a></span></div>`
+      );
+    }
+    const version = String(release.tag || "").replace(/^v/, "");
     return `<section class="release-downloads">
-      <h2>Downloads</h2>
-      <ul>${assets
-        .map(
-          (asset) =>
-            `<li><a href="${asset.url}" rel="noopener"><span>${escapeHtml(asset.name)}</span><span class="release-size">${formatSize(asset.size)}</span></a></li>`
-        )
-        .join("")}</ul>
-      <p class="release-note">Checksums and all files: <a href="${release.url}" rel="noopener">github.com/${REPO}/releases</a></p>
+      <h2>Download ${escapeHtml(version)}</h2>
+      <div class="release-dl-list">${rows.join("")}</div>
+      <p class="release-note">All files and full notes: <a href="${release.url}" rel="noopener">github.com/${REPO}/releases</a></p>
     </section>`;
   }
 
@@ -455,7 +549,7 @@
     if (date) date.textContent = formatDate(release.date);
 
     const body = root.querySelector("[data-release-body]");
-    if (body) body.innerHTML = markdown(release.body);
+    if (body) body.innerHTML = summaryHtml(release);
 
     const downloads = root.querySelector("[data-release-downloads]");
     if (downloads) downloads.innerHTML = downloadsHtml(release);

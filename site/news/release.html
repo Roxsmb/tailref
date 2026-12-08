@@ -97,7 +97,7 @@
 
       <h1>TailRef Studio release notes</h1>
       <p class="post-meta">
-        <strong data-release-date>24 November 2026</strong>
+        <strong data-release-date>8 December 2026</strong>
         <span class="dot" aria-hidden="true"></span> Emre Melik Nameli
         <span class="dot" aria-hidden="true"></span> GPL-3.0-or-later
       </p>
@@ -115,22 +115,29 @@
 
       <div data-release-fallback>
         <div class="post-body">
-          <h2>Version 1.4.4 — 24 November 2026</h2>
-          <p>TailRef Studio 1.4.4 adds native macOS builds for Apple silicon and Intel, opens <code>.tail</code> boards straight from Finder, and fixes a long list of settings that saved a value without applying it.</p>
-          <ul>
-            <li><strong>macOS:</strong> separate arm64 and Intel disk images, built and launched as part of the release check.</li>
-            <li><strong>Finder integration:</strong> double-clicking a <code>.tail</code> board opens it in the running window or starts TailRef with it.</li>
-            <li><strong>Settings audit:</strong> high contrast, custom themes, cursor-anchored zoom, editor grid step and the narrow-panel layout now work as labelled.</li>
-            <li><strong>Ten languages</strong> with no key falling back to English.</li>
+          <h2>Version 1.4.5 — 8 December 2026</h2>
+          <p>TailRef Studio 1.4.5 fixes 3D posing, drawing and persistence, file drops and the Windows packaged launch.</p>
+          <h2>What changed</h2>
+          <ul class="release-changes">
+            <li><strong>3D posing:</strong> the first drag works, the right-hand controls stay on the right hand, and elbow/knee rings no longer collapse the limb.</li>
+            <li><strong>Transparent 3D view:</strong> the ground shadow and grid no longer appear in transparent mode or in PNG captures.</li>
+            <li><strong>Drawing:</strong> paint-bucket tolerance, stroke transforms, symmetric drawing with workers and GPU preview restoration are fixed.</li>
+            <li><strong>Windows launch (B9):</strong> the packaged app starts normally again, without flags.</li>
+            <li><strong>Windows icon:</strong> Start menu and taskbar shortcuts now show the TailRef icon instead of the stock Electron icon.</li>
+            <li><strong>File drops:</strong> images with an empty MIME type, such as HEIC, now load.</li>
+            <li><strong>Added:</strong> a single Lucide icon system, more 3D posing controls and more reliable detached panels.</li>
+            <li><strong>Localization:</strong> about 20 new interface keys across nine languages.</li>
           </ul>
-          <h2>Download version 1.4.4</h2>
-          <ul>
-            <li><a href="https://github.com/Roxsmb/tailref/releases/download/v1.4.4/Windows-TailRef-1.4.4-Setup.exe" rel="noopener">Windows installer (.exe)</a> · <a href="https://github.com/Roxsmb/tailref/releases/download/v1.4.4/Windows-TailRef-1.4.4-Portable.exe" rel="noopener">portable</a></li>
-            <li><a href="https://github.com/Roxsmb/tailref/releases/download/v1.4.4/macOS-TailRef-1.4.4-arm64.dmg" rel="noopener">macOS Apple silicon (.dmg)</a> · <a href="https://github.com/Roxsmb/tailref/releases/download/v1.4.4/macOS-TailRef-1.4.4-x64.dmg" rel="noopener">Intel (.dmg)</a></li>
-            <li><a href="https://github.com/Roxsmb/tailref/releases/download/v1.4.4/Linux-TailRef-1.4.4-x86_64.AppImage" rel="noopener">Linux AppImage</a> · <a href="https://github.com/Roxsmb/tailref/releases/download/v1.4.4/Linux-TailRef-1.4.4-amd64.deb" rel="noopener">deb</a> · <a href="https://github.com/Roxsmb/tailref/releases/download/v1.4.4/Linux-TailRef-1.4.4-x86_64.rpm" rel="noopener">rpm</a></li>
-            <li><a href="https://github.com/Roxsmb/tailref/releases/download/v1.4.4/SHA256SUMS.txt" rel="noopener">SHA256 checksums</a></li>
-          </ul>
-          <p>The complete notes, every earlier release and the source are on <a href="https://github.com/Roxsmb/tailref/releases" rel="noopener">GitHub Releases</a>. You can also read the <a href="tailref-studio-144-is-out-now-on-macos.html">1.4.4 announcement</a>.</p>
+          <p class="release-more">Full technical notes and installation details are on <a href="https://github.com/Roxsmb/tailref/releases/tag/v1.4.5" rel="noopener">GitHub</a>.</p>
+
+          <h2>Download 1.4.5</h2>
+          <div class="release-dl-list">
+            <div class="release-dl-group"><strong>Windows</strong><span><a href="https://github.com/Roxsmb/tailref/releases/download/v1.4.5/Windows-TailRef-1.4.5-Setup.exe" rel="noopener">Installer</a><span class="release-dl-sep" aria-hidden="true">·</span><a href="https://github.com/Roxsmb/tailref/releases/download/v1.4.5/Windows-TailRef-1.4.5-Portable.exe" rel="noopener">Portable</a></span></div>
+            <div class="release-dl-group"><strong>macOS</strong><span><a href="https://github.com/Roxsmb/tailref/releases/download/v1.4.5/macOS-TailRef-1.4.5-arm64.dmg" rel="noopener">Apple silicon</a><span class="release-dl-sep" aria-hidden="true">·</span><a href="https://github.com/Roxsmb/tailref/releases/download/v1.4.5/macOS-TailRef-1.4.5-x64.dmg" rel="noopener">Intel</a></span></div>
+            <div class="release-dl-group"><strong>Linux</strong><span><a href="https://github.com/Roxsmb/tailref/releases/download/v1.4.5/Linux-TailRef-1.4.5-x86_64.AppImage" rel="noopener">AppImage</a><span class="release-dl-sep" aria-hidden="true">·</span><a href="https://github.com/Roxsmb/tailref/releases/download/v1.4.5/Linux-TailRef-1.4.5-amd64.deb" rel="noopener">deb</a><span class="release-dl-sep" aria-hidden="true">·</span><a href="https://github.com/Roxsmb/tailref/releases/download/v1.4.5/Linux-TailRef-1.4.5-x86_64.rpm" rel="noopener">rpm</a></span></div>
+            <div class="release-dl-group"><strong>Checksums</strong><span><a href="https://github.com/Roxsmb/tailref/releases/download/v1.4.5/SHA256SUMS.txt" rel="noopener">SHA-256</a></span></div>
+          </div>
+          <p class="release-note">All files and full notes: <a href="https://github.com/Roxsmb/tailref/releases" rel="noopener">github.com/Roxsmb/tailref/releases</a></p>
         </div>
       </div>
     </article>
