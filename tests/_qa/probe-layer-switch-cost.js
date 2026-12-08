@@ -6,7 +6,7 @@ const fs = require('fs');
 const os = require('os');
 
 const ROOT = path.join(__dirname, '..', '..');
-const EXE = path.join(ROOT, 'node_modules', 'electron', 'dist', 'electron.exe');
+const EXE = path.join(ROOT, 'node_modules', 'electron', 'dist', process.platform === 'win32' ? 'electron.exe' : 'electron');
 const PORT = 9525;
 const APP_PORT = 5385;
 const sleep = ms => new Promise(r => setTimeout(r, ms));

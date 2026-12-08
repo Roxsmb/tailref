@@ -75,15 +75,44 @@ const external = read('src/main/external-links.js');
 ok('open-external https zorunlu', /protocol\s*!==\s*'https:'/.test(external));
 ok('open-external allowlist', /ALLOWED_EXTERNAL_HOSTS/.test(external));
 
-/* --- Paketleme / fuses --- */
+/* --- Paketleme / fuses ---
+   Fuses yalnız electron-builder ile üretilen packaged production içindir;
+   `npm start`, `npm test` ve diğer source-dev akışları binary patchlemez.
+   Windows B9 istisnası sessizce yok sayılmaz: mevcut `false` değerleri,
+   `win.signAndEditExecutable:false` ve kalıcı B9 kaydı birlikte istenir.
+   B9'daki renderer + `did-finish-load` smoke testi ayrıca packaged Windows
+   doğrulamasıdır; bu saf Node testi Windows startup'ını kendisi kanıtlamaz. */
 const pkg = JSON.parse(read('package.json'));
 ok('asar paketleme açık', pkg.build && pkg.build.asar === true);
 const fuses = (pkg.build && pkg.build.electronFuses) || {};
+const win = (pkg.build && pkg.build.win) || {};
+const bugs = read('docs/BUGS.md');
+const documentedWindowsB9 =
+  /^###\s+B9\b/m.test(bugs) &&
+  /onlyLoadAppFromAsar:\s*false/.test(bugs) &&
+  /enableCookieEncryption:\s*false/.test(bugs) &&
+  /win\.signAndEditExecutable:\s*(?:\r?\n\s*)?false/.test(bugs) &&
+  /renderer\s*\+.*did-finish-load|renderer.*did-finish-load|--type=renderer/s.test(bugs);
+const documentedB9OnlyLoadAppFromAsar =
+  documentedWindowsB9 && fuses.onlyLoadAppFromAsar === false && win.signAndEditExecutable === false;
+const documentedB9CookieEncryption =
+  documentedWindowsB9 && fuses.enableCookieEncryption === false && win.signAndEditExecutable === false;
 ok('fuses: runAsNode kapalı', fuses.runAsNode === false);
 ok('fuses: NODE_OPTIONS kapalı', fuses.enableNodeOptionsEnvironmentVariable === false);
 ok('fuses: CLI inspect kapalı', fuses.enableNodeCliInspectArguments === false);
-ok('fuses: yalnız asar', fuses.onlyLoadAppFromAsar === true);
-ok('fuses: çerez şifreleme açık', fuses.enableCookieEncryption === true);
+ok('fuses: yalnız asar veya belgelenmiş B9 istisnası',
+  fuses.onlyLoadAppFromAsar === true || documentedB9OnlyLoadAppFromAsar,
+  fuses.onlyLoadAppFromAsar === true ? 'true' : 'documented Windows B9 exception');
+ok('fuses: çerez şifreleme açık veya belgelenmiş B9 istisnası',
+  fuses.enableCookieEncryption === true || documentedB9CookieEncryption,
+  fuses.enableCookieEncryption === true ? 'true' : 'documented Windows B9 exception');
+ok('Windows B9 exe düzenleme istisnası kalıcı olarak belgeli',
+  win.signAndEditExecutable !== false || documentedWindowsB9);
+ok('fuses yalnız packaged production; source-dev ayrı',
+  typeof pkg.scripts?.start === 'string' && pkg.scripts.start.includes('electron .') &&
+    !pkg.scripts.start.includes('electron-builder') &&
+    typeof pkg.scripts?.test === 'string' && !pkg.scripts.test.includes('electron-builder') &&
+    typeof pkg.scripts?.['build:linux:dir'] === 'string' && pkg.scripts['build:linux:dir'].includes('electron-builder'));
 
 /* --- Sır hijyeni --- */
 const gitignore = read('.gitignore');

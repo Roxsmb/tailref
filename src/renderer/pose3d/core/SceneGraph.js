@@ -229,7 +229,10 @@ export class SceneGraph {
     this.root.traverse(obj => {
       if (!obj.isMesh || obj.userData.poseToonOutline) return;
       if (enabled) {
-        if (!obj.userData.poseOriginalMaterial) obj.userData.poseOriginalMaterial = obj.material;
+        /* Aynı materyali tekrar toon'a çevirmek eski kopyaları GPU'da
+           bırakıyordu; çağrı idempotent olmalı. */
+        if (obj.userData.poseOriginalMaterial) return;
+        obj.userData.poseOriginalMaterial = obj.material;
         const source = Array.isArray(obj.userData.poseOriginalMaterial)
           ? obj.userData.poseOriginalMaterial
           : [obj.userData.poseOriginalMaterial];
@@ -242,6 +245,8 @@ export class SceneGraph {
           }
           obj.material = obj.userData.poseOriginalMaterial;
         }
+        /* Guard'ı temizle: tekrar toon'a geçiş çalışabilsin. */
+        obj.userData.poseOriginalMaterial = null;
         this.removeToonOutline(obj);
       }
     });

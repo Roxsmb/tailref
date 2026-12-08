@@ -27,7 +27,7 @@ function electronPath() {
   const candidates = [
     process.env.TAILREF_ELECTRON,
     path.join(ROOT, 'node_modules', 'electron', 'dist', 'electron'),      // Linux
-    path.join(ROOT, 'node_modules', 'electron', 'dist', 'electron.exe'),   // Windows
+    path.join(ROOT, 'node_modules', 'electron', 'dist', process.platform === 'win32' ? 'electron.exe' : 'electron'),   // Windows
     path.join(ROOT, 'node_modules', 'electron', 'dist', 'Electron.app', 'Contents', 'MacOS', 'Electron'), // macOS
     path.join(ROOT, 'dist', 'linux-unpacked', 'tailref'),                  // yerel Linux paketi
   ].filter(Boolean);
@@ -58,6 +58,21 @@ const evaluate = (ws, expression) => new Promise((resolve, reject) => {
   ws.send(JSON.stringify({ id, method: 'Runtime.evaluate', params: { expression, returnByValue: true, awaitPromise: true } }));
   setTimeout(() => reject(new Error('eval zaman aşımı')), 15000);
 });
+
+/* Kamera preset tween'i 220 ms sürer; sabit sleep yavaş/yüklü makinede
+   tween bitmeden ölçüm alıyordu (Windows FULL kapı koşusu: Δx=0.48).
+   Koşul sağlanana kadar yokla; süre aşılırsa son değerle mevcut check
+   anlamlı biçimde kırmızı kalsın. */
+async function waitFor(ws, expression, timeoutMs = 4000) {
+  const deadline = Date.now() + timeoutMs;
+  let last = null;
+  while (Date.now() < deadline) {
+    try { last = await evaluate(ws, expression); } catch { last = null; }
+    if (last) return last;
+    await sleep(100);
+  }
+  return last;
+}
 
 const send = (ws, method, params) => new Promise((resolve, reject) => {
   const id = Math.floor(Math.random() * 1e6);
@@ -139,7 +154,12 @@ async function waitForTarget(deadlineMs = 25000) {
 
     await evaluate(ws, `(() => {
       const panel = document.querySelector('#pose3dPanel');
-      if (window.tailrefOpenPanel) window.tailrefOpenPanel(panel); else panel.hidden = false;
+      /* Gerçek kullanıcı kapısı: 3D moduna gir. Yalnız paneli açmak modu
+         'reference' bırakıyor; boot sonrası modeSyncUi paneli kapatıyor ve
+         viewport durunca kamera tween'i ilerlemiyordu (Windows flake). */
+      if (typeof modeEnter3d === 'function') modeEnter3d();
+      else if (window.tailrefOpenPanel) window.tailrefOpenPanel(panel);
+      else panel.hidden = false;
       return !panel.hidden;
     })()`);
 
@@ -179,6 +199,10 @@ async function waitForTarget(deadlineMs = 25000) {
     check('gizmo sahneye eklendi', !!dbg.gizmoInScene);
 
     await evaluate(ws, 'new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))');
+    /* Kamera tween'leri rAF ile ilerler; pencere arka planda/örtülüyken
+       Chromium rAF'ı askıya alabiliyor. Kamera bölümünden önce öne getir. */
+    await send(ws, 'Page.bringToFront');
+    await sleep(250);
     const calls = await evaluate(ws, 'window.__pose3dDebug.renderer.info.render.calls');
     check('kare çiziliyor', calls > 0, `${calls} draw call`);
 
@@ -216,7 +240,11 @@ async function waitForTarget(deadlineMs = 25000) {
     check('ortho panel durumu', ortho.lensHidden && ortho.orthoVisible && ortho.chip.startsWith('Ortho · '), ortho.chip);
 
     await evaluate(ws, `(() => { document.querySelector('[data-view="front"]').click(); return true; })()`);
-    await sleep(450);
+    await waitFor(ws, `(() => {
+      const d = window.__pose3dDebug; if (!d) return false;
+      const t = d.cameraManager.target; const p = d.viewport.camera.position;
+      return !d.cameraManager._tween && Math.abs(p.x - t.x) < 0.01;
+    })()`);
     const preset = JSON.parse(await evaluate(ws, `(() => {
       const d = window.__pose3dDebug;
       const t = d.cameraManager.target;
@@ -235,7 +263,10 @@ async function waitForTarget(deadlineMs = 25000) {
     const presetViews = [];
     for (const view of ['right', 'top', 'front']) {
       await evaluate(ws, `document.querySelector('[data-view="${view}"]').click()`);
-      await sleep(420);
+      await waitFor(ws, `(() => {
+        const d = window.__pose3dDebug; if (!d) return false;
+        return !d.cameraManager._tween && d.cameraManager.isFacingTarget(0.9999);
+      })()`);
       presetViews.push(JSON.parse(await evaluate(ws, `(() => {
         const d = window.__pose3dDebug;
         const up = d.viewport.camera.up;
@@ -256,7 +287,11 @@ async function waitForTarget(deadlineMs = 25000) {
 
     /* Üst görünümden orbit: kamera kutuplarda ters dönmemeli, +Y üstte kalmalı. */
     await evaluate(ws, `document.querySelector('[data-view="top"]').click()`);
-    await sleep(420);
+    await waitFor(ws, `(() => {
+      const d = window.__pose3dDebug; if (!d) return false;
+      const p = d.viewport.camera.position; const t = d.cameraManager.target;
+      return !d.cameraManager._tween && p.y > t.y;
+    })()`);
     const orbitPoint = JSON.parse(await evaluate(ws, `(() => {
       const r = document.querySelector('#pose3dCanvas').getBoundingClientRect();
       return JSON.stringify({ x: Math.round(r.left + 24), y: Math.round(r.top + r.height * 0.72) });
@@ -293,7 +328,7 @@ async function waitForTarget(deadlineMs = 25000) {
         && topOrbit.up[0] === 0 && topOrbit.up[1] === 1 && topOrbit.up[2] === 0,
       `yukarıda=${topOrbit.above} · up=${topOrbit.up.join(',')} · bakış=${topOrbit.facing}`);
     await evaluate(ws, `document.querySelector('[data-view="front"]').click()`);
-    await sleep(420);
+    await waitFor(ws, `(() => { const d = window.__pose3dDebug; return !!d && !d.cameraManager._tween; })()`);
 
     const guide = JSON.parse(await evaluate(ws, `(() => {
       const select = document.querySelector('#poseGuidesMode');
@@ -1161,7 +1196,8 @@ async function waitForTarget(deadlineMs = 25000) {
     check('tam ekranda sahneye tıklama tam ekrandan çıkarmıyor',
       expandedPopup.stillFullscreen === true);
 
-    /* Tam ekran: panel viewport'u kaplar, tekrar basınca eski ölçüye döner. */
+    /* Tam ekran: 3D modu viewport'u kaplar. Bu modda tam ekran düğmesi
+       bilinçli no-op'tur (çıkış üst mod çubuğundan); yine de durum bozulmamalı. */
     const fullscreenOn = JSON.parse(await evaluate(ws, `(async () => {
       const btn = document.querySelector('#btnPose3dFullscreen');
       const panel = document.querySelector('#pose3dPanel');
@@ -1224,14 +1260,14 @@ async function waitForTarget(deadlineMs = 25000) {
       return JSON.stringify(off);
     })()`));
     const fullscreen = { ...fullscreenOn, stillOpen, off: fullscreenOff };
-    check('tam ekran düğmesi 3D viewport\'u ekrana yayıyor',
+    check('3D modunda viewport ekranı kaplıyor (düğme no-op)',
       (fullscreen.on.cls || fullscreen.on.native) && fullscreen.on.pressed === 'true'
         && Math.abs(fullscreen.on.canvas.w - fullscreen.on.view.w) <= 2
         && Math.abs(fullscreen.on.canvas.h - fullscreen.on.view.h) <= 2
         && fullscreen.on.head === 'none'
         && fullscreen.on.stackVisible === true
         && fullscreen.on.exitChip === false && fullscreen.on.body === true,
-      `tuval ${fullscreen.on.canvas.w}×${fullscreen.on.canvas.h} · görünüm ${fullscreen.on.view.w}×${fullscreen.on.view.h} · yüzen kartlar=${fullscreen.on.stackVisible} · native=${fullscreen.on.native}`);
+      `tuval ${fullscreen.on.canvas.w}×${fullscreen.on.canvas.h} · görünüm ${fullscreen.on.view.w}×${fullscreen.on.view.h} · yüzen kartlar=${fullscreen.on.stackVisible} · native=${fullscreen.on.native} · cls=${fullscreen.on.cls} · pressed=${fullscreen.on.pressed} · head=${fullscreen.on.head} · body=${fullscreen.on.body} · exitChip=${fullscreen.on.exitChip}`);
     check('tam ekranda ekrana tıklamak tam ekrandan çıkarmıyor',
       fullscreen.stillOpen === true);
     check('tam ekrandan çıkış (üst mod çubuğu) çalışıyor',
@@ -1309,6 +1345,11 @@ async function waitForTarget(deadlineMs = 25000) {
        ve R tuşu aynı cycleControllerSize yolunu kullanır. */
     const rKey = JSON.parse(await evaluate(ws, `(async () => {
       const d = window.__pose3dDebug;
+      /* Panel gizliyken render döngüsü durur; frame onarımını test etmek
+         için gerçek görünür panel yolunu kullan. */
+      document.querySelector('#pose3dPanel').hidden = false;
+      d.viewport.start();
+      d.viewport.invalidate();
       const slider = document.querySelector('#poseControllerSize');
       const start = slider.value;
       const button = document.querySelector('#poseGizmoScale');
@@ -1348,6 +1389,9 @@ async function waitForTarget(deadlineMs = 25000) {
        tutamaç yeni kemik konumuna gelsin. */
     const followFix = JSON.parse(await evaluate(ws, `(async () => {
       const d = window.__pose3dDebug;
+      document.querySelector('#pose3dPanel').hidden = false;
+      d.viewport.start();
+      d.viewport.invalidate();
       const handle = d.posing.handles.find(h => String(h.userData.bone?.name || '').toLowerCase().includes('hand'));
       if (!handle) return JSON.stringify({ skipped: true });
       const G = d.posing.gizmo;
@@ -1644,8 +1688,9 @@ async function waitForTarget(deadlineMs = 25000) {
       const d = window.__pose3dDebug;
       const renderer = d.renderer;
       const before = { geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures };
-      const rawFirst = window.tailrefDispose3d?.();
-      const rawSecond = window.tailrefDispose3d?.();
+      const disposeFn = window.tailrefDispose3d;
+      const rawFirst = disposeFn?.();
+      const rawSecond = disposeFn?.();
       const after = { geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures };
       return JSON.stringify({
         first: rawFirst === true, second: rawSecond === false,

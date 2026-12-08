@@ -24,6 +24,11 @@ pnpm-debug.log*
 # Screenshot that must not be published (contains third-party artwork)
 /build/ui-preview.png
 
+# Internal audit reports (kept locally, never published)
+/APPLICATION_AUDIT_REPORT.md
+/APPLICATION_IMPROVEMENT_REPORT.md
+/UI_ICONOGRAPHY_REFINEMENT_REPORT.md
+
 # Local scratch / migration helpers
 /.tmp-ref/
 /scripts/_migrate-*.js

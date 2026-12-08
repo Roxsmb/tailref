@@ -204,6 +204,11 @@ export class Environment {
   setExtrasVisible(visible) {
     const extras = this.extras;
     if (!extras || !extras.floor || !extras.grid) return;
+    if (typeof extras.setTransparentExtras === 'function') {
+      extras.setTransparentExtras(!visible);
+      if (visible) this._extrasSnapshot = null;
+      return;
+    }
     if (!visible) {
       if (!this._extrasSnapshot) {
         this._extrasSnapshot = { floor: extras.floor.visible, grid: extras.grid.visible };

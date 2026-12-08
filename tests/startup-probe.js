@@ -40,7 +40,7 @@ const evaluate = (ws, expression) => new Promise((resolve, reject) => {
   const env = { ...process.env, TailRef_USER_DATA: userDataDir, TailRef_PORT: String(APP_PORT) };
   delete env.ELECTRON_RUN_AS_NODE;
   const t0 = performance.now ? process.hrtime.bigint() : 0n;
-  const app = spawn(path.join(ROOT, 'node_modules', 'electron', 'dist', 'electron.exe'),
+  const app = spawn(path.join(ROOT, 'node_modules', 'electron', 'dist', process.platform === 'win32' ? 'electron.exe' : 'electron'),
     ['.', `--remote-debugging-port=${PORT}`, '--no-sandbox'], { cwd: ROOT, env, stdio: 'ignore' });
 
   const anchors = { spawn: 0 };

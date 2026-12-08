@@ -76,6 +76,10 @@ export class LightingRig {
 
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    /* Beauty + SSAO + DoF aynı görsel karede gölgeyi üç kez üretmesin.
+       Viewport her gerçek çizimden önce bayrağı bir kez kurar. */
+    this.renderer.shadowMap.autoUpdate = false;
+    this.renderer.shadowMap.needsUpdate = true;
 
     /* Zemin: yalnızca gölge alır; opaklığı panelden ayarlanır. */
     this.floor = new THREE.Mesh(
@@ -143,6 +147,7 @@ export class LightingRig {
       Math.cos(azimuth) * horizontal + this.target.position.z,
     );
     light.updateMatrixWorld();
+    this.renderer.shadowMap.needsUpdate = true;
   }
 
   applyAll() {
@@ -183,6 +188,9 @@ export class LightingRig {
     const next = SHADOW_SIZES[level] ? level : 'high';
     this.quality = next;
     const size = SHADOW_SIZES[next];
+    const changed = this.lights.key.shadow.mapSize.x !== size;
+    this.quality = next;
+    if (!changed) return next;
     ['key', 'fill', 'rim'].forEach(name => {
       const shadow = this.lights[name].shadow;
       shadow.mapSize.set(size, size);
@@ -215,12 +223,24 @@ export class LightingRig {
 
   setGridVisible(visible) {
     this.gridVisible = !!visible;
-    this.grid.visible = this.gridVisible;
+    this.syncFloorVisibility();
     this.viewport.invalidate();
     return this.gridVisible;
   }
 
+  /* Şeffaf arka planda zemin/grid tamamen gizli kalmalı. Gölge/zemin
+     ayarları bu kipte görünürlüğü geri açmamalı (alfa sızıntısı). */
+  setTransparentExtras(hidden) {
+    this._transparentExtras = !!hidden;
+    this.syncFloorVisibility();
+  }
+
   syncFloorVisibility() {
+    if (this._transparentExtras) {
+      this.floor.visible = false;
+      this.grid.visible = false;
+      return;
+    }
     this.floor.visible = this.shadowEnabled && this.floorOpacity > 0.001;
     this.grid.visible = this.gridVisible;
   }

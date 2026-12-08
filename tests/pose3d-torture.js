@@ -206,6 +206,8 @@ async function main() {
         /* uzuv çökmesi: zincirli halkalarda ilk–son kemik arası mesafe,
            toplam kemik uzunluğunun %40'ının altına düşerse "çöktü" say */
         let collapsed = 0, chains = 0;
+        const collapsedLabels = [];
+        const collapsedInfo = [];
         for (const h of d.posing.handles) {
           const chain = h.userData.chain;
           if (!chain || chain.length < 2) continue;
@@ -214,9 +216,21 @@ async function main() {
           const pts = chain.map(b => { const p = b.getWorldPosition(d.camera.position.clone()); return p; });
           for (let i = 0; i < pts.length - 1; i++) reach += pts[i].distanceTo(pts[i + 1]);
           const actual = pts[0].distanceTo(pts[pts.length - 1]);
-          if (reach > 1e-6 && actual / reach < 0.4) collapsed++;
+          if (reach > 1e-6 && actual / reach < 0.4) {
+            collapsed++;
+            collapsedLabels.push(h.userData.label + ':' + (actual / reach).toFixed(2));
+            collapsedInfo.push({
+              label: h.userData.label,
+              chain: chain.map(b => b.name),
+              world: pts.map(p => [p.x, p.y, p.z]),
+              local: chain.map(b => [b.position.x, b.position.y, b.position.z]),
+              mode: d.gizmo.mode,
+              dragging: d.gizmo.dragging,
+              solve: d.posing.lastSolve,
+            });
+          }
         }
-        return { nan, badQ, bones: bones.length, chains, collapsed };
+        return { nan, badQ, bones: bones.length, chains, collapsed, collapsedLabels, collapsedInfo, lastSolve: d.posing.lastSolve || null };
       };
       window.__screenOfCanvas = label => {
         /* Halkanın ekran noktası canvas'ın ÜSTÜNDE mi? Panel düğmeleri
@@ -258,12 +272,31 @@ async function main() {
     if (handPos) {
       const p = handPos;
       const before = await client.eval(`window.__poseHash()`);
+      await client.eval(`(() => {
+        const posing = window.__pose3dDebug.posing;
+        window.__objectChanges = 0;
+        window.__originalObjectChange = posing.handleObjectChange;
+        posing.handleObjectChange = function (...args) {
+          window.__objectChanges++;
+          return window.__originalObjectChange.apply(this, args);
+        };
+        return 1;
+      })()`);
       await client.mouse('mousePressed', p.x, p.y);
       for (let i = 1; i <= 8; i++) await client.mouse('mouseMoved', p.x + i * 12, p.y + i * 6);
       await client.mouse('mouseReleased', p.x + 96, p.y + 48);
       await sleep(300);
       const after = await client.eval(`window.__poseHash()`);
+      const objectChanges = await client.eval(`window.__objectChanges`);
+      await client.eval(`(() => {
+        const posing = window.__pose3dDebug.posing;
+        posing.handleObjectChange = window.__originalObjectChange;
+        delete window.__originalObjectChange;
+        return 1;
+      })()`);
       check('T2 ilk sürükleme poz veriyor (el halkası)', before !== after, `hash ${before} → ${after}`);
+      check('T2 her pointermove tam bir objectChange üretir', objectChanges === 8,
+        `8 hareket → ${objectChanges} çözüm`);
     } else {
       check('T2 el halkası bulundu', false, 'ekran koordinatı alınamadı');
     }
@@ -285,6 +318,29 @@ async function main() {
     }
 
     /* --- T4: gerçek torture — rastgele fare sürüklemeleri --- */
+    /* Yarıda kesilen sürükleme takılı kalmamalı. */
+    const cancelPos = JSON.parse(await client.eval(`JSON.stringify(window.__screenOfCanvas('el l') || window.__screenOfCanvas('waist') || null)`));
+    if (cancelPos) {
+      await client.mouse('mousePressed', cancelPos.x, cancelPos.y);
+      await client.mouse('mouseMoved', cancelPos.x + 24, cancelPos.y + 8);
+      const draggingBefore = await client.eval(`window.__pose3dDebug.gizmo.dragging`);
+      await client.eval(`(() => {
+        const canvas = document.querySelector('#pose3dCanvas');
+        canvas.dispatchEvent(new PointerEvent('pointercancel', { pointerId: 1, button: 0, bubbles: true }));
+        return 1;
+      })()`);
+      await sleep(100);
+      const cancelState = JSON.parse(await client.eval(`JSON.stringify({
+        dragging: window.__pose3dDebug.gizmo.dragging,
+        session: !!window.__pose3dDebug.posing._dragSession,
+      })`));
+      check('T3c pointercancel sürükleme oturumunu kapatır', draggingBefore && !cancelState.dragging && !cancelState.session,
+        `önce=${draggingBefore} sonra=${cancelState.dragging} oturum=${cancelState.session}`);
+      await client.mouse('mouseReleased', cancelPos.x + 24, cancelPos.y + 8);
+    } else {
+      check('T3c pointercancel için halka bulundu', false, 'ekran koordinatı yok');
+    }
+
     const canvas = JSON.parse(await client.eval(`(() => {
       const r = document.querySelector('#pose3dCanvas').getBoundingClientRect();
       return JSON.stringify({ x: r.x, y: r.y, w: r.width, h: r.height });
@@ -313,10 +369,11 @@ async function main() {
       }
       await client.mouse('mouseReleased', px, py);
       const m = await metrics();
+      if (m.collapsed > 0) console.log('    round=' + round + ' çöken=' + m.collapsedLabels.join(', ') + ' bilgi=' + JSON.stringify(m.collapsedInfo));
       worst.nan = Math.max(worst.nan, m.nan);
       worst.badQ = Math.max(worst.badQ, m.badQ);
       worst.collapsed = Math.max(worst.collapsed, m.collapsed);
-      if (m.nan > 0) break;
+      if (m.nan > 0 || m.collapsed > 0) break;
     }
     check('T4 24 tur torture sonrası rig sağlam', worst.nan === 0 && worst.badQ === 0 && worst.collapsed === 0,
       `en kötü: nan=${worst.nan} badQ=${worst.badQ} çöken=${worst.collapsed}`);
@@ -334,36 +391,33 @@ async function main() {
     check('T5 undo/redo fırtınası sonrası rig sağlam', m5.nan === 0 && m5.badQ === 0,
       `nan=${m5.nan} badQ=${m5.badQ} çöken=${m5.collapsed}`);
 
-    /* --- T6: karakter değiştirme --- */
+    /* --- T6: gerçek karakter manager'ı ile değiştirme --- */
     const before6 = await metrics();
-    await client.eval(`(() => {
+    const activated6 = await client.eval(`(() => {
       const d = window.__pose3dDebug;
-      const sel = document.querySelector('#poseCharacter');
-      if (sel) { sel.value = 'male'; sel.dispatchEvent(new Event('change', { bubbles: true })); }
-      return 1;
+      return d.characterManager.activate('male');
     })()`);
-    await sleep(2500);
+    await sleep(800);
     const after6 = await metrics();
-    check('T6 karakter değişimi rig\'i bozmuyor', after6.nan === 0 && after6.badQ === 0 && after6.bones > 10,
-      `nan=${after6.nan} badQ=${after6.badQ} kemik ${before6.bones}→${after6.bones} çöken=${after6.collapsed}`);
+    const active6 = await client.eval(`window.__pose3dDebug.activeCharacterId`);
+    check('T6 karakter değişimi rig\'i bozmuyor', activated6 === true && active6 === 'male'
+      && after6.nan === 0 && after6.badQ === 0 && after6.bones > 10,
+      `aktif=${active6} · nan=${after6.nan} badQ=${after6.badQ} kemik ${before6.bones}→${after6.bones} çöken=${after6.collapsed}`);
 
-    /* --- T7: ölçek değişimi --- */
+    /* --- T7: gerçek ölçek köprüsü --- */
     await client.eval(`(() => { const d = window.__pose3dDebug; d.viewport.pipeline.setQuality('low'); return 1; })()`).catch(() => {});
-    const slider = await client.eval(`(() => {
-      const s = document.querySelector('#poseCharacterScale, #poseScale');
-      return !!s;
+    const scaled7 = await client.eval(`(() => {
+      const d = window.__pose3dDebug;
+      const id = d.activeCharacterId;
+      return d.characterManager.setScale(id, 5);
     })()`);
-    if (slider) {
-      await client.eval(`(() => {
-        const s = document.querySelector('#poseCharacterScale, #poseScale');
-        s.value = '5'; s.dispatchEvent(new Event('input', { bubbles: true }));
-        return 1;
-      })()`);
-      await sleep(800);
-    }
+    await sleep(500);
     const m7 = await metrics();
-    check('T7 ölçek değişiminde rig sağlam', m7.nan === 0 && m7.badQ === 0 && m7.collapsed === 0,
-      `nan=${m7.nan} badQ=${m7.badQ} çöken=${m7.collapsed}/${m7.chains}`);
+    const scale7 = await client.eval(`window.__pose3dDebug.characterManager.getScale(window.__pose3dDebug.activeCharacterId)`);
+    check('T7 ölçek değişiminde rig sağlam', scaled7 === 5 && scale7 === 5
+      && m7.nan === 0 && m7.badQ === 0 && m7.collapsed === 0,
+      `ölçek=${scale7} · nan=${m7.nan} badQ=${m7.badQ} çöken=${m7.collapsed}/${m7.chains}`);
+    await client.eval(`window.__pose3dDebug.characterManager.setScale(window.__pose3dDebug.activeCharacterId, 1)`);
 
     /* --- T8: boşta kıpırdamıyor --- */
     const idleA = await client.eval(`window.__poseHash()`);

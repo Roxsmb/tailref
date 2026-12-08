@@ -17,7 +17,7 @@ const ROOT = path.resolve(__dirname, '..');
 const PORT = 9341;
 const APP_PORT = 5214;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const electronPath = () => path.join(ROOT, 'node_modules', 'electron', 'dist', 'electron.exe');
+const electronPath = () => path.join(ROOT, 'node_modules', 'electron', 'dist', process.platform === 'win32' ? 'electron.exe' : 'electron');
 
 const evaluate = (ws, expression) => new Promise((resolve, reject) => {
   const id = Math.floor(Math.random() * 1e6);
@@ -102,7 +102,7 @@ const runDrag = (hx, hy, vx, vy, shift, alt) => `(async () => {
       await sleep(500);
     }
     if (!ready) throw new Error('renderer hazır olmadı');
-    await evaluate(ws, `(() => { const w = document.getElementById('persistenceWelcome'); if (w && !w.hidden) { document.querySelector('.pwOption[data-mode="auto"]')?.click(); document.getElementById('pwContinue')?.click(); } })()`);
+    await evaluate(ws, `(async () => { const w = document.getElementById('persistenceWelcome'); if (w && !w.hidden) { if (typeof closePersistenceWelcome === 'function') closePersistenceWelcome('auto'); } })()`);
     await sleep(700);
     await evaluate(ws, 'window.__errs = []; window.addEventListener("error", e => window.__errs.push(String(e.message || e))); true');
 

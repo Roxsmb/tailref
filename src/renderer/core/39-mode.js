@@ -88,6 +88,7 @@ function modeSyncUi() {
     tab3d.classList.toggle('is-active', three);
     tab3d.setAttribute('aria-selected', String(three));
     tab3d.title = __t(three ? '3D pose mode active (Ctrl+3)' : '3D character pose (Ctrl+3)');
+    tab3d.setAttribute('aria-label', `${__t('3D Pose')} — ${tab3d.title}`);
   }
 
   if (drawBtn) {

@@ -8,7 +8,9 @@ export function cleanName(name) {
 
 export function disposeObject(root) {
   if (!root) return;
+  const skeletons = new Set();
   root.traverse(obj => {
+    if (obj.skeleton) skeletons.add(obj.skeleton);
     if (obj.geometry) obj.geometry.dispose();
     const materials = Array.isArray(obj.material) ? obj.material : (obj.material ? [obj.material] : []);
     materials.forEach(mat => {
@@ -19,6 +21,9 @@ export function disposeObject(root) {
       mat.dispose();
     });
   });
+  /* Geometry/material dispose boneTexture'ı bırakmaz. Aynı skeleton
+     birden çok SkinnedMesh tarafından paylaşılabilir: bir kez bırak. */
+  skeletons.forEach(skeleton => skeleton.dispose?.());
 }
 
 /* 36×24 mm tam kare sensör varsayımıyla lens etiketi. */

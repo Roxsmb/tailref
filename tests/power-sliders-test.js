@@ -18,7 +18,7 @@ const ROOT = path.join(__dirname, '..');
 const PORT = 9394;
 const APP_PORT = 5231;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const EXE = path.join(ROOT, 'node_modules', 'electron', 'dist', 'electron.exe');
+const EXE = path.join(ROOT, 'node_modules', 'electron', 'dist', process.platform === 'win32' ? 'electron.exe' : 'electron');
 
 const send = (ws, method, params = {}) => new Promise((resolve, reject) => {
   const id = Math.floor(Math.random() * 1e6);
@@ -92,7 +92,7 @@ const stripGeom = key => `(() => {
   await send(ws, 'Emulation.setDeviceMetricsOverride',
     { width: 1500, height: 940, deviceScaleFactor: 1, mobile: false });
   await sleep(600);
-  await evaluate(ws, `(() => { const w = document.getElementById('persistenceWelcome'); if (w && !w.hidden) { document.querySelector('.pwOption[data-mode="auto"]')?.click(); document.getElementById('pwContinue')?.click(); } })()`);
+  await evaluate(ws, `(async () => { const w = document.getElementById('persistenceWelcome'); if (w && !w.hidden) { if (typeof closePersistenceWelcome === 'function') closePersistenceWelcome('auto'); } })()`);
   await sleep(900);
 
   // ---- Denek görüntü + modal editör açılışı (ink-rotate-probe yolu)

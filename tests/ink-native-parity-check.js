@@ -15,13 +15,14 @@
 const path = require('path');
 const fs = require('fs');
 
-/* iki bölge: düğüm koşucu burada kendini electron.exe'e devreder;
+/* iki bölge: düğüm koşucu burada kendini electron'a devreder;
    electron bölgesi (aşağıdaki app.whenReady) asıl parite işini yapar. */
 if (!(process.versions && process.versions.electron)) {
+  const exeName = process.platform === 'win32' ? 'electron.exe' : 'electron';
   const exe = path.join(__dirname, '..', 'node_modules', 'electron',
-    'dist', 'electron.exe');
+    'dist', exeName);
   if (!fs.existsSync(exe)) {
-    console.error('PARITE: electron.exe yok - ' + exe);
+    console.error('PARITE: electron yok - ' + exe);
     process.exit(3);
   }
   const { spawn } = require('child_process');

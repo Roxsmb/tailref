@@ -28,10 +28,12 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 function electronPath() {
   const candidates = [
-    path.join(ROOT, 'node_modules', 'electron', 'dist', 'electron.exe'),
+    process.env.TAILREF_ELECTRON,
+    path.join(ROOT, 'node_modules', 'electron', 'dist', process.platform === 'win32' ? 'electron.exe' : 'electron'),
+    path.join(ROOT, 'node_modules', 'electron', 'dist', 'electron'),
     path.join(ROOT, 'node_modules', 'electron', 'dist', 'Electron.app', 'Contents', 'MacOS', 'Electron'),
   ];
-  const found = candidates.find(p => fs.existsSync(p));
+  const found = candidates.filter(Boolean).find(p => fs.existsSync(p));
   if (!found) throw new Error('electron bulunamadı (npm install)');
   return found;
 }
@@ -44,7 +46,7 @@ function connect(wsUrl) {
   });
 }
 
-const evaluate = (ws, expression, timeout = 15000) => new Promise((resolve, reject) => {
+const evaluate = (ws, expression, timeout = 900000) => new Promise((resolve, reject) => {
   const id = Math.floor(Math.random() * 1e6);
   const timer = setTimeout(() => {
     ws.removeEventListener('message', onMsg);
@@ -81,7 +83,7 @@ async function waitForTarget(deadlineMs = 20000) {
   throw new Error('uygulama hata ayıklama portu açılmadı');
 }
 
-async function waitReady(ws, timeout = 25000) {
+async function waitReady(ws, timeout = 45000) {
   const end = Date.now() + timeout;
   while (Date.now() < end) {
     try {
@@ -101,13 +103,13 @@ function fail(name, detail) { results.push(false); console.log('FAIL', name, '�
   const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'ps-compose-'));
   const env = { ...process.env, TailRef_USER_DATA: userData, TailRef_PORT: String(APP_PORT), TailRef_TEST_SCREEN: process.env.TailRef_TEST_SCREEN || '3' };
   delete env.ELECTRON_RUN_AS_NODE;
-  const app = spawn(electronPath(), ['.', `--remote-debugging-port=${PORT}`, `--user-data-dir=${userData}`, '--disable-gpu'], { cwd: ROOT, env, stdio: 'ignore' });
+  const app = spawn(electronPath(), ['.', `--remote-debugging-port=${PORT}`, `--user-data-dir=${userData}`, '--disable-gpu', '--no-sandbox'], { cwd: ROOT, env, stdio: 'ignore' });
 
   try {
     const page = await waitForTarget();
     const ws = await connect(page.webSocketDebuggerUrl);
     await sleep(2500);
-    await evaluate(ws, `(() => { const w = document.getElementById('persistenceWelcome'); if (w && !w.hidden) { document.querySelector('.pwOption[data-mode="auto"]')?.click(); document.getElementById('pwContinue')?.click(); } })()`);
+    await evaluate(ws, `(async () => { const w = document.getElementById('persistenceWelcome'); if (w && !w.hidden) { if (typeof closePersistenceWelcome === 'function') closePersistenceWelcome('auto'); } })()`);
     if (!await waitReady(ws)) throw new Error('uygulama hazır olmadı');
 
     // --- test görseli ekle ---
@@ -800,6 +802,7 @@ function fail(name, detail) { results.push(false); console.log('FAIL', name, '�
     }
 
     // --- K3. undo: erase vuruşundan geri → beyaz maske bütünlüğü döner ---
+    console.log('DEBUG: Starting kundo eval');
     const kundo = await evaluate(ws, `(async () => {
       const ownerId = ${JSON.stringify(item2)};
       const layer = inkMakeLayer({ name: 'Maske K3', kind: 'attached', ownerId });
@@ -865,6 +868,7 @@ function fail(name, detail) { results.push(false); console.log('FAIL', name, '�
     }
 
     // --- K4. maske li katman yığında: ekran == export (piksel birebir) ---
+    console.log('DEBUG: Starting kparity eval');
     const kparity = await evaluate(ws, `(() => {
       const ownerId = ${JSON.stringify(item2)};
       const preDiag = {

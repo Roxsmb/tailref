@@ -104,6 +104,7 @@ class TransformControls extends Controls {
 		defineProperty( 'translationSnap', null );
 		defineProperty( 'rotationSnap', null );
 		defineProperty( 'scaleSnap', null );
+		defineProperty( 'sensitivity', 1 ); /* TailRef fine/coarse dragging */
 		defineProperty( 'space', 'world' );
 		defineProperty( 'size', 1 );
 		defineProperty( 'dragging', false );
@@ -283,6 +284,14 @@ class TransformControls extends Controls {
 		if ( ! planeIntersect ) return;
 
 		this.pointEnd.copy( planeIntersect.point ).sub( this.worldPositionStart );
+
+		/* TailRef: fine/coarse dragging. Varsayılan 1, hassas <1, coarse >1.
+		   Gerçek poz formülleri korunur; yalnız fare deltası ölçeklenir. */
+		if ( this.sensitivity !== 1 ) {
+
+			this.pointEnd.sub( this.pointStart ).multiplyScalar( this.sensitivity ).add( this.pointStart );
+
+		}
 
 		if ( mode === 'translate' ) {
 

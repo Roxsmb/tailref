@@ -325,7 +325,7 @@ function inkSyncFxPanel() {
       del.dataset.act = 'del';
       del.title = __t('Remove effect');
       del.setAttribute('aria-label', __t('Remove effect'));
-      del.textContent = '×';
+      del.replaceChildren(window.TailRefIcons.createIcon('trash', { className: 'toolIcon tailrefIcon' }));
       row.appendChild(del);
 
       list.appendChild(row);

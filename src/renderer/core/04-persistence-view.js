@@ -674,7 +674,14 @@ function applyView() {
       if (stage.scrollLeft || stage.scrollTop) { stage.scrollLeft = 0; stage.scrollTop = 0; }
     });
   }
-  zoomEl.textContent = Math.round(v.scale * 100) + '%';
+  const zoomPct = Math.round(v.scale * 100) + '%';
+  zoomEl.textContent = zoomPct;
+  /* Accessible name must include the visible numeric zoom label. */
+  const zoomResetButton = document.getElementById('btn100');
+  if (zoomResetButton) {
+    const resetLabel = typeof __t === 'function' ? __t('Reset zoom (Ctrl+0)') : 'Reset zoom (Ctrl+0)';
+    zoomResetButton.setAttribute('aria-label', `Zoom ${zoomPct} — ${resetLabel}`);
+  }
   if (typeof queueToolbarLayout === 'function') queueToolbarLayout();
   if (typeof updateItemBar === 'function') updateItemBar();
   if (typeof updateGroupTitles === 'function') updateGroupTitles();

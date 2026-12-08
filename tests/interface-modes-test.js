@@ -66,7 +66,7 @@ const sameColorFn = (elSel, varName) => `(() => {
 
 (async () => {
   const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'tailref-ifacemodes-'));
-  const app = spawn(path.join(ROOT, 'node_modules', 'electron', 'dist', 'electron.exe'),
+  const app = spawn(path.join(ROOT, 'node_modules', 'electron', 'dist', process.platform === 'win32' ? 'electron.exe' : 'electron'),
     ['.', `--remote-debugging-port=${PORT}`, '--no-sandbox'],
     { cwd: ROOT, env: { ...process.env, TailRef_USER_DATA: userData, TailRef_PORT: String(APP_PORT), TailRef_TEST_SCREEN: '3' }, stdio: 'ignore' });
   try {

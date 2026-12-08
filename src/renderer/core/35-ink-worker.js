@@ -841,7 +841,11 @@ function inkPaintCommittedStroke(layer, stroke) {
   const supported = inkWorkerSupported() && !inkWorkerState.failed;
   // FAZ4-3: smudge vuruşlar da worker'a taşınır (advected field).
   // FAZ6-13: liquify worker DIŞI (sekansel warp tek bağlam, senkron).
-  const useWorker = (stroke.kind === 'stroke' || stroke.kind === 'smudge') && supported &&
+  // Simetri kaynak-gerçeklik `inkSymmetryStrokeClones` senkron hattında
+  // açılır. Worker bundle'ı sym açılımını bilmez; simetrili vuruşu worker'a
+  // göndermek kök yarıyı bırakıp ayna/radyal klonları kaybettirirdi.
+  const symmetric = !!stroke.sym && stroke.sym !== 'off';
+  const useWorker = !symmetric && (stroke.kind === 'stroke' || stroke.kind === 'smudge') && supported &&
     plan.workerCapable && (plan.offload || busy);
 
   if (!busy && !useWorker) {

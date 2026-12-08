@@ -1735,7 +1735,13 @@ function inkEditorTilePainter(tile) {
 function inkEditorTileClearUnder() {
   const ui = inkEditorUi;
   const tv = ui.tileView;
-  if (!ui.tileViewOn || ui.tileProbe || !tv || !tv.tiles.size) return false;
+  /* Vuruş sırasında çip yolu yalnız küçük bir bölgeyi günceller.
+     Ana tuvalin geri kalanını "temiz" karolar için temizlersek,
+     karo ızgarası henüz tazelenmemişse (veya bayat içerik taşırsa)
+     siyah kareler görülür. Vuruş esnasında temizlemeyi atla;
+     tam yol (vuruş sonrası / commit / undo / katman değişimi) kendi
+     kendini temizler. */
+  if (!ui.tileViewOn || ui.tileProbe || !tv || !tv.tiles.size || !!ui.stroke) return false;
   const ctx = ui.ctx;
   if (!ctx) return false;
   const dpr = tv.dpr || ui.dpr || 1;
@@ -3745,7 +3751,7 @@ function inkEditorBeginPaint(event, local, pending) {
     speedSize: clamp(Number(ink.speedSize) || 0, 0, 0.8),
     brushId: ink.brushId,
     scatter: brush ? brush.scatter : 0,
-    fillTolerance: 24,
+    fillTolerance: clamp(Number.isFinite(Number(ink.fillTolerance)) ? Number(ink.fillTolerance) : 24, 0, 255),
     closed: false,
     // Alfa kilidi vuruş başına kaydedilir (ilave, commit sonrası tutarlılık).
     lockAlpha: !!layer.alphaLock,

@@ -60,7 +60,18 @@ const GOOD_PKG = JSON.stringify({
 
 (async () => {
   const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'tailref-uipkg-'));
-  const app = spawn(path.join(ROOT, 'node_modules', 'electron', 'dist', 'electron.exe'),
+  const electronPath = (() => {
+  const candidates = [
+    process.env.TailRef_ELECTRON,
+    path.join(ROOT, 'node_modules', 'electron', 'dist', 'electron'),
+    path.join(ROOT, 'node_modules', 'electron', 'dist', process.platform === 'win32' ? 'electron.exe' : 'electron'),
+    path.join(ROOT, 'node_modules', 'electron', 'dist', 'Electron.app', 'Contents', 'MacOS', 'Electron'),
+  ].filter(Boolean);
+  const found = candidates.find(p => fs.existsSync(p));
+  if (!found) throw new Error('electron bulunamadı (npm install)');
+  return found;
+})();
+  const app = spawn(electronPath,
     ['.', `--remote-debugging-port=${PORT}`, '--no-sandbox'],
     { cwd: ROOT, env: { ...process.env, TailRef_USER_DATA: userData, TailRef_PORT: String(APP_PORT), TailRef_TEST_SCREEN: '3' }, stdio: 'ignore' });
   try {

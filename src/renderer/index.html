@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
+<meta name="description" content="TailRef Studio — offline reference board, pressure-sensitive drawing workspace and 3D posing tool for artists.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.pinterest.com https://*.pinterest.com https://www.artstation.com https://*.artstation.com http://127.0.0.1:*; child-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.pinterest.com https://*.pinterest.com https://www.artstation.com https://*.artstation.com http://127.0.0.1:*">
 <title>TailRef Studio</title>
 <link rel="icon" type="image/png" sizes="256x256" href="assets/favicon-light.png" media="(prefers-color-scheme: light)">
@@ -16,6 +17,7 @@
 <link rel="stylesheet" href="draw-proto.css">
 <link rel="stylesheet" href="draw-v5.css">
 <link rel="stylesheet" href="native-brushes.css">
+<link rel="stylesheet" href="design-system.css">
 <!-- Tur T Faz 4: arayüz skin'i — data-ui-skin kapalıyken hiçbir etkisi
      yok (classic parite); 02c-interface-registry.js enable/disable eder.
      İleride yeni arayüzler aynı mimariyle eklenir. -->
@@ -28,89 +30,7 @@
 <canvas id="rainCanvas" aria-hidden="true"></canvas>
 <canvas id="snowCanvas" aria-hidden="true"></canvas>
 <canvas id="inkLive" aria-hidden="true"></canvas>
-<svg class="iconSprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-  <symbol id="icon-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></symbol>
-  <symbol id="icon-type" viewBox="0 0 24 24"><path d="M4 6V4h16v2M12 4v16m-4 0h8"/></symbol>
-  <symbol id="icon-fit" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"/></symbol>
-  <symbol id="icon-zoom" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5M10.8 7.5v6.6m-3.3-3.3h6.6"/></symbol>
-  <symbol id="icon-group" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/><path d="M13 5h6a2 2 0 0 1 2 2v4M5 13v4a2 2 0 0 0 2 2h4"/></symbol>
-  <symbol id="icon-link" viewBox="0 0 24 24"><path d="m10 13.8 4-3.6"/><path d="M7.4 15.8 5.6 17.5a4 4 0 0 1-5.7-5.7l4.3-4.3a4 4 0 0 1 5.7 0m4.7.7 1.8-1.7a4 4 0 1 1 5.7 5.7l-4.3 4.3a4 4 0 0 1-5.7 0"/></symbol>
-  <symbol id="icon-pin" viewBox="0 0 24 24"><path d="m16 3 5 5-4 1-4 4-1 5-2-2-5 5-2-2 5-5-2-2 5-1 4-4z"/></symbol>
-  <symbol id="icon-export" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></symbol>
-  <symbol id="icon-settings" viewBox="0 0 24 24"><path d="M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3M2 14h4m4-6h4m4 8h4"/></symbol>
-  <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-  <symbol id="icon-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
-  <symbol id="icon-cube" viewBox="0 0 24 24"><path d="m12 3 9 5v8l-9 5-9-5V8zM12 21v-9m9-4-9 5-9-5m9 5V3"/></symbol>
-  <symbol id="icon-pinterest" viewBox="0 0 24 24"><path d="M10 21 12.4 9.5"/><path d="M9.6 12.9c.8 1.9 2.9 2.9 5 2.3 2.7-.8 4-3.8 3-6.5-1.1-3-4.7-4.3-7.6-2.9-2.9 1.4-4 5-2.3 7.6"/></symbol>
-<symbol id="icon-artstation" viewBox="0 0 24 24"><path d="M4 18 11 5l3.6 6.4"/><path d="M9.2 18h11L17 12"/><path d="M12.8 18 15 14.1"/></symbol>
-  <symbol id="icon-arrange" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1.6"/><rect x="3" y="11" width="8" height="9" rx="1.6"/><rect x="13" y="11" width="8" height="9" rx="1.6"/></symbol>
-  <symbol id="icon-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
-  <symbol id="icon-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.5 1.5c-.9 1.1-2.1 1.2-2.1 3m0 3h.01"/></symbol>
-  <symbol id="icon-inspector" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></symbol>
-  <symbol id="icon-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="m16.5 3.5 4 4L8 20l-5 1 1-5z"/></symbol>
-  <symbol id="icon-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.3a2 2 0 0 0 1.4-3.4 1.8 1.8 0 0 1 1.3-3.1H18a3 3 0 0 0 3-3A8.5 8.5 0 0 0 12 3z"/><circle cx="7.5" cy="10" r=".8"/><circle cx="10.5" cy="7" r=".8"/><circle cx="15" cy="8" r=".8"/></symbol>
-  <symbol id="icon-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></symbol>
-  <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
-  <symbol id="icon-bold" viewBox="0 0 24 24"><path d="M7 4h6a4 4 0 0 1 0 8H7zm0 8h7a4 4 0 0 1 0 8H7z"/></symbol>
-  <symbol id="icon-fill" viewBox="0 0 24 24"><path d="m12 3 8 8-8 8-8-8zM5 19h14m-12-8h10"/></symbol>
-  <symbol id="icon-fullscreen" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"/></symbol>
-  <symbol id="icon-maximize" viewBox="0 0 24 24"><path d="M14 4h6v6m-10 10H4v-6M20 4l-7 7M4 20l7-7"/></symbol>
-  <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
-  <symbol id="icon-trash" viewBox="0 0 24 24"><path d="M3 6h18m-2 0-1 14H6L5 6m4 0V4h6v2m-5 4v6m4-6v6"/></symbol>
-  <symbol id="icon-front" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></symbol>
-  <symbol id="icon-back" viewBox="0 0 24 24"><path d="M12 5v14m-6-6 6 6 6-6"/></symbol>
-  <symbol id="icon-paste" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6m-6 4h4"/></symbol>
-  <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
-  <symbol id="icon-popout" viewBox="0 0 24 24"><rect x="8" y="3" width="13" height="12" rx="2.5"/><path d="M5.5 8H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-.5"/></symbol>
-  <symbol id="icon-contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.25"/><path d="M12 3.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor" stroke="none"/></symbol>
-  <symbol id="icon-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
-  <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-  <symbol id="icon-opacity" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M6 17.5 17.5 6A8.5 8.5 0 0 0 6 17.5Z" fill="currentColor" stroke="none"/></symbol>
-  <symbol id="icon-square" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></symbol>
-  <symbol id="icon-restore" viewBox="0 0 24 24"><rect x="4" y="8" width="12" height="12" rx="2"/><path d="M8 5h9a2 2 0 0 1 2 2v9"/></symbol>
-  <symbol id="icon-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/></symbol>
-  <symbol id="icon-undo" viewBox="0 0 24 24"><path d="M9 7 4 12l5 5"/><path d="M4 12h9a6 6 0 0 1 6 6"/></symbol>
-  <symbol id="icon-redo" viewBox="0 0 24 24"><path d="m15 7 5 5-5 5"/><path d="M20 12h-9a6 6 0 0 0-6 6"/></symbol>
-  <symbol id="icon-more" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="2.8" stroke-linecap="round"/></symbol>
-  <!-- ⋯ → Ayarlar: İngiliz anahtarı (kullanıcının istediği gerçek
-       "ayarlar" okunuşu; güneşi andıran dişli kalktı) -->
-  <symbol id="icon-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
-  <!-- ▤ Paneller: bento yerleşimi — üstte geniş pano, altta iki küçük
-       karo. Daire/kamera çağrışımı yok; "paneller" tek bakışta. -->
-  <symbol id="icon-panels" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7.2" rx="2.2"/><rect x="3" y="13.2" width="7.6" height="7.8" rx="2.2"/><rect x="13.4" y="13.2" width="7.6" height="7.8" rx="2.2"/></symbol>
-  <!-- çizim araçları -->
-  <symbol id="icon-pointer" viewBox="0 0 24 24"><path d="m5 3 14.5 7.8-6.4 1.5 3.2 6.4-2.8 1.4-3.2-6.5L5 18z"/></symbol>
-  <symbol id="icon-hand" viewBox="0 0 24 24"><path d="M7.2 13.2V7.4a1.5 1.5 0 0 1 3 0v3.4m0-1.2V5.9a1.5 1.5 0 0 1 3 0v4.4m0-1.1V6.9a1.5 1.5 0 0 1 3 0v6.9c0 4.3-2.4 6.7-6.3 6.7-2.5 0-3.9-1.2-4.9-3.3l-1.2-2.4a1.5 1.5 0 0 1 2.6-1.4l.8 1.3"/></symbol>
-  <symbol id="icon-ink-move" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18m-4-4-4-4-4 4m8 8-4 4-4-4M7 8l-4 4 4 4m10-8 4 4-4 4"/></symbol>
-  <symbol id="icon-ink-marquee" viewBox="0 0 24 24"><path d="M4 7V4h3m4 0h2m4 0h3v3m0 4v2m0 4v3h-3m-4 0H9m-4 0H4v-3m0-4v-2" stroke-dasharray="2.2 2.4"/></symbol>
-  <symbol id="icon-ink-lasso" viewBox="0 0 24 24"><path d="M12 4c4.4 0 8 2.5 8 5.6 0 2.8-2.8 5.1-6.6 5.5-1 .1-1.7.5-2.1 1.3-.3.6-.2 1.2.3 1.6.6.5.6 1.4 0 1.9-.7.6-1.9.4-2.4-.4-.8-1.3-.4-3 1-3.9"/><circle cx="8" cy="19.5" r="1.4"/></symbol>
-  <symbol id="icon-ink-brush" viewBox="0 0 24 24"><path d="M20.5 3.5c-2.6-.6-6.4 2.7-9.8 6.2l3.6 3.6c3.5-3.4 6.8-7.2 6.2-9.8z"/><path d="m10.7 9.7-5 5c-.8.8-.7 2.2-1.4 3.5-.4.8-1.2 1.4-2.3 1.8 1.4.9 3.2 1.1 4.7.4 1.7-.8 2.1-2.3 3-3.2l2.5-2.5"/></symbol>
-  <symbol id="icon-ink-pencil" viewBox="0 0 24 24"><path d="m15.5 4.5 4 4L8 20l-5 1 1-5z"/><path d="m13.5 6.5 4 4"/></symbol>
-  <symbol id="icon-ink-eraser" viewBox="0 0 24 24"><path d="m4 15 6.5-6.5a2 2 0 0 1 2.8 0l5.2 5.2a2 2 0 0 1 0 2.8L15 20H8z"/><path d="M10 9.5 17.5 17M9 20h11"/></symbol>
-  <symbol id="icon-ink-smudge" viewBox="0 0 24 24"><path d="M20 5c-3 4.5-7.5 6-11.5 7.5S5.5 16 4.5 19"/><path d="M4 20c2-1 3.5-.5 5 .5"/><circle cx="8.5" cy="15.5" r="1.1"/><circle cx="12" cy="12.5" r="1.1"/></symbol>
-  <symbol id="icon-ink-liquify" viewBox="0 0 24 24"><path d="M3 6c4.5-3 7.5 3 12 0s3.5-2 6-1"/><path d="M3 12.5c4.5-3 7.5 3 12 0s3.5-2 6-1"/><circle cx="14" cy="18.5" r="2.6"/><path d="m9.5 16.6 2-2 1.4 1.4-2 2z"/></symbol>
-  <symbol id="icon-ink-fill" viewBox="0 0 24 24"><path d="m19 11-8-8-8.6 8.6a2 2 0 0 0 0 2.8l6.2 6.2a2 2 0 0 0 2.8 0Z"/><path d="m5 2 5 5"/><path d="M2 13h15"/><path d="M22 20a2 2 0 1 1-4 0c0-1.6 1.7-2.4 2-4 .3 1.6 2 2.4 2 4Z"/></symbol>
-  <symbol id="icon-ink-shape" viewBox="0 0 24 24"><rect x="3" y="3" width="9" height="9" rx="1.5"/><circle cx="16" cy="16" r="5"/></symbol>
-  <symbol id="icon-ink-arrow" viewBox="0 0 24 24"><path d="M4 20 20 4m-7 0h7v7"/></symbol>
-  <symbol id="icon-ink-rect" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/></symbol>
-  <symbol id="icon-ink-ellipse" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="8.5" ry="6.5"/></symbol>
-  <symbol id="icon-ink-highlight" viewBox="0 0 24 24"><path d="M5 19h5l2-5-4-4-5 2z"/><path d="m9 12 6.5-7.5a1.7 1.7 0 0 1 2.6 0l1.4 1.4a1.7 1.7 0 0 1 0 2.6L12 15M3 21h18"/></symbol>
-  <symbol id="icon-ink-dropper" viewBox="0 0 24 24"><path d="m14 5 5 5M12.5 6.5 17.5 11.5M4 20l1-4.5L14.5 6a2.5 2.5 0 0 1 3.5 0 2.5 2.5 0 0 1 0 3.5L8.5 19z"/></symbol>
-  <symbol id="icon-ink-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></symbol>
-<symbol id="icon-ink-fx" viewBox="0 0 24 24"><path d="m12 3 1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="m19 14 .8 1.9 1.9.8-1.9.8L19 19.4l-.8-1.9-1.9-.8 1.9-.8z"/><path d="M6 17v4M4 19h4"/></symbol>
-  <symbol id="icon-ink-sliders" viewBox="0 0 24 24"><path d="M4 6h10m4 0h2M4 12h3m4 0h9M4 18h9m4 0h3"/><circle cx="16" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="18" r="2"/></symbol>
-  <symbol id="icon-ink-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
-  <symbol id="icon-ink-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6.1A9.7 9.7 0 0 1 12 6c6 0 9.5 6 9.5 6a17 17 0 0 1-3 3.6M6.3 7.8A17 17 0 0 0 2.5 12s3.5 6 9.5 6c1 0 1.9-.2 2.8-.5"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
-  <!-- Alfa kilidi: gövdesinde dama deseni olan küçük kilit —
-       boyanın yalnızca var olan alfa içine basması (source-atop). -->
-  <symbol id="icon-ink-alpha-lock" viewBox="0 0 24 24"><rect x="3.5" y="10" width="12" height="10.5" rx="2"/><path d="M7 10V7.5a3.5 3.5 0 0 1 7 0V10"/><path d="M6 15.2h7M9.5 11v9" opacity=".45"/></symbol>
-  <!-- Kırpma maskesi: katman düzlemi + altındaki tabana inen ok —
-       katmanın altındaki tabana yapıldığını gösterir. -->
-  <symbol id="icon-ink-clip" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z" opacity=".55"/><path d="M12 15v6m0 0 3-3m-3 3-3-3"/></symbol>
-  <!-- Katman maskesi (FAZ 1B): silüet düzlemine basan iki nokta — biri
-       açık (alfayı ekleyen beyaz maske), diğeri capraz (gizleyen). -->
-  <symbol id="icon-ink-mask" viewBox="0 0 24 24"><path d="M4.5 6.5a4.5 4.5 0 0 1 6.4 0 4.5 4.5 0 0 1 0 6.4l-6.4-6.4z"/><path d="M13 13.1a4.5 4.5 0 0 1 6.4 6.4z" opacity=".55"/><path d="M4.5 15.5h5v4h-5zm9.5-11h5v4h-5z"/></symbol>
-</svg>
+<!-- Legacy inline icon sprite removed: TailRef now uses vendor/lucide/tailref-sprite.svg only. -->
 
 <div id="stage" tabindex="-1">
   <div id="gridOverlay" hidden></div>
@@ -137,7 +57,7 @@
   <button id="appModeCollapse" class="appModeCollapse" type="button"
           data-l10n-title="Collapse top bar" data-l10n-aria="Collapse top bar"
           aria-label="Collapse top bar" aria-pressed="false">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-chevron-down"/></svg>
   </button>
   <div class="modeSeg" role="tablist" data-l10n-aria="Pick mode" aria-label="Pick mode">
     <!-- Sıra her modda aynı: 3D Pose · Reference · Drawing.
@@ -145,23 +65,23 @@
          tam ekrandan çıkınca panel küçülüp arkadaki modda yüzer. -->
     <button id="mode3dBtn" class="modeBtn" type="button" role="tab"
             aria-selected="false" data-l10n-title="3D character pose (Ctrl+3)">
-      <svg class="modeIcon" aria-hidden="true"><use href="#icon-cube"/></svg>
+      <svg class="modeIcon" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-cube"/></svg>
       <span class="modeBtnText" data-l10n="3D Pose">3D Pose</span>
     </button>
     <button id="modeRefBtn" class="modeBtn is-active" type="button" role="tab"
             aria-selected="true" data-l10n-title="Reference board (Ctrl+2)">
-      <svg class="modeIcon" aria-hidden="true"><use href="#icon-grid"/></svg>
+      <svg class="modeIcon" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-grid"/></svg>
       <span class="modeBtnText" data-l10n="Reference">Reference</span>
     </button>
     <button id="modeDrawBtn" class="modeBtn" type="button" role="tab"
             aria-selected="false" data-l10n-title="Drawing mode (Ctrl+1)">
-      <svg class="modeIcon" aria-hidden="true"><use href="#icon-ink-brush"/></svg>
+      <svg class="modeIcon" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-ink-brush"/></svg>
       <span class="modeBtnText" data-l10n="Drawing">Drawing</span>
     </button>
   </div>
   <button id="psDockCollapse" class="psDockCollapse" type="button"
           data-l10n-title="Hide panels (Tab)" data-l10n-aria="Hide panels" aria-label="Hide panels" aria-pressed="true">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-chevron-down"/></svg>
   </button>
   <span id="modeDrawName" class="modeDrawName" hidden></span>
   <button id="modeNewBtn" type="button" hidden aria-hidden="true" tabindex="-1"></button>
@@ -169,7 +89,7 @@
           hidden aria-hidden="true" tabindex="-1"
           data-l10n-title="Workspace" data-l10n-aria="Workspace menu" aria-label="Workspace menu"
           aria-haspopup="dialog" aria-expanded="false">
-    <svg class="modeIcon" aria-hidden="true"><use href="#icon-ink-sliders"/></svg>
+    <svg class="modeIcon" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-ink-sliders"/></svg>
   </button>
   <!-- ⋯ düğmesi TEK ayar kapısı: tüm modlarda (3D/Çizim/Referans) aynı
        yerde durur ve artık "Ayarlar" penceresini açar. Yanındaki ▤
@@ -199,7 +119,7 @@
 
 <nav id="projectBar" data-l10n-aria="Boards" aria-label="Boards">
   <div id="projectTabs" role="tablist" data-l10n-aria="Open boards" aria-label="Open boards"></div>
-  <button id="btnNewProject" class="projAdd" type="button" data-l10n-title="New board (Ctrl+Shift+N)" data-l10n-aria="Add new board" aria-label="Add new board">+</button>
+  <button id="btnNewProject" class="projAdd" type="button" data-l10n-title="New board (Ctrl+Shift+N)" data-l10n-aria="Add new board" aria-label="Add new board"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-plus"/></svg></button>
 </nav>
 
 <div id="projectNamePopover" hidden role="dialog" data-l10n-aria="New board name" aria-label="New board name">
@@ -228,7 +148,7 @@
     <div class="pwOptions" id="pwOptions">
       <button type="button" class="pwOption" data-mode="auto">
         <span class="pwOptionIcon">
-          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/><path d="M12 7v5l3 2"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-save"/></svg>
         </span>
         <span class="pwOptionTitle" data-l10n="Auto">Auto</span>
         <span class="pwOptionDesc" data-l10n="Everything is saved automatically. Close and reopen the app and you continue where you left off.">Everything is saved automatically. Close and reopen the app and you continue where you left off.</span>
@@ -236,7 +156,7 @@
       </button>
       <button type="button" class="pwOption" data-mode="manual">
         <span class="pwOptionIcon">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v5h5"/><path d="M4 19V5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M9 13l2 2 4-4"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-file-arrow-down"/></svg>
         </span>
         <span class="pwOptionTitle" data-l10n="Manual (.tail)">Manual (.tail)</span>
         <span class="pwOptionDesc" data-l10n="Stays only in the .tail file you save with Ctrl+S. If you close without saving, everything is gone.">Stays only in the .tail file you save with Ctrl+S. If you close without saving, everything is gone.</span>
@@ -308,13 +228,13 @@
 <div id="exportModal" hidden role="dialog" aria-modal="true" aria-labelledby="exportTitle">
   <form id="exportForm" class="exCard" novalidate>
     <header class="exHead">
-      <span class="exHeadIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></span>
+      <span class="exHeadIcon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-export"/></svg></span>
       <div class="exHeadText">
         <b id="exportTitle" data-l10n="Export">Export</b>
         <p class="exSub" data-l10n="Save what you see — pick a format, the rest is optional.">Save what you see — pick a format, the rest is optional.</p>
       </div>
       <button type="button" class="exClose" id="exClose" data-l10n-title="Close (Esc)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-close"/></svg>
       </button>
     </header>
 
@@ -325,7 +245,7 @@
           <div class="exDirRow">
             <span class="exDirPath" id="exDirText" title="" data-l10n="Browser default">Browser default</span>
             <button type="button" class="exDirBtn" id="exDirBtn" data-l10n="Browse…">Browse…</button>
-            <button type="button" class="exDirBtn exDirClear" id="exDirClear" data-l10n-title="Reset selected folder" hidden>✕</button>
+            <button type="button" class="exDirBtn exDirClear" id="exDirClear" data-l10n-title="Reset selected folder" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-close"/></svg></button>
           </div>
           <p class="exHint" id="exDirHint" data-l10n="When a folder is selected, files are saved there on every export; otherwise they go to the browser's default folder.">When a folder is selected, files are saved there on every export; otherwise they go to the browser's default folder.</p>
         </div>
@@ -337,7 +257,7 @@
 
         <button type="button" class="exAdvBtn" id="exAdvBtn" aria-expanded="false">
           <span data-l10n="More settings">More settings</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-chevron-down"/></svg>
         </button>
       </section>
 
@@ -347,7 +267,7 @@
           <label class="exTile">
             <input type="radio" name="exScope" value="all" checked>
             <span class="exTileBody">
-              <span class="exTileIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
+              <span class="exTileIcon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-grid"/></svg></span>
               <span class="exTileTitle" data-l10n="Whole Board">Whole Board</span>
               <span class="exTileSub" data-l10n="Everything on the board">Everything on the board</span>
             </span>
@@ -355,7 +275,7 @@
           <label class="exTile" id="exTileSel">
             <input type="radio" name="exScope" value="selection">
             <span class="exTileBody">
-              <span class="exTileIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/></svg></span>
+              <span class="exTileIcon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-ink-marquee"/></svg></span>
               <span class="exTileTitle" data-l10n="Selection Only">Selection Only</span>
               <span class="exTileSub" id="exTileSelSub" data-l10n="No selection">No selection</span>
             </span>
@@ -363,7 +283,7 @@
           <label class="exTile">
             <input type="radio" name="exScope" value="viewport">
             <span class="exTileBody">
-              <span class="exTileIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+              <span class="exTileIcon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-monitor"/></svg></span>
               <span class="exTileTitle" data-l10n="Visible Area">Visible Area</span>
               <span class="exTileSub" data-l10n="What is on screen">What is on screen</span>
             </span>
@@ -399,8 +319,8 @@
           </div>
         </div>
         <div class="exScaleRow exAdvOnly">
-          <em class="exRowLabel">DPI</em>
-          <div class="exMiniGroup" id="exDpiGroup" role="group" aria-label="DPI">
+          <em class="exRowLabel" data-l10n="DPI">DPI</em>
+          <div class="exMiniGroup" id="exDpiGroup" role="group" data-l10n-aria="DPI" aria-label="DPI">
             <button type="button" data-dpi="72" class="is-active">72</button>
             <button type="button" data-dpi="150">150</button>
             <button type="button" data-dpi="300">300</button>
@@ -420,7 +340,7 @@
           <span class="exInputWrap"><input id="exH" type="number" inputmode="numeric" min="16" max="16000" step="1" value="1080"><em>px</em></span>
           <label class="exLock" data-l10n-title="Lock aspect ratio">
             <input id="exLock" type="checkbox" checked>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-link"/></svg>
           </label>
         </div>
 
@@ -543,18 +463,18 @@
     <section id="psReferencePanel" class="psAcc psRefPanel" data-l10n-aria="Reference board" aria-label="Reference board">
       <header class="psPanelHead" id="psRefHead">
         <span class="psPanelIcon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><use href="#icon-image"/></svg>
+          <svg viewBox="0 0 24 24"><use href="vendor/lucide/tailref-sprite.svg#icon-image"/></svg>
         </span>
         <span class="psPanelTitle" data-l10n="Reference board">Reference board</span>
         <span class="psPanelMeta" id="psRefCount">0</span>
         <span class="psChevron" aria-hidden="true"></span>
         <button id="psRefExpand" class="psIconBtn psRefExpand" type="button"
                 data-l10n-title="Expand reference panel" data-l10n-aria="Expand reference panel" aria-label="Expand reference panel">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-popout"/></svg>
         </button>
         <button id="psLeftClose" class="psIconBtn" type="button"
                 data-l10n-title="Close reference board" data-l10n-aria="Close reference board" aria-label="Close reference board">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-close"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-close"/></svg>
         </button>
       </header>
       <div class="psAccBody" id="psRefBody">
@@ -568,11 +488,11 @@
         <p id="psRefEmpty" class="psRefEmpty" data-l10n="No images on the board yet.">No images on the board yet.</p>
       </div>
       <footer class="psRefFoot" data-l10n-aria="Reference zoom" aria-label="Reference zoom">
-        <button id="psRefZoomOut" class="psRefZoomBtn" type="button" data-l10n-title="Zoom out" data-l10n-aria="Zoom out reference" aria-label="Zoom out reference">−</button>
+        <button id="psRefZoomOut" class="psRefZoomBtn" type="button" data-l10n-title="Zoom out" data-l10n-aria="Zoom out reference" aria-label="Zoom out reference"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-minus"/></svg></button>
         <span id="psRefZoomValue" class="psRefZoomValue">%100</span>
-        <button id="psRefZoomIn" class="psRefZoomBtn" type="button" data-l10n-title="Zoom in" data-l10n-aria="Zoom in reference" aria-label="Zoom in reference">+</button>
+        <button id="psRefZoomIn" class="psRefZoomBtn" type="button" data-l10n-title="Zoom in" data-l10n-aria="Zoom in reference" aria-label="Zoom in reference"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-plus"/></svg></button>
         <button id="psRefFit" class="psRefFitBtn" type="button" data-l10n-title="Fit to board" data-l10n-aria="Fit reference" aria-label="Fit reference">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-fit"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-fit"/></svg>
         </button>
       </footer>
     </section>
@@ -595,7 +515,7 @@
         </div>
         <div class="inkSelectRow">
           <label for="inkLayerBlend" data-l10n="Blend">Blend</label>
-          <select id="inkLayerBlend">
+          <select id="inkLayerBlend" data-l10n-aria="Blend" aria-label="Blend">
             <option value="normal" data-l10n="Normal">Normal</option>
             <optgroup label="Darkening" data-l10n-label="Darkening">
               <option value="darken" data-l10n="Darken">Darken</option>
@@ -628,17 +548,17 @@
         <label class="inkCheck"><input id="inkLayerLock" type="checkbox"> <span data-l10n="Lock">Lock</span></label>
       </details>
       <details id="inkFxSection" class="inkLayerProps inkFxSection" hidden>
-        <summary>EFFECTS<span id="inkFxCount" class="inkPanelCount">0</span></summary>
+        <summary><span data-l10n="Effects">Effects</span><span id="inkFxCount" class="inkPanelCount">0</span></summary>
         <div id="inkFxStack" class="inkFxStack" role="list"></div>
         <div id="inkFxInspector" class="inkFxInspector"></div>
         <div id="inkFxBrowser" class="inkFxBrowser" hidden>
-          <input id="inkFxSearch" type="search" placeholder="Search effects…" autocomplete="off" spellcheck="false" aria-label="Search effects">
+          <input id="inkFxSearch" type="search" placeholder="Search effects…" autocomplete="off" spellcheck="false" aria-label="Search effects" data-l10n-placeholder="Search effects…" data-l10n-aria="Search effects">
           <div id="inkFxGrid" class="inkFxGrid"></div>
         </div>
       </details>
       <div id="inkLayerMaskHint" class="inkLayerMaskHint" hidden aria-live="polite"
            role="note" data-l10n-aria="Mask editing help" aria-label="Mask editing help">
-        <svg class="inkIcon" aria-hidden="true"><use href="#icon-ink-mask"/></svg>
+        <svg class="inkIcon" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-ink-mask"/></svg>
         <span class="inkLayerMaskHintText">
           <b>“<span id="inkLayerMaskHintName"></span><span data-l10n="” mask is being edited">” mask is being edited</span></b>
           <i data-l10n="Black paint hides · white paint shows">Black paint hides · white paint shows</i>
@@ -647,25 +567,25 @@
       </div>
       <div class="inkLayerActions" role="group" data-l10n-aria="Layer actions" aria-label="Layer actions">
         <button id="btnInkAddAttached" type="button" data-l10n-title="Add image layer" data-l10n-aria="Add image layer" aria-label="Add image layer">
-          <svg class="inkIcon" aria-hidden="true"><use href="#icon-image"/></svg><span class="inkActionPlus" aria-hidden="true">+</span><span class="inkActionLabel" data-l10n="Image">Image</span>
+          <svg class="inkIcon" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-image"/></svg><svg class="inkActionPlus" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-plus"/></svg><span class="inkActionLabel" data-l10n="Image">Image</span>
         </button>
         <button id="btnInkAddLayer" type="button" data-l10n-title="Add global layer" data-l10n-aria="Add global layer" aria-label="Add global layer">
-          <svg class="inkIcon" aria-hidden="true"><use href="#icon-ink-layers"/></svg><span class="inkActionPlus" aria-hidden="true">+</span><span class="inkActionLabel" data-l10n="Layer">Layer</span>
+          <svg class="inkIcon" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-ink-layers"/></svg><svg class="inkActionPlus" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-plus"/></svg><span class="inkActionLabel" data-l10n="Layer">Layer</span>
         </button>
-        <button id="btnInkAddFx" type="button" title="Add Effects Layer" aria-label="Add Effects Layer">
-          <svg class="inkIcon" aria-hidden="true"><use href="#icon-ink-fx"/></svg><span class="inkActionPlus" aria-hidden="true">+</span><span class="inkActionLabel">FX</span>
+        <button id="btnInkAddFx" type="button" title="Add Effects Layer" aria-label="Add Effects Layer" data-l10n-title="Add Effects Layer" data-l10n-aria="Add Effects Layer">
+          <svg class="inkIcon" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-ink-fx"/></svg><svg class="inkActionPlus" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-plus"/></svg><span class="inkActionLabel">FX</span>
         </button>
         <button id="btnInkLayerUp" type="button" data-l10n-title="Move up" data-l10n-aria="Move up" aria-label="Move up">
-          <svg class="inkIcon" aria-hidden="true"><use href="#icon-front"/></svg><span class="inkActionLabel" data-l10n="Up">Up</span>
+          <svg class="inkIcon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="vendor/lucide/tailref-sprite.svg#icon-arrow-up"/></svg><span class="inkActionLabel" data-l10n="Up">Up</span>
         </button>
         <button id="btnInkLayerDown" type="button" data-l10n-title="Move down" data-l10n-aria="Move down" aria-label="Move down">
-          <svg class="inkIcon inkIconFlip" aria-hidden="true"><use href="#icon-front"/></svg><span class="inkActionLabel" data-l10n="Down">Down</span>
+          <svg class="inkIcon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="vendor/lucide/tailref-sprite.svg#icon-arrow-down"/></svg><span class="inkActionLabel" data-l10n="Down">Down</span>
         </button>
         <button id="btnInkDeleteLayer" type="button" class="danger" data-l10n-title="Delete layer" data-l10n-aria="Delete layer" aria-label="Delete layer">
-          <svg class="inkIcon" aria-hidden="true"><use href="#icon-trash"/></svg><span class="inkActionLabel" data-l10n="Delete">Delete</span>
+          <svg class="inkIcon" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-trash"/></svg><span class="inkActionLabel" data-l10n="Delete">Delete</span>
         </button>
         <button id="btnInkClearSelection" type="button" data-l10n-title="Deselect" data-l10n-aria="Deselect" aria-label="Deselect">
-          <svg class="inkIcon" aria-hidden="true"><use href="#icon-ink-marquee"/></svg><span class="inkActionLabel" data-l10n="Deselect">Deselect</span>
+          <svg class="inkIcon" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-ink-marquee"/></svg><span class="inkActionLabel" data-l10n="Deselect">Deselect</span>
         </button>
       </div>
     </section>
@@ -678,10 +598,10 @@
       <div id="inkHistoryList" class="inkHistoryList" role="list" data-l10n-aria="History steps" aria-label="History steps"></div>
       <div class="inkHistoryActions" role="group" data-l10n-aria="History actions" aria-label="History actions">
         <button id="btnInkHistoryUndo" type="button" data-l10n-title="Undo (Ctrl+Z)" data-l10n-aria="Undo" aria-label="Undo">
-          <svg class="inkIcon" aria-hidden="true"><use href="#icon-undo"/></svg><span data-l10n="Undo">Undo</span>
+          <svg class="inkIcon" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-undo"/></svg><span data-l10n="Undo">Undo</span>
         </button>
         <button id="btnInkHistoryRedo" type="button" data-l10n-title="Redo (Ctrl+Y)" data-l10n-aria="Redo" aria-label="Redo">
-          <svg class="inkIcon" aria-hidden="true"><use href="#icon-redo"/></svg><span data-l10n="Redo">Redo</span>
+          <svg class="inkIcon" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-redo"/></svg><span data-l10n="Redo">Redo</span>
         </button>
       </div>
     </section>
@@ -712,47 +632,47 @@
     <div class="inkToolboxHead" data-l10n="TOOLS">TOOLS</div>
 
     <button class="inkTool" type="button" data-ink-tool="transform" data-ws-tool="transform" data-l10n-title="Move / Transform (V)" data-l10n-aria="Move and transform" aria-label="Move and transform" aria-pressed="false">
-      <svg class="inkIcon" aria-hidden="true"><use href="#icon-ink-move"/></svg><span class="inkToolLabel" data-l10n="Move">Move</span><span class="inkToolKey">V</span>
+      <svg class="inkIcon" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-ink-move"/></svg><span class="inkToolLabel" data-l10n="Move">Move</span><span class="inkToolKey">V</span>
     </button>
 
     <div class="inkGroup" data-ink-group="marquee" data-ws-tool="marquee">
       <button class="inkTool" type="button" data-ink-tool="marquee" data-l10n-title="Rectangular selection (M)" data-l10n-aria="Rectangular selection" aria-label="Rectangular selection" aria-pressed="false">
-        <svg class="inkIcon" aria-hidden="true"><use href="#icon-ink-marquee"/></svg><span class="inkToolLabel" data-l10n="Selection">Selection</span><span class="inkToolKey">M</span>
+        <svg class="inkIcon" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-ink-marquee"/></svg><span class="inkToolLabel" data-l10n="Selection">Selection</span><span class="inkToolKey">M</span>
       </button>
       <button class="inkFly" type="button" data-ink-flyout="marquee" data-l10n-title="Selection tools" data-l10n-aria="Selection tools" aria-label="Selection tools" aria-expanded="false"></button>
     </div>
 
     <div class="inkGroup" data-ink-group="brush" data-ws-tool="brush">
       <button class="inkTool" type="button" data-ink-tool="brush" data-l10n-title="Brush (B)" data-l10n-aria="Brush" aria-label="Brush" aria-pressed="false">
-        <svg class="inkIcon" aria-hidden="true"><use href="#icon-ink-brush"/></svg><span class="inkToolLabel" data-l10n="Brush">Brush</span><span class="inkToolKey">B</span>
+        <svg class="inkIcon" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-ink-brush"/></svg><span class="inkToolLabel" data-l10n="Brush">Brush</span><span class="inkToolKey">B</span>
       </button>
       <button class="inkFly" type="button" data-ink-flyout="brush" data-l10n-title="Brush tools" data-l10n-aria="Brush tools" aria-label="Brush tools" aria-expanded="false"></button>
     </div>
 
     <button class="inkTool" type="button" data-ink-tool="pencil" data-ink-brush="ink-pencil" data-ws-tool="pencil" data-l10n-title="Pencil (P)" data-l10n-aria="Pencil" aria-label="Pencil" aria-pressed="false">
-      <svg class="inkIcon" aria-hidden="true"><use href="#icon-ink-pencil"/></svg><span class="inkToolLabel" data-l10n="Pencil">Pencil</span><span class="inkToolKey">P</span>
+      <svg class="inkIcon" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-ink-pencil"/></svg><span class="inkToolLabel" data-l10n="Pencil">Pencil</span><span class="inkToolKey">P</span>
     </button>
 
     <div class="inkGroup" data-ink-group="eraser" data-ws-tool="eraser">
       <button class="inkTool" type="button" data-ink-tool="eraser" data-l10n-title="Eraser (E)" data-l10n-aria="Eraser" aria-label="Eraser" aria-pressed="false">
-        <svg class="inkIcon" aria-hidden="true"><use href="#icon-ink-eraser"/></svg><span class="inkToolLabel" data-l10n="Eraser">Eraser</span><span class="inkToolKey">E</span>
+        <svg class="inkIcon" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-ink-eraser"/></svg><span class="inkToolLabel" data-l10n="Eraser">Eraser</span><span class="inkToolKey">E</span>
       </button>
       <button class="inkFly" type="button" data-ink-flyout="eraser" data-l10n-title="Eraser tools" data-l10n-aria="Eraser tools" aria-label="Eraser tools" aria-expanded="false"></button>
     </div>
 
     <div class="inkGroup" data-ink-group="shape" data-ws-tool="shape">
       <button class="inkTool" type="button" data-ink-tool="shape" data-l10n-title="Shape (U)" data-l10n-aria="Shape" aria-label="Shape" aria-pressed="false">
-        <svg class="inkIcon" aria-hidden="true"><use href="#icon-ink-shape"/></svg><span class="inkToolLabel" data-l10n="Shape">Shape</span><span class="inkToolKey">U</span>
+        <svg class="inkIcon" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-ink-shape"/></svg><span class="inkToolLabel" data-l10n="Shape">Shape</span><span class="inkToolKey">U</span>
       </button>
       <button class="inkFly" type="button" data-ink-flyout="shape" data-l10n-title="Shape tools" data-l10n-aria="Shape tools" aria-label="Shape tools" aria-expanded="false"></button>
     </div>
 
     <button class="inkTool" type="button" data-ink-tool="text" data-ws-tool="text" data-l10n-title="Text note (T)" data-l10n-aria="Text note (T)" aria-label="Text note (T)" aria-pressed="false">
-      <svg class="inkIcon" aria-hidden="true"><use href="#icon-type"/></svg><span class="inkToolLabel" data-l10n="Text">Text</span><span class="inkToolKey">T</span>
+      <svg class="inkIcon" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-type"/></svg><span class="inkToolLabel" data-l10n="Text">Text</span><span class="inkToolKey">T</span>
     </button>
 
     <button class="inkTool" type="button" data-ink-tool="eyedropper" data-ws-tool="eyedropper" data-l10n-title="Eyedropper (I)" data-l10n-aria="Pick color" aria-label="Pick color" aria-pressed="false">
-      <svg class="inkIcon" aria-hidden="true"><use href="#icon-ink-dropper"/></svg><span class="inkToolLabel" data-l10n="Eyedropper">Eyedropper</span><span class="inkToolKey">I</span>
+      <svg class="inkIcon" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-ink-dropper"/></svg><span class="inkToolLabel" data-l10n="Eyedropper">Eyedropper</span><span class="inkToolKey">I</span>
     </button>
 
     <div class="inkColorRow">
@@ -771,7 +691,7 @@
       <div id="psRefPanels" class="psStack" role="region" data-l10n-aria="Reference panels" aria-label="Reference panels" hidden>
         <section class="psAcc" data-ps-panel="projects" data-l10n-aria="Boards" aria-label="Boards">
           <header class="psPanelHead">
-            <span class="psPanelIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-grid"/></svg></span>
+            <span class="psPanelIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="vendor/lucide/tailref-sprite.svg#icon-grid"/></svg></span>
             <span class="psPanelTitle" data-l10n="Boards">Boards</span>
             <span class="psPanelMeta" id="psProjectCount">0</span>
           </header>
@@ -782,21 +702,21 @@
         </section>
         <section class="psAcc" data-ps-panel="add" data-l10n-aria="Add" aria-label="Add">
           <header class="psPanelHead">
-            <span class="psPanelIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-plus"/></svg></span>
+            <span class="psPanelIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="vendor/lucide/tailref-sprite.svg#icon-plus"/></svg></span>
             <span class="psPanelTitle" data-l10n="Add">Add</span>
           </header>
           <div class="psAccBody">
             <div class="psAddGrid">
               <button id="psRefAddImage" class="psAddBtn" type="button">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-image"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-image"/></svg>
                 <span data-l10n="Image">Image</span><kbd>Ctrl+O</kbd>
               </button>
               <button id="psRefAddText" class="psAddBtn" type="button">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-type"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-type"/></svg>
                 <span data-l10n="Text">Text</span><kbd>T</kbd>
               </button>
               <button id="psRefNewCanvas" class="psAddBtn psAddBtn--wide" type="button">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-ink-brush"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-ink-brush"/></svg>
                 <span data-l10n="New drawing canvas">New drawing canvas</span>
               </button>
             </div>
@@ -804,7 +724,7 @@
         </section>
         <section class="psAcc" data-ps-panel="board" data-l10n-aria="Board info" aria-label="Board info">
           <header class="psPanelHead">
-            <span class="psPanelIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-inspector"/></svg></span>
+            <span class="psPanelIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="vendor/lucide/tailref-sprite.svg#icon-inspector"/></svg></span>
             <span class="psPanelTitle" data-l10n="Board">Board</span>
           </header>
           <div class="psAccBody">
@@ -827,7 +747,7 @@
       <button id="btnInkBrushCollapse" class="inkBrushCollapse" type="button"
               aria-controls="inkBrushPanel" aria-expanded="true" data-l10n-title="Close brush panel"
               data-l10n-aria="Open or close the brush panel" aria-label="Open or close the brush panel">
-        <svg class="inkCollapseChevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        <svg class="inkCollapseChevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-chevron-down"/></svg>
       </button>
     </header>
     <div class="inkPanelBody">
@@ -958,23 +878,23 @@
 <!-- Kapalı dock'ları geri açan ince kenar tutamaçları -->
 <button id="psRightHandle" class="psEdgeHandle psEdgeHandle--right" type="button"
         data-l10n-title="Show panels" data-l10n-aria="Show panels" aria-label="Show panels">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-chevron-left"/></svg>
 </button>
 <button id="psLeftHandle" class="psEdgeHandle psEdgeHandle--left" type="button"
         data-l10n-title="Show reference board" data-l10n-aria="Show reference board" aria-label="Show reference board">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-chevron-right"/></svg>
 </button>
 
 <!-- Her iki modda görünen alt durum çubuğu -->
 <div id="psStatusBar" role="status" data-l10n-aria="Status bar" aria-label="Status bar">
   <div class="psStatusLeft">
     <button id="psStatusZoom" class="psStatusBtn" type="button" data-l10n-title="Reset zoom (Ctrl+0)">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-zoom"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-zoom"/></svg>
       <span id="psStatusZoomValue">100%</span>
     </button>
     <span class="psStatusSep" aria-hidden="true"></span>
     <button id="psStatusSize" class="psStatusBtn" type="button" data-l10n-title="New document">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-square"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-square"/></svg>
       <span id="psStatusSizeValue" data-l10n="Infinite board">Infinite board</span>
     </button>
     <span class="psStatusSep" aria-hidden="true"></span>
@@ -1006,9 +926,9 @@
   <div class="inkStatusRight">
     <span id="inkScopeDpr" class="inkStatusMeta">DPR —</span>
     <div class="inkZoomGroup" role="group" data-l10n-aria="Zoom" aria-label="Zoom">
-      <button id="inkZoomOut" type="button" data-l10n-title="Zoom out (−)" data-l10n-aria="Zoom out" aria-label="Zoom out">−</button>
+      <button id="inkZoomOut" type="button" data-l10n-title="Zoom out (−)" data-l10n-aria="Zoom out" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-minus"/></svg></button>
       <button id="inkZoomValue" type="button" data-l10n-title="Fit to screen (0)" data-l10n-aria="Zoom level" aria-label="Zoom level">100%</button>
-      <button id="inkZoomIn" type="button" data-l10n-title="Zoom in (+)" data-l10n-aria="Zoom in" aria-label="Zoom in">+</button>
+      <button id="inkZoomIn" type="button" data-l10n-title="Zoom in (+)" data-l10n-aria="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-plus"/></svg></button>
     </div>
     <button id="inkZoomFit" type="button" data-l10n-title="Fit to screen (0)" data-l10n-aria="Fit to screen" aria-label="Fit to screen">Fit</button>
     <button id="btnInkScopeExit" class="inkScopeExit" type="button" data-l10n="Finish">Finish</button>
@@ -1019,7 +939,7 @@
   <header class="inkWsHead">
     <b data-l10n="WORKSPACE">WORKSPACE</b>
     <button id="inkWsClose" class="inkWsIconBtn" type="button" data-l10n-title="Close" data-l10n-aria="Close workspace menu" aria-label="Close workspace menu">
-      <svg class="modeIcon" aria-hidden="true"><use href="#icon-close"/></svg>
+      <svg class="modeIcon" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-close"/></svg>
     </button>
   </header>
   <div class="inkWsBody">
@@ -1111,7 +1031,7 @@
               data-l10n-title="Primary color" title="Primary color" aria-label="Primary color"></button>
       <button id="inkCpSwap" class="inkCpMini inkCpSwapBtn" type="button"
               data-l10n-title="Swap colors (X)" title="Swap colors (X)" aria-label="Swap colors">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v12m0 0-3-3m3 3 3-3M17 20V8m0 0-3 3m3-3 3 3"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-arrow-up-down"/></svg>
       </button>
       <button id="inkCpDefault" class="inkCpMini inkCpDefaultBtn" type="button"
               data-l10n-title="Default colors" title="Default colors" aria-label="Default colors">
@@ -1121,24 +1041,24 @@
     <div class="inkCpModeWrap">
       <button id="inkCpModeBtn" class="inkCpModeBtn" type="button" aria-haspopup="menu" aria-expanded="false"
               data-l10n-title="Picker mode" title="Picker mode" aria-label="Picker mode">
-        <svg class="inkCpModeIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9m5 0h2M4 12h3m5 0h8M4 17h9m5 0h2"/><circle cx="16" cy="7" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="16" cy="17" r="2.2"/></svg>
-        <svg class="inkCpChevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        <svg class="inkCpModeIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-ink-sliders"/></svg>
+        <svg class="inkCpChevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-chevron-down"/></svg>
       </button>
       <div id="inkCpModeMenu" class="inkCpMenu" role="menu" hidden>
         <button type="button" role="menuitemradio" data-mode="triangle" aria-checked="true">
-          <svg class="inkCpCheck" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span data-l10n="Hue Triangle">Hue Triangle</span>
+          <svg class="inkCpCheck" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-check"/></svg><span data-l10n="Hue Triangle">Hue Triangle</span>
         </button>
         <button type="button" role="menuitemradio" data-mode="square" aria-checked="false">
-          <svg class="inkCpCheck" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span data-l10n="Hue Square">Hue Square</span>
+          <svg class="inkCpCheck" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-check"/></svg><span data-l10n="Hue Square">Hue Square</span>
         </button>
         <button type="button" role="menuitemradio" data-mode="sliders" aria-checked="false">
-          <svg class="inkCpCheck" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span data-l10n="Color Sliders (HSB/RGB)">Color Sliders (HSB/RGB)</span>
+          <svg class="inkCpCheck" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-check"/></svg><span data-l10n="Color Sliders (HSB/RGB)">Color Sliders (HSB/RGB)</span>
         </button>
         <button type="button" role="menuitemradio" data-mode="harmony" aria-checked="false">
-          <svg class="inkCpCheck" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span data-l10n="Color Harmony">Color Harmony</span>
+          <svg class="inkCpCheck" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-check"/></svg><span data-l10n="Color Harmony">Color Harmony</span>
         </button>
         <button type="button" role="menuitemradio" data-mode="mixing" aria-checked="false">
-          <svg class="inkCpCheck" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span data-l10n="Digital Mixing">Digital Mixing</span>
+          <svg class="inkCpCheck" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-check"/></svg><span data-l10n="Digital Mixing">Digital Mixing</span>
         </button>
       </div>
     </div>
@@ -1205,7 +1125,7 @@
            autocomplete="off" value="#FF5A5F" data-l10n-aria="Hex color code" aria-label="Hex color code">
     <button id="inkCpEyedrop" class="inkCpMini" type="button"
             data-l10n-title="Eyedropper (I)" title="Eyedropper (I)" aria-label="Eyedropper">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 3.8a2.6 2.6 0 0 0-3.7 0l-2 2-1.1-1.1-2 2 1 1.1-7 7a1.6 1.6 0 0 0-.5 1.1V19h3.1a1.6 1.6 0 0 0 1.1-.5l7-7 1.1 1 2-2-1.1-1.1 2-2a2.6 2.6 0 0 0 0-3.6Z"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-ink-dropper"/></svg>
     </button>
   </div>
 
@@ -1222,29 +1142,29 @@
              data-l10n-title="Palette name" title="Palette name" aria-label="Palette name">
       <button id="inkCpPalNew" class="inkCpMini" type="button"
               data-l10n-title="New palette" title="New palette" aria-label="New palette">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-plus"/></svg>
       </button>
       <button id="inkCpPalRename" class="inkCpMini" type="button"
               data-l10n-title="Rename palette" title="Rename palette" aria-label="Rename palette">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17l-1 4 4-1Z"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-edit"/></svg>
       </button>
       <button id="inkCpPalDelete" class="inkCpMini" type="button"
               data-l10n-title="Delete palette" title="Delete palette" aria-label="Delete palette">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M8 7l1 12h6l1-12"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-trash"/></svg>
       </button>
     </div>
     <div class="inkCpPalRow">
       <div id="inkCpPalette" class="inkCpGrid"></div>
       <button id="inkCpPaletteAdd" class="inkCpAdd" type="button"
               data-l10n-title="Add current color to palette" title="Add current color to palette" aria-label="Add current color">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-plus"/></svg>
       </button>
     </div>
   </div>
 </div>
 
 <!-- Görsel düzenleme katmanı: yalnızca "Çizim Yap" ile açılan modal çalışma alanı -->
-<div id="inkEditor" hidden aria-hidden="true" data-l10n-aria="Image editing area" aria-label="Image editing area">
+<div id="inkEditor" hidden aria-hidden="true">
   <canvas id="inkEditorCanvas" aria-hidden="true"></canvas>
   <canvas id="inkEditorCursor" aria-hidden="true"></canvas>
   <div id="inkCanvasFrame" aria-hidden="true" hidden></div>
@@ -1257,24 +1177,24 @@
   <div class="tgroup psModeGroup" role="group" data-l10n-aria="Insertion" aria-label="Insertion">
     <div id="psRefAdd" class="segment psSeg" role="group" data-l10n-aria="Insert tool" aria-label="Insert tool">
       <button id="btnAdd" class="tbtn tbtn--primary seg" type="button" aria-pressed="false" data-l10n-title="Add image (Ctrl+O)">
-        <svg class="toolIcon" aria-hidden="true"><use href="#icon-image"/></svg><span class="tlabel" data-l10n="Image">Image</span>
+        <svg class="toolIcon" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-image"/></svg><span class="tlabel" data-l10n="Image">Image</span>
       </button>
       <button id="btnText" class="tbtn tbtn--primary seg" type="button" aria-pressed="false" data-l10n-title="Add text (T)">
-        <svg class="toolIcon" aria-hidden="true"><use href="#icon-type"/></svg><span class="tlabel" data-l10n="Text">Text</span>
+        <svg class="toolIcon" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-type"/></svg><span class="tlabel" data-l10n="Text">Text</span>
       </button>
     </div>
     <div id="psDrawTools" class="segment psSeg" role="group" data-l10n-aria="Drawing tool" aria-label="Drawing tool" hidden>
       <button id="btnToolSelect" class="tbtn seg psTool" type="button" data-ps-tool="transform" aria-pressed="false"
               data-l10n-title="Select / Move (V)">
-        <svg class="toolIcon" aria-hidden="true"><use href="#icon-ink-move"/></svg><span class="tlabel" data-l10n="Pick">Pick</span>
+        <svg class="toolIcon" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-ink-move"/></svg><span class="tlabel" data-l10n="Pick">Pick</span>
       </button>
       <button id="btnToolBrush" class="tbtn seg psTool" type="button" data-ps-tool="brush" aria-pressed="true"
               data-l10n-title="Brush (B)">
-        <svg class="toolIcon" aria-hidden="true"><use href="#icon-ink-brush"/></svg><span class="tlabel" data-l10n="Brush">Brush</span>
+        <svg class="toolIcon" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-ink-brush"/></svg><span class="tlabel" data-l10n="Brush">Brush</span>
       </button>
       <button id="btnToolEraser" class="tbtn seg psTool" type="button" data-ps-tool="eraser" aria-pressed="false"
               data-l10n-title="Eraser (E)">
-        <svg class="toolIcon" aria-hidden="true"><use href="#icon-ink-eraser"/></svg><span class="tlabel" data-l10n="Eraser">Eraser</span>
+        <svg class="toolIcon" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-ink-eraser"/></svg><span class="tlabel" data-l10n="Eraser">Eraser</span>
       </button>
     </div>
   </div>
@@ -1284,7 +1204,7 @@
   <!-- 2 · Görünüm -->
   <div class="tgroup" role="group" data-l10n-aria="View" aria-label="View">
     <button id="btnFit" class="tbtn" type="button" data-l10n-title="Fit (F)">
-      <svg class="toolIcon" aria-hidden="true"><use href="#icon-fit"/></svg><span class="tlabel" data-l10n="Fit">Fit</span>
+      <svg class="toolIcon" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-fit"/></svg><span class="tlabel" data-l10n="Fit">Fit</span>
     </button>
 
     <div class="zoombox" role="group" data-l10n-aria="Zoom" aria-label="Zoom">
@@ -1294,7 +1214,7 @@
     </div>
 
     <button id="btnGrid" class="tbtn" type="button" data-l10n-title="Show or hide the grid" aria-pressed="false">
-      <svg class="toolIcon" aria-hidden="true"><use href="#icon-grid"/></svg><span class="tlabel tlabel--secondary" data-l10n="Grid">Grid</span>
+      <svg class="toolIcon" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-grid"/></svg><span class="tlabel tlabel--secondary" data-l10n="Grid">Grid</span>
     </button>
 
     <select id="themeSelect" class="themeSelect" data-l10n-title="Pick theme" data-l10n-aria="Pick theme" aria-label="Pick theme">
@@ -1316,14 +1236,14 @@
   <!-- 3 · Nesne -->
   <div class="tgroup" role="group" data-l10n-aria="Object" aria-label="Object">
     <button id="btnGroup" class="tbtn" type="button" data-l10n-title="Group or ungroup (G)">
-      <svg class="toolIcon" aria-hidden="true"><use href="#icon-group"/></svg><span class="tlabel tlabel--secondary" data-l10n="Group">Group</span>
+      <svg class="toolIcon" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-group"/></svg><span class="tlabel tlabel--secondary" data-l10n="Group">Group</span>
     </button>
     <button id="btnLink" class="tbtn" type="button" data-l10n-title="Select at least 2 items to link (L)" disabled>
-      <svg class="toolIcon" aria-hidden="true"><use href="#icon-link"/></svg><span class="tlabel tlabel--secondary" data-l10n="Bind">Bind</span>
+      <svg class="toolIcon" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-link"/></svg><span class="tlabel tlabel--secondary" data-l10n="Bind">Bind</span>
     </button>
 
     <div class="opbox" id="opacityCtl">
-      <svg class="opicon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-opacity"/></svg>
+      <svg class="opicon" aria-hidden="true" viewBox="0 0 24 24"><use href="vendor/lucide/tailref-sprite.svg#icon-opacity"/></svg>
       <span class="opTrack">
         <input id="bgOpacity" type="range" min="0" max="100" step="1" value="100" data-l10n-aria="Background opacity" aria-label="Background opacity">
         <span class="opVal" id="bgOpacityVal" aria-hidden="true">100%</span>
@@ -1336,10 +1256,10 @@
   <!-- 4 · Panel -->
   <div class="tgroup" role="group" data-l10n-aria="Panel" data-l10n-aria="Panel" aria-label="Panel">
     <button id="btnInspector" class="tbtn" type="button" data-l10n-title="Open or close the properties panel" aria-pressed="true">
-      <svg class="toolIcon" aria-hidden="true"><use href="#icon-inspector"/></svg><span class="tlabel tlabel--secondary" data-l10n="Properties">Properties</span>
+      <svg class="toolIcon" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-inspector"/></svg><span class="tlabel tlabel--secondary" data-l10n="Properties">Properties</span>
     </button>
     <button id="btnPanels" class="tbtn" type="button" data-l10n-title="Hide panels (Tab)" aria-pressed="true">
-      <svg class="toolIcon" aria-hidden="true"><use href="#icon-ink-layers"/></svg><span class="tlabel" data-l10n="Panels">Panels</span>
+      <svg class="toolIcon" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-ink-layers"/></svg><span class="tlabel" data-l10n="Panels">Panels</span>
     </button>
   </div>
 
@@ -1348,10 +1268,10 @@
   <!-- 5 · Çıktı -->
   <div class="tgroup" role="group" data-l10n-aria="Output" aria-label="Output">
     <button id="btnTop" class="tbtn" type="button" data-l10n-title="Always on top (Ctrl+T)" aria-pressed="false">
-      <svg class="toolIcon" aria-hidden="true"><use href="#icon-pin"/></svg><span class="tlabel tlabel--secondary" data-l10n="On Top">On Top</span>
+      <svg class="toolIcon" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-pin"/></svg><span class="tlabel tlabel--secondary" data-l10n="On Top">On Top</span>
     </button>
     <button id="btnExport" class="tbtn tbtn--accent" type="button" data-l10n-title="Export: format, size, background (Ctrl+E)">
-      <svg class="toolIcon" aria-hidden="true"><use href="#icon-export"/></svg><span class="tlabel" data-l10n="Export">Export</span>
+      <svg class="toolIcon" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-export"/></svg><span class="tlabel" data-l10n="Export">Export</span>
     </button>
   </div>
 
@@ -1366,7 +1286,7 @@
        #v5ToolbarToggle kalıbı. Pencere kontrolleri (wgroup) dışarıda
        kalır; içeriğe bar-collapsed CSS+JS iki fazlı erir. -->
   <button id="barCollapseBtn" type="button" data-l10n-title="Collapse / expand toolbar" data-l10n-aria="Collapse or expand the toolbar" aria-label="Collapse or expand the toolbar" aria-expanded="true">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-chevron-up"/></svg>
   </button>
 </header>
 </div>
@@ -1421,12 +1341,12 @@
   <div class="itemBarContent">
     <section class="itemBarSection itemOpacitySection">
       <div class="itemBarSectionHeading"><span data-l10n="Opacity">Opacity</span><span id="alphaVal">100%</span></div>
-      <label class="itemOpacityControl" for="itemAlpha"><svg class="bgIcon" aria-hidden="true"><use href="#icon-contrast"/></svg><input id="itemAlpha" type="range" min="5" max="100" step="1" value="100" data-l10n-aria="Image opacity" aria-label="Image opacity"></label>
+      <label class="itemOpacityControl" for="itemAlpha"><svg class="bgIcon" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-contrast"/></svg><input id="itemAlpha" type="range" min="5" max="100" step="1" value="100" data-l10n-aria="Image opacity" aria-label="Image opacity"></label>
     </section>
     <section class="itemBarSection">
       <span class="itemBarEyebrow" data-l10n="APPEARANCE">APPEARANCE</span>
       <div class="itemBarActionGrid">
-        <button id="btnEditImage" data-l10n-title="Show filter and crop tools">Edit</button>
+        <button id="btnEditImage" data-l10n-title="Show filter and crop tools" data-l10n-aria="Edit" aria-label="Edit">Edit</button>
         <span class="impWrap" id="impWrap">
           <button id="btnImportant" data-l10n-title="Mark as important — random color frame (X) · hover to pick a color">Important</button>
         </span>
@@ -1466,34 +1386,34 @@
       <summary class="ieSecHead"><span class="ieChevron" aria-hidden="true"></span><span class="ieSecTitle" data-l10n="Color and Appearance">Color and Appearance</span></summary>
       <div class="ieRows">
         <div class="ieRow">
-          <label class="ieLabel" for="fGray"><span class="ieIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" opacity=".55"/></svg></span><span data-l10n="Saturation">Saturation</span> <em data-l10n="(Black-White)">(Black-White)</em></label>
+          <label class="ieLabel" for="fGray"><span class="ieIcon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-droplet"/></svg></span><span data-l10n="Saturation">Saturation</span> <em data-l10n="(Black-White)">(Black-White)</em></label>
           <input id="fGray" class="ieRange ieGradSatur" type="range" min="0" max="100" step="1" value="0" data-l10n-aria="Saturation (black-white)" aria-label="Saturation (black-white)">
           <output class="ieVal" id="fGrayVal" for="fGray">0%</output>
         </div>
         <div class="ieRow">
-          <label class="ieLabel" for="fBright"><span class="ieIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></span><span data-l10n="Brightness">Brightness</span></label>
+          <label class="ieLabel" for="fBright"><span class="ieIcon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-sun"/></svg></span><span data-l10n="Brightness">Brightness</span></label>
           <input id="fBright" class="ieRange" type="range" min="0" max="200" step="1" value="100">
           <output class="ieVal" id="fBrightVal" for="fBright">0%</output>
         </div>
         <div class="ieRow">
-          <label class="ieLabel" for="fContrast"><span class="ieIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" opacity=".55" stroke="none"/></svg></span><span data-l10n="Contrast">Contrast</span></label>
+          <label class="ieLabel" for="fContrast"><span class="ieIcon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-contrast"/></svg></span><span data-l10n="Contrast">Contrast</span></label>
           <input id="fContrast" class="ieRange" type="range" min="0" max="200" step="1" value="100">
           <output class="ieVal" id="fContrastVal" for="fContrast">0%</output>
         </div>
         <div class="ieRow">
-          <label class="ieLabel" for="fTemp"><span class="ieIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 13.5V5a2 2 0 1 1 4 0v8.5a4 4 0 1 1-4 0Z"/><circle cx="12" cy="17.5" r="1.6" fill="currentColor" stroke="none"/></svg></span><span data-l10n="Warmth">Warmth</span> <em data-l10n="(New)">(New)</em></label>
+          <label class="ieLabel" for="fTemp"><span class="ieIcon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-thermometer"/></svg></span><span data-l10n="Warmth">Warmth</span> <em data-l10n="(New)">(New)</em></label>
           <input id="fTemp" class="ieRange ieGradTemp" type="range" min="-100" max="100" step="1" value="0">
           <output class="ieVal" id="fTempVal" for="fTemp">0</output>
         </div>
         <div class="ieRow">
-          <label class="ieLabel" for="fOpacity"><span class="ieIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 20.5 9 12 15 3.5 9Z"/><path d="M4 13.5l8 5.5 8-5.5" opacity=".7"/></svg></span><span data-l10n="Opacity">Opacity</span> <em data-l10n="(New)">(New)</em></label>
+          <label class="ieLabel" for="fOpacity"><span class="ieIcon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-opacity"/></svg></span><span data-l10n="Opacity">Opacity</span> <em data-l10n="(New)">(New)</em></label>
           <input id="fOpacity" class="ieRange" type="range" min="5" max="100" step="1" value="100" data-l10n-aria="Image opacity" aria-label="Image opacity">
           <output class="ieVal" id="fOpacityVal" for="fOpacity">%100</output>
         </div>
       </div>
     </details>
     <button id="btnResetFilter" class="ieReset" data-l10n-title="Reset warmth, color, brightness and contrast">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10a8 8 0 1 1 2 6"/><path d="M4 4v6h6"/></svg><span data-l10n="Reset">Reset</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-reset"/></svg><span data-l10n="Reset">Reset</span>
     </button>
   </div>
 
@@ -1501,10 +1421,10 @@
     <details class="ieSection" open id="ieRotateSection">
       <summary class="ieSecHead"><span class="ieChevron" aria-hidden="true"></span><span class="ieSecTitle" data-l10n="Rotate and Flip">Rotate and Flip</span></summary>
       <div class="ieBtnGrid">
-        <button id="btnImageRotL" data-l10n-title="Rotate 90° left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10a8 8 0 1 1 2 6"/><path d="M4 4v6h6"/></svg><span data-l10n="Rotate 90° left">Rotate 90° left</span></button>
-        <button id="btnImageRotR" data-l10n-title="Rotate 90° right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10a8 8 0 1 0-2 6"/><path d="M20 4v6h-6"/></svg><span data-l10n="Rotate 90° right">Rotate 90° right</span></button>
-        <button id="btnImageFlipH" aria-pressed="false" data-l10n-title="Flip the image horizontally"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18"/><path d="M9 7 4 12l5 5"/><path d="M15 7l5 5-5 5"/></svg><span data-l10n="Flip Horizontal">Flip Horizontal</span></button>
-        <button id="btnImageFlipV" aria-pressed="false" data-l10n-title="Flip the image vertically"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h18"/><path d="M7 9 12 4l5 5"/><path d="M7 15l5 5 5-5"/></svg><span data-l10n="Flip Vertical">Flip Vertical</span></button>
+        <button id="btnImageRotL" data-l10n-title="Rotate 90° left"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-rotate-ccw"/></svg><span data-l10n="Rotate 90° left">Rotate 90° left</span></button>
+        <button id="btnImageRotR" data-l10n-title="Rotate 90° right"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-rotate-cw"/></svg><span data-l10n="Rotate 90° right">Rotate 90° right</span></button>
+        <button id="btnImageFlipH" aria-pressed="false" data-l10n-title="Flip the image horizontally"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-flip-horizontal"/></svg><span data-l10n="Flip Horizontal">Flip Horizontal</span></button>
+        <button id="btnImageFlipV" aria-pressed="false" data-l10n-title="Flip the image vertically"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-flip-vertical"/></svg><span data-l10n="Flip Vertical">Flip Vertical</span></button>
       </div>
     </details>
   </div>
@@ -1520,22 +1440,22 @@
       </div>
       <div class="ieRows">
         <div class="ieRow">
-          <label class="ieLabel" for="cropTop"><span class="ieIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20V5M7 10l5-5 5 5"/></svg></span><span data-l10n="Top">Top</span></label>
+          <label class="ieLabel" for="cropTop"><span class="ieIcon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-arrow-up"/></svg></span><span data-l10n="Top">Top</span></label>
           <input id="cropTop" class="ieRange" type="range" min="0" max="45" step="1" value="0">
           <output class="ieVal" id="cropTopVal" for="cropTop">0 px</output>
         </div>
         <div class="ieRow">
-          <label class="ieLabel" for="cropRight"><span class="ieIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h15M14 7l5 5-5 5"/></svg></span><span data-l10n="Right">Right</span></label>
+          <label class="ieLabel" for="cropRight"><span class="ieIcon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-arrow-right"/></svg></span><span data-l10n="Right">Right</span></label>
           <input id="cropRight" class="ieRange" type="range" min="0" max="45" step="1" value="0">
           <output class="ieVal" id="cropRightVal" for="cropRight">0 px</output>
         </div>
         <div class="ieRow">
-          <label class="ieLabel" for="cropBottom"><span class="ieIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v15M7 14l5 5 5-5"/></svg></span><span data-l10n="Bottom">Bottom</span></label>
+          <label class="ieLabel" for="cropBottom"><span class="ieIcon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-arrow-down"/></svg></span><span data-l10n="Bottom">Bottom</span></label>
           <input id="cropBottom" class="ieRange" type="range" min="0" max="45" step="1" value="0">
           <output class="ieVal" id="cropBottomVal" for="cropBottom">0 px</output>
         </div>
         <div class="ieRow">
-          <label class="ieLabel" for="cropLeft"><span class="ieIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 12H5M10 7l-5 5 5 5"/></svg></span><span data-l10n="Left">Left</span></label>
+          <label class="ieLabel" for="cropLeft"><span class="ieIcon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-arrow-left"/></svg></span><span data-l10n="Left">Left</span></label>
           <input id="cropLeft" class="ieRange" type="range" min="0" max="45" step="1" value="0">
           <output class="ieVal" id="cropLeftVal" for="cropLeft">0 px</output>
         </div>
@@ -1555,7 +1475,7 @@
   <div class="floatingPanelBody settingsHubBody">
     <!-- ===== Sol sabit kategori navigasyonu + sağ kayan içerik (Tur S iki panel).
          TÜM kontrol ID'leri aynen korunur; kategoriler yalnız yeniden düzenleme. ===== -->
-    <nav id="settingsNav" class="settingsNav" aria-label="Settings categories">
+    <nav id="settingsNav" class="settingsNav" aria-label="Settings categories" data-l10n-aria="Settings categories">
       <!-- Faz 5: ayar arama — tüm kategorilerin etiket + açıklama metninde
            arar; sonuç tıklanınca kategoriye gidip satırı vurgular. -->
       <div class="settingsSearchWrap">
@@ -1587,7 +1507,9 @@
          href="https://www.buymeacoffee.com/roxsmb"
          target="_blank" rel="noopener noreferrer"
          title="Support TailRef Studio on Buy Me a Coffee"
-         aria-label="Buy me a coffee"><span class="settingsCoffeeIcon" aria-hidden="true">☕</span><span class="settingsCoffeeText">Buy me a coffee</span></a>
+         aria-label="Buy me a coffee"
+         data-l10n-title="Support TailRef Studio on Buy Me a Coffee"
+         data-l10n-aria="Buy me a coffee"><span class="settingsCoffeeIcon" aria-hidden="true">☕</span><span class="settingsCoffeeText" data-l10n="Buy me a coffee">Buy me a coffee</span></a>
     </nav>
     <!-- Sağ ana alan: kayan sayfalar + sabit alt şerit (mail) — footer
          panelin EN ALTINA sol hizalı oturur (kullanıcı 15 Kasım). -->
@@ -1686,7 +1608,7 @@
     <section id="settingsPage-appearance" class="settingsPage" data-page="appearance" hidden>
       <div class="settingRow" data-l10n-help="Accent color used by selection, toggles and highlights. Choosing one overrides every theme; 'Theme default' hands control back to the theme." data-help="Accent color used by selection, toggles and highlights. Choosing one overrides every theme; 'Theme default' hands control back to the theme.">
         <span data-l10n="Accent color">Accent color</span>
-        <div id="settingsAccentRow" class="settingsAccentRow" role="radiogroup" aria-label="Accent color"></div>
+        <div id="settingsAccentRow" class="settingsAccentRow" role="radiogroup" aria-label="Accent color" data-l10n-aria="Accent color"></div>
       </div>
       <label class="settingRow" data-l10n-help="Interface density: compact makes bars and the settings window tighter, roomy gives them more air." data-help="Interface density: compact makes bars and the settings window tighter, roomy gives them more air."><span data-l10n="Density">Density</span>
         <select id="settingsDensitySelect">
@@ -1713,12 +1635,12 @@
            ANINDA uygular (restart yok). -->
       <div class="settingRow" data-l10n-help="All themes — built-in and your own. Clicking a card applies it immediately." data-help="All themes — built-in and your own. Clicking a card applies it immediately.">
         <span data-l10n="Theme gallery">Theme gallery</span>
-        <div id="settingsThemeGallery" class="settingsThemeGallery" role="radiogroup" aria-label="Themes"></div>
+        <div id="settingsThemeGallery" class="settingsThemeGallery" role="radiogroup" aria-label="Themes" data-l10n-aria="Themes"></div>
       </div>
       <header class="settingsGroupHead"><span data-l10n="Custom theme">Custom theme</span></header>
       <div class="settingRow" data-l10n-help="Name of the theme you are editing. Saving an edited custom theme asks for confirmation; built-in themes always save as a new theme." data-help="Name of the theme you are editing. Saving an edited custom theme asks for confirmation; built-in themes always save as a new theme.">
         <span data-l10n="Theme name">Theme name</span>
-        <input id="settingsCustomThemeName" class="settingsTextInput" type="text" maxlength="40" spellcheck="false" autocomplete="off" placeholder="My theme">
+        <input id="settingsCustomThemeName" class="settingsTextInput" type="text" maxlength="40" spellcheck="false" autocomplete="off" placeholder="My theme" data-l10n-placeholder="My theme">
       </div>
       <div class="settingRow" data-l10n-help="The seven theme colors: background, panel surface, borders, text, secondary text, accent and the text color drawn on top of the accent." data-help="The seven theme colors: background, panel surface, borders, text, secondary text, accent and the text color drawn on top of the accent.">
         <span data-l10n="Theme colors">Theme colors</span>
@@ -1780,7 +1702,7 @@
     <section id="settingsPage-interface" class="settingsPage" data-page="interface" hidden>
       <div class="settingRow" data-l10n-help="The component design of the program — how buttons, bars and windows look. Colors still come from the theme; the two layers are independent." data-help="The component design of the program — how buttons, bars and windows look. Colors still come from the theme; the two layers are independent.">
         <span data-l10n="Interface design">Interface design</span>
-        <div id="settingsInterfaceGallery" class="settingsThemeGallery" role="radiogroup" aria-label="Interfaces"></div>
+        <div id="settingsInterfaceGallery" class="settingsThemeGallery" role="radiogroup" aria-label="Interfaces" data-l10n-aria="Interfaces"></div>
       </div>
       <div class="settingRow" data-l10n-help="Applies instantly, without restarting. The choice is remembered for the next launch." data-help="Applies instantly, without restarting. The choice is remembered for the next launch.">
         <span data-l10n="Live switch">Live switch</span>
@@ -2127,7 +2049,7 @@
     <div class="kkHead">
       <b data-l10n="HELP · WHICH KEY DOES WHAT?">HELP · WHICH KEY DOES WHAT?</b>
       <button id="inkKeyHelpClose" type="button" data-l10n-title="Close" data-l10n-aria="Close the key guide" aria-label="Close the key guide">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-close"/></svg>
       </button>
     </div>
     <div class="settingsHelpBody kkBody">
@@ -2175,15 +2097,15 @@
       </table>
       <p class="settingsHelpGroup"><span data-l10n="3D Pose">3D Pose</span> <span data-l10n="(in 3D mode, with the panel open)">(in 3D mode, with the panel open)</span></p>
       <table class="helpTable">
-        <tr><td><kbd>W</kbd></td><td data-l10n="Move gizmo">Move gizmo</td></tr>
-        <tr><td><kbd>E</kbd></td><td data-l10n="Rotate gizmo">Rotate gizmo</td></tr>
-        <tr><td><kbd>R</kbd></td><td data-l10n="Grow/shrink handles (150→200→250→300→150)">Grow/shrink handles (150→200→250→300→150)</td></tr>
-        <tr><td><kbd>Q</kbd></td><td data-l10n="Detach gizmo from joint">Detach gizmo from joint</td></tr>
-        <tr><td><kbd>X</kbd> <kbd>Y</kbd> <kbd>Z</kbd></td><td data-l10n="Constrain gizmo to one axis">Constrain gizmo to one axis</td></tr>
-        <tr><td><kbd>A</kbd></td><td data-l10n="All axes free (XYZ)">All axes free (XYZ)</td></tr>
-        <tr><td><kbd>F</kbd></td><td data-l10n="Focus selected rig">Focus selected rig</td></tr>
-        <tr><td><kbd>0</kbd> <span data-l10n="or">or</span> <kbd>Numpad 0</kbd></td><td data-l10n="Fit whole scene">Fit whole scene</td></tr>
-        <tr><td><kbd>5</kbd> <span data-l10n="or">or</span> <kbd>Numpad 5</kbd></td><td data-l10n="Perspective ↔ Ortho toggle">Perspective ↔ Ortho toggle</td></tr>
+        <tr><td><kbd data-km-help="pose3d.move">W</kbd></td><td data-l10n="Move gizmo">Move gizmo</td></tr>
+        <tr><td><kbd data-km-help="pose3d.rotate">E</kbd></td><td data-l10n="Rotate gizmo">Rotate gizmo</td></tr>
+        <tr><td><kbd data-km-help="pose3d.grow">R</kbd></td><td data-l10n="Grow/shrink handles (150→200→250→300→150)">Grow/shrink handles (150→200→250→300→150)</td></tr>
+        <tr><td><kbd data-km-help="pose3d.detach">Q</kbd></td><td data-l10n="Detach gizmo from joint">Detach gizmo from joint</td></tr>
+        <tr><td><kbd data-km-help="pose3d.axisX">X</kbd> <kbd data-km-help="pose3d.axisY">Y</kbd> <kbd data-km-help="pose3d.axisZ">Z</kbd></td><td data-l10n="Constrain gizmo to one axis">Constrain gizmo to one axis</td></tr>
+        <tr><td><kbd data-km-help="pose3d.axisAll">A</kbd></td><td data-l10n="All axes free (XYZ)">All axes free (XYZ)</td></tr>
+        <tr><td><kbd data-km-help="pose3d.focus">F</kbd></td><td data-l10n="Focus selected rig">Focus selected rig</td></tr>
+        <tr><td><kbd data-km-help="pose3d.frameAll">0</kbd> <span data-l10n="or">or</span> <kbd>Numpad 0</kbd></td><td data-l10n="Fit whole scene">Fit whole scene</td></tr>
+        <tr><td><kbd data-km-help="pose3d.cameraMode">5</kbd> <span data-l10n="or">or</span> <kbd>Numpad 5</kbd></td><td data-l10n="Perspective ↔ Ortho toggle">Perspective ↔ Ortho toggle</td></tr>
         <tr><td><kbd>Numpad 1</kbd></td><td><span data-l10n="Front view —">Front view —</span> <kbd>Ctrl</kbd> <span data-l10n="with back">with back</span></td></tr>
         <tr><td><kbd>Numpad 3</kbd></td><td><span data-l10n="Right view —">Right view —</span> <kbd>Ctrl</kbd> <span data-l10n="with left">with left</span></td></tr>
         <tr><td><kbd>Numpad 7</kbd></td><td><span data-l10n="Top view —">Top view —</span> <kbd>Ctrl</kbd> <span data-l10n="with bottom">with bottom</span></td></tr>
@@ -2227,7 +2149,7 @@
 </section>
 
 <section id="pose3dPanel" hidden data-l10n-aria="3D VIEWPORT" aria-label="3D VIEWPORT" data-nav="idle">
-  <div class="pose3dHead floatingPanelHead"><b><span data-l10n="3D VIEWPORT">3D VIEWPORT</span></b><span><button id="btnPose3dPresentation" data-l10n-title="Presentation mode (Esc to exit)" data-l10n-aria="Presentation mode" aria-label="Presentation mode" aria-pressed="false">◐</button><button id="btnPose3dExpand" data-l10n-title="Maximize 3D window" data-l10n-aria="Maximize 3D window" aria-label="Maximize 3D window"></button><button id="btnPose3dFullscreen" data-l10n-title="Full screen (Shift+F)" data-l10n-aria="Full screen" aria-label="Full screen" aria-pressed="false"></button><button id="btnPose3dClose" data-l10n-title="Close" data-l10n-aria="Close" aria-label="Close"></button></span></div>
+  <div class="pose3dHead floatingPanelHead"><b><span data-l10n="3D VIEWPORT">3D VIEWPORT</span></b><span><button id="btnPose3dPresentation" data-l10n-title="Presentation mode (Esc to exit)" data-l10n-aria="Presentation mode" aria-label="Presentation mode" aria-pressed="false" data-icon="presentation"></button><button id="btnPose3dExpand" data-l10n-title="Maximize 3D window" data-l10n-aria="Maximize 3D window" aria-label="Maximize 3D window"></button><button id="btnPose3dFullscreen" data-l10n-title="Full screen (Shift+F)" data-l10n-aria="Full screen" aria-label="Full screen" aria-pressed="false"></button><button id="btnPose3dClose" data-l10n-title="Close" data-l10n-aria="Close" aria-label="Close"></button></span></div>
   <div class="floatingPanelBody poseBody">
     <div class="poseViewport">
       <canvas id="pose3dCanvas"></canvas>
@@ -2240,12 +2162,12 @@
         </div>
         <div class="poseQuick" data-l10n-aria="Quick pose tools" aria-label="Quick pose tools">
           <div class="poseQuickGroup">
-            <button type="button" class="poseQuickBtn poseQuickBtnPrimary" id="poseQuickHelp" data-l10n-title="First time? A simple step-by-step guide" data-l10n="? How to use">? How to use</button>
+            <button type="button" class="poseQuickBtn poseQuickBtnPrimary" id="poseQuickHelp" data-l10n-title="First time? A simple step-by-step guide" data-l10n="? How to use" data-l10n-aria="? How to use" aria-label="? How to use">? How to use</button>
           </div>
           <div class="poseQuickGroup">
             <span class="poseQuickTitle" data-l10n="Pose">Pose</span>
-            <button type="button" class="poseQuickBtn poseQuickBtnPrimary" id="poseQuickReset" data-l10n-title="Reset pose (bind pose; recovers crushed joint positions)" data-l10n="⟲ Reset">⟲ Reset</button>
-            <button type="button" class="poseQuickSwitch" id="poseControllersToggle" data-l10n-title="Show/hide control points" aria-pressed="true">
+            <button type="button" class="poseQuickBtn poseQuickBtnPrimary" id="poseQuickReset" data-l10n-title="Reset pose (bind pose; recovers crushed joint positions)" data-l10n="Reset" data-icon="reset">Reset</button>
+            <button type="button" class="poseQuickSwitch" id="poseControllersToggle" data-l10n-title="Show/hide control points" data-l10n-aria="Controls" aria-label="Controls" aria-pressed="true" data-controllers-toggle>
               <span class="poseQuickSwitchText" data-l10n="Controls">Controls</span>
               <span class="poseQuickSwitchTrack" aria-hidden="true"></span>
             </button>
@@ -2277,13 +2199,13 @@
           <div class="poseQuickGroup">
             <span class="poseQuickTitle" data-l10n="Tools">Tools</span>
             <div class="poseQuickBtns poseQuickBtns3" role="group" data-l10n-aria="Gizmo mode" aria-label="Gizmo mode">
-              <button type="button" class="poseQuickBtn" id="poseGizmoTranslate" data-gizmo="translate" data-l10n-title="Move (W)">W</button>
-              <button type="button" class="poseQuickBtn" id="poseGizmoRotate" data-gizmo="rotate" data-l10n-title="Rotate (E)" aria-pressed="true">E</button>
-              <button type="button" class="poseQuickBtn" id="poseGizmoScale" data-gizmo="scale" data-l10n-title="Grow handles (R)" aria-pressed="false">R</button>
+              <button type="button" class="poseQuickBtn" id="poseGizmoTranslate" data-gizmo="translate" data-l10n-title="Move (W)" data-icon="move">W</button>
+              <button type="button" class="poseQuickBtn" id="poseGizmoRotate" data-gizmo="rotate" data-l10n-title="Rotate (E)" aria-pressed="true" data-icon="rotate">E</button>
+              <button type="button" class="poseQuickBtn" id="poseGizmoScale" data-gizmo="scale" data-l10n-title="Grow handles (R)" aria-pressed="false" data-icon="scale">R</button>
             </div>
             <div class="poseQuickBtns" role="group" data-l10n-aria="Scene tools" aria-label="Scene tools">
-              <button type="button" class="poseQuickBtn" id="poseFocusBtn" data-l10n="⌖ Focus" data-l10n-title="Focus selection (F)">⌖ Focus</button>
-              <button type="button" class="poseQuickBtn" id="poseCaptureBtn" data-l10n="◉ Capture" data-l10n-title="Capture image (Ctrl+Shift+S)">◉ Capture</button>
+              <button type="button" class="poseQuickBtn" id="poseFocusBtn" data-l10n="Focus" data-l10n-title="Focus selection (F)" data-icon="focus">Focus</button>
+              <button type="button" class="poseQuickBtn" id="poseCaptureBtn" data-l10n="Capture" data-l10n-title="Capture image (Ctrl+Shift+S)" data-icon="capture">Capture</button>
             </div>
             <div class="poseSegRow poseQuickSeg" role="group" data-l10n-aria="Gizmo axis space" aria-label="Gizmo axis space">
               <button type="button" id="poseSpaceLocal" aria-pressed="true" data-l10n="Local" data-l10n-title="The gizmo's own X/Y/Z axes">Local</button>
@@ -2294,9 +2216,10 @@
             <span class="poseQuickTitle" data-l10n="Save">Save</span>
             <input id="poseQuickName" class="poseQuickName" type="text" maxlength="40" data-l10n-placeholder="Pose name (optional)" placeholder="Pose name (optional)" autocomplete="off" data-l10n-aria="Pose name" aria-label="Pose name">
             <div class="poseQuickBtns">
-              <button type="button" class="poseQuickBtn" id="poseSavePreset" data-l10n="○ Save" data-l10n-title="Save current pose to the library">○ Save</button>
+              <button type="button" class="poseQuickBtn" id="poseSavePreset" data-l10n="Save" data-l10n-title="Save current pose to the library" data-icon="save">Save</button>
             </div>
-            <div id="posePresetList" class="poseList poseQuickList" data-l10n-aria="Saved poses" aria-label="Saved poses" aria-live="polite"></div>
+            <input id="posePresetSearch" class="poseQuickName tailrefPanelSearch" type="search" maxlength="60" placeholder="Search pose…" aria-label="Search pose" data-l10n-placeholder="Search pose…" data-l10n-aria="Search pose">
+            <div id="posePresetList" class="poseList poseQuickList" role="group" data-l10n-aria="Saved poses" aria-label="Saved poses" aria-live="polite"></div>
           </div>
           <div class="poseQuickGroup">
             <span class="poseQuickTitle" data-l10n="Backdrop">Backdrop</span>
@@ -2374,11 +2297,38 @@
       <details class="poseSection poseStackItem" id="poseStackPose" open>
         <summary data-l10n="Pose">Pose</summary>
         <div id="poseSecPose" class="poseSectionBody posePaneBody">
+          <div class="poseBtnRow" role="group" aria-label="Undo / redo" data-l10n-aria="Undo / redo">
+            <button type="button" id="poseUndo" data-l10n="Undo" data-icon="undo">Undo</button>
+            <button type="button" id="poseRedo" data-l10n="Redo" data-icon="redo">Redo</button>
+          </div>
+          <details class="poseSection" id="poseJointEditor">
+            <summary data-l10n="Selected joint">Selected joint</summary>
+            <div class="poseSectionBody">
+              <p id="poseSelectedJoint" class="poseNote">Bir eklem seç…</p>
+              <div class="poseBtnRow"><button type="button" id="poseResetJoint" data-icon="reset-joint">Bu eklemi sıfırla</button></div>
+              <div class="tailrefPanelGrid tailrefPanelGrid--3">
+                <label>Dönüş X <input id="poseRotX" type="number" step="1"></label>
+                <label>Dönüş Y <input id="poseRotY" type="number" step="1"></label>
+                <label>Dönüş Z <input id="poseRotZ" type="number" step="1"></label>
+              </div>
+              <div id="poseJointPos" class="tailrefPanelGrid tailrefPanelGrid--3" hidden>
+                <label>Konum X <input id="posePosX" type="number" step="0.01"></label>
+                <label>Konum Y <input id="posePosY" type="number" step="0.01"></label>
+                <label>Konum Z <input id="posePosZ" type="number" step="0.01"></label>
+              </div>
+              <div class="poseBtnRow">
+                <button type="button" id="poseMirrorL" data-icon="flip-horizontal">L → R</button>
+                <button type="button" id="poseMirrorR" data-icon="flip-horizontal-2">R → L</button>
+                <button type="button" id="poseSwapSides" data-icon="swap">Sol/sağ değiştir</button>
+              </div>
+            </div>
+          </details>
           <details class="poseSection" id="poseSecCharacters" open>
             <summary data-l10n="Characters">Characters</summary>
             <div class="poseSectionBody">
               <div id="poseCharList" class="poseList" data-l10n-aria="Characters" aria-label="Characters"></div>
               <p class="poseNote" data-l10n="Clicking a name selects that rig (posing controls connect there) and toggles its visibility.">Clicking a name selects that rig (posing controls connect there) and toggles its visibility.</p>
+              <p class="poseNote" data-l10n="Girl and Boy are visible by default; they are arranged side by side automatically to avoid overlap.">Girl and Boy are visible by default; they are arranged side by side automatically to avoid overlap.</p>
             </div>
           </details>
           <div class="poseBtnRow" role="group" data-l10n-aria="Base pose" aria-label="Base pose"
@@ -2391,8 +2341,8 @@
           </label>
           <div class="poseBtnRow" role="group" data-l10n-aria="Pose library" aria-label="Pose library"
             data-l10n-help="Writes the whole pose library to a .json file (Export) or restores it from a backup file (Import)." data-help="Writes the whole pose library to a .json file (Export) or restores it from a backup file (Import).">
-            <button type="button" id="poseExportPresets" data-l10n-title="Export poses as JSON" data-l10n="Outward">Outward</button>
-            <button type="button" id="poseImportPresets" data-l10n-title="Import poses from a JSON file" data-l10n="Inward">Inward</button>
+            <button type="button" id="poseExportPresets" data-l10n-title="Export poses as JSON" data-l10n="Export" data-icon="export">Export</button>
+            <button type="button" id="poseImportPresets" data-l10n-title="Import poses from a JSON file" data-l10n="Import" data-icon="import">Import</button>
           </div>
           <input id="poseImportFile" type="file" accept="application/json,.json" hidden>
           <p class="poseNote" data-l10n="Save, reset and saved poses live in the left strip. To add to the board use ◉ Capture in Tools (Ctrl+Shift+S).">Save, reset and saved poses live in the left strip. To add to the board use ◉ Capture in Tools (Ctrl+Shift+S).</p>
@@ -2400,17 +2350,27 @@
             <summary data-l10n="Tool view">Tool view</summary>
             <div class="poseSectionBody">
               <div class="poseHelpRow" data-l10n-help="Shows/hides the character's skeleton cage (green lines)." data-help="Shows/hides the character's skeleton cage (green lines).">
-                <button id="poseRigToggle" data-l10n="◎ Show rig">◎ Show rig</button>
+                <button id="poseRigToggle" data-l10n="Show rig" data-icon="rig">Show rig</button>
               </div>
               <div class="poseHelpRow" data-l10n-help="Hides/shows the posing handles of the active character." data-help="Hides/shows the posing handles of the active character.">
-                <button id="poseControllersToggle" data-l10n="● Hide controls">● Hide controls</button>
+                <button id="poseControllersPanelToggle" data-l10n="Hide controls" data-l10n-aria="Hide controls" aria-label="Hide controls" aria-pressed="true" data-icon="controls" data-controllers-toggle>Hide controls</button>
+              </div>
+              <div class="poseHelpRow" data-l10n-help="Simple shows main joints; all shows every bone and finger." data-help="Simple shows main joints; all shows every bone and finger.">
+                <button id="poseHandleDetail" aria-pressed="false" data-l10n="All bones">All bones</button>
               </div>
               <div class="poseHelpRow" data-l10n-help="Cycles between Rotate / Move / Scale gizmos (W/E/R shortcuts)." data-help="Cycles between Rotate / Move / Scale gizmos (W/E/R shortcuts).">
-                <button id="poseGizmoMode" data-l10n="⟳ Rotate gizmo">⟳ Rotate gizmo</button>
+                <button id="poseGizmoMode" data-l10n="Rotate gizmo" data-icon="rotate">Rotate gizmo</button>
               </div>
               <div class="poseAxes" data-l10n-help="Constrains the gizmo to one axis (X/Y/Z); XYZ gives free movement/safety." data-help="Constrains the gizmo to one axis (X/Y/Z); XYZ gives free movement/safety.">
                 <button data-axis="X">X</button><button data-axis="Y">Y</button><button data-axis="Z">Z</button><button data-axis="all">XYZ</button>
               </div>
+              <div class="poseSegRow" role="group" aria-label="Motion sensitivity" data-l10n-aria="Motion sensitivity">
+                <button type="button" id="poseFineControl" aria-pressed="false" data-l10n="Fine">Fine</button>
+                <button type="button" id="poseCoarseControl" aria-pressed="false" data-l10n="Free">Free</button>
+              </div>
+              <label class="poseCheck"><input type="checkbox" id="poseSnapEnabled"> <span data-l10n="Snap">Snap</span></label>
+              <label class="poseSize"><span data-l10n="Angle snap">Angle snap</span><input id="poseSnapAngle" type="number" min="1" max="90" step="1" value="15"></label>
+              <label class="poseSize"><span>Grid snap</span><input id="poseSnapGrid" type="number" min="0.01" max="10" step="0.01" value="0.1"></label>
             </div>
           </details>
         </div>
@@ -2506,11 +2466,11 @@
     <div id="poseCapture" class="poseCapture" hidden role="dialog" data-l10n-aria="Capture image" aria-label="Capture image">
       <div class="poseCaptureHead">
         <b data-l10n="IMAGE CAPTURE">IMAGE CAPTURE</b>
-        <button type="button" id="poseCaptureClose" data-l10n-title="Close (Esc)" data-l10n-aria="Close" aria-label="Close">✕</button>
+        <button type="button" id="poseCaptureClose" data-l10n-title="Close (Esc)" data-l10n-aria="Close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-close"/></svg></button>
       </div>
       <div class="poseCaptureBody">
         <div class="poseCapturePreview">
-          <img id="poseCapturePreviewImg" alt="Capture preview" hidden>
+          <img id="poseCapturePreviewImg" alt="Capture preview" hidden data-l10n-alt="Capture preview">
           <span id="poseCapturePreviewHint" class="poseNote" data-l10n="Press &quot;Preview&quot; for a preview.">Press "Preview" for a preview.</span>
         </div>
         <div class="poseSegRow" role="group" data-l10n-aria="Resolution" aria-label="Resolution" id="poseCaptureScaleRow">
@@ -2552,7 +2512,7 @@
     <div id="poseGuide" class="poseCapture poseGuide" hidden role="dialog" data-l10n-aria="3D pose guide" aria-label="3D pose guide">
       <div class="poseCaptureHead">
         <b data-l10n="3D POSE — FIRST TIME?">3D POSE — FIRST TIME?</b>
-        <button type="button" id="poseGuideClose" data-l10n-title="Close (Esc)" data-l10n-aria="Close" aria-label="Close">✕</button>
+        <button type="button" id="poseGuideClose" data-l10n-title="Close (Esc)" data-l10n-aria="Close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-close"/></svg></button>
       </div>
       <div class="poseCaptureBody poseGuideBody">
         <p class="poseNote" data-l10n="Posing a 3D character is easier than it looks. You pose it, you look from the angle you like, and you send it to the canvas. That's all.">Posing a 3D character is easier than it looks. You pose it, you look from the angle you like, and you send it to the canvas. That's all.</p>
@@ -2585,14 +2545,18 @@
             <span data-l10n="In the SAVE card, press ○ Save. You can give it a name first. Click a saved pose later and the character returns to exactly that pose.">In the SAVE card, press ○ Save. You can give it a name first. Click a saved pose later and the character returns to exactly that pose.</span>
           </div>
         </div>
-        <div class="poseGuideStep">
+          </div>
+          <div class="poseGuideStep">
           <span class="poseGuideNum">5</span>
           <div class="poseGuideText">
             <b data-l10n="Send it to the canvas">Send it to the canvas</b>
             <span data-l10n="In the TOOLS card, press ◉ Capture (Ctrl+Shift+S also works). Choose a size, check it with Preview render, then press Add to board. The pose becomes an image on your board, ready to draw over.">In the TOOLS card, press ◉ Capture (Ctrl+Shift+S also works). Choose a size, check it with Preview render, then press Add to board. The pose becomes an image on your board, ready to draw over.</span>
           </div>
         </div>
-        <div class="poseGuideTip">
+        <!-- Rehber iki katmanlı: ilk 3 adım her zaman, ayrıntı "Daha fazla"da. -->
+        <details class="poseSection poseGuideMore">
+          <summary>Daha fazla</summary>
+          <div class="poseGuideTip">
           <b data-l10n="If something gets stuck">If something gets stuck</b>
           <ul>
             <li data-l10n="Nothing moves when I drag — Controls may be off, or the wrong tool is selected. Press E for rotate, W for move.">Nothing moves when I drag — Controls may be off, or the wrong tool is selected. Press E for rotate, W for move.</li>
@@ -2612,6 +2576,7 @@
             </ul>
           </div>
         </div>
+        </details>
         <button type="button" class="poseQuickBtn poseQuickBtnPrimary" id="poseGuideDone" data-l10n="Got it, let's start!">Got it, let's start!</button>
       </div>
     </div>
@@ -2702,7 +2667,7 @@
 
 <div id="trashDock" class="trashDock" data-l10n-aria="Trash" aria-label="Trash">
   <button id="btnTrashDock" type="button" data-l10n-title="Trash" data-l10n-aria="Open trash" aria-label="Open trash" aria-expanded="false">
-    <svg class="trashIcon" aria-hidden="true"><use href="#icon-trash"/></svg>
+    <svg class="trashIcon" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-trash"/></svg>
     <span id="trashCount" class="trashCount">0</span>
   </button>
 </div>
@@ -2716,7 +2681,7 @@
   <div class="trashHint"><span data-l10n="Deleted">Deleted</span> <b id="trashRetentionLabel" data-l10n="10 minutes">10 minutes</b> <span data-l10n="then permanently deleted.">then permanently deleted.</span></div>
   <div id="trashList" class="trashList" role="list"></div>
   <div id="trashEmpty" class="trashEmpty">
-    <svg aria-hidden="true"><use href="#icon-trash"/></svg>
+    <svg aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-trash"/></svg>
     <b data-l10n="Trash is empty">Trash is empty</b>
     <span data-l10n="Deleted photos wait here for a while.">Deleted photos wait here for a while.</span>
   </div>
@@ -2737,7 +2702,7 @@
       </div>
       <button id="nativeBrushClose" class="nbClose" type="button"
               data-l10n-aria="Close library" aria-label="Close library" data-nb-close>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-close"/></svg>
       </button>
     </header>
     <div class="nbBody">

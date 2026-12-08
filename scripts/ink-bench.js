@@ -44,9 +44,11 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 function electronPath() {
   const candidates = [
+    process.env.TailRef_ELECTRON,
+    path.join(ROOT, 'node_modules', 'electron', 'dist', 'electron'),
     path.join(ROOT, 'node_modules', 'electron', 'dist', 'electron.exe'),
     path.join(ROOT, 'node_modules', 'electron', 'dist', 'Electron.app', 'Contents', 'MacOS', 'Electron'),
-  ];
+  ].filter(Boolean);
   const found = candidates.find(p => fs.existsSync(p));
   if (!found) throw new Error('electron bulunamadi (npm install)');
   return found;

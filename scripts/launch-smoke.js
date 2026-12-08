@@ -188,7 +188,15 @@ function tailLog(lines = 40) {
   const stage = await evaluate(ws,
     "(() => { const el = document.querySelector('#stage'); return el ? el.childElementCount : -1; })()");
   check('tahta sahnesi DOM içinde ve dolu', Number(stage) > 0, `${stage} alt öğe`);
-  const loaded = await evaluate(ws, "document.readyState === 'complete'");
+  let loaded = false;
+  const loadedDeadline = Date.now() + Math.min(TIMEOUT, 30000);
+  while (Date.now() < loadedDeadline) {
+    try {
+      loaded = await evaluate(ws, "document.readyState === 'complete'");
+      if (loaded) break;
+    } catch { /* sayfa hâlâ yükleniyor */ }
+    await sleep(250);
+  }
   check('sayfa yüklemesi tamamlandı', loaded === true, String(loaded));
 
   check('süreç hâlâ ayakta', !exited, exited ? `code=${exited.code}` : 'çalışıyor');

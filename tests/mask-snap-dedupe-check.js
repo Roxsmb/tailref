@@ -17,7 +17,7 @@ const ROOT = path.join(__dirname, '..');
 const PORT = 9344;
 const APP_PORT = 5211;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const electronPath = () => path.join(ROOT, 'node_modules', 'electron', 'dist', 'electron.exe');
+const electronPath = () => path.join(ROOT, 'node_modules', 'electron', 'dist', process.platform === 'win32' ? 'electron.exe' : 'electron');
 
 const evaluate = (ws, expression) => new Promise((resolve, reject) => {
   const id = Math.floor(Math.random() * 1e6);

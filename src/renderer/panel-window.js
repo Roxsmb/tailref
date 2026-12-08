@@ -102,7 +102,7 @@ function applyTheme(theme) {
   document.documentElement.dataset.theme = String(theme);
 }
 
-/* Simge sprite'ı kopyalanan panelin içinde yok; <use href="#icon-...">
+/* Simge sprite'ı kopyalanan panelin içinde yok; <use href="vendor/lucide/tailref-sprite.svg#icon-...">
    bağlantıları çözülsün diye sayfaya bir kez eklenir. */
 function ensureSprite(sprite) {
   const html = String(sprite || '');

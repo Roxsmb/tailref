@@ -123,6 +123,7 @@
     ['data-l10n-placeholder', 'placeholder'],
     ['data-l10n-help', 'data-help'],   // ayar "?" yardım metni (CSS attr() ile basılır)
     ['data-l10n-label', 'label'],      // optgroup/option grup etiketi
+    ['data-l10n-alt', 'alt'],          // görsel alternatif metni
   ];
 
   function applyElement(el) {
@@ -167,10 +168,10 @@
     const scope = root || document;
     if (!scope.querySelectorAll) return;
     if (scope !== document && scope.matches &&
-        scope.matches('[data-l10n],[data-l10n-title],[data-l10n-aria],[data-l10n-placeholder],[data-l10n-help],[data-l10n-label]')) {
+        scope.matches('[data-l10n],[data-l10n-title],[data-l10n-aria],[data-l10n-placeholder],[data-l10n-help],[data-l10n-label],[data-l10n-alt]')) {
       applyElement(scope);
     }
-    const sel = '[data-l10n],[data-l10n-title],[data-l10n-aria],[data-l10n-placeholder],[data-l10n-help],[data-l10n-label]';
+    const sel = '[data-l10n],[data-l10n-title],[data-l10n-aria],[data-l10n-placeholder],[data-l10n-help],[data-l10n-label],[data-l10n-alt]';
     for (const el of scope.querySelectorAll(sel)) applyElement(el);
   }
 

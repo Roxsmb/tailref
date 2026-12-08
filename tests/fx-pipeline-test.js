@@ -30,7 +30,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 function electronPath() {
   const candidates = [
-    path.join(ROOT, 'node_modules', 'electron', 'dist', 'electron.exe'),
+    path.join(ROOT, 'node_modules', 'electron', 'dist', process.platform === 'win32' ? 'electron.exe' : 'electron'),
     path.join(ROOT, 'node_modules', 'electron', 'dist', 'Electron.app', 'Contents', 'MacOS', 'Electron'),
   ];
   const found = candidates.find(p => fs.existsSync(p));
@@ -109,7 +109,7 @@ function fail(name, detail) { results.push(false); console.log('FAIL', name, '�
     const page = await waitForTarget();
     const ws = await connect(page.webSocketDebuggerUrl);
     await sleep(2500);
-    await evaluate(ws, `(() => { const w = document.getElementById('persistenceWelcome'); if (w && !w.hidden) { document.querySelector('.pwOption[data-mode="auto"]')?.click(); document.getElementById('pwContinue')?.click(); } })()`);
+    await evaluate(ws, `(async () => { const w = document.getElementById('persistenceWelcome'); if (w && !w.hidden) { if (typeof closePersistenceWelcome === 'function') closePersistenceWelcome('auto'); } })()`);
     if (!await waitReady(ws)) throw new Error('uygulama hazır olmadı');
 
     /* --- test görseli + dolu katman kur --- */

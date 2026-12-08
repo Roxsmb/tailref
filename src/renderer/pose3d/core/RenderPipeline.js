@@ -105,7 +105,7 @@ export class RenderPipeline {
     this.outlinePass = new OutlineRenderPass({ viewport });
     this.composer.addPass(this.outlinePass);
 
-    this.ssaoPass = new SSAOPass(this.scene, viewport.camera, this.width, this.height);
+    this.ssaoPass = new SSAOPass(this.scene, viewport.camera, this.width, this.height, 16);
     this.ssaoPass.kernelRadius = 8;
     this.ssaoPass.minDistance = 0.001;
     this.ssaoPass.maxDistance = 0.05;
@@ -147,15 +147,40 @@ export class RenderPipeline {
     this.setFStop(this.fstop);
     this.setFocus(this.focus);
 
-    this._offCamera = viewport.onCameraChange(next => {
-      this.ssaoPass.camera = next;
-      this.bokehPass.camera = next;
+    this._offCamera = viewport.onCameraChange(() => {
+      this.syncCamera();
       this.viewport.invalidate();
     });
+    this.syncCamera();
+    this.resizeEffects();
+  }
+
+  syncCamera() {
+    const camera = this.viewport.camera;
+    this.ssaoPass.camera = camera;
+    this.bokehPass.camera = camera;
+    const perspective = camera.isPerspectiveCamera ? 1 : 0;
+    [this.ssaoPass.ssaoMaterial, this.bokehPass.materialBokeh].forEach(material => {
+      if (material.defines.PERSPECTIVE_CAMERA !== perspective) {
+        material.defines.PERSPECTIVE_CAMERA = perspective;
+        material.needsUpdate = true;
+      }
+    });
+    /* Lens ve ortho frustum değişimleri resize'a bağlı değildir. Matrisleri
+       her efektli karede kopyalamak allocationsız ve her zaman doğrudur. */
+    this.ssaoPass.ssaoMaterial.uniforms.cameraProjectionMatrix.value.copy(camera.projectionMatrix);
+    this.ssaoPass.ssaoMaterial.uniforms.cameraInverseProjectionMatrix.value.copy(camera.projectionMatrixInverse);
+  }
+
+  usesComposer() {
+    return this.enabled && (this.ssaoPass.enabled || this.bokehPass.enabled || this.gradePass.enabled);
   }
 
   render() {
-    if (!this.enabled) {
+    this.syncCamera();
+    /* Varsayılan görünümde composer'ın iki tam ekran pass'i ve render
+       target trafiği gereksizdir. Yalnız gerçekten efekt varken kullan. */
+    if (!this.usesComposer()) {
       this.viewport.outline.render(this.scene, this.viewport.camera);
       return;
     }
@@ -163,9 +188,24 @@ export class RenderPipeline {
   }
 
   resize(width, height) {
-    this.width = Math.max(1, Math.round(width));
-    this.height = Math.max(1, Math.round(height));
+    const nextWidth = Math.max(1, Math.round(width));
+    const nextHeight = Math.max(1, Math.round(height));
+    if (nextWidth === this.width && nextHeight === this.height) return;
+    this.width = nextWidth;
+    this.height = nextHeight;
     this.composer.setSize(this.width, this.height);
+    this.resizeEffects();
+  }
+
+  resizeEffects() {
+    const ratio = this.renderer.getPixelRatio();
+    /* AO/DoF yardımcı hedefleri güzellik karesinden daha düşük
+       çözünürlükte çalışır; çıktı composer tarafından örneklenir. */
+    const scale = this.quality === 'high' ? 0.75 : 0.5;
+    const width = Math.max(1, Math.round(this.width * ratio * scale));
+    const height = Math.max(1, Math.round(this.height * ratio * scale));
+    this.ssaoPass.setSize(width, height);
+    this.bokehPass.setSize(width, height);
   }
 
   setLineart(enabled) {
@@ -201,7 +241,7 @@ export class RenderPipeline {
     if (next.maxblur !== undefined) {
       this.bokehPass.uniforms.maxblur.value = THREE.MathUtils.clamp(Number(next.maxblur) || 0, 0, 0.02);
     }
-    this.bokehPass.enabled = this.dofEnabled;
+    this.bokehPass.enabled = this.dofEnabled && this.quality !== 'low';
     this.viewport.invalidate();
     return this.dofEnabled;
   }
@@ -225,6 +265,7 @@ export class RenderPipeline {
     if (patch.vignette !== undefined) this.grade.vignette = THREE.MathUtils.clamp(Number(patch.vignette) || 0, 0, 1);
     this.gradePass.uniforms.contrast.value = this.grade.contrast;
     this.gradePass.uniforms.vignette.value = this.grade.vignette;
+    this.gradePass.enabled = Math.abs(this.grade.contrast - 1) > 1e-6 || this.grade.vignette > 1e-6;
     this.viewport.invalidate();
     return { ...this.grade };
   }
@@ -246,14 +287,17 @@ export class RenderPipeline {
 
   setQuality(level) {
     const next = ['low', 'medium', 'high'].includes(level) ? level : 'high';
+    if (next === this.quality) return next;
     this.quality = next;
-    if (next === 'low') this.ssaoRequested = false;
 
-    const ratio = Math.min(window.devicePixelRatio || 1, next === 'low' ? 1.5 : 2);
+    const cap = next === 'low' ? 1 : next === 'medium' ? 1.5 : 2;
+    const ratio = Math.min(window.devicePixelRatio || 1, cap);
     this.renderer.setPixelRatio(ratio);
     this.composer.setPixelRatio(ratio);
+    this.resizeEffects();
 
     this.lighting?.setShadowQuality(next);
+    this.bokehPass.enabled = this.dofEnabled && next !== 'low';
     this.syncSSAO();
     this.viewport.resize();
     return next;

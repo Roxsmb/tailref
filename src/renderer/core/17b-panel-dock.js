@@ -512,7 +512,7 @@ async function detachPanelToWindow(panel, options) {
     frame: { w: Math.round(placement.width), h: Math.round(placement.height) },
     theme: document.documentElement.dataset.theme || '',
     html: isV5 ? v5PanelWindowHtml(panel) : panel.outerHTML,
-    /* Simgeler <use href="#icon-..."> ile sprite'tan gelir; ayrı pencerede
+    /* Simgeler <use href="vendor/lucide/tailref-sprite.svg#icon-..."> ile sprite'tan gelir; ayrı pencerede
        de aynı simgeler görünsün diye sprite birlikte gönderilir. */
     sprite: (document.querySelector('.iconSprite') || {}).outerHTML || '',
     dockLabel: panelDockText('Return the panel to the app'),
@@ -646,7 +646,14 @@ function handleDetachedPanelClosed(data) {
           if (Number.isFinite(pos.left)) el.scrollLeft = pos.left;
         }
       };
-      requestAnimationFrame(() => { restore(); setTimeout(restore, 120); });
+      /* Panel boyutu/gösterimi oturmadan kaydırma ataması kırpılabilir.
+         Bir sonraki kare ve kısa düzen kontrolünde geri yüklemeyi tekrar dene. */
+      requestAnimationFrame(() => {
+        restore();
+        requestAnimationFrame(restore);
+        setTimeout(restore, 120);
+        setTimeout(restore, 250);
+      });
     }
     /* Ayrı penceredeki oynatıcı kapandı; sesin kesilmemesi için ana
        penceredeki oynatıcı kaldığı yerden devam eder. */
@@ -1102,9 +1109,10 @@ function applyDetachedPanelAction(panel, action) {
   } else if (action.type === 'scroll') {
     const top = Number(action.scrollTop);
     const left = Number(action.scrollLeft);
-    /* Panel ayrı penceredeyken ana kopya gizlidir: kaydırma orada
-       uygulanamaz, geri takılınca uygulanmak üzere saklanır. */
-    if (panel.hidden) {
+    /* Panel ayrı penceredeyken ana kopya gizlidir (veya hidePanel
+       animasyonu henüz `hidden` yazmamıştır): kaydırma orada uygulanamaz,
+       geri takılınca uygulanmak üzere saklanır. */
+    if (panel.hidden || panel.dataset.detached === '1' || panel.classList.contains('panel-leaving')) {
       const state = detachedPanelState.get(panel.id);
       if (state) {
         state.dockScroll = state.dockScroll || {};

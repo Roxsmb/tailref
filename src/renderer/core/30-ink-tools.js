@@ -575,6 +575,7 @@ function inkBeginFreehand(e, tool, world) {
   const pressure = inkCurvePressure(rawPressure, curve);
   const tilt = inkEventTilt(e);
   const sizeLocal = inkWorldSizeToLocal(layer, ink.size);
+  const fillTolerance = clamp(Number.isFinite(Number(ink.fillTolerance)) ? Number(ink.fillTolerance) : 24, 0, 255);
   const stroke = {
     id: 'sk_' + newId(),
     kind: tool === 'shape' ? 'shape' : ['fill', 'smudge', 'liquify', 'gradient'].includes(tool) ? tool : 'stroke',
@@ -594,7 +595,7 @@ function inkBeginFreehand(e, tool, world) {
     taperEnd: clamp(Number.isFinite(ink.taperEnd) ? ink.taperEnd : (brush ? brush.taperEnd : 0), 0, 3),
     brushId: ink.brushId,
     scatter: clamp(Number.isFinite(ink.scatter) ? ink.scatter : (brush ? brush.scatter : 0), 0, 2),
-    fillTolerance: 24,
+    fillTolerance,
     closed: false,
     // Alfa kilidi vuruş başına kaydedilir: kilit sonradan açılırsa eski
     // vuruşların davranışı değişmez (referans uygulama anlambilimi).
@@ -1939,7 +1940,7 @@ function inkApplyTransformFrame() {
       if (!world) { nextPoints.push({ ...p }); continue; }
       const moved = inkTransformPoint(world, t);
       const local = inkWorldToLocal(layer, moved);
-      nextPoints.push({ x: local.x, y: local.y, p: p.p });
+      nextPoints.push({ ...p, x: local.x, y: local.y });
     }
     snap.stroke.points = nextPoints;
   }
@@ -2038,7 +2039,7 @@ function inkApplyNumericTransform(target) {
         y = cy + ox * sin + oy * cos;
       }
       const local = inkWorldToLocal(layer, { x, y });
-      return { x: local.x, y: local.y, p: p.p };
+      return { ...p, x: local.x, y: local.y };
     });
   }
   const after = inkSelectionBounds() || b;

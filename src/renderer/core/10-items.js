@@ -13,13 +13,18 @@ async function addFiles(fileList, atWorld, options = {}) {
     try { toast('Only images and GIFs can be added to the board · video support in development', 4200); }
     catch { /* toast yoksa sessiz kalma davranışına geri dön */ }
   }
-  const files = all.filter(f => f && f.type && f.type.startsWith('image/'));
+  /* MIME'ı boş gelen dosyalar (Windows'ta HEIC, uzantısız görseller,
+     sanal klasörler) eskiden burada sessizce eleniyordu; kullanıcı
+     "dosya attım, hiçbir şey olmadı" görüyordu. Artık decode denenir:
+     içerik gerçekten görselse eklenir, değilse aşağıda uyarı çıkar. */
+  const files = all.filter(f => f && (!f.type || f.type.startsWith('image/')));
   if (!files.length) return;
   const paletteGenerated = !!options.paletteGenerated;
 
   pushUndo();
   const base = atWorld || screenToWorld({ x: stage.clientWidth / 2, y: stage.clientHeight / 2 });
   const added = [];
+  let failed = 0;
 
   for (let i = 0; i < files.length; i++) {
     const f = files[i];
@@ -28,6 +33,7 @@ async function addFiles(fileList, atWorld, options = {}) {
       entry = await decodeImage(f);
     } catch (e) {
       console.warn('image could not open: ', f.name, e);
+      failed += 1;
       continue;
     }
 
@@ -61,7 +67,13 @@ async function addFiles(fileList, atWorld, options = {}) {
     }
   }
 
-  if (!added.length) return;
+  if (!added.length) {
+    if (failed) {
+      try { toast('These files could not be added. Try PNG, JPG, WebP, GIF, AVIF, TIFF or BMP.', 4600); }
+      catch { /* toast yoksa sessiz kal */ }
+    }
+    return;
+  }
 
   // tek görsel: imlecin/tuval merkezinin tam ortasına
   // çoklu görsel: yan yana dizmek yerine boyutlarına dokunmadan kareye yakın blok

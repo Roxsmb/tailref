@@ -32,9 +32,11 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 function electronPath() {
   const candidates = [
-    path.join(ROOT, 'node_modules', 'electron', 'dist', 'electron.exe'),
+    process.env.TailRef_ELECTRON,
+    path.join(ROOT, 'node_modules', 'electron', 'dist', 'electron'),
+    path.join(ROOT, 'node_modules', 'electron', 'dist', process.platform === 'win32' ? 'electron.exe' : 'electron'),
     path.join(ROOT, 'node_modules', 'electron', 'dist', 'Electron.app', 'Contents', 'MacOS', 'Electron'),
-  ];
+  ].filter(Boolean);
   const found = candidates.find(p => fs.existsSync(p));
   if (!found) throw new Error('electron bulunamadı (npm install)');
   return found;

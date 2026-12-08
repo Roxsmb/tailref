@@ -24,9 +24,11 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 function electronPath() {
   const candidates = [
-    path.join(ROOT, 'node_modules', 'electron', 'dist', 'electron.exe'),
+    process.env.TailRef_ELECTRON,
+    path.join(ROOT, 'node_modules', 'electron', 'dist', 'electron'),
+    path.join(ROOT, 'node_modules', 'electron', 'dist', process.platform === 'win32' ? 'electron.exe' : 'electron'),
     path.join(ROOT, 'node_modules', 'electron', 'dist', 'Electron.app', 'Contents', 'MacOS', 'Electron'),
-  ];
+  ].filter(Boolean);
   const found = candidates.find(p => fs.existsSync(p));
   if (!found) throw new Error('electron bulunamadı (npm install)');
   return found;
@@ -130,7 +132,7 @@ async function waitForTarget(deadlineMs = 25000) {
 
       // Yeni tuval aç
       drawBtn.click();
-      await wait(260);
+      await wait(600);
       out.modalOpened = !modal.hidden;
       document.getElementById('newCanvasW').value = '400';
       document.getElementById('newCanvasH').value = '300';
@@ -138,8 +140,8 @@ async function waitForTarget(deadlineMs = 25000) {
       const bg = modal.querySelector('input[name="ncBg"][value="transparent"]');
       if (bg) bg.checked = true;
       form.requestSubmit();
-      for (let i = 0; i < 100 && !inkEditorIsOpen(); i += 1) await wait(100);
-      await wait(500);
+      for (let i = 0; i < 120 && !inkEditorIsOpen(); i += 1) await wait(100);
+      await wait(800);
       out.editorOpen = inkEditorIsOpen();
       if (!out.editorOpen) return JSON.stringify(out);
 

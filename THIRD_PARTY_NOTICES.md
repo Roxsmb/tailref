@@ -41,9 +41,11 @@ redistribution are listed under
 | three.js | r170 | MIT | `src/renderer/vendor/three.module.js` and `vendor/**` (examples, postprocessing, shaders) |
 | fflate | 0.8.2 | MIT | `src/renderer/vendor/libs/fflate.module.js` |
 | SimplexNoise | three.js r170 example (`examples/jsm/math/SimplexNoise.js`) | MIT | `src/renderer/vendor/math/SimplexNoise.js` |
+| Lucide | 1.88.0 | ISC | `src/renderer/vendor/lucide/tailref-sprite.svg` (generated subset for TailRef UI icons); license kept at `src/renderer/vendor/lucide/LICENSE` |
 
 License texts: [`three.js-MIT.txt`](docs/licenses/three.js-MIT.txt),
-[`fflate-MIT.txt`](docs/licenses/fflate-MIT.txt).
+[`fflate-MIT.txt`](docs/licenses/fflate-MIT.txt),
+[`lucide-ISC.txt`](docs/licenses/lucide-ISC.txt).
 
 ## Build-only tools
 
@@ -142,6 +144,11 @@ not be reintroduced without a verified license:
   `ShaderPass`, `SSAOPass`, `BokehPass`, `OutputPass`, `GTAOPass`) and
   `vendor/shaders/*` (`CopyShader`, `OutputShader`, `SSAOShader`, `BokehShader`,
   `GTAOShader`, `PoissonDenoiseShader`) are three.js examples (MIT).
+- `vendor/lucide/tailref-sprite.svg` is generated from Lucide static icons
+  (version 1.88.0, ISC). Only the icon symbols used by TailRef are included;
+  `vendor/lucide/LICENSE` and `docs/licenses/lucide-ISC.txt` preserve the full
+  Lucide license text. Pinterest and ArtStation brand marks remain separate
+  brand artwork and are not Lucide icons.
 
 ## Review before redistribution
 

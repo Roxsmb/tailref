@@ -45,7 +45,7 @@ if (isDesktop) {
     for (const button of [btnMax, drawMax]) {
       if (!button) continue;
       const use = button.querySelector('.toolIcon use');
-      if (use) use.setAttribute('href', full ? '#icon-restore' : '#icon-square');
+      if (use) use.setAttribute('href', `${TAILREF_ICON_SPRITE}#icon-${full ? 'restore' : 'square'}`);
       button.title = full ? __t('Exit fullscreen') : __t('Full screen');
       button.setAttribute('aria-label', button.title);
       button.setAttribute('aria-pressed', full ? 'true' : 'false');

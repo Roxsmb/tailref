@@ -62,7 +62,7 @@ function createItemEl(it) {
     const lockBadge = document.createElement('div');
     lockBadge.className = 'lockBadge';
     lockBadge.setAttribute('aria-hidden', 'true');
-    lockBadge.innerHTML = '<svg viewBox="0 0 24 24"><use href="#icon-lock"/></svg>';
+    lockBadge.innerHTML = '<svg viewBox="0 0 24 24"><use href="vendor/lucide/tailref-sprite.svg#icon-lock"/></svg>';
     el.appendChild(lockBadge);
   } else {
     const t = document.createElement('div');

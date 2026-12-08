@@ -27,8 +27,14 @@ const SHOT_DIR = path.join(os.tmpdir(), 'tailref-keymap-shots');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 function electronPath() {
-  const found = path.join(ROOT, 'node_modules', 'electron', 'dist', 'electron.exe');
-  if (!fs.existsSync(found)) throw new Error('electron bulunamadı');
+  const candidates = [
+    process.env.TailRef_ELECTRON,
+    path.join(ROOT, 'node_modules', 'electron', 'dist', 'electron'),
+    path.join(ROOT, 'node_modules', 'electron', 'dist', process.platform === 'win32' ? 'electron.exe' : 'electron'),
+    path.join(ROOT, 'node_modules', 'electron', 'dist', 'Electron.app', 'Contents', 'MacOS', 'Electron'),
+  ].filter(Boolean);
+  const found = candidates.find(p => fs.existsSync(p));
+  if (!found) throw new Error('electron bulunamadı');
   return found;
 }
 

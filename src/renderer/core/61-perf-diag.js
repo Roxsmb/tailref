@@ -123,7 +123,8 @@ function diag3dInfo() {
   const mode = String((() => { try { return localStorage.getItem('tailref-q3d-level') || 'auto'; } catch { return 'auto'; } })());
   const levelLbl = { low: 'Low', medium: 'Medium', high: 'High', auto: '' }[quality] || quality;
   const modeNote = mode !== 'auto' ? __t(' · manual') : __t(' · Auto');
-  return { calls, tris, tex, geo, quality: quality ? levelLbl + modeNote : null };
+  const profile = typeof vp.getProfile === 'function' ? vp.getProfile(5000) : null;
+  return { calls, tris, tex, geo, quality: quality ? levelLbl + modeNote : null, profile };
 }
 
 function diagBrush() {
@@ -235,6 +236,14 @@ function tailrefPerfDiagUpdate() {
     lines.push(['3D draw load',
       `draw call ${info.calls ?? '—'} · triangles ${info.tris == null ? '—' : info.tris.toLocaleString('en-US')}`]);
     lines.push(['3D VRAM', `doku ${info.tex ?? '—'} · geometri ${info.geo ?? '—'}`]);
+    if (info.profile) {
+      lines.push(['3D frame p95', `${info.profile.frameP95Ms.toFixed(1)} ms · render ${info.profile.renderP95Ms.toFixed(1)} ms`]);
+      lines.push(['3D long tasks', `${info.profile.longTaskCount} · max ${info.profile.longestLongTaskMs.toFixed(1)} ms${info.profile.longTasksSupported ? '' : ' · API yok'}`]);
+      const gpu = info.profile.gpuMemory;
+      lines.push(['3D GPU memory', gpu?.supported
+        ? `used ${gpu.usedKB == null ? '—' : (gpu.usedKB / 1024).toFixed(1) + ' MB'} · available ${gpu.currentAvailableKB == null ? '—' : (gpu.currentAvailableKB / 1024).toFixed(1) + ' MB'}`
+        : `API unsupported · ${info.geo ?? '—'} geometry · ${info.tex ?? '—'} textures`]);
+    }
     if (info.quality) lines.push(['3D quality', info.quality]);
   }
   const heap = diagHeap();

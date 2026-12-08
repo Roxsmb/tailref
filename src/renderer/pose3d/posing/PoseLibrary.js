@@ -2,10 +2,11 @@
    Kalıcılık: mevcut uygulama veritabanı ('tailref' → 'meta'), anahtar 'pose-presets'.
    Tarayıcı bağımlılığı yalnızca IndexedDB katmanında; serileştirme saf fonksiyon. */
 
-const DB_NAME = 'tailref';
+const DB_NAME = 'tailref-poses-v2';
 const DB_VERSION = 1;
 const STORE = 'meta';
 const KEY = 'pose-presets';
+const LEGACY_DB = 'tailref';
 const MAX_PRESETS = 20;
 const IDENTITY = [0, 0, 0, 1];
 
@@ -70,6 +71,7 @@ export function normalizePose(pose) {
     name: String(pose.name || 'Pose').trim().slice(0, 60) || 'Pose',
     createdAt: Number.isFinite(pose.createdAt) ? pose.createdAt : Date.now(),
     rigSignature: typeof pose.rigSignature === 'string' ? pose.rigSignature : '',
+    thumbnail: typeof pose.thumbnail === 'string' && pose.thumbnail.startsWith('data:image/') ? pose.thumbnail : '',
     bones,
     ...(characters ? { characters } : {}),
   };
@@ -81,6 +83,7 @@ export class PoseLibrary {
     this.items = [];
     this._db = null;
     this._opening = null;
+    this._legacyChecked = false;
   }
 
   /* --- IndexedDB --- */
@@ -92,15 +95,12 @@ export class PoseLibrary {
       const request = indexedDB.open(DB_NAME, DB_VERSION);
       request.onupgradeneeded = () => {
         const db = request.result;
-        if (!db.objectStoreNames.contains('images')) db.createObjectStore('images');
         if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE);
       };
       request.onsuccess = () => {
         const db = request.result;
-        /* Aynı adlı veritabanı başka bir yerden (durum DB geçişi)
-           yükseltilirse Chromium bu bağlantıyı kapatır: yakalamazsak
-           sonraki her işlem "database connection is closing" ile
-           düşer (poz kaydet/oku tamamen çalışmaz oluyor). */
+        /* Ana pano veritabanı sürüm yükseltince bu bağlantıyı da kapatır.
+           Ayrı poz DB'si bunu yapmaz. */
         db.onversionchange = () => {
           try { db.close(); } catch { /* zaten kapalı */ }
           this._db = null;
@@ -110,11 +110,48 @@ export class PoseLibrary {
           if (this._db === db) { this._db = null; this._opening = null; }
         };
         this._db = db;
-        resolve(db);
+        if (this._legacyChecked) {
+          resolve(db);
+          return;
+        }
+        this._migrateLegacy(db)
+          .catch(() => { /* taşınama başarısız olsa da yeni DB kullanılır */ })
+          .finally(() => {
+            this._legacyChecked = true;
+            resolve(db);
+          });
       };
       request.onerror = () => reject(request.error);
     });
     return this._opening;
+  }
+
+  /* Eski 'tailref' DB'sindeki pozu (varsa) ayrı DB'ye taşır. Ana DB'nin
+     sürümü değiştiğinde bu DB etkilenmez; kullanıcı kayıtları kaybolmaz. */
+  _migrateLegacy(db) {
+    if (typeof indexedDB === 'undefined') return Promise.resolve();
+    return new Promise((resolve, reject) => {
+      let legacy = null;
+      try {
+        legacy = indexedDB.open(LEGACY_DB, 1);
+      } catch (error) { reject(error); return; }
+      legacy.onerror = () => reject(legacy.error);
+      legacy.onsuccess = () => {
+        const old = legacy.result;
+        let raw = null;
+        const getTx = old.transaction(STORE, 'readonly').objectStore(STORE).get(KEY);
+        getTx.onsuccess = () => { raw = getTx.result; };
+        getTx.onerror = () => reject(getTx.error);
+        getTx.oncomplete = () => {
+          old.close();
+          if (!Array.isArray(raw) || !raw.length) { resolve(); return; }
+          const tx = db.transaction(STORE, 'readwrite');
+          tx.objectStore(STORE).put(raw, KEY);
+          tx.oncomplete = resolve;
+          tx.onerror = () => reject(tx.error);
+        };
+      };
+    });
   }
 
   /* Kapatılmış/çökmüş bağlantı bir kez tazelenip işlem yeniden denenir. */
@@ -163,8 +200,7 @@ export class PoseLibrary {
     this.items = list
       .map(normalizePose)
       .filter(Boolean)
-      .sort((a, b) => b.createdAt - a.createdAt)
-      .slice(0, this.limit);
+      .sort((a, b) => b.createdAt - a.createdAt);
     return this.items;
   }
 
@@ -177,8 +213,7 @@ export class PoseLibrary {
     if (!normalized) throw new Error('Invalid pose record');
     await this.load();
     this.items = [normalized, ...this.items.filter(item => item.id !== normalized.id)]
-      .sort((a, b) => b.createdAt - a.createdAt)
-      .slice(0, this.limit);
+      .sort((a, b) => b.createdAt - a.createdAt);
     await this._write(this.items);
     return normalized;
   }
@@ -222,7 +257,7 @@ export class PoseLibrary {
       if (index >= 0) merged[index] = { ...pose, id: merged[index].id };
       else merged.push(pose);
     });
-    this.items = merged.sort((a, b) => b.createdAt - a.createdAt).slice(0, this.limit);
+    this.items = merged.sort((a, b) => b.createdAt - a.createdAt);
     await this._write(this.items);
     return this.items.length;
   }

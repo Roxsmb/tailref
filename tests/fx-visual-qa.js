@@ -39,7 +39,7 @@ const evaluate = (ws, expression, timeout = 180000) => new Promise((resolve, rej
   const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'ps-fxqa-'));
   const env = { ...process.env, TailRef_USER_DATA: userData, TailRef_PORT: String(APP_PORT) };
   delete env.ELECTRON_RUN_AS_NODE;
-  const app = spawn(path.join(ROOT, 'node_modules', 'electron', 'dist', 'electron.exe'),
+  const app = spawn(path.join(ROOT, 'node_modules', 'electron', 'dist', process.platform === 'win32' ? 'electron.exe' : 'electron'),
     ['.', `--remote-debugging-port=${PORT}`, `--user-data-dir=${userData}`, '--disable-gpu'],
     { cwd: ROOT, env, stdio: 'ignore' });
 

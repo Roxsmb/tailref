@@ -1300,7 +1300,7 @@ function inkLayerPanelEnhance() {
     menuBtn.title = __t('Layer menu');
     menuBtn.setAttribute('aria-label', __t('Layer menu'));
     menuBtn.setAttribute('aria-haspopup', 'menu');
-    menuBtn.innerHTML = '<span aria-hidden="true">⋯</span>';
+    menuBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-more"/></svg>';
     menuBtn.addEventListener('click', event => {
       event.preventDefault();
       event.stopPropagation();

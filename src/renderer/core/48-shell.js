@@ -154,7 +154,7 @@ function psShellPanelEl(key) {
 }
 
 function psShellIcon(name) {
-  return '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-' + name + '"/></svg>';
+  return '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-' + name + '"/></svg>';
 }
 
 /* =========================================================
@@ -287,7 +287,7 @@ function psShellBuildHistory() {
       '<span class="psPanelIcon" aria-hidden="true">' + psShellIcon('undo') + '</span>' +
       '<span class="psPanelTitle">History</span>' +
       '<button id="psHistoryClose" class="psIconBtn" type="button" title="Close" aria-label="Close history">' +
-        '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-close"/></svg>' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-close"/></svg>' +
       '</button>' +
     '</header>' +
     '<div id="psHistoryBody"></div>';
@@ -316,7 +316,7 @@ function psShellBuildOverlay() {
     '<div id="psRefOverlayHead">' +
       '<span id="psRefOverlayTitle">Referans</span>' +
       '<button id="psRefOverlayClose" type="button" title="Close" aria-label="Close reference">' +
-        '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-close"/></svg>' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-close"/></svg>' +
       '</button>' +
     '</div>' +
     '<div id="psRefOverlayBody"><img id="psRefOverlayImg" alt=""></div>';
@@ -1278,7 +1278,7 @@ function psShellRefreshRefList() {
     open.className = 'psRefOpen';
     open.title = 'Preview';
     open.setAttribute('aria-label', row.name + ' preview its reference');
-    open.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-ink-eye"/></svg>';
+    open.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-ink-eye"/></svg>';
     el.append(thumb, meta, open);
     list.appendChild(el);
   }

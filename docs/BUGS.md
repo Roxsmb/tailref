@@ -138,3 +138,105 @@ Bu dosya kamu okur; dil kısa ve maddelidir.
 
 ### Bilinen açık (bilinçli)
 - GPU önizleme yeniden bağlama (madde 6) ayrı oturuma bırakıldı — yüksek risk.
+
+## 2026-11-25 · Paketli exe renderer çökmesi (Windows)
+
+### B9 · Paketlenmiş uygulama hiç açılmıyordu: renderer süreci doğar doğmaz ölüyordu
+- **Bulmak:** Kurulu 1.4.4 (`%LOCALAPPDATA%\TailRefStudioTest`) saatlerce
+  sorunsuz çalıştıktan sonra açılmamaya başladı. Süreç ağacı yalnızca
+  `main + gpu-process + utility`; `renderer` hiç doğmuyor,
+  `MainWindowHandle=0`, stdout'ta `Renderer process crashed` ×4.
+  `render-process-gone` → `{"reason":"crashed","exitCode":-2147483645}`
+  (0x80000003 = `STATUS_BREAKPOINT`, yani Chromium `CHECK`'i).
+  `--no-sandbox` ile pencere açılıyordu (geçici çare olarak kullanıldı).
+- **Köken:** exe'nin kendisi. Aynı klasör, aynı `resources`, aynı kod:
+  `TailRef Studio.exe` (electron-builder'ın rcedit + fuse adımından geçmiş
+  hâli) → renderer ölür; aynı dizine **ham `electron.exe`** konunca → sayfa
+  yüklenir (`did-finish-load`). Yani hata uygulama kodunda, ayarlarda veya
+  kullanıcı verisinde değil; **paketleme sonrası exe düzenlemesinde**.
+  Elenenler: manifest silindi → düzelmedi. 5 fuse tek tek denendi →
+  `enableCookieEncryption` ve `onlyLoadAppFromAsar` tek başına çökme
+  tetikliyor, ama hepsi stock değerine çevrilmiş paketli exe de çöküyor
+  ⇒ asıl kırılma rcedit'in yazdığı kaynak bölümünde (ikon/sürüm/asar damgası).
+- **Düzeltme (kullanıcı makinesi, geçici):** kurulu klasördeki
+  `TailRef Studio.exe` ham Electron 45.4.1 çalıştırıcısıyla değiştirildi
+  (yedek: `TailRef Studio.exe.bak-fuses`). Uygulama bayraksız, sandbox açık
+  hâlde normal açılıyor. Bedeli: exe simgesi/sürüm bilgisi ve exe fuse'ları.
+- **Düzeltme (yayın, 1.4.5):** `package.json` → `win.signAndEditExecutable:
+  false`; `electronFuses.enableCookieEncryption: false`,
+  `electronFuses.onlyLoadAppFromAsar: false`. Her build'den sonra doğrula:
+  `dist/win-unpacked` exe'si bayraksız açılmalı, `--type=renderer` süreci
+  görünmeli; görünmüyorsa `--no-sandbox` ile karşılaştır.
+- **Kanıt:** ham exe + aynı `app.asar` → `renderer` + `did-finish-load`;
+  paketli exe → `render-process-gone` ×2, `exitCode -2147483645`;
+  `--no-sandbox` → pencere açılır.
+- **Not:** exe dosyası değişmedi (24.11 21:13 tarihli); aynı exe saatler önce
+  çalışıyordu ⇒ tetikleyen ortam değişikliği (25.11 14:18 Windows Update
+  indirmeleri, 15:19 GPU Tweak III çökmesi). Kesin ortam tetikleyicisi
+  kanıtlanmadı; kalıcı çözüm exe düzenlemesini kaldırmak.
+
+- **Test reconciliation:** `tests/security-static-test.js`, mevcut güvenlik
+  zayıflamasını yok saymaz ve `false` değerleri `true` kabul etmez. B9'da
+  belgelenen Windows istisnasını yalnız **mevcut `onlyLoadAppFromAsar=false` +
+  `enableCookieEncryption=false` + `win.signAndEditExecutable=false`**,
+  kalıcı B9 kaydı ve packaged Windows renderer/`--type=renderer` doğrulama
+  gereksinimi birlikte varsa kabul eder. Source-dev (`npm start`, `npm test`)
+  ile electron-builder packaged production akışı ayrıdır. Bu saf Node testi,
+  Windows renderer startup'ını kendisi kanıtlamaz; `gates`/`gates:full`
+  yeşili, B9'daki packaged Windows smoke testinin yerini tutmaz. Hiçbir
+  kullanıcı verisi, cookie veya `.tail` formatı migration'ı yapılmaz.
+
+## 2026-12-04 · 3D posing kararlılığı ve performansı
+
+### B10 · Rig sürüklerken sıçrıyor/katlanıyor, uzuvlar gövdeye giriyordu
+- **Kökenler:** ilk tıklamadan sonra her `pointermove` iki kez IK
+  çalıştırıyordu; kol/bacak CCD'si her olayda önceki poz üstüne
+  çözüyordu; bel zinciri hedefi mutlak alıp göğsü çekiyordu; dirsek/diz
+  halkası rotate modunda eklemi serbest katlıyordu; `pointercancel`
+  sürükleme oturumunu kapatmıyordu.
+- **Düzeltme:** iki kemikli kol/bacak için kapalı-form IK, bel için
+  sürükleme başlangıcından mutlak dağıtılmış bükülme, eksik/kopuk
+  zincirlerin IK'ya alınmaması, pole halkalarının daima pole yolu,
+  FK kemiklerinin öteleme yerine otomatik rotate yolu ve
+  `pointercancel`/capture kaybı temizliği.
+- **Kanıt:** `tests/pose3d-torture.js` 17/17; 24 tur rastgele sürükleme
+  sonrası NaN/bozuk quaternion/çöken zincir = 0. `tests/pose3d-matrix.js`
+  48/48; aynı hedef ikinci kez uygulandığında poz değişmiyor, ters
+  hareket başlangıca birebir dönüyor; skin index/weight verisi normalize.
+
+### B11 · 3D sürükleme/kamera hareketinde gereksiz GPU/CPU yükü
+- **Kökenler:** varsayılan görünümde bile composer + grade pass çalışıyor,
+  AO/DoF yardımcı hedefleri tam çözünürlükte, gölge aynı görsel karede
+  birden fazla pass'te yeniden üretiliyor, panel kapalıyken render
+  zamanlayıcıları sürüyordu, capture her yardımcı pass'te composer'ı
+  yeniden boyutlandırıyordu.
+- **Düzeltme:** efekt yokken doğrudan render yolu, grade yalnız ihtiyaçta,
+  AO/DoF yarı ölçek, gölge görsel kare başına bir kez, panel gizliyken
+  render durdurma, capture'da yalnız beauty composer dokunuyor,
+  DPI/kalite seviyeleri ayrıştı.
+- **Kanıt:** `tests/pose3d-smoke.js` 110/110; model/churn testinde GPU
+  geometri/doku sayısı sabit; kapatma sonrası kaynaklar tabana dönüyor.
+
+## 2026-12-08 — Windows'ta dosya bırakınca sessizce hiçbir şey olmuyordu
+
+### B12 — MIME'ı boş gelen görseller ve çözülemeyen dosyalar sessizce eleniyordu
+- **Bulmak:** Windows'ta `Input.dispatchDragEvent` ile gerçek dosya yolu
+  bırakıldı. Tuvale PNG/JPG/WebP/GIF/AVIF/TIFF/BMP/JXL/ICO normal ekleniyor;
+  ancak Windows'un MIME üretmediği uzantılar (ör. `.heic`) ve içeriği
+  çözülemeyen dosyalar ne öğe ekliyor ne de uyarı gösteriyordu.
+  `addFiles` filtresi `f.type && f.type.startsWith('image/')` olduğu için
+  tipi boş dosyalar `decodeImage`'a hiç ulaşmıyordu; decode hatası da
+  yalnızca `console.warn` idi. iPhone HEIC fotoğrafları bu yüzden
+  "attım, hiçbir şey olmadı" davranışı gösteriyordu.
+- **Düzeltme:** Tipi boş dosyalar da decode denenir (tarayıcı içeriği
+  sniff eder); hiçbiri eklenemezse `These files could not be added...`
+  uyarısı gösterilir. Uyarı 9 dile eklendi ve `01c-locale-data.js`
+  yeniden üretildi.
+- **Kanıt:** Aynı CDP drop probunda `.heic` (MIME boş) artık ekleniyor;
+  çözülemeyen SVG'de uyarı çıkıyor. `gates:pure` 31/31, `gates:full`
+  86/86 yeşil; paketli exe sandbox açık/bayraksız 5/5 ve `launch-smoke`
+  6/6 geçti.
+- **Kalan kapsam:** Bırakma yalnızca `#stage` üzerinde çalışır; üst çubuk
+  veya yüzen panel üzerine bırakılan dosya hâlâ sessiz no-op'tur. Bu bir
+  ürün/etkileşim kararıdır; global drop yakalayıcı `.tail`, fırça ve
+  katman sürükleme yollarını ezmemek için bilinçli olarak eklenmedi.

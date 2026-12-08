@@ -62,7 +62,7 @@ const INK_FLYOUTS = {
 };
 
 function inkIcon(id) {
-  return '<svg class="inkIcon" aria-hidden="true"><use href="#icon-' + id + '"/></svg>';
+  return '<svg class="inkIcon" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-' + id + '"/></svg>';
 }
 
 /* =========================================================
@@ -1846,7 +1846,8 @@ function inkLayerRow(layer) {
   row.draggable = true;
   row.tabIndex = 0;
   row.setAttribute('role', 'listitem');
-  row.setAttribute('aria-selected', active ? 'true' : 'false');
+  if (active) row.setAttribute('aria-current', 'true');
+  else row.removeAttribute('aria-current');
   row.title = inkLayerDisplayName(layer)
     + (layer.kind === 'group' ? ' (folder)' : '')
     + (layer.kind === 'attached' && layer.parentId ? ' (group member)' : '')
@@ -1897,11 +1898,7 @@ function inkLayerRow(layer) {
     const chain = document.createElement('span');
     chain.className = 'inkLayerMaskChain';
     chain.setAttribute('aria-hidden', 'true');
-    chain.innerHTML =
-      '<svg viewBox="0 0 10 14" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-      '<rect x="3.1" y="1.1" width="5.8" height="4.8" rx="2.4" stroke="currentColor" stroke-width="1.5"/>' +
-      '<rect x="1.1" y="8.1" width="5.8" height="4.8" rx="2.4" stroke="currentColor" stroke-width="1.5"/>' +
-      '</svg>';
+    chain.innerHTML = inkIcon('link');
     const maskThumb = document.createElement('canvas');
     maskThumb.className = 'inkLayerMaskThumb';
     maskThumb.width = 32;
@@ -1957,11 +1954,7 @@ function inkLayerRow(layer) {
     clipArrow.className = 'inkLayerClipArrow';
     clipArrow.setAttribute('aria-hidden', 'true');
     clipArrow.title = 'Clipped to the layer below';
-    clipArrow.innerHTML =
-      '<svg viewBox="0 0 12 13" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-      '<path d="M8.5 1v6.2a1.3 1.3 0 0 1-1.3 1.3H2.9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>' +
-      '<path d="M5.6 6.2 2.6 8.5l3 2.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' +
-      '</svg>';
+    clipArrow.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-corner-down-left"/></svg>';
     clipArrow.addEventListener('click', ev => {
       ev.preventDefault();
       ev.stopPropagation();
@@ -1987,10 +1980,7 @@ function inkLayerRow(layer) {
       fold.title = folded ? 'Open folder' : 'Collapse folder';
       fold.setAttribute('aria-label', fold.title);
       fold.setAttribute('aria-expanded', folded ? 'false' : 'true');
-      fold.innerHTML =
-        '<svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-        '<path d="M2.6 4.4 6 8l3.4-3.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>' +
-        '</svg>';
+      fold.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-chevron-down"/></svg>';
       fold.addEventListener('click', ev => {
         ev.preventDefault();
         ev.stopPropagation();

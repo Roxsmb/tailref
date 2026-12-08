@@ -1118,7 +1118,7 @@ class TailRefWorkspaceManager {
       close.dataset.action = 'close';
       close.setAttribute('aria-label', __t('"{name}" — close board', { name: project.name }));
       close.title = __t('Close board');
-      close.textContent = '×';
+      close.replaceChildren(window.TailRefIcons.createIcon('close', { className: 'toolIcon tailrefIcon' }));
       tab.appendChild(close);
 
       fragment.appendChild(tab);

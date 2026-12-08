@@ -318,6 +318,8 @@ export class Rig {
   dispose() {
     this.bones = [];
     this.baseRotations.clear();
+    this.basePositions.clear();
+    this.onScaleRatio = null;
     this.root = null;
   }
 }

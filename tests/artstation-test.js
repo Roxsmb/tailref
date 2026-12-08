@@ -31,10 +31,12 @@ const { isArtStationUrl, upgradeImageUrl } = require(path.join(ROOT, 'src', 'mai
 
 function electronPath() {
   const candidates = [
-    path.join(ROOT, 'node_modules', 'electron', 'dist', 'electron.exe'),
+    process.env.TAILREF_ELECTRON,
+    path.join(ROOT, 'node_modules', 'electron', 'dist', process.platform === 'win32' ? 'electron.exe' : 'electron'),
+    path.join(ROOT, 'node_modules', 'electron', 'dist', 'electron'),
     path.join(ROOT, 'node_modules', 'electron', 'dist', 'Electron.app', 'Contents', 'MacOS', 'Electron'),
   ];
-  const found = candidates.find(p => fs.existsSync(p));
+  const found = candidates.filter(Boolean).find(p => fs.existsSync(p));
   if (!found) throw new Error('electron bulunamadı (npm install)');
   return found;
 }

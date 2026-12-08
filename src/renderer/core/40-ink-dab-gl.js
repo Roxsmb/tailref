@@ -156,6 +156,9 @@ function inkDabGlSetup() {
     s.textures.clear();
     s.texCount = 0;
   });
+  canvas.addEventListener('webglcontextrestored', () => {
+    inkDabGlRestore();
+  });
 
   s.canvas = canvas;
   s.gl = gl;
@@ -166,6 +169,34 @@ function inkDabGlSetup() {
   s.blend = 0;
   s.ok = true;
   return true;
+}
+
+/** GPU context restoration: discard every lost GL object, rebuild shaders,
+    buffers and caches, then invalidate preview; source strokes remain truth. */
+function inkDabGlRestore() {
+  const s = inkDabGl;
+  s.ok = false;
+  s.tried = false;
+  s.prog = null;
+  s.buf = null;
+  s.gl = null;
+  s.loc = { pos: -1, uv: -1, tex: null, alpha: null };
+  s.accTex = null;
+  s.fbo = null;
+  s.baseTex = null;
+  s.textures.clear();
+  s.texCount = 0;
+  s.blend = 0;
+  s.drawn = 0;
+  s.gw = 0;
+  s.gh = 0;
+  s.layerW = 0;
+  s.layerH = 0;
+  s.view = null;
+  s.maxTex = 0;
+  const restored = s.disabled ? false : inkDabGlSetup();
+  if (typeof inkEditorInvalidate === 'function') inkEditorInvalidate();
+  return restored;
 }
 
 /* ---------------------------------------------------------

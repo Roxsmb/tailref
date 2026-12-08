@@ -17,7 +17,7 @@ const fs = require('fs');
 const os = require('os');
 
 const ROOT = path.join(__dirname, '..');
-const EXE = path.join(ROOT, 'node_modules', 'electron', 'dist', 'electron.exe');
+const EXE = path.join(ROOT, 'node_modules', 'electron', 'dist', process.platform === 'win32' ? 'electron.exe' : 'electron');
 const APP_PORT = 5371;               /* iki açılışta da AYNI: IndexedDB origin'i */
 const DEBUG_A = 9383;
 const DEBUG_B = 9385;

@@ -71,44 +71,26 @@
   const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
 
   /* =========================================================
-     ikonlar · tek set, 20×20, 1.5 px, yuvarlak uç
+     ikonlar · tek set, 24 grid · 16×16, 1.5 px, yuvarlak uç
      ========================================================= */
-  const PATHS = {
-    select: '<path d="m4 3 7.1 16.9 2.5-7.4 7.4-2.5L4 3z"/>',
-    chevron: '<path d="m6 9 6 6 6-6"/>',
-    brush: '<path d="M9.06 11.9 17.13 3.84a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.07"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/>',
-    fill: '<path d="M12 3 4.5 10.5a2.1 2.1 0 0 0 0 3L10.5 19.5a2.1 2.1 0 0 0 3 0L21 12"/><path d="m8 7 9 9"/><path d="M13 21h8"/>',
-    smudge: '<path d="M12 3.2 6.4 8.8a7.1 7.1 0 1 0 11.2 0L12 3.2z"/><path d="M9 15.5c.8 1.2 2.4 1.7 4 1.2"/>',
-    gradient: '<path d="M4 5h16v14H4z"/><path d="M4 5h4v14H4z"/><path d="M8 5h4v14H8z" opacity=".55"/><path d="M12 5h4v14h-4z" opacity=".25"/>',
-    eraser: '<path d="m7 21-4.3-4.3a2.4 2.4 0 0 1 0-3.4l9.6-9.6a2.4 2.4 0 0 1 3.4 0l5.6 5.6a2.4 2.4 0 0 1 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/>',
-    pencil: '<path d="m16.9 3.1 4 4L8 20.1l-5 1 1-5L16.9 3.1z"/><path d="m14.9 5.1 4 4"/>',
-    shape: '<rect x="3.5" y="3.5" width="9" height="9" rx="1.5"/><circle cx="16.5" cy="16.5" r="4"/>',
-    hand: '<path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>',
-    zoom: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/><path d="M7.5 10.5h6"/><path d="M10.5 7.5v6"/>',
-    zoomOut: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/><path d="M7.5 10.5h6"/>',
-    undo: '<path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/>',
-    redo: '<path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"/>',
-    plus: '<path d="M12 5v14"/><path d="M5 12h14"/>',
-    more: '<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
-    x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
-    expand: '<path d="M14 4h6v6"/><path d="M10 20H4v-6"/><path d="m20 4-7 7"/><path d="m4 20 7-7"/>',
-    sliders: '<path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M1 14h6"/><path d="M9 8h6"/><path d="M17 16h6"/>',
-    gear: '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
-    droplet: '<path d="M12 2.7 6.6 8.1a7 7 0 1 0 10.8 0L12 2.7z"/>',
-    download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
-    upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 8 5-5 5 5"/><path d="M12 3v12"/>',
-    check: '<path d="m5 12 4 4L19 6"/>',
-    lock: '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
-    panels: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M15 4v16"/>',
-    reset: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
-    fit: '<path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/>',
-    /* FAZ 6 B9: options bar grip noktaları */
-    gripd: '<circle cx="9" cy="6" r="1.4"/><circle cx="15" cy="6" r="1.4"/><circle cx="9" cy="12" r="1.4"/><circle cx="15" cy="12" r="1.4"/><circle cx="9" cy="18" r="1.4"/><circle cx="15" cy="18" r="1.4"/>'
-  };
 
+
+  /* Tek icon source: 24px Lucide sprite; no separate draw-v5 path set. */
+  const V5_ICON_ALIASES = Object.freeze({
+    select: 'pointer', chevron: 'chevron-down', brush: 'ink-brush',
+    fill: 'ink-fill', smudge: 'hand', gradient: 'blend',
+    eraser: 'ink-eraser', pencil: 'ink-pencil', shape: 'ink-shape',
+    hand: 'hand', zoom: 'zoom-in', zoomOut: 'zoom-out', undo: 'undo',
+    redo: 'redo', plus: 'plus', more: 'more', x: 'close',
+    expand: 'maximize', sliders: 'ink-sliders', gear: 'settings',
+    droplet: 'droplet', download: 'download', upload: 'upload',
+    check: 'check', lock: 'lock', panels: 'panels', reset: 'reset',
+    fit: 'fit', grip: 'grip', gripd: 'grip'
+  });
   function svg(name, cls) {
-    return '<svg class="' + (cls || 'v5-icon') + '" viewBox="0 0 24 24" aria-hidden="true">' +
-      (PATHS[name] || '') + '</svg>';
+    const icon = V5_ICON_ALIASES[name] || name;
+    return '<svg class="' + (cls || 'v5-icon') + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<use href="vendor/lucide/tailref-sprite.svg#icon-' + icon + '"/></svg>';
   }
 
   function icon(name) {
@@ -377,7 +359,7 @@
       '<button class="v5-tool" type="button" data-tool="eraser" data-l10n-title="Eraser (E)" data-l10n-aria="Eraser">' +
         icon('eraser') + '<span class="v5-label" data-l10n="Eraser">Eraser</span>' +
       '</button>' +
-      '<button class="v5-tool" type="button" data-tool="fill" data-l10n-title="Paint bucket · selected layer only" data-l10n-aria="Paint bucket">' +
+      '<button class="v5-tool" type="button" data-tool="fill" data-l10n-title="Paint bucket · selected layer only" data-l10n-aria="Fill">' +
         icon('fill') + '<span class="v5-label" data-l10n="Fill">Fill</span>' +
       '</button>' +
       '<button class="v5-tool" type="button" data-tool="smudge" data-l10n-title="Smudge (drag colors)" data-l10n-aria="Smudge tool">' +
@@ -388,8 +370,8 @@
       '</button>' +
       /* Şekil düğmesi çubuktan çıkarıldı — tek yol Çizim Ayarları
          (dişli) menüsündeki "Shape tool" satırı (U kısayolu sürer). */
-      '<button class="v5-tool" type="button" data-action="pan" data-l10n-title="Pan (H)" data-l10n-aria="Pan" aria-pressed="false">' +
-        icon('hand') + '<span class="v5-label" data-l10n="Pan">Pan</span><span class="v5-kbd">H</span>' +
+      '<button class="v5-tool" type="button" data-action="pan" data-l10n-title="Pan (H)" data-l10n-aria="Pan (H)" aria-pressed="false">' +
+        icon('move') + '<span class="v5-label" data-l10n="Pan">Pan</span><span class="v5-kbd" aria-hidden="true" data-key="H"></span>' +
       '</button>' +
       '<button class="v5-tool" type="button" data-action="zoom" data-l10n-title="Zoom in (Z)" data-l10n-aria="Zoom in">' +
         icon('zoom') +
@@ -408,7 +390,7 @@
       /* Panelin altındaki daralt/aç oku: çubuk katlanırken yukarı kayar,
          ok yerinde kalır ve yönü döner (yay eğrisi). */
       '<button id="v5ToolbarToggle" type="button" data-l10n-title="Collapse / expand toolbar" data-l10n-aria="Collapse or expand the toolbar" aria-expanded="true">' +
-        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+        icon('chevron-up') +
       '</button>';
 
     v5.root.appendChild(bar);
@@ -852,6 +834,7 @@
           ? inkGetBrush(inkState().brushId) : null;
         name.textContent = brush && brush.name ? brush.name : 'Brush';
       } catch { name.textContent = 'Brush'; }
+      btn.setAttribute('aria-label', `${name.textContent} — ${__t('Open the brush library')}`);
     };
     box.__v5OptSync = sync;
     return box;
@@ -993,7 +976,7 @@
            (kullanıcı isteği). Yalnız seçilide görünür: sürüklemeye
            giderken ✕ imlecin altına belirmesi yanlış silme yaratırdı. */
         const gx = el('span', 'v5-grad-x');
-        gx.textContent = '×';
+        gx.replaceChildren(window.TailRefIcons.createIcon('close', { className: 'tailrefIcon' }));
         gx.title = __t('Delete this stop');
         gx.addEventListener('pointerdown', ev => {
           ev.preventDefault();
@@ -1200,7 +1183,7 @@
        durak kalıyorsa siler; bar ve popup yeni seçime bağlanır. */
     const del = el('button', 'v5-grad-del');
     del.type = 'button';
-    del.textContent = '×';
+    del.replaceChildren(window.TailRefIcons.createIcon('close', { className: 'toolIcon tailrefIcon' }));
     del.title = __t('Delete selected stop');
     del.setAttribute('aria-label', __t('Delete selected stop'));
     del.addEventListener('click', () => {
@@ -1624,7 +1607,8 @@
     const grip = el('button', 'v5-opt-grip');
     grip.type = 'button';
     grip.title = __t('Drag to move · double-click to dock');
-    grip.innerHTML = icon('gripd');
+    grip.setAttribute('aria-label', grip.title);
+    grip.innerHTML = icon('grip');
     bar.appendChild(grip);
     bindOptionsBarDrag(bar);
     const label = el('span', 'v5-opt-tool');
@@ -2115,14 +2099,16 @@
 
     const foot = el('footer', 'v5-ref-foot');
     const zoom = el('div', 'v5-ref-zoom');
-    const out = el('button', null, '−');
+    const out = el('button', null, icon('zoomOut'));
     out.type = 'button';
     out.title = 'Zoom out';
+    out.setAttribute('aria-label', 'Zoom out');
     const value = el('span', 'v5-ref-zoom-value', '%100');
     value.dataset.refZoom = '1';
-    const inBtn = el('button', null, '+');
+    const inBtn = el('button', null, icon('zoom'));
     inBtn.type = 'button';
     inBtn.title = 'Zoom in';
+    inBtn.setAttribute('aria-label', 'Zoom in');
     const fit = el('button', 'v5-ref-fit', icon('fit'));
     fit.type = 'button';
     fit.title = 'Fit the board';
@@ -3438,7 +3424,7 @@
         try { return inkNativeIsFavorite(item.id); } catch { return false; }
       })();
       const star = el('span', 'v5-brush-card__star' + (isFav ? ' is-on' : ''),
-        '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>');
+        '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-star"/></svg>');
       star.setAttribute('role', 'button');
       star.setAttribute('tabindex', '0');
       star.setAttribute('aria-pressed', isFav ? 'true' : 'false');
@@ -4363,6 +4349,11 @@
       handle.style.display = '';
       // Kenarın tamamı tutulabilir olsun: tutamak dock yüksekliği kadar.
       const r = dock.getBoundingClientRect();
+      const minW = 180;
+      const maxW = Math.max(minW, Math.min(560, Math.round(innerWidth * 0.5)));
+      handle.setAttribute('aria-valuemin', String(minW));
+      handle.setAttribute('aria-valuemax', String(maxW));
+      handle.setAttribute('aria-valuenow', String(Math.round(r.width)));
       // Sol dock'un kaydırma çubuğu iç kenarda durur; tutamak onu
       // kapatmasın diye kenarın hemen dışında başlar.
       const x = side === 'left' ? r.right : r.left - 6;

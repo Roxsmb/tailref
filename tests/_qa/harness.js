@@ -93,7 +93,7 @@ const PRELUDE = `
 async function start(opts = {}) {
   const PORT = opts.port || 9481;
   const APP_PORT = opts.appPort || 5343;
-  const EXE = path.join(ROOT, 'node_modules', 'electron', 'dist', 'electron.exe');
+  const EXE = path.join(ROOT, 'node_modules', 'electron', 'dist', process.platform === 'win32' ? 'electron.exe' : 'electron');
   const userDataDir = opts.userDataDir ||
     fs.mkdtempSync(path.join(os.tmpdir(), opts.prefix || 'tailref-audit-'));
   const env = {

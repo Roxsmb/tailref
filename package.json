@@ -1,6 +1,6 @@
 {
   "name": "tailref",
-  "version": "1.4.4",
+  "version": "1.4.5",
   "description": "TailRef — a free and open-source reference board, drawing workspace and 3D posing tool for artists.",
   "desktopName": "tailref.desktop",
   "main": "src/main/main.js",
@@ -38,6 +38,7 @@
     "test:smoke": "node scripts/build-app.js && node tests/smoke-test.js",
     "test:desktop": "node scripts/build-app.js && node tests/desktop-smoke.js",
     "test:ink": "node scripts/build-app.js && node tests/ink-smoke.js",
+    "test:panel-window-test": "node tests/panel-window-test.js",
     "qa:fx": "node scripts/build-app.js && node tests/fx-visual-qa.js",
     "test:select": "node scripts/build-app.js && node tests/ink-select-check.js",
     "test:radial": "node scripts/build-app.js && node tests/ink-radial-check.js",
@@ -52,6 +53,8 @@
     "test:pinterest": "node scripts/build-app.js && node tests/pinterest-test.js",
     "test:artstation": "node scripts/build-app.js && node tests/artstation-test.js",
     "test:pose3d": "node tests/pose3d-smoke.js",
+    "test:pose3d:matrix": "node tests/pose3d-matrix.js",
+    "test:pose3d:torture": "node tests/pose3d-torture.js",
     "test:unit": "node tests/pose3d-unit.js",
     "test:update": "node tests/update-policy-test.js && node tests/update-manager-test.js && node tests/update-static-test.js"
   },
@@ -103,7 +106,7 @@
     ],
     "win": {
       "icon": "build/icon.ico",
-      "signAndEditExecutable": true,
+      "signAndEditExecutable": false,
       "requestedExecutionLevel": "asInvoker",
       "extraResources": [
         {
@@ -260,10 +263,10 @@
     "compression": "normal",
     "electronFuses": {
       "runAsNode": false,
-      "enableCookieEncryption": true,
+      "enableCookieEncryption": false,
       "enableNodeOptionsEnvironmentVariable": false,
       "enableNodeCliInspectArguments": false,
-      "onlyLoadAppFromAsar": true
+      "onlyLoadAppFromAsar": false
     }
   },
   "allowScripts": {

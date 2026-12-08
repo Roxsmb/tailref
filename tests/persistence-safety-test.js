@@ -88,7 +88,7 @@ async function waitForTarget(deadlineMs = 30000) {
   let app = null;
   let ws = null;
   try {
-    app = spawn(path.join(ROOT, 'node_modules', 'electron', 'dist', 'electron.exe'),
+    app = spawn(path.join(ROOT, 'node_modules', 'electron', 'dist', process.platform === 'win32' ? 'electron.exe' : 'electron'),
       ['.', `--remote-debugging-port=${DEBUG_PORT}`, '--no-sandbox', '--disable-gpu'],
       {
         cwd: ROOT,

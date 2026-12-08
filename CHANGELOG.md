@@ -5,7 +5,7 @@ Format bu repo için sadeleştirilmiş Keep a Changelog'dur; sürümler
 
 ## [Unreleased]
 
-## [1.4.5] — 2026-12-03
+## [1.4.5] — 2026-12-08
 
 ### Fixed — 3B pozlama: ilk sürükleme, rig bütünlüğü ve doğru kemiğe bağlama
 
@@ -50,6 +50,78 @@ Format bu repo için sadeleştirilmiş Keep a Changelog'dur; sürümler
 - **Şeffaf PNG yakalamada zemin lekesi:** Saydam beauty karesinde zemin
   gölgesi de alfa taşıyordu; artık yakalama sırasında gizleniyor.
 
+### Fixed — Windows paketli uygulama açılışı (B9)
+
+- **Paketlenmiş exe'de renderer süreci doğar doğmaz ölüyordu:** 1.4.4'ün
+  electron-builder ile üretilmiş exe'si, aynı `app.asar` ham Electron
+  çalıştırıcısıyla sorunsuz açılırken `render-process-gone` /
+  `STATUS_BREAKPOINT` (0x80000003) veriyordu; `--no-sandbox` yalnızca
+  geçici çareydi. Kök neden, paketleme sonrası exe'ye uygulanan
+  rcedit/fuse düzenlemesiydi.
+- **Düzeltme:** Windows build'inde exe yeniden yazılmıyor
+  (`win.signAndEditExecutable: false`) ve B9'da belgelenen iki fuse
+  kapatıldı (`enableCookieEncryption: false`,
+  `onlyLoadAppFromAsar: false`). `runAsNode`,
+  `enableNodeOptionsEnvironmentVariable` ve
+  `enableNodeCliInspectArguments` kapalı kalıyor. Bu bir güvenlik
+  sertleştirmesi değil, Windows'a özgü belgelenmiş bir paketleme
+  istisnasıdır; `security-static-test` yalnız bu istisnayı kabul eder.
+- **Kanıt:** Paketli `TailRef Studio.exe` bayraksız ve sandbox açık
+  hâlde açılıyor, `--type=renderer` süreci doğuyor; B9 probu 5/5,
+  `launch-smoke` 6/6. Kullanıcı verisi, cookie veya `.tail` formatı
+  taşınmadı.
+
+### Fixed — Çizim ve kalıcılık
+
+- **Boya kovası toleransı:** Tolerance denetimi çizim hattına ve
+  renderer'a bağlandı; mevcut kalıcı veri ve varsayılan `24` uyumlu
+  kalıyor.
+- **Pano dönüşümleri:** Dönüştürme sırasında nokta basıncı, hızı, eğimi,
+  kesmesi, ucu ve meta verisi korunuyor.
+- **Çizim kalıcılığı:** `sym` ve `snapFree` normalizasyon, `.tail` geri
+  yükleme, undo/redo, rebuild ve restore-diff sonrası korunuyor; vuruş
+  hash'i ikisini de içeriyor.
+- **Simetrik çizimde worker:** Simetrik vuruşlar, simetriyi desteklemeyen
+  worker yolu yerine kanonik senkron render yolunu kullanıyor.
+- **GPU önizlemesi:** WebGL2 bağlam kaybı sonrası shader, buffer ve doku
+  durumu yeniden kuruluyor, önizleme geçersiz kılınıyor; CPU geri dönüşü
+  korunuyor.
+
+### Fixed — Dosya bırakma
+
+- **MIME'ı boş gelen görseller sessizce eleniyordu:** Windows'ta HEIC gibi
+  dosyaların `File.type` değeri boş olduğu için `decodeImage`'a hiç
+  ulaşmıyordu. Artık boş MIME'lı dosyalar da decode deneniyor; hiçbiri
+  eklenemezse kullanıcı "These files could not be added..." uyarısını
+  görüyor. Uyarı 9 dile eklendi. (B12)
+
+### Added
+
+- **Tek ikon sistemi (Lucide 1.88):** 291 sembollü yerel sprite
+  (`vendor/lucide/tailref-sprite.svg`), `design-system.css` ve
+  `15a-ui-icons.js`; index.html'deki 107 ikon tek kaynaktan geliyor,
+  eski inline sprite kaldırıldı. Doküman: `docs/ICON_SYSTEM.md`.
+- **3B pozlama araçları:** Seçili eklem için sayısal X/Y/Z dönüş ve konum
+  alanları, tek eklem sıfırlama, sağ/sol poz aynalama ve taraf takası,
+  görünür Geri Al/Yinele düğmeleri, Fine/Free hassasiyet, tutamaç
+  ayrıntısı, açı/grid snap ve poz arama.
+- **3B sahne:** Seçili eklem göstergesi, kız ve erkek karakterin ilk
+  açılışta otomatik yan yana yerleşmesi ve InstancedMesh tabanlı kemik
+  tutamaçları (daha az draw call).
+- **Panel pencereleri:** Ayrı panel geri takılırken kaydırma konumu daha
+  güvenilir geri yükleniyor; panel gizleme animasyonu sırasında gelen
+  kaydırma olayları kaybolmuyor; yeniden kullanılabilir `TailRefPanel`
+  bileşeni eklendi.
+- **Arayüz ve çeviri:** 9 dilde yaklaşık 20 yeni anahtar (Interfaces,
+  Themes, Search pose, Selected joint, Fine, Angle snap, All bones,
+  destek bağlantısı vb.).
+- **Test altyapısı:** Electron yolu Windows/Linux için taşınabilir hâle
+  geldi (`TAILREF_ELECTRON`); `pose3d-matrix`, `pose3d-torture` ve beş
+  ink regresyon testi eklendi.
+- **Dokümanlar:** `docs/ICON_SYSTEM.md`, `docs/3D-PERFORMANCE-PROFILE.md`,
+  `docs/3D-REMAINING-WORK.md`,
+  `docs/DRAWING_PROFESSIONAL_GAP_ANALYSIS.md` ve denetim raporları.
+
 ### Tests
 
 - **`tests/pose3d-torture.js` (yeni):** Gerçek fare olaylarıyla 3B pozlama
@@ -62,8 +134,30 @@ Format bu repo için sadeleştirilmiş Keep a Changelog'dur; sürümler
   Linux ortamında koşamıyordu. Paketlenmiş binary ile koşulduğunda
   port/veri klasörü geçersiz kalıyordu (`TailRef_E2E=1` kapağı artık
   açılıyor).
+- **Yeni regresyon testleri:** `pose3d-matrix` (58/58), beş ink testi
+  (dolgu toleransı, WebGL bağlam geri yükleme, `sym`/`snapFree`,
+  dönüşümde nokta koruma, worker simetri paritesi).
+- **Kapı zinciri:** `gates:pure` 31/31, `gates:full` 86/86; paketli exe
+  B9 probu 5/5 ve `launch-smoke` 6/6.
 - Şeffaf arka plan kontrolü hata mesajına teşhis (katman görünürlüğü)
   bilgisi eklendi.
+
+### Known limitations
+
+- Özel karakter importu (FBX/GLTF/OBJ) 1.4.5 kapsamında değil; yalnızca
+  paketli modeller var.
+- Panoya video dosyası eklenemiyor.
+- Windows build'i, B9'da belgelenen üç Electron fuse istisnasını
+  kullanıyor; bu bir güvenlik sertleştirmesi değil ve upstream paketleme
+  düzeltildiğinde yeniden değerlendirilmeli.
+- `npm test` ve `node scripts/build-app.js --check` tam yayın hazırlığı
+  anlamına gelmez. `npm run test:ink` bilinen bir PNG global-ink-export
+  vakası içerir; `PNG_CALL` teşhisi bunu taze örnekte yeniden üretemedi.
+  `npm run gates`, `npm run gates:full`, paketli Windows/macOS smoke,
+  görsel piksel, gerçek GPU geri yükleme ve kullanıcı verisi kontrolleri
+  ayrı doğrulamadır.
+- Başka bir production güvenlik flip'i yok; P1-R1/P1-R7 ayrı yayın
+  konuları olarak kalıyor.
 
 ## [1.4.4] — 2026-11-24
 

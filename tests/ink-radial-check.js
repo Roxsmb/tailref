@@ -42,7 +42,17 @@ const freePort = () => new Promise((resolve, reject) => {
   });
 });
 
-const electronPath = () => path.join(ROOT, 'node_modules', 'electron', 'dist', 'electron.exe');
+const electronPath = () => {
+  const candidates = [
+    process.env.TailRef_ELECTRON,
+    path.join(ROOT, 'node_modules', 'electron', 'dist', 'electron'),
+    path.join(ROOT, 'node_modules', 'electron', 'dist', process.platform === 'win32' ? 'electron.exe' : 'electron'),
+    path.join(ROOT, 'node_modules', 'electron', 'dist', 'Electron.app', 'Contents', 'MacOS', 'Electron'),
+  ].filter(Boolean);
+  const found = candidates.find(p => fs.existsSync(p));
+  if (!found) throw new Error('electron bulunamadı (npm install)');
+  return found;
+};
 
 const evaluate = (ws, expression) => new Promise((resolve, reject) => {
   const id = Math.floor(Math.random() * 1e6);

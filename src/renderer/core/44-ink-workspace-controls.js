@@ -329,7 +329,7 @@ function inkWorkspaceHistoryRow(raw, kind, count) {
   row.dataset.historyCount = String(count);
   const icon = document.createElement('span');
   icon.className = 'inkHistoryIcon';
-  icon.innerHTML = '<svg class="inkIcon" aria-hidden="true"><use href="#icon-' +
+  icon.innerHTML = '<svg class="inkIcon" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-' +
     (kind === 'undo' ? 'undo' : 'redo') + '"/></svg>';
   const label = document.createElement('span');
   label.className = 'inkHistoryLabel';

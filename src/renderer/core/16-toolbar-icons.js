@@ -11,7 +11,7 @@ const toolbarIcons = {
   btnSettings: 'settings', btnPomodoro: 'clock', btnYoutubeMusic: 'music',
   btnPose3d: 'cube', btnPinterest: 'pinterest', btnArtStation: 'artstation', btnGrid: 'grid', btnHelp: 'help', btnInspector: 'inspector',
   btnItemDup: 'copy', btnItemDel: 'trash', btnClose: 'close',
-  btnOverflow: 'wrench', btnPanelsBar: 'panels',
+  btnOverflow: 'more', btnPanelsBar: 'panels',
   btnMin: 'minus', btnMax: 'square',
   btnPose3dExpand: 'fullscreen', btnPose3dFullscreen: 'maximize',
   btnSettingsClose: 'close', btnPomodoroClose: 'close',
@@ -31,19 +31,14 @@ const toolbarIcons = {
 for (const [id, icon] of Object.entries(toolbarIcons)) {
   enhanceIconButton(document.getElementById(id), icon);
 }
-// ••• düğmesindeki metin, ikon eklendikten sonra kaldırılır; böylece
-// ikon düğmenin tam merkezinde kalır.
+// btnOverflow metni kaldırılır; centralized `more` icon optik merkezde kalır.
 {
   const overflowToggle = document.getElementById('btnOverflow');
   if (overflowToggle) {
     for (const node of [...overflowToggle.childNodes]) {
       if (node.nodeType === Node.TEXT_NODE) node.remove();
     }
-    /* Noktalar büyük ve net (kullanıcı: "hiç anlaşılmıyor"). CSS cascade
-       savaşlarına rağmen boyut INLINE garanti edilir — inline, yazar
-       CSS'inin tümünü geçer (15px ezici kurallar burada biter). */
-    const obSvg = overflowToggle.querySelector('svg.toolIcon');
-    if (obSvg) { obSvg.style.width = '18px'; obSvg.style.height = '18px'; obSvg.style.flex = '0 0 18px'; }
+    /* centralized Lucide `more`; no inline sizing. */
   }
 }
 
@@ -69,7 +64,7 @@ document.addEventListener('input', event => {
 
 for (const button of document.querySelectorAll('button[title]')) {
   button.dataset.tooltip = button.title;
-  if (!button.hasAttribute('aria-label')) button.setAttribute('aria-label', button.title);
+  if (!button.hasAttribute('aria-label') && !button.textContent.trim()) button.setAttribute('aria-label', button.title);
   button.removeAttribute('title');
 }
 

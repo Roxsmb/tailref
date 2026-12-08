@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/Roxsmb/tailref/releases/latest"><img alt="Download TailRef Studio for Windows, Linux and macOS" src="https://img.shields.io/badge/Download-Windows%20%7C%20Linux%20%7C%20macOS-2F6FB0?style=for-the-badge&logo=linux&logoColor=white"></a>
-  <a href="https://github.com/Roxsmb/tailref/releases/latest"><img alt="Latest version 1.4.4" src="https://img.shields.io/badge/version-1.4.4-1F6FEB?style=for-the-badge"></a>
+  <a href="https://github.com/Roxsmb/tailref/releases/latest"><img alt="Latest version 1.4.5" src="https://img.shields.io/badge/version-1.4.5-1F6FEB?style=for-the-badge"></a>
   <a href="LICENSE"><img alt="License: GPL-3.0-or-later" src="https://img.shields.io/badge/license-GPL--3.0--or--later-2F6FB0?style=for-the-badge"></a>
   <a href="https://tailref.github.io/"><img alt="TailRef Studio website" src="https://img.shields.io/badge/website-tailref.github.io-2F6FB0?style=for-the-badge&logo=githubpages&logoColor=white"></a>
   <a href="https://www.buymeacoffee.com/roxsmb"><img alt="Buy me a coffee" src="https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black"></a>
@@ -41,8 +41,8 @@ the whole loop in one window:
    send them from the built-in ArtStation and Pinterest panels.
 2. **Draw** over them with a pressure-sensitive ink engine, layers, masks and a
    brush library that imports and exports Photoshop `.abr` files.
-3. **Pose** a 3D mannequin or your own FBX/GLTF/OBJ models, set the camera and
-   lighting, then capture the shot straight to the board.
+3. **Pose** the built-in 3D mannequin, set the camera and lighting, then
+   capture the shot straight to the board.
 4. **Finish** with a non-destructive FX stack, and export the result as PNG,
    JPEG, WebP, AVIF, BMP, ICO or PDF.
 
@@ -94,10 +94,13 @@ pannable canvas. The research and the drawing live in the same project.
 
 ### 02 — Pose a mannequin for anatomy and light
 
-Use the built-in two-figure mannequin or load FBX, GLTF/GLB and OBJ models. Pose
-bones with IK and gizmos, orbit with Maya or Blender navigation, then set the
-camera, lighting rig and HDR environment. Capture beauty, alpha, depth, normal
-and wireframe passes up to 8K and send them straight to the reference board.
+Use the built-in two-figure mannequin (Girl and Boy). Pose bones with IK and
+gizmos, orbit with Maya or Blender navigation, then set the camera, lighting rig
+and HDR environment. Capture beauty, alpha, depth, normal and wireframe passes up
+to 8K and send them straight to the reference board.
+
+> Custom FBX/GLTF/OBJ import is not available in 1.4.5; the bundled mannequin is
+> the supported 3D character.
 
 ![Pose3D mannequin rig, pose library and capture dialog](assets/demos/pose3d.gif)
 
@@ -170,7 +173,7 @@ keymap.
 | Format | What is supported |
 |---|---|
 | **Export** | PNG, JPEG, WebP, AVIF, BMP, ICO, PDF |
-| **3D models** | FBX, GLTF/GLB, OBJ, HDR environments |
+| **3D models** | Bundled Girl and Boy mannequins, HDR environments |
 | **Brushes** | Photoshop `.abr` import and export |
 | **Projects** | `.tail` project files, automatic backups, crash recovery |
 
@@ -284,8 +287,8 @@ Get-FileHash .\Windows-TailRef-<version>-Portable.exe -Algorithm SHA256
 ```
 
 ```bash
-sha256sum Linux-TailRef-1.4.4-x86_64.AppImage
-shasum -a 256 macOS-TailRef-1.4.4-arm64.dmg     # macOS
+sha256sum Linux-TailRef-1.4.5-x86_64.AppImage
+shasum -a 256 macOS-TailRef-1.4.5-arm64.dmg     # macOS
 sha256sum -c SHA256SUMS.txt --ignore-missing   # the files you downloaded
 ```
 
@@ -346,7 +349,7 @@ belong to the same project:
 |---|---|---|
 | Collect and arrange references | Yes | Yes — plus groups, notes, links and palette extraction |
 | Draw on top of references | No | Ink engine, layers, masks, selection and `.abr` brushes |
-| 3D pose and lighting reference | No | Pose3D mannequin, FBX/GLTF/OBJ import, 8K captures |
+| 3D pose and lighting reference | No | Pose3D mannequin, IK and gizmos, 8K captures |
 | Finish without leaving the app | No | Non-destructive FX stack and PDF/image export |
 | Platforms | Windows, macOS, Linux | Windows 10/11, Linux x64, macOS 12+ (Apple silicon and Intel) |
 
@@ -430,7 +433,7 @@ their work. Contributions are accepted under GPL-3.0-or-later
 
 ## Roadmap
 
-TailRef 1.4.4 is the current release. The near-term work is:
+TailRef 1.4.5 is the current release. The near-term work is:
 
 - ink-engine polish and the remaining parity items tracked in
   [`docs/INK_STATUS.md`](docs/INK_STATUS.md);

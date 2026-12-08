@@ -1,0 +1,335 @@
+/* TailRef · design-system layer
+   ------------------------------------------------------------------
+   One Lucide icon set, one size/stroke system, minimum hit targets,
+   one focus ring, no icon-only Unicode controls, no icon transforms.
+   This file loads after classic CSS but before optional IRIX skin CSS,
+   so an enabled interface skin can still intentionally override it. */
+
+:root {
+  /* icons */
+  --ui-icon-size: 16px;
+  --ui-icon-stroke: 1.5;
+  --ui-icon-gap: 7px;
+
+  /* controls */
+  --ui-control-min: 24px;
+  --ui-control-size: 32px;
+  --ui-focus-ring: 2px solid var(--accent, #f4a261);
+  --ui-focus-offset: 2px;
+}
+
+/* ----------------------------------------------------------------
+   icon presentation
+   ---------------------------------------------------------------- */
+/* Every TailRef icon comes from the one Lucide sprite, including legacy
+   wrappers that have no old TailRef class. Without this rule those <use>
+   elements inherit stroke:none and disappear. */
+svg:has(> use[href*="tailref-sprite.svg"]) {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--ui-icon-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+svg.toolIcon,
+svg.tailrefIcon,
+svg.inkIcon,
+svg.modeIcon,
+svg.v5-icon,
+svg.psIcon,
+svg.trashIcon,
+svg.bgIcon,
+svg.ieIcon,
+svg.inkCpModeIcon,
+svg.inkCpChevron,
+svg.inkCpCheck,
+svg.inkCollapseChevron,
+svg.inkActionPlus,
+.exHeadIcon > svg,
+.exTileIcon > svg,
+.psPanelIcon > svg,
+.inkLayerMaskChain > svg,
+.inkLayerClipArrow > svg,
+.inkLayerFold > svg,
+.inkLayerMaskPair > svg {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--ui-icon-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* shared control icons. `!important` is used only to neutralize the old
+   per-region pixel overrides; the dimensions now come from tokens. */
+svg.toolIcon,
+svg.tailrefIcon,
+svg.inkIcon,
+svg.modeIcon,
+svg.trashIcon,
+svg.bgIcon,
+svg.ieIcon,
+svg.inkCpModeIcon,
+svg.inkCpChevron,
+svg.inkCpCheck,
+svg.inkCollapseChevron,
+svg.inkActionPlus,
+.inkLayerMaskChain > svg,
+.inkLayerClipArrow > svg,
+.inkLayerFold > svg,
+.inkLayerMaskPair > svg,
+.psIconBtn svg,
+.psPanelIcon svg {
+  width: var(--ui-icon-size) !important;
+  height: var(--ui-icon-size) !important;
+  flex: 0 0 var(--ui-icon-size) !important;
+  stroke-width: var(--ui-icon-stroke) !important;
+}
+
+/* Drawing mode uses the same standard size and stroke as every other mode. */
+svg.v5-icon {
+  width: var(--ui-icon-size) !important;
+  height: var(--ui-icon-size) !important;
+  flex: 0 0 var(--ui-icon-size) !important;
+  stroke-width: var(--ui-icon-stroke) !important;
+}
+
+/* Modal headers and tiles use the same 16 px icon token. */
+#exportModal .exHeadIcon svg,
+#exportModal .exTileIcon svg {
+  width: var(--ui-icon-size) !important;
+  height: var(--ui-icon-size) !important;
+  stroke-width: var(--ui-icon-stroke) !important;
+}
+
+/* Compact drawing controls keep 16 px icons inside >=24 px targets. */
+.v5-caret {
+  width: var(--ui-control-min);
+  min-width: var(--ui-control-min);
+  min-height: var(--ui-control-min);
+  height: var(--ui-control-size);
+  padding: 0 !important;
+}
+
+#bar #barCollapseBtn,
+#appModeCollapse,
+#v5ToolbarToggle {
+  min-width: var(--ui-control-min);
+  min-height: var(--ui-control-min);
+}
+
+#bar #barCollapseBtn { height: var(--ui-control-min); }
+#v5ToolbarToggle { height: var(--ui-control-min); }
+
+/* Small visual glyphs do not shrink their clickable controls. */
+#v5DrawUI #inkLayerList .inkLayerBtn,
+.poseListRow .poseListBtn,
+.poseHelp {
+  min-width: var(--ui-control-min) !important;
+  min-height: var(--ui-control-min) !important;
+}
+
+.poseListRow .poseCharName { min-height: var(--ui-control-min) !important; }
+.poseCharScale input[type="range"] { height: var(--ui-control-min); }
+.poseStackItem > summary { min-height: var(--ui-control-min); }
+
+/* keep window controls on the same shared icon token */
+#appModeBar .modeWinGroup .wbtn .toolIcon {
+  width: var(--ui-icon-size) !important;
+  height: var(--ui-icon-size) !important;
+  flex: 0 0 var(--ui-icon-size) !important;
+  stroke-width: var(--ui-icon-stroke) !important;
+}
+
+/* active layer controls keep one stroke weight */
+#v5DrawUI #inkLayerList .inkLayerEye.on svg,
+#v5DrawUI #inkLayerList .inkLayerMask.on svg,
+#v5DrawUI #inkLayerList .inkLayerClip.on svg,
+#v5DrawUI #inkLayerList .inkLayerAlphaLock.on svg,
+#v5DrawUI #inkLayerList .inkLayerLock.is-locked svg {
+  stroke-width: var(--ui-icon-stroke) !important;
+}
+
+/* layer controls use the shared icon size even inside draw-v5 */
+#v5DrawUI #inkLayerList .inkLayerBtn svg {
+  width: var(--ui-icon-size) !important;
+  height: var(--ui-icon-size) !important;
+  flex: 0 0 var(--ui-icon-size) !important;
+  stroke-width: var(--ui-icon-stroke) !important;
+}
+
+button > svg:first-child:not(:only-child) {
+  flex: 0 0 auto;
+}
+
+/* compact color controls keep 24px hit targets without changing size */
+#inkColorWheel .inkCpSwapper {
+  width: 132px;
+  height: var(--ui-control-min);
+  display: grid;
+  grid-template-columns: repeat(4, var(--ui-control-min));
+  gap: 6px;
+}
+#inkColorWheel .inkCpSquare,
+#inkColorWheel .inkCpMini {
+  position: relative;
+  left: auto;
+  right: auto;
+  top: auto;
+  bottom: auto;
+  width: var(--ui-control-min);
+  height: var(--ui-control-min);
+}
+
+/* slider controls keep a 24px pointer target; the visible track stays 4px */
+#v5OptionsBar .v5-range {
+  height: var(--ui-control-min);
+}
+
+/* panel and toolbar icons keep 24px targets */
+#appModeCollapse { margin-left: 10px; }
+/* Options bar ends at 116px; docked panels start below it. */
+#v5LeftDock > .v5-panel:first-child,
+#v5RightDock > .v5-panel:first-child {
+  margin-top: 44px;
+}
+.v5-panel-actions {
+  gap: 4px;
+}
+.panelPopoutBtn {
+  min-width: var(--ui-control-min);
+  min-height: var(--ui-control-min);
+}
+.v5-caret {
+  width: var(--ui-control-min);
+  min-width: var(--ui-control-min);
+  height: var(--ui-control-size);
+  padding: 0 !important;
+}
+
+/* ----------------------------------------------------------------
+   hit targets and focus
+   ---------------------------------------------------------------- */
+.projTabClose,
+.projAdd,
+#psRefZoomOut,
+#psRefZoomIn,
+#inkZoomOut,
+#inkZoomIn,
+#poseCaptureClose,
+#poseGuideClose,
+#exDirClear,
+.v5-brush-card__star,
+.v5-icon-btn,
+.v5-ref-fit,
+.v5-ref-zoom button {
+  min-width: var(--ui-control-min);
+  min-height: var(--ui-control-min);
+}
+
+.projTabClose {
+  width: var(--ui-control-min);
+  height: var(--ui-control-min);
+}
+
+/* Keep the icon at 16 px while the button hit area remains 24 px. */
+.projTabClose > svg {
+  width: var(--ui-icon-size) !important;
+  height: var(--ui-icon-size) !important;
+  flex: 0 0 var(--ui-icon-size) !important;
+}
+
+:where(button, [role="button"], select, input, textarea, [tabindex]):focus-visible {
+  outline: var(--ui-focus-ring);
+  outline-offset: var(--ui-focus-offset);
+}
+
+/* ----------------------------------------------------------------
+   interaction states: clear but not decorative
+   ---------------------------------------------------------------- */
+svg.toolIcon,
+svg.tailrefIcon,
+svg.inkIcon,
+svg.modeIcon,
+svg.v5-icon {
+  opacity: .88;
+  transition: opacity 120ms ease, color 120ms ease;
+}
+
+svg.toolIcon,
+svg.tailrefIcon,
+svg.inkIcon,
+svg.modeIcon,
+svg.v5-icon {
+  transform: none;
+  scale: 1;
+}
+
+#bar button:hover .toolIcon,
+#bar button:active .toolIcon,
+#bar button[aria-pressed="true"] .toolIcon,
+#contextMenu .menuItem:hover .toolIcon,
+#overflowMenu button:hover .toolIcon {
+  transform: none;
+  scale: 1;
+  opacity: 1;
+}
+
+#bar .tbtn:hover .toolIcon,
+#bar .zbtn:hover .toolIcon,
+#bar .wbtn:hover .toolIcon {
+  transform: none;
+}
+
+button:active .toolIcon,
+button:active .tailrefIcon,
+button:active .inkIcon,
+button:active .v5-icon {
+  transform: none;
+  scale: 1;
+}
+
+.projAdd:hover,
+.projAdd:active,
+.btnMin:hover:active,
+.btnMax:hover:active,
+.close:hover:active {
+  transform: none;
+}
+
+button:disabled [aria-hidden="true"],
+button[disabled] svg,
+button[aria-disabled="true"] svg {
+  opacity: .45;
+}
+
+/* shortcut labels are visual hints, not the accessible name */
+#v5Toolbar .v5-kbd::after {
+  content: attr(data-key);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  svg.toolIcon,
+  svg.tailrefIcon,
+  svg.inkIcon,
+  svg.modeIcon,
+  svg.v5-icon {
+    transition: none;
+  }
+}
+
+/* Final application-wide icon rule: icon size and hit-target size are separate. */
+svg:has(> use[href*="tailref-sprite.svg"]),
+svg:has(> use[href^="#icon-"]) {
+  display: block !important;
+  width: var(--ui-icon-size) !important;
+  height: var(--ui-icon-size) !important;
+  flex: 0 0 var(--ui-icon-size) !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: var(--ui-icon-stroke) !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}

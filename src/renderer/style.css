@@ -248,7 +248,7 @@ body.browser-panel-fullscreen-open #brand,
 body.browser-panel-fullscreen-open #status{
   display:none!important;
 }
-#poseControllersToggle,#poseScreenshot{width:100%;margin-top:7px;padding:7px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:6px;font-weight:700;cursor:pointer}#poseControllersToggle[aria-pressed="true"]{background:var(--accent);color:#07131d}#poseScreenshot{background:var(--accent);color:#07131d;border:0}
+#poseControllersToggle,#poseControllersPanelToggle,#poseScreenshot{width:100%;margin-top:7px;padding:7px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:6px;font-weight:700;cursor:pointer}#poseControllersToggle[aria-pressed="true"],#poseControllersPanelToggle[aria-pressed="true"]{background:var(--accent);color:#07131d}#poseScreenshot{background:var(--accent);color:#07131d;border:0}
 #poseGizmoMode{width:100%;margin-top:7px;padding:7px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:6px;font-weight:700;cursor:pointer}
 .poseAxes{display:flex;gap:4px;margin-top:7px}.poseAxes button{flex:1;padding:4px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:5px;font-size:10px;cursor:pointer}.poseAxes button.active{background:var(--accent);color:#07131d}
 #ambienceToggle{width:100%;padding:7px;background:var(--accent);color:#07131d;border:0;border-radius:6px;font-weight:700;cursor:pointer}.ambienceHint{margin-top:10px;text-align:center;color:var(--dim);font-size:10px}
@@ -8620,11 +8620,11 @@ body.mode-draw #newCanvasModal .ncNameField input{
 }
 body.mode-draw #newCanvasModal .ncInputWrap input{color:var(--ink-text,#d7dae0)}
 body.mode-draw #newCanvasModal .ncCreate{
-  background:var(--ink-accent,#4c8dff);
-  border-color:var(--ink-accent,#4c8dff);
+  background:#0b57c6;
+  border-color:#0b57c6;
   color:#fff;
 }
-body.mode-draw #newCanvasModal .ncCreate:hover{background:#5f9aff;filter:none}
+body.mode-draw #newCanvasModal .ncCreate:hover{background:#1663c9;filter:none}
 body.mode-draw #newCanvasModal .ncCreate:disabled{opacity:.45;filter:none}
 body.mode-draw #newCanvasModal .ncSegment input:checked + span{background:rgba(255,255,255,.12)}
 
@@ -10120,3 +10120,70 @@ html[data-hi-contrast="1"] #settings .settingsPages .settingCheck[data-help]::af
   .updateChip[data-status="installing"] .updateChipDot{animation:none}
   .updateProgressBar{transition:none}
 }
+
+/* =========================================================
+   TailRef professional UI foundation
+   Single SVG icon contract + reusable panel geometry.
+   Existing pose/drawing aliases reuse these tokens; old pixel overrides
+   remain only as backwards-compatible content styling.
+   ========================================================= */
+:root{
+  --ui-icon-size:16px;
+  --ui-icon-stroke:1.5;
+  --ui-control-size:32px;
+  --ui-panel-pad:12px;
+  --ui-panel-gap:8px;
+  --ui-panel-radius:10px;
+  --ui-panel-border:1px solid var(--border,rgba(127,127,127,.28));
+  --ui-panel-surface:var(--panel,#17191d);
+  --ui-panel-text:var(--text,#f2f3f5);
+  --ui-panel-dim:var(--dim,#9ca3af);
+}
+svg.toolIcon,svg.tailrefIcon{
+  width:var(--ui-icon-size);height:var(--ui-icon-size);
+  flex:0 0 var(--ui-icon-size);display:block;
+  fill:none;stroke:currentColor;stroke-width:var(--ui-icon-stroke);
+  stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;
+}
+svg.toolIcon[aria-hidden="true"],svg.tailrefIcon[aria-hidden="true"]{pointer-events:none}
+.tailrefIconButton,.tailrefToolButton,.tailrefPanelButton{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-width:var(--ui-control-size);min-height:var(--ui-control-size);
+  padding:5px 9px;border:var(--ui-panel-border);border-radius:8px;
+  background:transparent;color:var(--ui-panel-text);font:600 11px/1.2 inherit;cursor:pointer;
+}
+.tailrefIconButton{width:var(--ui-control-size);height:var(--ui-control-size);padding:0}
+.tailrefToolButton:hover,.tailrefIconButton:hover,.tailrefPanelButton:hover{background:rgba(127,127,127,.12)}
+.tailrefToolButton[aria-pressed="true"],.tailrefIconButton[aria-pressed="true"],.tailrefPanelButton[aria-pressed="true"]{
+  background:color-mix(in srgb,var(--accent,#f4a261) 20%,transparent);
+  border-color:color-mix(in srgb,var(--accent,#f4a261) 55%,transparent);
+}
+.tailrefToolButton:disabled,.tailrefIconButton:disabled,.tailrefPanelButton:disabled{opacity:.42;cursor:not-allowed}
+.tailrefToolButton:focus-visible,.tailrefIconButton:focus-visible,.tailrefPanelButton:focus-visible,
+.tailrefPanel :focus-visible{outline:2px solid var(--accent,#f4a261);outline-offset:2px}
+.tailrefPanel{
+  box-sizing:border-box;color:var(--ui-panel-text);background:var(--ui-panel-surface);
+  border:var(--ui-panel-border);border-radius:var(--ui-panel-radius);
+}
+.tailrefPanel[hidden],.tailrefPanel--collapsed .tailrefPanelBody,.tailrefPanel--collapsed .tailrefPanel__body{display:none!important}
+.tailrefPanel__header,.tailrefPanelHeader{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-bottom:var(--ui-panel-border)}
+.tailrefPanel__body,.tailrefPanelBody{display:flex;flex-direction:column;gap:var(--ui-panel-gap);padding:var(--ui-panel-pad);min-height:0;overflow:auto;overscroll-behavior:contain}
+.tailrefPanel__footer,.tailrefPanelFooter{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:10px 12px;border-top:var(--ui-panel-border)}
+.tailrefPanelStack{display:flex;flex-direction:column;gap:8px}
+.tailrefPanelCard{box-sizing:border-box;border:var(--ui-panel-border);border-radius:var(--ui-panel-radius);background:rgba(127,127,127,.04);padding:9px 10px}
+.tailrefPanelSection{border-bottom:var(--ui-panel-border);padding:8px 0}
+.tailrefPanelActions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tailrefPanelField{display:grid;grid-template-columns:1fr;gap:4px;color:var(--ui-panel-dim);font-size:11px}
+.tailrefPanelField input,.tailrefPanelField select{width:100%;box-sizing:border-box;min-height:30px;padding:4px 6px;color:var(--ui-panel-text);background:rgba(0,0,0,.16);border:var(--ui-panel-border);border-radius:6px}
+.tailrefPanelGrid{display:grid;gap:6px;margin:8px 0}.tailrefPanelGrid--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tailrefPanelGrid input{width:100%;box-sizing:border-box;min-width:0}
+.tailrefPanelSearch{margin-top:6px;width:100%;box-sizing:border-box}
+/* 3D legacy aliases: shared surface/buttons without duplicating DOM. */
+#pose3dPanel.tailrefPanel{border:0}
+#pose3dPanel .poseStackItem.tailrefPanelCard{border-radius:var(--ui-panel-radius)}
+#pose3dPanel .poseBtnRow.tailrefPanelActions{margin-top:0}
+@media (max-width:720px){
+  .tailrefPanelGrid--3{grid-template-columns:1fr}
+  .tailrefPanel{max-width:calc(100vw - 16px);max-height:calc(100vh - 16px)}
+}
+@media (prefers-reduced-motion:reduce){.tailrefPanel,.tailrefToolButton,.tailrefIconButton{transition:none!important}}

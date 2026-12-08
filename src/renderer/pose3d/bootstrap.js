@@ -35,12 +35,12 @@ export async function boot() {
   viewport.pipeline = pipeline;
   viewport.onResize((width, height) => pipeline.resize(width, height));
   pipeline.resize(viewport.canvas.clientWidth || 320, viewport.canvas.clientHeight || 260);
-  /* --- Çoklu karakter (9 Kasım): Kız + Erkek ---
+  /* --- Çoklu karakter: Kız + Erkek ---
      Her karakter kendi SceneGraph'ına (toon + lineart + parça listesi),
      kendi Rig ve PoseHistory'sine sahiptir. Poza koyma kontrolleri
      (posing + gizmo + halkalar) ETKİN karaktere bağlanır; sol menüdeki
-     "Karakterler" bölümünden etkinlik ve görünürlük seçilir. Kız
-     merkezde kalır, Erkek sağına dizilir. */
+     "Karakterler" bölümünden etkinlik ve görünürlük seçilir. Kız ve Erkek
+     varsayılan olarak görünür; layout çakışmaları otomatik düzeltilir. */
   const rig = new Rig();      // Kız karakterin iskeleti (geriye uyumlu ad)
   const history = new PoseHistory(); // Kız karakterin poz geçmişi
   const library = new PoseLibrary();
@@ -73,14 +73,15 @@ export async function boot() {
   viewport.start();
 
   let panelController = null;
+  let offL10n = null;
 
   /* --- Karakter yükleyici (Kız + Erkek ortak) ---
      Zincir: FBX (kemikli/skin'li — poza koyma çalışır) → OBJ (statik
      referans) → programatik iskelet (portatif paket dayanıklılığı).
      install() her yolda toon/lineart/ölçek normalizasyonunu aynen uygular. */
   const CHARACTERS = [
-    { id: 'female', label: 'Girl', url: 'assets/models/female-base.fbx', objUrl: 'assets/models/female-base.obj', offsetX: 0 },
-    { id: 'male', label: 'Boy', url: 'assets/models/male-base.fbx', offsetX: 0.9 },
+    { id: 'female', label: 'Girl', url: 'assets/models/female-base.fbx', objUrl: 'assets/models/female-base.obj', offsetX: 0, hidden: false },
+    { id: 'male', label: 'Boy', url: 'assets/models/male-base.fbx', offsetX: 0.9, hidden: false },
   ];
 
   async function loadCharacter(def) {
@@ -122,7 +123,7 @@ export async function boot() {
       id: def.id, label: def.label, graph,
       rig: characterRig, history: characterHistory,
       info, skeleton: skeletonHelper,
-      ready: true, visible: true,
+      ready: true, visible: def.hidden !== true,
       scaleFactor: 1, baseScale,
       pendingVisible: null, pendingBones: null, pendingParts: null, pendingScale: null,
     };
@@ -151,6 +152,40 @@ export async function boot() {
     /* Rig de oranı bilsin: undo/redo snapshot'ları ölçek taşır. */
     if (char.rig) char.rig.scaleRatio = char.scaleFactor ?? 1;
     char.graph.root.updateMatrixWorld(true);
+  }
+
+  /* Görünür karakterleri T-pozda çakışmayacak şekilde diz.
+     İki karakteri baştan yan yana koymak yeni kullanıcıyı şaşırtıyor ve
+     kollar iç içe görünüyor; bu yüzden yalnız görünür olanlar yerleşir. */
+  function layoutVisibleCharacters() {
+    const visible = characters.filter(char => char.ready && char.visible && char.graph?.root);
+    if (!visible.length) return;
+
+    const entries = visible.map(char => {
+      char.graph.root.updateMatrixWorld(true);
+      const box = new THREE.Box3().setFromObject(char.graph.root);
+      return { char, box, size: box.getSize(new THREE.Vector3()) };
+    });
+    if (entries.some(entry => !Number.isFinite(entry.size.x) || !Number.isFinite(entry.size.y))) return;
+
+    /* Tek karakter sahnenin ortasında dursun. */
+    if (entries.length === 1) {
+      const { char, box } = entries[0];
+      const center = box.getCenter(new THREE.Vector3());
+      char.graph.root.position.x += -center.x;
+      char.graph.root.updateMatrixWorld(true);
+      return;
+    }
+
+    const maxHeight = Math.max(...entries.map(entry => entry.size.y));
+    const gap = Math.max(0.45, maxHeight * 0.18);
+    let cursor = 0;
+    entries.forEach(({ char, box }) => {
+      char.graph.root.position.x += cursor - box.min.x;
+      char.graph.root.updateMatrixWorld(true);
+      const nextBox = new THREE.Box3().setFromObject(char.graph.root);
+      cursor = nextBox.max.x + gap;
+    });
   }
 
   /* Etkin karakterde poza koyma kontrollerini yeniden bağla. */
@@ -201,7 +236,14 @@ export async function boot() {
       if (!want && activeChar === char) {
         const next = characters.find(c => c.ready && c.visible && c.id !== id);
         if (next) activateCharacter(next.id);
+        else {
+          posing.setVisible(false);
+          gizmo.detach();
+        }
+      } else if (want && activeChar === char) {
+        posing.setVisible(true);
       }
+      layoutVisibleCharacters();
       updateCameraTargetForVisible();
       charactersManager.refreshUI();
       contractSave();
@@ -249,6 +291,7 @@ export async function boot() {
       }
       char.scaleFactor = next;
       applyCharacterScale(char);
+      layoutVisibleCharacters();
       /* KAMERAYA DOKUNMA: boyut değiştirirken kamera kendi halinde
          kalmalı (kullanıcı: "kamera garip hareketler yapıyor"). Etiket
          yenileme yalnız görünür/geri yükleme akışında yapılır. */
@@ -289,6 +332,7 @@ export async function boot() {
       if (Number.isFinite(rec.scale) && rec.scale > 0) {
         char.scaleFactor = Math.round(Math.min(5, Math.max(0.2, rec.scale)) * 10) / 10;
         applyCharacterScale(char);
+        layoutVisibleCharacters();
         updateCameraTargetForVisible();
       }
       viewport.invalidate();
@@ -329,8 +373,14 @@ export async function boot() {
 
   try {
     let info = null;
+    /* İlk açılışta tek karakter görünür olsun: ikisini yan yana koymak
+       T-pozda kolların iç içe görünmesine ve yeni kullanıcıyı şaşırtıyordu.
+       İkinci karakter aynı yerde bekler, karakter listesinden tek tıkla
+       görünür yapılır. */
     const female = await loadCharacter(CHARACTERS[0]);
     info = female.info;
+    female.graph.root.visible = true;
+    female.visible = true;
     activateCharacter('female');
     exporter.skeleton = female.skeleton;
     camera.setTarget(info.center.x - CHARACTERS[0].offsetX, info.center.y, info.center.z);
@@ -365,6 +415,8 @@ export async function boot() {
     setManual: level => { try { return panelController?.applyQuality(level, 'ui'); } catch (error) { return null; } },
     setAuto: () => panelController?.perfSetAuto(),
     remeasure: () => panelController?.perfRemeasure() ?? null,
+    profile: () => viewport.getProfile(5000),
+    get lastProfile() { return panelController?.perf?.lastProfile || null; },
   };
 
   /* Kemik yok (statik mesh taban) → durum satırı bunu açıkça söylesin.
@@ -382,11 +434,12 @@ export async function boot() {
   }
   refreshStatus();
   if (window.L10N && typeof window.L10N.onChange === 'function') {
-    window.L10N.onChange(() => { try { refreshStatus(); } catch { /* durum yenileme hatası önemsiz */ } });
+    offL10n = window.L10N.onChange(() => { try { refreshStatus(); } catch { /* durum yenileme hatası önemsiz */ } });
   }
 
-  /* Erkek karakter arka planda yüklenir (Kız hemen hazır). */
+  /* Erkek karakter arka planda yüklenir; hazır olunca iki karakteri diz. */
   loadCharacter(CHARACTERS[1]).then(char => {
+    if (char.graph?.root) char.graph.root.visible = char.visible;
     if (char.pendingVisible !== null || char.pendingBones || char.pendingParts || char.pendingScale) {
       charactersManager.restoreCharacter({
         id: char.id, visible: char.pendingVisible !== null ? char.pendingVisible : char.visible,
@@ -399,7 +452,8 @@ export async function boot() {
       contractSave();
     }
     charactersManager.refreshUI();
-    updateCameraTargetForVisible();
+    layoutVisibleCharacters();
+    if (char.visible) updateCameraTargetForVisible();
     viewport.invalidate();
   }).catch(error => console.error('erkek karakter yüklenemedi', error));
 
@@ -408,6 +462,11 @@ export async function boot() {
   const teardown = () => {
     if (disposed) return false;
     disposed = true;
+    window.removeEventListener('pagehide', teardown);
+    viewport.canvas.removeEventListener('pointerup', queue3dSave);
+    viewport.canvas.removeEventListener('wheel', queue3dSave);
+    try { offL10n?.(); } catch { /* abonelik zaten kapalı */ }
+    offL10n = null;
     const steps = [
       () => panelController?.dispose(),
       () => hud.dispose(),
@@ -450,6 +509,7 @@ export async function boot() {
     window.__pose3dDebug = null;
     window.tailrefPose3dEverything = null;
     if (typeof window.tailrefPose3dPerf !== 'undefined') window.tailrefPose3dPerf = null;
+    window.tailrefDispose3d = null;
     return true;
   };
   window.tailrefDispose3d = teardown;

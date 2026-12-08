@@ -5,6 +5,13 @@ import { CaptureModal } from './CaptureModal.js';
 export class PanelController {
   constructor({ panel, canvas, viewport, rig, posing, gizmo, camera, exporter, sceneGraph, environment, lighting, library, skeleton, hud, guides, pipeline, board = null, characters = null }) {
     this.panel = panel;
+    this.tailrefPanel = window.TailRefPanel?.attach({
+      element: panel,
+      name: 'pose3d',
+      storageKey: 'tailref-pose3d-panel',
+      trigger: document.querySelector('#btnPose3d'),
+    }) || null;
+    this.tailrefPanel?.syncOpen();
     this.canvas = canvas;
     this.viewport = viewport;
     this.rig = rig;
@@ -29,7 +36,7 @@ export class PanelController {
     if (this.perf.level !== 'auto' && pipeline.quality !== this.perf.level) {
       try { pipeline.setQuality(this.perf.level); } catch { /* sessiz */ }
     }
-    viewport.onRender(() => this._perfSample());
+    this._offPerfRender = viewport.onRender(() => this._perfSample());
     /* Çoklu karakter (9 Kasım): manager verildiyse rig/posing/history/
        sceneGraph/skeleton okumaları ETKİN karaktere akar. posing tek
        örnektir; gizmo/kamera herkese ortaktır. */
@@ -68,16 +75,29 @@ export class PanelController {
     this._fullscreenWanted = false;
     this._windowWasFullscreen = false;
     this._hiddenObserver = new MutationObserver(() => {
+      this.tailrefPanel?.syncOpen();
       if (this.panel.hidden) {
-        /* Sınıfı sakin biçimde kaldır; OS pencere tam ekranına karışma. */
+        /* Kapalı panelde damping/tween/render ve 140ms poll çalışmasın. */
+        this.viewport.stop();
         this._fullscreenWanted = false;
         this.setFullscreenState(false);
         this.setSettingsOpen(false);
+      } else if (!document.hidden) {
+        this.viewport.start();
+        this.viewport.resize();
+        this.viewport.invalidate();
       }
       this.syncModeTab();
     });
     this._hiddenObserver.observe(this.panel, { attributes: true, attributeFilter: ['hidden'] });
     document.addEventListener('fullscreenchange', () => this.syncFullscreen(), { signal: this.signal });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden || this.panel.hidden) this.viewport.stop();
+      else {
+        this.viewport.start();
+        this.viewport.invalidate();
+      }
+    }, { signal: this.signal });
     /* Mod değişimi (Referans ↔ Çizim) 3D tam ekrandayken olursa panel tam
        ekrandan çıkar ve arkadaki modun üstünde yüzen küçük panel olarak kalır. */
     window.addEventListener('tailref-mode-changed', event => {
@@ -100,6 +120,17 @@ export class PanelController {
       this.syncModeTab();
     };
     this.bind();
+    /* Tutulan eklemi HUD'da göster; sürükleme bitince taban bilgiye dön. */
+    this.posing.onSelectionChange = label => {
+      if (!label || !this.hud) return;
+      this.hud.flash(String(label), 1500);
+      this.refreshJointEditor();
+    };
+    /* Basit / tüm kemikler modu. */
+    window.addEventListener('tailref-pose3d-handle-detail', event => {
+      this.posing.setDetail(event?.detail?.mode || 'simple');
+      this.syncDetailToggle();
+    }, { signal: this.signal });
     this.bindCamera();
     this.bindPose();
     this.bindLight();
@@ -109,13 +140,16 @@ export class PanelController {
       panel, exporter, board: this.board, hud, guides,
     });
     this.bindCapture();
+    window.TailRefIcons?.normalizeIcons(this.panel);
     this.syncGizmoButtons();
     this.syncGizmoSpace();
     this.syncCameraPanel();
     this._offCameraChange = viewport.onCameraChange(() => this.syncCameraPanel());
     /* Panel geç hazırlanmış olabilir: 3D modu o anda açıksa tam ekran
-       durumunu eşitle (modeEnter3d'in hook'u bu noktadan önce şaşsurdu). */
-    if (document.body.classList.contains('mode-3d') && !this.isFullscreen()) {
+       durumunu eşitle (modeEnter3d'in hook'u bu noktadan önce şaşsurdu).
+       Sınıf fallback ile eklenmiş olsa bile düğme aria/tooltip'ini
+       senkronlamak gerekir; aksi halde aria-pressed yanlış kalır. */
+    if (document.body.classList.contains('mode-3d')) {
       this.setFullscreenState(true);
       this.hud?.wake();
     }
@@ -425,7 +459,7 @@ export class PanelController {
     if (rigToggle) {
       const syncRigUi = state => {
         rigToggle.setAttribute('aria-pressed', state ? 'true' : 'false');
-        rigToggle.textContent = state ? '● ' + __t('Hide rig') : '◎ ' + __t('Show rig');
+        window.TailRefIcons?.setButtonText(rigToggle, __t(state ? 'Hide rig' : 'Show rig'));
       };
       const readRigState = () => {
         if (this.characters && this.characters.getRigVisible) return this.characters.getRigVisible();
@@ -444,23 +478,20 @@ export class PanelController {
       };
     }
 
-    const controllersToggle = $('#poseControllersToggle');
-    if (controllersToggle) {
-      controllersToggle.onclick = () => {
+    const controllersToggles = [...document.querySelectorAll('[data-controllers-toggle]')];
+    controllersToggles.forEach(toggle => {
+      toggle.onclick = () => {
         const visible = !this.posing.visible;
         this.posing.setVisible(visible);
-        /* Solda şeritteki anahtar: metin sabit kalır, durum aria-pressed
-           ile görünür. Fallback: eskisi gibi metni değiştir. */
-        const textEl = controllersToggle.querySelector('.poseQuickSwitchText');
-        if (textEl) {
-          controllersToggle.setAttribute('aria-pressed', visible ? 'true' : 'false');
-        } else {
-          controllersToggle.setAttribute('aria-pressed', visible ? 'true' : 'false');
-          controllersToggle.textContent = visible ? '● ' + __t('Hide controls') : '○ ' + __t('Show controls');
-        }
+        controllersToggles.forEach(button => {
+          button.setAttribute('aria-pressed', visible ? 'true' : 'false');
+          const textEl = button.querySelector('.poseQuickSwitchText');
+          if (textEl) textEl.textContent = __t('Controls');
+          else window.TailRefIcons?.setButtonText(button, __t(visible ? 'Hide controls' : 'Show controls'));
+        });
         this.viewport.invalidate();
       };
-    }
+    });
 
     const controllerSize = $('#poseControllerSize');
     if (controllerSize) {
@@ -561,8 +592,15 @@ export class PanelController {
     /* Tuş kapsamı: panel içine girince kısayollar etkinleşir (2D tuvalinki ezilmez). */
     this.panel.addEventListener('pointerenter', () => { this.pointerInside = true; }, { signal: this.signal });
     this.panel.addEventListener('pointerleave', () => { this.pointerInside = false; }, { signal: this.signal });
+    /* Fare panelin üstündeyken panel açılırsa pointerenter hiç
+       gelmeyebilir (tıklama ile değil, konumdan gelir): kısayollar
+       takılı kalırdı. Panele yapılan her tıklama "içerde" sayılsın. */
+    this.panel.addEventListener('pointerdown', () => { this.pointerInside = true; }, { signal: this.signal });
     this.panel.addEventListener('focusin', () => { this.pointerInside = true; }, { signal: this.signal });
 
+    window.addEventListener('tailref-pose3d-gizmo-mode', event => {
+      if (event?.detail?.automatic) this.syncGizmoButtons();
+    }, { signal: this.signal });
     this.bindKeys();
   }
 
@@ -838,6 +876,7 @@ export class PanelController {
       chip.textContent = ortho
         ? `Ortho · ${camera.orthoScale.toFixed(1)}m`
         : `Persp · ${Math.round(camera.lens)}mm`;
+      chip.setAttribute('aria-label', `${chip.textContent} — ${__t('Camera settings')}`);
     }
   }
 
@@ -918,6 +957,60 @@ export class PanelController {
     const save = $('#poseSavePreset');
     if (save) save.onclick = () => this.savePreset();
 
+    /* Poz kütüphanesi araması. */
+    const presetSearch = $('#posePresetSearch');
+    if (presetSearch && !presetSearch.dataset.bound) {
+      presetSearch.dataset.bound = '1';
+      presetSearch.addEventListener('input', () => this.refreshPresetList().catch(() => {}), { signal: this.signal });
+    }
+
+    /* Basit / tüm kemikler kontrolcü modu. */
+    const detailToggle = $('#poseHandleDetail');
+    if (detailToggle && !detailToggle.dataset.bound) {
+      detailToggle.dataset.bound = '1';
+      detailToggle.addEventListener('click', () => {
+        this.posing.setDetail(this.posing.detail === 'all' ? 'simple' : 'all');
+        this.syncDetailToggle();
+      }, { signal: this.signal });
+    }
+    this.syncDetailToggle();
+
+    /* Geri al / yinele + tek eklem reset. */
+    $('#poseUndo')?.addEventListener('click', () => { this.posing.undo(); this.refreshJointEditor(); this.syncHistoryButtons(); }, { signal: this.signal });
+    $('#poseRedo')?.addEventListener('click', () => { this.posing.redo(); this.refreshJointEditor(); this.syncHistoryButtons(); }, { signal: this.signal });
+    $('#poseResetJoint')?.addEventListener('click', () => { this.posing.resetSelected(); this.refreshJointEditor(); this.syncHistoryButtons(); }, { signal: this.signal });
+
+    /* Sayısal pozlama. */
+    for (const id of ['poseRotX', 'poseRotY', 'poseRotZ', 'posePosX', 'posePosY', 'posePosZ']) {
+      $('#' + id)?.addEventListener('change', () => this.applyJointEditorInputs(), { signal: this.signal });
+    }
+
+    /* Simetri. */
+    $('#poseMirrorL')?.addEventListener('click', () => { this.posing.mirrorPose('left'); this.refreshJointEditor(); this.syncHistoryButtons(); }, { signal: this.signal });
+    $('#poseMirrorR')?.addEventListener('click', () => { this.posing.mirrorPose('right'); this.refreshJointEditor(); this.syncHistoryButtons(); }, { signal: this.signal });
+    $('#poseSwapSides')?.addEventListener('click', () => { this.posing.swapSides(); this.refreshJointEditor(); this.syncHistoryButtons(); }, { signal: this.signal });
+
+    /* Snap + hassas/serbest. Ctrl = hassas, Shift = serbest sürükleme. */
+    const syncSnap = () => this.syncSnapSettings();
+    const onPrecisionKey = event => {
+      if (event.key === 'Control') { this.gizmo.setSensitivity(0.25); this.syncFineControls('fine'); }
+      if (event.key === 'Shift') { this.gizmo.setSensitivity(1.5); this.syncFineControls('coarse'); }
+    };
+    const onPrecisionKeyUp = event => {
+      if (event.key === 'Control' || event.key === 'Shift') { this.gizmo.setSensitivity(1); this.syncFineControls(null); }
+    };
+    window.addEventListener('keydown', onPrecisionKey, { signal: this.signal });
+    window.addEventListener('keyup', onPrecisionKeyUp, { signal: this.signal });
+    $('#poseSnapEnabled')?.addEventListener('change', syncSnap, { signal: this.signal });
+    $('#poseSnapAngle')?.addEventListener('input', syncSnap, { signal: this.signal });
+    $('#poseSnapGrid')?.addEventListener('input', syncSnap, { signal: this.signal });
+    $('#poseFineControl')?.addEventListener('click', () => { this.posing.dragThreshold = 0; this.gizmo.setSensitivity(0.25); this.syncFineControls('fine'); this.syncSnapSettings(); }, { signal: this.signal });
+    $('#poseCoarseControl')?.addEventListener('click', () => { this.gizmo.setSensitivity(1.5); this.syncFineControls('coarse'); }, { signal: this.signal });
+    this.syncSnapSettings();
+    this.gizmo.controls.addEventListener('dragging-changed', event => {
+      if (!event.value) this.syncHistoryButtons();
+    }, { signal: this.signal });
+
     const exportButton = $('#poseExportPresets');
     if (exportButton) exportButton.onclick = () => this.exportPresets();
 
@@ -992,8 +1085,11 @@ export class PanelController {
       visibility.dataset.charId = entry.id;
       visibility.dataset.action = 'visibility';
       visibility.setAttribute('aria-pressed', entry.visible ? 'true' : 'false');
-      visibility.title = entry.visible ? __t('Hide {name} character', { name: __t(entry.label) }) : __t('Show {name} character', { name: __t(entry.label) });
-      visibility.textContent = entry.visible ? '◉' : '◌';
+      const visibilityTitle = entry.visible ? __t('Hide {name} character', { name: __t(entry.label) }) : __t('Show {name} character', { name: __t(entry.label) });
+      visibility.title = visibilityTitle;
+      visibility.setAttribute('aria-label', visibilityTitle);
+      const visibilityIcon = window.TailRefIcons?.createIcon(entry.visible ? 'ink-eye' : 'ink-eye-off', { className: 'poseListIcon' });
+      if (visibilityIcon) visibility.replaceChildren(visibilityIcon);
       visibility.disabled = !entry.ready;
       visibility.onclick = () => {
         if (this.characters.setVisible(entry.id, !entry.visible)) {
@@ -1023,6 +1119,7 @@ export class PanelController {
         scaleInput.max = '5';
         scaleInput.step = '0.1';
         scaleInput.value = String(entry.scaleFactor ?? 1);
+        scaleInput.setAttribute('aria-label', __t('{name} character size', { name: __t(entry.label) }));
         scaleInput.dataset.charId = entry.id;
         const scaleVal = document.createElement('span');
         scaleVal.className = 'poseCharScaleVal';
@@ -1170,12 +1267,14 @@ export class PanelController {
         button = document.createElement('button');
         button.type = 'button';
         button.className = 'poseHelp';
-        button.textContent = '?';
+        const helpIcon = window.TailRefIcons?.createIcon('help', { className: 'poseHelpIcon' });
+        if (helpIcon) button.replaceChildren(helpIcon);
         summary.appendChild(button);
       }
       if (button.dataset.helpBound) return;
       button.dataset.helpBound = '1';
       button.title = __t('Show what each control does');
+      button.setAttribute('aria-label', __t('Show what each control does'));
       button.setAttribute('aria-pressed', 'false');
       /* Başlık sürükleme işleyicisi pointerdown'dan itibaren pointer
          yakalar (setPointerCapture) ve tığı yutar: "?" düğmesi olayını
@@ -1213,6 +1312,24 @@ export class PanelController {
     }
     if (Object.keys(characters).length > 1) pose.characters = characters;
     return pose;
+  }
+
+  /* Kayıtlı poz için küçük önizleme. Renderer canvas'ı kullanılır;
+     UI paneli görüntüye dahil edilmez. */
+  makePoseThumbnail() {
+    try {
+      const source = this.viewport.renderer.domElement;
+      this.viewport.renderFrame();
+      const canvas = document.createElement('canvas');
+      canvas.width = 160;
+      canvas.height = 120;
+      const context = canvas.getContext('2d');
+      if (!context) return '';
+      context.drawImage(source, 0, 0, source.width, source.height, 0, 0, canvas.width, canvas.height);
+      return canvas.toDataURL('image/png');
+    } catch {
+      return '';
+    }
   }
 
   /* Kayıttaki her karakterin duruşunu kendi rig'ine uygular. Tek
@@ -1258,6 +1375,7 @@ export class PanelController {
     const stripName = document.querySelector('#poseQuickName');
     const fullName = document.querySelector('#posePresetName');
     const pose = this.capturePoseRecord(stripName?.value || fullName?.value);
+    pose.thumbnail = this.makePoseThumbnail();
     try {
       await this.library.save(pose);
       if (stripName) stripName.value = '';
@@ -1313,7 +1431,8 @@ export class PanelController {
   async refreshPresetList() {
     const list = document.querySelector('#posePresetList');
     if (!list || !this.library) return;
-    const items = await this.library.load();
+    const query = (document.querySelector('#posePresetSearch')?.value || '').trim().toLocaleLowerCase('tr');
+    const items = (await this.library.load()).filter(pose => !query || String(pose.name || '').toLocaleLowerCase('tr').includes(query));
     list.replaceChildren();
 
     if (!items.length) {
@@ -1329,6 +1448,15 @@ export class PanelController {
       row.className = 'poseListRow';
       row.dataset.poseId = pose.id;
 
+      if (pose.thumbnail) {
+        const thumb = document.createElement('img');
+        thumb.src = pose.thumbnail;
+        thumb.alt = '';
+        thumb.width = 48;
+        thumb.height = 36;
+        thumb.style.cssText = 'width:48px;height:36px;object-fit:cover;border-radius:4px;flex:0 0 auto';
+        row.append(thumb);
+      }
       const name = document.createElement('span');
       name.className = 'poseListName';
       name.textContent = pose.name;
@@ -1360,7 +1488,7 @@ export class PanelController {
       remove.type = 'button';
       remove.className = 'poseListBtn';
       remove.dataset.action = 'remove';
-      remove.textContent = '×';
+      remove.replaceChildren(window.TailRefIcons?.createIcon('trash', { className: 'toolIcon tailrefIcon' }));
       remove.setAttribute('aria-label', __t('Delete pose {name}', { name: pose.name }));
       remove.title = __t('Delete pose {name}', { name: pose.name });
       remove.onclick = () => this.removePreset(pose.id);
@@ -1436,8 +1564,11 @@ export class PanelController {
       visibility.dataset.action = 'visibility';
       visibility.dataset.index = String(part.index);
       visibility.setAttribute('aria-pressed', part.visible ? 'true' : 'false');
-      visibility.title = part.visible ? __t('Hide part') : __t('Show part');
-      visibility.textContent = part.visible ? '◉' : '◌';
+      const visibilityTitle = part.visible ? __t('Hide part') : __t('Show part');
+      visibility.title = visibilityTitle;
+      visibility.setAttribute('aria-label', visibilityTitle);
+      const visibilityIcon = window.TailRefIcons?.createIcon(part.visible ? 'ink-eye' : 'ink-eye-off', { className: 'poseListIcon' });
+      if (visibilityIcon) visibility.replaceChildren(visibilityIcon);
       visibility.onclick = () => this.togglePart(part.index);
 
       const isolate = document.createElement('button');
@@ -1446,7 +1577,9 @@ export class PanelController {
       isolate.dataset.action = 'isolate';
       isolate.dataset.index = String(part.index);
       isolate.title = __t('Show only this part');
-      isolate.textContent = '⛶';
+      isolate.setAttribute('aria-label', __t('Show only this part'));
+      const isolateIcon = window.TailRefIcons?.createIcon('maximize', { className: 'poseListIcon' });
+      if (isolateIcon) isolate.replaceChildren(isolateIcon);
       isolate.onclick = () => this.isolatePart(part.index);
 
       row.append(name, visibility, isolate);
@@ -1809,7 +1942,7 @@ export class PanelController {
     this.setSlider('#poseDofFstop', pipeline.fstop.toFixed(1), `f/${pipeline.fstop.toFixed(1)}`);
 
     const dof = document.querySelector('#poseDof');
-    if (dof) dof.checked = pipeline.dofEnabled;
+    if (dof) dof.checked = pipeline.dofEnabled && pipeline.quality !== 'low';
   }
 
   applyQuality(level, from = 'ui') {
@@ -1858,30 +1991,35 @@ export class PanelController {
       bu makineye uyan kaliteyi oturtur. FPS sayısı döner (3D yoksa null). */
   perfRemeasure() {
     if (!this.viewport || !this.pipeline) return Promise.resolve(null);
-    try { localStorage.removeItem('tailref-ink-tile-auto'); } catch { /* sessiz */ }
     const vp = this.viewport;
     let rendered = 0;
+    const startedAt = performance.now();
     const off = vp.onRender(() => { rendered++; });
     const iv = setInterval(() => vp.invalidate(), 15);
+    vp.resetProfile?.();
     return new Promise(resolve => {
       setTimeout(() => {
         clearInterval(iv);
         off();
-        const fps = rendered / 1.2;
+        const elapsed = Math.max(0.001, (performance.now() - startedAt) / 1000);
+        const fps = rendered / elapsed;
+        const profile = vp.getProfile?.(1300) || { fps };
+        profile.fps = fps;
         const next = fps > 55 ? 'high' : fps > 26 ? 'medium' : 'low';
         try { this.pipeline.setQuality(next); } catch { /* sessiz */ }
+        this.perf.lastProfile = profile;
         this.perf.win = [];
         this.perf.bad = this.perf.good = 0;
         this.syncViewPanel();
         this.syncShadowPanel();
         try { window.dispatchEvent(new CustomEvent('tailref-perf-changed')); } catch { /* sessiz */ }
-        console.info('[perf] yeniden ölçüm:', Math.round(fps), 'FPS →', next);
+        console.info('[perf] yeniden ölçüm:', Math.round(fps), 'FPS · p95', Math.round(profile.frameP95Ms || 0), 'ms · longtask', profile.longTaskCount || 0, '→', next);
         resolve(fps);
       }, 1300);
     });
   }
 
-  /** Çizilen her karede çalışır; 3 sn kayan pencerede FPS tahmini eder. */
+  /** Çizilen her karede örnekle; kararları kare sayısına değil zamana bağla. */
   _perfSample() {
     const p = this.perf;
     if (p.level !== 'auto') return;
@@ -1889,23 +2027,31 @@ export class PanelController {
     if (now < p.last) return;                    // soğuma süresi
     p.win.push(now);
     while (p.win.length && now - p.win[0] > 3000) p.win.shift();
-    if (p.win.length < 30) return;               // yeterli örnek yok → sakın
+    if (p.win.length < 2 || now < (p.decisionAt || 0)) return;
     const span = now - p.win[0];
+    if (span < 1000) return;
+    p.decisionAt = now + 1000;
     const fps = (p.win.length - 1) / (span / 1000);
-    if (span < 2000) return;                     // kısa patlamayla karar verme
-    // takılma: iki ardışık pencere <22 FPS → bir kademe in
+
+    /* 5 FPS'de bile yaklaşık iki saniyede koruma devreye girer. Eski 30
+       kare şartı en çok ihtiyaç olan ağır durumda hiç dolmuyordu. */
     if (fps < 22) {
       p.bad++; p.good = 0;
       if (p.bad >= 2) {
         const q = this.pipeline.quality;
-        if (q !== 'low') { p.bad = 0; p.last = now + 3500; p.win = []; this.applyQuality(q === 'high' ? 'medium' : 'low', 'perf'); }
+        if (q !== 'low') {
+          p.bad = 0; p.last = now + 3500; p.win = []; p.decisionAt = 0;
+          this.applyQuality(q === 'high' ? 'medium' : 'low', 'perf');
+        }
       }
     } else if (fps > 52) {
-      // rahatlama: iki ardışık pencere >52 FPS → bir kademe yukarı
       p.good++; p.bad = 0;
       if (p.good >= 2) {
         const q = this.pipeline.quality;
-        if (q !== 'high') { p.good = 0; p.last = now + 3500; p.win = []; this.applyQuality(q === 'low' ? 'medium' : 'high', 'perf'); }
+        if (q !== 'high') {
+          p.good = 0; p.last = now + 3500; p.win = []; p.decisionAt = 0;
+          this.applyQuality(q === 'low' ? 'medium' : 'high', 'perf');
+        }
       }
     } else {
       p.bad = 0; p.good = 0;
@@ -1927,6 +2073,82 @@ export class PanelController {
     if (mode === 'hidden') { this.gizmo.detach(); return; }
     this.gizmo.setMode(mode);
     this.syncGizmoButtons();
+  }
+
+  /* Sayısal eklem editörü + snap/hassasiyet + history UI. */
+  refreshJointEditor() {
+    const bone = this.gizmo?.object?.userData?.bone;
+    const label = document.querySelector('#poseSelectedJoint');
+    if (label) label.textContent = bone?.name || 'Bir eklem seç…';
+    const posRow = document.querySelector('#poseJointPos');
+    if (posRow) posRow.hidden = !(bone && this.posing.isRootBone(bone));
+    if (!bone) return;
+    const euler = new THREE.Euler().setFromQuaternion(bone.quaternion, 'XYZ');
+    const values = { poseRotX: THREE.MathUtils.radToDeg(euler.x), poseRotY: THREE.MathUtils.radToDeg(euler.y), poseRotZ: THREE.MathUtils.radToDeg(euler.z) };
+    for (const [id, value] of Object.entries(values)) {
+      const input = document.querySelector('#' + id);
+      if (input && document.activeElement !== input) input.value = value.toFixed(1);
+    }
+    for (const [id, value] of [['posePosX', bone.position.x], ['posePosY', bone.position.y], ['posePosZ', bone.position.z]]) {
+      const input = document.querySelector('#' + id);
+      if (input && document.activeElement !== input) input.value = value.toFixed(3);
+    }
+    this.syncHistoryButtons();
+  }
+
+  applyJointEditorInputs() {
+    const bone = this.gizmo?.object?.userData?.bone;
+    if (!bone) return;
+    this.posing.pushHistory();
+    const euler = new THREE.Euler(
+      THREE.MathUtils.degToRad(Number(document.querySelector('#poseRotX')?.value) || 0),
+      THREE.MathUtils.degToRad(Number(document.querySelector('#poseRotY')?.value) || 0),
+      THREE.MathUtils.degToRad(Number(document.querySelector('#poseRotZ')?.value) || 0),
+      'XYZ',
+    );
+    bone.quaternion.setFromEuler(euler).normalize();
+    if (this.posing.isRootBone(bone)) {
+      bone.position.set(
+        Number(document.querySelector('#posePosX')?.value) || 0,
+        Number(document.querySelector('#posePosY')?.value) || 0,
+        Number(document.querySelector('#posePosZ')?.value) || 0,
+      );
+    }
+    bone.root?.updateMatrixWorld?.(true);
+    this.posing.rig.root?.updateMatrixWorld(true);
+    this.viewport.invalidate();
+    this.refreshJointEditor();
+    this.syncHistoryButtons();
+  }
+
+  syncHistoryButtons() {
+    const undo = document.querySelector('#poseUndo');
+    const redo = document.querySelector('#poseRedo');
+    if (undo) undo.disabled = !this.posing.history?.canUndo;
+    if (redo) redo.disabled = !this.posing.history?.canRedo;
+  }
+
+  syncSnapSettings() {
+    const enabled = !!document.querySelector('#poseSnapEnabled')?.checked;
+    const angle = Number(document.querySelector('#poseSnapAngle')?.value) || 15;
+    const translation = Number(document.querySelector('#poseSnapGrid')?.value) || 0.1;
+    this.gizmo.setSnap({ enabled, angle, translation });
+  }
+
+  syncFineControls(mode) {
+    const fine = document.querySelector('#poseFineControl');
+    const coarse = document.querySelector('#poseCoarseControl');
+    fine?.setAttribute('aria-pressed', mode === 'fine' ? 'true' : 'false');
+    coarse?.setAttribute('aria-pressed', mode === 'coarse' ? 'true' : 'false');
+  }
+
+  /* Basit / tüm kemikler düğmesi durumu. */
+  syncDetailToggle() {
+    const button = document.querySelector('#poseHandleDetail');
+    if (!button) return;
+    const all = this.posing.detail === 'all';
+    button.setAttribute('aria-pressed', all ? 'true' : 'false');
+    button.textContent = all ? 'Basit kontroller' : 'Tüm kemikler';
   }
 
   setGizmoSpace(space) {
@@ -1955,9 +2177,12 @@ export class PanelController {
     if (scaleButton) scaleButton.setAttribute('aria-pressed', 'false');
     const label = document.querySelector('#poseGizmoMode');
     if (label) {
-      label.textContent = mode === 'translate' ? '↔ ' + __t('Move gizmo')
-        : mode === 'scale' ? '⤢ ' + __t('Scale gizmo')
-          : '⟳ ' + __t('Rotate gizmo');
+      const text = mode === 'translate' ? __t('Move gizmo')
+        : mode === 'scale' ? __t('Scale gizmo') : __t('Rotate gizmo');
+      label.querySelector('svg.toolIcon, svg.tailrefIcon')?.remove();
+      const icon = window.TailRefIcons?.createIcon(mode === 'translate' ? 'move' : mode === 'scale' ? 'scale' : 'rotate');
+      if (icon) label.prepend(icon);
+      window.TailRefIcons?.setButtonText(label, text);
     }
   }
 
@@ -1974,6 +2199,7 @@ export class PanelController {
   bindKeys() {
     window.addEventListener('keydown', event => {
       if (!this.keysActive(event)) return;
+
       const target = event.target;
       if (target && (target.tagName === 'INPUT' || target.tagName === 'SELECT'
         || target.tagName === 'TEXTAREA' || target.isContentEditable)) return;
@@ -2126,6 +2352,10 @@ export class PanelController {
 
   /* Panel kapanırken/uygulama boşaltılırken tüm dinleyicileri bırakır. */
   dispose() {
+    window.pose3dFullscreenSet = null;
+    window.tailrefPoseStackReset = null;
+    this._offPerfRender?.();
+    this._offPerfRender = null;
     this._hiddenObserver?.disconnect();
     this._hiddenObserver = null;
     if (this.isFullscreen()) {
@@ -2140,6 +2370,8 @@ export class PanelController {
     this._offCameraChange = null;
     this.captureModal?.dispose();
     this.captureModal = null;
+    this.tailrefPanel?.destroy();
+    this.tailrefPanel = null;
     [this.openButton, this.closeButton, this.expandButton, this.fullscreenButton,
       this.fullscreenExitButton, this.settingsButton, this.settingsCloseButton].forEach(button => {
       if (button) button.onclick = null;

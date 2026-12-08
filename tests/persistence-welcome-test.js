@@ -47,7 +47,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 /** İzole örnek açar, hazır olunca { ws, kill } döner. */
 async function boot(port, appPort) {
   const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'tailref-pw-'));
-  const app = spawn(path.join(ROOT, 'node_modules', 'electron', 'dist', 'electron.exe'),
+  const app = spawn(path.join(ROOT, 'node_modules', 'electron', 'dist', process.platform === 'win32' ? 'electron.exe' : 'electron'),
     ['.', `--remote-debugging-port=${port}`, '--no-sandbox'],
     { cwd: ROOT, env: { ...process.env, TailRef_USER_DATA: userData, TailRef_PORT: String(appPort), TailRef_TEST_SCREEN: '3' }, stdio: 'ignore' });
   let page = null;

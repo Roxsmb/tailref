@@ -36,7 +36,7 @@ const evaluate = (ws, expression) => new Promise((resolve, reject) => {
   const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'smoothing-check-'));
   const env = { ...process.env, TailRef_USER_DATA: userDataDir, TailRef_PORT: String(APP_PORT) };
   delete env.ELECTRON_RUN_AS_NODE;
-  const app = spawn(path.join(ROOT, 'node_modules', 'electron', 'dist', 'electron.exe'),
+  const app = spawn(path.join(ROOT, 'node_modules', 'electron', 'dist', process.platform === 'win32' ? 'electron.exe' : 'electron'),
     ['.', `--remote-debugging-port=${PORT}`, '--no-sandbox'], { cwd: ROOT, env, stdio: 'ignore' });
   let bad = 0;
   try {

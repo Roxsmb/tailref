@@ -54,6 +54,8 @@ const FILES = [
   'src/renderer/draw-v5.css',
   'src/renderer/index.html',
   'src/renderer/style.css',
+  'src/renderer/design-system.css',
+  'src/renderer/vendor/lucide/tailref-sprite.svg',
   'src/main/main.js',
   'src/main/update-manager.js',
   'src/main/update-policy.js',

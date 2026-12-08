@@ -25,7 +25,12 @@ job layout and manual test builds are in
 - [ ] `npm test` — all application suites green.
 - [ ] `npm audit --omit=dev` — no production vulnerabilities.
 - [ ] `npm run gates:full` — optional, full Electron/CDP chain.
+- [ ] 3D regression gates pass: `npm run test:pose3d`,
+      `npm run test:pose3d:matrix` and `npm run test:pose3d:torture`.
 - [ ] `npm run build:dir` succeeds and the packaged app launches.
+- [ ] The packaged exe starts **without flags** and a `--type=renderer` process
+      exists (see B9 in [`BUGS.md`](BUGS.md): the rcedit-ed exe crashed the
+      renderer on Windows). `win.signAndEditExecutable` must stay `false`.
 - [ ] `npm run test:package` prints `PAKET GÜNCEL`.
 - [ ] On Linux: `npm run build:linux` produces the AppImage, deb and rpm, and
       `node scripts/verify-package.js dist/linux-unpacked` passes. The release

@@ -597,6 +597,7 @@ let db = null;
     ['data-l10n-placeholder', 'placeholder'],
     ['data-l10n-help', 'data-help'],   // ayar "?" yardım metni (CSS attr() ile basılır)
     ['data-l10n-label', 'label'],      // optgroup/option grup etiketi
+    ['data-l10n-alt', 'alt'],          // görsel alternatif metni
   ];
 
   function applyElement(el) {
@@ -641,10 +642,10 @@ let db = null;
     const scope = root || document;
     if (!scope.querySelectorAll) return;
     if (scope !== document && scope.matches &&
-        scope.matches('[data-l10n],[data-l10n-title],[data-l10n-aria],[data-l10n-placeholder],[data-l10n-help],[data-l10n-label]')) {
+        scope.matches('[data-l10n],[data-l10n-title],[data-l10n-aria],[data-l10n-placeholder],[data-l10n-help],[data-l10n-label],[data-l10n-alt]')) {
       applyElement(scope);
     }
-    const sel = '[data-l10n],[data-l10n-title],[data-l10n-aria],[data-l10n-placeholder],[data-l10n-help],[data-l10n-label]';
+    const sel = '[data-l10n],[data-l10n-title],[data-l10n-aria],[data-l10n-placeholder],[data-l10n-help],[data-l10n-label],[data-l10n-alt]';
     for (const el of scope.querySelectorAll(sel)) applyElement(el);
   }
 
@@ -729,7 +730,7 @@ let db = null;
    Elle düzenlemeyin; locales/*.json'u değiştirip yeniden üretin.
    ========================================================= */
 window.TailRefLocales = {
-  /* de — 1672 anahtar */
+  /* de — 1690 anahtar */
   "de": {
   " (Ctrl+Shift+S also works). Choose size and background in the dialog,": " drücken (Strg+Umschalt+S funktioniert auch). Wähle Größe und Hintergrund im Dialog,",
   " hardness": " Härte",
@@ -810,6 +811,7 @@ window.TailRefLocales = {
   "Actual size": "Tatsächliche Größe",
   "Actual size (1)": "Tatsächliche Größe (1)",
   "Add": "Hinzufügen",
+  "Add Effects Layer": "Effektebene hinzufügen",
   "Add all ArtStation images visible on screen to the board": "Alle auf dem Bildschirm sichtbaren ArtStation-Bilder zur Tafel hinzufügen",
   "Add all Pinterest images visible on screen to the board": "Alle auf dem Bildschirm sichtbaren Pinterest-Bilder zur Tafel hinzufügen",
   "Add global layer": "Globale Ebene hinzufügen",
@@ -836,6 +838,7 @@ window.TailRefLocales = {
   "Airbrush Pack": "Airbrush-Paket",
   "All axes free (XYZ)": "Alle Achsen frei (XYZ)",
   "All backups look too large/too many items. With Settings → \"Open archive\" you can check old data or load a file manually with \"Choose backup file\".": "Alle Sicherungen wirken zu groß / haben zu viele Objekte. Mit Einstellungen → „Archiv öffnen“ kannst du alte Daten prüfen oder mit „Sicherungsdatei wählen“ eine Datei manuell laden.",
+  "All bones": "Alle Knochen",
   "All brushes by category": "Alle Pinsel nach Kategorie",
   "All parts visible": "Alle Teile sichtbar",
   "All themes — built-in and your own. Clicking a card applies it immediately.": "Alle Themes – integrierte und eigene. Ein Klick auf eine Karte wendet das Theme sofort an.",
@@ -858,6 +861,7 @@ window.TailRefLocales = {
   "An opacity slider + ★ Important button appears on it": "Darauf erscheint ein Deckkraftregler + ★ Wichtig-Schaltfläche",
   "Angle": "Winkel",
   "Angle jitter": "Winkel-Jitter",
+  "Angle snap": "Winkel-Snap",
   "Aperture": "Blende",
   "App default": "App-Standard",
   "Appearance": "DARSTELLUNG",
@@ -980,6 +984,7 @@ window.TailRefLocales = {
   "Build date and engine versions of this desktop app.": "Build-Datum und Engine-Versionen dieser Desktop-App.",
   "Built-in": "Integriert",
   "Built-in themes cannot be deleted": "Integrierte Themes können nicht gelöscht werden",
+  "Buy me a coffee": "Kauf mir einen Kaffee",
   "CALLIGRAPHY PACK · CALLIGRAPHY BRUSHES": "KALLIGRAFIE-PAKET · KALLIGRAFIEPINSEL",
   "CHALK PACK · CHALK BRUSHES": "KREIDE-PAKET · KREIDEPINSEL",
   "CHARCOAL PACK · CHARCOAL BRUSHES": "KOHLE-PAKET · KOHLEPINSEL",
@@ -1247,6 +1252,7 @@ window.TailRefLocales = {
   "Fill light": "Fülllicht",
   "Fill texture on every tip": "Textur auf allen Spitzen",
   "Final frame with tone mapping": "Endbild mit Tone-Mapping",
+  "Fine": "Fein",
   "Fine-adjust while the strip is focused": "Feinjustierung, während der Streifen fokussiert ist",
   "Finger size (pixels)": "Fingergröße (Pixel)",
   "Finish": "Fertig",
@@ -1309,6 +1315,7 @@ window.TailRefLocales = {
   "General": "Allgemein",
   "Generates pressure from cursor speed when drawing with a mouse that does not report pressure.": "Erzeugt Druck aus der Cursor-Geschwindigkeit beim Zeichnen mit einer Maus, die keinen Druck meldet.",
   "Girl": "Mädchen",
+  "Girl and Boy are visible by default; they are arranged side by side automatically to avoid overlap.": "Girl und Boy sind standardmäßig sichtbar; sie werden automatisch nebeneinander angeordnet, um Überlappungen zu vermeiden.",
   "Give the brush a name.": "Gib dem Pinsel einen Namen.",
   "Gizmo": "Gizmo",
   "Gizmo axis space": "Gizmo-Achsenabstand",
@@ -1457,6 +1464,7 @@ window.TailRefLocales = {
   "Interface package": "Oberflächenpaket",
   "Interface theme": "Oberflächendesign",
   "Interface theme for the whole app. Drawing and Reference keep their own themes in their categories.": "Oberflächendesign für die ganze App. Zeichnen und Referenz behalten ihre eigenen Designs in ihren Kategorien.",
+  "Interfaces": "Oberflächen",
   "Intersection of two selections": "Schnittmenge zweier Auswahlen",
   "Invalid color": "Ungültige Farbe",
   "Invalid color: {slot}": "Ungültige Farbe: {slot}",
@@ -1573,6 +1581,7 @@ window.TailRefLocales = {
   "Mode": "Modus",
   "Modern · smallest": "Modern · am kleinsten",
   "More settings": "Mehr Einstellungen",
+  "Motion sensitivity": "Bewegungsempfindlichkeit",
   "Mouse": "Maus",
   "Mouse buttons for orbiting, panning and zooming in 3D. Industry standard: Alt + left orbits, Alt + middle pans, Alt + right zooms. Blender: middle orbits, Shift + middle pans, Ctrl + middle zooms. The wheel always zooms.": "Maustasten zum Drehen, Verschieben und Zoomen in 3D. Industriestandard: Alt + links dreht, Alt + Mitte verschiebt, Alt + rechts zoomt. Blender: Mitte dreht, Umschalt + Mitte verschiebt, Strg + Mitte zoomt. Das Mausrad zoomt immer.",
   "Mouse pressure": "Mausdruck",
@@ -1952,6 +1961,10 @@ window.TailRefLocales = {
   "Screen": "Negativ multiplizieren",
   "Screen resolution": "Bildschirmauflösung",
   "Screen-space ambient occlusion": "Screen-Space Ambient Occlusion",
+  "Search effects": "Effekte durchsuchen",
+  "Search effects…": "Effekte durchsuchen…",
+  "Search pose": "Posen durchsuchen",
+  "Search pose…": "Posen durchsuchen…",
   "Search settings": "Einstellungen durchsuchen",
   "Second brush tip": "Zweite Pinselspitze",
   "Second tip scatter": "Streuung der zweiten Spitze",
@@ -1971,6 +1984,7 @@ window.TailRefLocales = {
   "Select the group and mark ★ Important and only the group's lines/title turn a random color; photos stay unchanged": "Wähle die Gruppe und markiere ★ Wichtig — nur die Linien/der Titel der Gruppe bekommt eine Zufallsfarbe; Fotos bleiben unverändert",
   "Select two groups (Shift + click) →": "Zwei Gruppen auswählen (Umschalt + Klick) →",
   "Select two photos (from the first to the second) →": "Zwei Fotos auswählen (vom ersten zum zweiten) →",
+  "Selected joint": "Ausgewähltes Gelenk",
   "Selection": "Auswahl",
   "Selection Only": "Nur Auswahl",
   "Selection mode": "Auswahlmodus",
@@ -2049,6 +2063,7 @@ window.TailRefLocales = {
   "Smudge": "Verwischen",
   "Smudge (drag colors)": "Verwischen (Farben verreiben)",
   "Smudge tool": "Verwischen-Werkzeug",
+  "Snap": "Snap",
   "Snap on board": "Magnetisches Raster",
   "Snapping": "Einrasten",
   "Soft": "Weich",
@@ -2077,6 +2092,7 @@ window.TailRefLocales = {
   "Strength of the selected light.": "Stärke des ausgewählten Lichts.",
   "Strengthens text contrast and borders in every theme; also brightens secondary text.": "Verstärkt Textkontrast und Ränder in jedem Design; hellt auch sekundären Text auf.",
   "Subtract from selection": "Von der Auswahl abziehen",
+  "Support TailRef Studio on Buy Me a Coffee": "TailRef Studio auf Buy Me a Coffee unterstützen",
   "Surface normals": "Oberflächennormalen",
   "Swap panels": "Panels tauschen",
   "Switch between industry-standard and Blender navigation in": "Wechsle zwischen Industriestandard- und Blender-Navigation in",
@@ -2143,6 +2159,8 @@ window.TailRefLocales = {
   "Theme saved": "Theme gespeichert",
   "Theme specific to Drawing mode. Applies only while drawing; Reference keeps its own theme.": "Design speziell für den Zeichenmodus. Gilt nur beim Zeichnen; Referenz behält sein eigenes Design.",
   "Theme specific to the Reference board. Applies only in Reference mode.": "Design speziell für die Referenz-Tafel. Gilt nur im Referenzmodus.",
+  "Themes": "Themen",
+  "These files could not be added. Try PNG, JPG, WebP, GIF, AVIF, TIFF or BMP.": "Diese Dateien konnten nicht hinzugefügt werden. Versuchen Sie es mit PNG, JPG, WebP, GIF, AVIF, TIFF oder BMP.",
   "These settings already have “{name}”; no new copy was created, the existing brush was selected.": "Diese Einstellungen haben bereits „{name}“; es wurde keine neue Kopie erstellt, der vorhandene Pinsel wurde ausgewählt.",
   "This backup will be loaded in place of the current boards. Continue?": "Dieses Backup wird anstelle der aktuellen Tafeln geladen. Fortfahren?",
   "This file will be loaded in place of the current boards. Continue?": "Diese Datei wird anstelle der aktuellen Tafeln geladen. Fortfahren?",
@@ -2197,6 +2215,7 @@ window.TailRefLocales = {
   "Undo": "Rückgängig",
   "Undo (Ctrl+Z)": "Rückgängig (Strg+Z)",
   "Undo / Redo": "Rückgängig / Wiederholen",
+  "Undo / redo": "Rückgängig / Wiederholen",
   "Undo isolation": "Isolation rückgängig",
   "Undo pose": "Pose zurück",
   "Undo step limit": "Schrittlimit für Rückgängig",
@@ -2446,7 +2465,7 @@ window.TailRefLocales = {
   "text_other": "texts",
   "“{key}” is already used by “{action}”.": "“{key}” is already used by “{action}”.",
   },
-  /* es — 1672 anahtar */
+  /* es — 1690 anahtar */
   "es": {
   " (Ctrl+Shift+S also works). Choose size and background in the dialog,": " (Ctrl+Mayús+S también funciona). Elige tamaño y fondo en el diálogo,",
   " hardness": " dureza",
@@ -2527,6 +2546,7 @@ window.TailRefLocales = {
   "Actual size": "Tamaño real",
   "Actual size (1)": "Tamaño real (1)",
   "Add": "Añadir",
+  "Add Effects Layer": "Añadir capa de efectos",
   "Add all ArtStation images visible on screen to the board": "Añadir al tablero todas las imágenes de ArtStation visibles en pantalla",
   "Add all Pinterest images visible on screen to the board": "Añadir al tablero todas las imágenes de Pinterest visibles en pantalla",
   "Add global layer": "Añadir capa global",
@@ -2553,6 +2573,7 @@ window.TailRefLocales = {
   "Airbrush Pack": "Paquete de aerógrafo",
   "All axes free (XYZ)": "Todos los ejes libres (XYZ)",
   "All backups look too large/too many items. With Settings → \"Open archive\" you can check old data or load a file manually with \"Choose backup file\".": "Todas las copias parecen demasiado grandes o con demasiados elementos. Con Ajustes → «Abrir archivo» puedes revisar datos antiguos o cargar un archivo manualmente con «Elegir archivo de copia».",
+  "All bones": "Todos los huesos",
   "All brushes by category": "Todos los pinceles por categoría",
   "All parts visible": "Todas las partes visibles",
   "All themes — built-in and your own. Clicking a card applies it immediately.": "Todos los temas: integrados y propios. Al hacer clic en una tarjeta se aplica al instante.",
@@ -2575,6 +2596,7 @@ window.TailRefLocales = {
   "An opacity slider + ★ Important button appears on it": "Aparecen en él un deslizador de opacidad + botón ★ Importante",
   "Angle": "Ángulo",
   "Angle jitter": "Variación de ángulo",
+  "Angle snap": "Snap de ángulo",
   "Aperture": "Apertura",
   "App default": "Predeterminado de la app",
   "Appearance": "APARIENCIA",
@@ -2697,6 +2719,7 @@ window.TailRefLocales = {
   "Build date and engine versions of this desktop app.": "Fecha de compilación y versiones de motor de esta aplicación de escritorio.",
   "Built-in": "Integrado",
   "Built-in themes cannot be deleted": "Los temas integrados no se pueden eliminar",
+  "Buy me a coffee": "Invítame a un café",
   "CALLIGRAPHY PACK · CALLIGRAPHY BRUSHES": "PAQUETE DE CALIGRAFÍA · PINCELES DE CALIGRAFÍA",
   "CHALK PACK · CHALK BRUSHES": "PAQUETE DE TIZA · PINCELES DE TIZA",
   "CHARCOAL PACK · CHARCOAL BRUSHES": "PAQUETE DE CARBÓN · PINCELES DE CARBÓN",
@@ -2964,6 +2987,7 @@ window.TailRefLocales = {
   "Fill light": "Luz de relleno",
   "Fill texture on every tip": "Rellenar textura en cada punta",
   "Final frame with tone mapping": "Fotograma final con mapeo tonal",
+  "Fine": "Fino",
   "Fine-adjust while the strip is focused": "Ajuste fino con la franja enfocada",
   "Finger size (pixels)": "Tamaño del dedo (píxeles)",
   "Finish": "Terminar",
@@ -3026,6 +3050,7 @@ window.TailRefLocales = {
   "General": "General",
   "Generates pressure from cursor speed when drawing with a mouse that does not report pressure.": "Genera presión a partir de la velocidad del cursor al dibujar con un ratón que no informa de presión.",
   "Girl": "Chica",
+  "Girl and Boy are visible by default; they are arranged side by side automatically to avoid overlap.": "Girl y Boy están visibles de forma predeterminada; se colocan automáticamente lado a lado para evitar superposiciones.",
   "Give the brush a name.": "Ponle un nombre al pincel.",
   "Gizmo": "Manipulador",
   "Gizmo axis space": "Espacio de ejes del manipulador",
@@ -3174,6 +3199,7 @@ window.TailRefLocales = {
   "Interface package": "Paquete de interfaz",
   "Interface theme": "Tema de la interfaz",
   "Interface theme for the whole app. Drawing and Reference keep their own themes in their categories.": "Tema de la interfaz para toda la aplicación. Dibujo y Referencia conservan sus propios temas en sus categorías.",
+  "Interfaces": "Interfaces",
   "Intersection of two selections": "Intersección de dos selecciones",
   "Invalid color": "Color no válido",
   "Invalid color: {slot}": "Color no válido: {slot}",
@@ -3290,6 +3316,7 @@ window.TailRefLocales = {
   "Mode": "Modo",
   "Modern · smallest": "Moderno · el más pequeño",
   "More settings": "Más ajustes",
+  "Motion sensitivity": "Sensibilidad de movimiento",
   "Mouse": "Ratón",
   "Mouse buttons for orbiting, panning and zooming in 3D. Industry standard: Alt + left orbits, Alt + middle pans, Alt + right zooms. Blender: middle orbits, Shift + middle pans, Ctrl + middle zooms. The wheel always zooms.": "Botones del ratón para orbitar, desplazar y hacer zoom en 3D. Estándar de la industria: Alt + izquierdo orbita, Alt + central desplaza, Alt + derecho hace zoom. Blender: central orbita, Mayús + central desplaza, Ctrl + central hace zoom. La rueda siempre hace zoom.",
   "Mouse pressure": "Presión del ratón",
@@ -3669,6 +3696,10 @@ window.TailRefLocales = {
   "Screen": "Trama",
   "Screen resolution": "Resolución de pantalla",
   "Screen-space ambient occlusion": "Oclusión ambiental en espacio de pantalla",
+  "Search effects": "Buscar efectos",
+  "Search effects…": "Buscar efectos…",
+  "Search pose": "Buscar pose",
+  "Search pose…": "Buscar pose…",
   "Search settings": "Buscar en ajustes",
   "Second brush tip": "Segunda punta de pincel",
   "Second tip scatter": "Dispersión de la segunda punta",
@@ -3688,6 +3719,7 @@ window.TailRefLocales = {
   "Select the group and mark ★ Important and only the group's lines/title turn a random color; photos stay unchanged": "Selecciona el grupo y márcalo ★ Importante y solo las líneas/título del grupo toman un color aleatorio; las fotos no cambian",
   "Select two groups (Shift + click) →": "Selecciona dos grupos (Mayús + clic) →",
   "Select two photos (from the first to the second) →": "Selecciona dos fotos (de la primera a la segunda) →",
+  "Selected joint": "Articulación seleccionada",
   "Selection": "Selección",
   "Selection Only": "Solo la selección",
   "Selection mode": "Modo de selección",
@@ -3766,6 +3798,7 @@ window.TailRefLocales = {
   "Smudge": "Dedo",
   "Smudge (drag colors)": "Dedo (arrastra los colores)",
   "Smudge tool": "Herramienta de difuminar",
+  "Snap": "Snap",
   "Snap on board": "Ajuste en el tablero",
   "Snapping": "Encaje",
   "Soft": "Suave",
@@ -3794,6 +3827,7 @@ window.TailRefLocales = {
   "Strength of the selected light.": "Intensidad de la luz seleccionada.",
   "Strengthens text contrast and borders in every theme; also brightens secondary text.": "Refuerza el contraste del texto y los bordes en cada tema; también aclara el texto secundario.",
   "Subtract from selection": "Restar de la selección",
+  "Support TailRef Studio on Buy Me a Coffee": "Apoyar TailRef Studio en Buy Me a Coffee",
   "Surface normals": "Normales de superficie",
   "Swap panels": "Intercambiar paneles",
   "Switch between industry-standard and Blender navigation in": "Cambia entre la navegación estándar de la industria y Blender en",
@@ -3860,6 +3894,8 @@ window.TailRefLocales = {
   "Theme saved": "Tema guardado",
   "Theme specific to Drawing mode. Applies only while drawing; Reference keeps its own theme.": "Tema específico del modo Dibujo. Se aplica solo mientras dibujas; Referencia conserva su propio tema.",
   "Theme specific to the Reference board. Applies only in Reference mode.": "Tema específico del tablero de referencia. Se aplica solo en modo Referencia.",
+  "Themes": "Temas",
+  "These files could not be added. Try PNG, JPG, WebP, GIF, AVIF, TIFF or BMP.": "No se pudieron añadir estos archivos. Prueba con PNG, JPG, WebP, GIF, AVIF, TIFF o BMP.",
   "These settings already have “{name}”; no new copy was created, the existing brush was selected.": "Estos ajustes ya tienen «{name}»; no se creó una copia nueva, se seleccionó el pincel existente.",
   "This backup will be loaded in place of the current boards. Continue?": "Esta copia de seguridad se cargará en lugar de los tableros actuales. ¿Continuar?",
   "This file will be loaded in place of the current boards. Continue?": "Este archivo se cargará en lugar de los tableros actuales. ¿Continuar?",
@@ -3914,6 +3950,7 @@ window.TailRefLocales = {
   "Undo": "Deshacer",
   "Undo (Ctrl+Z)": "Deshacer (Ctrl+Z)",
   "Undo / Redo": "Deshacer / Rehacer",
+  "Undo / redo": "Deshacer / Rehacer",
   "Undo isolation": "Deshacer aislamiento",
   "Undo pose": "Deshacer pose",
   "Undo step limit": "Límite de pasos para deshacer",
@@ -4121,7 +4158,7 @@ window.TailRefLocales = {
   "⟲ Reset everything": "⟲ Restablecer todo",
   "⟳ Rotate gizmo": "⟳ Rotar manipulador",
   },
-  /* fr — 1672 anahtar */
+  /* fr — 1690 anahtar */
   "fr": {
   " (Ctrl+Shift+S also works). Choose size and background in the dialog,": " (Ctrl+Maj+S fonctionne aussi). Choisis taille et arrière-plan dans la boîte de dialogue,",
   " hardness": " dureté",
@@ -4202,6 +4239,7 @@ window.TailRefLocales = {
   "Actual size": "Taille réelle",
   "Actual size (1)": "Taille réelle (1)",
   "Add": "Ajouter",
+  "Add Effects Layer": "Ajouter un calque d’effets",
   "Add all ArtStation images visible on screen to the board": "Ajouter au tableau toutes les images ArtStation visibles à l'écran",
   "Add all Pinterest images visible on screen to the board": "Ajouter au tableau toutes les images Pinterest visibles à l'écran",
   "Add global layer": "Ajouter un calque global",
@@ -4228,6 +4266,7 @@ window.TailRefLocales = {
   "Airbrush Pack": "Pack Aérographe",
   "All axes free (XYZ)": "Tous les axes libres (XYZ)",
   "All backups look too large/too many items. With Settings → \"Open archive\" you can check old data or load a file manually with \"Choose backup file\".": "Toutes les sauvegardes semblent trop volumineuses / avec trop d'éléments. Avec Réglages → « Ouvrir l'archive », vous pouvez consulter les anciennes données ou charger un fichier manuellement avec « Choisir un fichier de sauvegarde ».",
+  "All bones": "Tous les os",
   "All brushes by category": "Tous les pinceaux par catégorie",
   "All parts visible": "Toutes les pièces visibles",
   "All themes — built-in and your own. Clicking a card applies it immediately.": "Tous les thèmes — intégrés et les vôtres. Cliquer sur une carte l'applique immédiatement.",
@@ -4250,6 +4289,7 @@ window.TailRefLocales = {
   "An opacity slider + ★ Important button appears on it": "Un curseur d'opacité + bouton ★ Important y apparaissent",
   "Angle": "Angle",
   "Angle jitter": "Variation d'angle",
+  "Angle snap": "Snap d’angle",
   "Aperture": "Ouverture",
   "App default": "Par défaut de l’app",
   "Appearance": "APPARENCE",
@@ -4372,6 +4412,7 @@ window.TailRefLocales = {
   "Build date and engine versions of this desktop app.": "Date de compilation et versions du moteur de cette application de bureau.",
   "Built-in": "Intégré",
   "Built-in themes cannot be deleted": "Les thèmes intégrés ne peuvent pas être supprimés",
+  "Buy me a coffee": "Offrez-moi un café",
   "CALLIGRAPHY PACK · CALLIGRAPHY BRUSHES": "PACK CALLIGRAPHIE · PINCEAUX CALLIGRAPHIE",
   "CHALK PACK · CHALK BRUSHES": "PACK CRAIE · PINCEAUX CRAIE",
   "CHARCOAL PACK · CHARCOAL BRUSHES": "PACK FUSAIN · PINCEAUX FUSAIN",
@@ -4639,6 +4680,7 @@ window.TailRefLocales = {
   "Fill light": "Lumière d'appoint",
   "Fill texture on every tip": "Remplir la texture sur chaque pointe",
   "Final frame with tone mapping": "Image finale avec mappage des tons",
+  "Fine": "Fin",
   "Fine-adjust while the strip is focused": "Ajustement fin quand la bande a le focus",
   "Finger size (pixels)": "Taille du doigt (pixels)",
   "Finish": "Terminer",
@@ -4701,6 +4743,7 @@ window.TailRefLocales = {
   "General": "Général",
   "Generates pressure from cursor speed when drawing with a mouse that does not report pressure.": "Génère la pression à partir de la vitesse du curseur quand vous dessinez avec une souris qui ne signale pas de pression.",
   "Girl": "Fille",
+  "Girl and Boy are visible by default; they are arranged side by side automatically to avoid overlap.": "Girl et Boy sont visibles par défaut ; ils sont placés côte à côte automatiquement pour éviter les chevauchements.",
   "Give the brush a name.": "Donnez un nom au pinceau.",
   "Gizmo": "Gimbal",
   "Gizmo axis space": "Espace d'axes du gimbal",
@@ -4849,6 +4892,7 @@ window.TailRefLocales = {
   "Interface package": "Paquet d'interface",
   "Interface theme": "Thème de l'interface",
   "Interface theme for the whole app. Drawing and Reference keep their own themes in their categories.": "Thème de l'interface pour toute l'application. Dessin et Référence gardent leurs propres thèmes dans leurs catégories.",
+  "Interfaces": "Interfaces",
   "Intersection of two selections": "Intersection de deux sélections",
   "Invalid color": "Couleur invalide",
   "Invalid color: {slot}": "Couleur invalide : {slot}",
@@ -4965,6 +5009,7 @@ window.TailRefLocales = {
   "Mode": "Mode",
   "Modern · smallest": "Moderne · le plus petit",
   "More settings": "Plus de réglages",
+  "Motion sensitivity": "Sensibilité au mouvement",
   "Mouse": "Souris",
   "Mouse buttons for orbiting, panning and zooming in 3D. Industry standard: Alt + left orbits, Alt + middle pans, Alt + right zooms. Blender: middle orbits, Shift + middle pans, Ctrl + middle zooms. The wheel always zooms.": "Boutons de la souris pour orbiter, panoramiquer et zoomer en 3D. Norme de l'industrie : Alt + gauche orbite, Alt + milieu panorama, Alt + droite zoom. Blender : milieu orbite, Maj + milieu panorama, Ctrl + milieu zoom. La molette zoome toujours.",
   "Mouse pressure": "Pression de la souris",
@@ -5344,6 +5389,10 @@ window.TailRefLocales = {
   "Screen": "Écran",
   "Screen resolution": "Résolution d'écran",
   "Screen-space ambient occlusion": "Occlusion ambiante en espace écran",
+  "Search effects": "Rechercher des effets",
+  "Search effects…": "Rechercher des effets…",
+  "Search pose": "Rechercher une pose",
+  "Search pose…": "Rechercher une pose…",
   "Search settings": "Rechercher dans les paramètres",
   "Second brush tip": "Deuxième pointe de pinceau",
   "Second tip scatter": "Dispersion de la deuxième pointe",
@@ -5363,6 +5412,7 @@ window.TailRefLocales = {
   "Select the group and mark ★ Important and only the group's lines/title turn a random color; photos stay unchanged": "Sélectionnez le groupe et marquez ★ Important et seules les lignes/le titre du groupe prennent une couleur aléatoire ; les photos restent inchangées",
   "Select two groups (Shift + click) →": "Sélectionnez deux groupes (Maj + clic) →",
   "Select two photos (from the first to the second) →": "Sélectionnez deux photos (de la première à la deuxième) →",
+  "Selected joint": "Articulation sélectionnée",
   "Selection": "Sélection",
   "Selection Only": "Sélection uniquement",
   "Selection mode": "Mode de sélection",
@@ -5441,6 +5491,7 @@ window.TailRefLocales = {
   "Smudge": "Doigt",
   "Smudge (drag colors)": "Doigt (faites glisser les couleurs)",
   "Smudge tool": "Outil doigt",
+  "Snap": "Snap",
   "Snap on board": "Aimant sur le tableau",
   "Snapping": "Aimantation",
   "Soft": "Doux",
@@ -5469,6 +5520,7 @@ window.TailRefLocales = {
   "Strength of the selected light.": "Intensité de la lumière sélectionnée.",
   "Strengthens text contrast and borders in every theme; also brightens secondary text.": "Renforce le contraste du texte et des bordures dans chaque thème ; éclaircit aussi le texte secondaire.",
   "Subtract from selection": "Retirer de la sélection",
+  "Support TailRef Studio on Buy Me a Coffee": "Soutenir TailRef Studio sur Buy Me a Coffee",
   "Surface normals": "Normales de surface",
   "Swap panels": "Échanger les panneaux",
   "Switch between industry-standard and Blender navigation in": "Passez entre la navigation selon la norme de l'industrie et Blender dans",
@@ -5535,6 +5587,8 @@ window.TailRefLocales = {
   "Theme saved": "Thème enregistré",
   "Theme specific to Drawing mode. Applies only while drawing; Reference keeps its own theme.": "Thème propre au mode Dessin. S'applique seulement pendant le dessin ; Référence garde son propre thème.",
   "Theme specific to the Reference board. Applies only in Reference mode.": "Thème propre au tableau de référence. S'applique seulement en mode Référence.",
+  "Themes": "Thèmes",
+  "These files could not be added. Try PNG, JPG, WebP, GIF, AVIF, TIFF or BMP.": "Ces fichiers n’ont pas pu être ajoutés. Essayez PNG, JPG, WebP, GIF, AVIF, TIFF ou BMP.",
   "These settings already have “{name}”; no new copy was created, the existing brush was selected.": "Ces réglages ont déjà « {name} » ; aucune nouvelle copie n'a été créée, le pinceau existant a été sélectionné.",
   "This backup will be loaded in place of the current boards. Continue?": "Cette sauvegarde sera chargée à la place des tableaux actuels. Continuer ?",
   "This file will be loaded in place of the current boards. Continue?": "Ce fichier sera chargé à la place des tableaux actuels. Continuer ?",
@@ -5589,6 +5643,7 @@ window.TailRefLocales = {
   "Undo": "Annuler",
   "Undo (Ctrl+Z)": "Annuler (Ctrl+Z)",
   "Undo / Redo": "Annuler / Rétablir",
+  "Undo / redo": "Annuler / Rétablir",
   "Undo isolation": "Annuler l'isolation",
   "Undo pose": "Annuler la pose",
   "Undo step limit": "Limite de pas d’annulation",
@@ -5796,7 +5851,7 @@ window.TailRefLocales = {
   "⟲ Reset everything": "⟲ Tout réinitialiser",
   "⟳ Rotate gizmo": "⟳ Tourner le gimbal",
   },
-  /* ja — 1672 anahtar */
+  /* ja — 1690 anahtar */
   "ja": {
   " (Ctrl+Shift+S also works). Choose size and background in the dialog,": " を押す（Ctrl+Shift+S でも可）。ダイアログでサイズと背景を選んで",
   " hardness": " 硬度",
@@ -5877,6 +5932,7 @@ window.TailRefLocales = {
   "Actual size": "実際のサイズ",
   "Actual size (1)": "実際のサイズ (1)",
   "Add": "追加",
+  "Add Effects Layer": "エフェクトレイヤーを追加",
   "Add all ArtStation images visible on screen to the board": "画面に見えている ArtStation 画像をすべてボードに追加",
   "Add all Pinterest images visible on screen to the board": "画面に見えている Pinterest 画像をすべてボードに追加",
   "Add global layer": "グローバルレイヤーを追加",
@@ -5903,6 +5959,7 @@ window.TailRefLocales = {
   "Airbrush Pack": "エアブラシパック",
   "All axes free (XYZ)": "全軸フリー (XYZ)",
   "All backups look too large/too many items. With Settings → \"Open archive\" you can check old data or load a file manually with \"Choose backup file\".": "すべてのバックアップが大きすぎるか、項目が多すぎるようです。設定 →「アーカイブを開く」で古いデータを確認するか、「バックアップファイルを選択」で手動でファイルを読み込めます。",
+  "All bones": "すべてのボーン",
   "All brushes by category": "カテゴリ別のすべてのブラシ",
   "All parts visible": "すべてのパーツを表示",
   "All themes — built-in and your own. Clicking a card applies it immediately.": "すべてのテーマ — 組み込みと自作のテーマ。カードをクリックするとすぐに適用されます。",
@@ -5925,6 +5982,7 @@ window.TailRefLocales = {
   "An opacity slider + ★ Important button appears on it": "不透明度スライダー + ★ 重要 ボタンが現れます",
   "Angle": "角度",
   "Angle jitter": "角度ジッター",
+  "Angle snap": "角度スナップ",
   "Aperture": "絞り",
   "App default": "アプリ既定",
   "Appearance": "外観",
@@ -6047,6 +6105,7 @@ window.TailRefLocales = {
   "Build date and engine versions of this desktop app.": "このデスクトップアプリのビルド日時とエンジンのバージョン。",
   "Built-in": "組み込み",
   "Built-in themes cannot be deleted": "組み込みテーマは削除できません",
+  "Buy me a coffee": "コーヒーをご馳走ください",
   "CALLIGRAPHY PACK · CALLIGRAPHY BRUSHES": "カリグラフィーパック · カリグラフィーブラシ",
   "CHALK PACK · CHALK BRUSHES": "チョークパック · チョークブラシ",
   "CHARCOAL PACK · CHARCOAL BRUSHES": "木炭パック · 木炭ブラシ",
@@ -6314,6 +6373,7 @@ window.TailRefLocales = {
   "Fill light": "フィルライト",
   "Fill texture on every tip": "すべてのチップにテクスチャを敷く",
   "Final frame with tone mapping": "トーンマッピング後の最終フレーム",
+  "Fine": "微調整",
   "Fine-adjust while the strip is focused": "ストリップにフォーカスがあるときの微調整",
   "Finger size (pixels)": "指サイズ (ピクセル)",
   "Finish": "完了",
@@ -6376,6 +6436,7 @@ window.TailRefLocales = {
   "General": "全般",
   "Generates pressure from cursor speed when drawing with a mouse that does not report pressure.": "筆圧を報告しないマウスで描くとき、カーソルの速さから筆圧を作ります。",
   "Girl": "少女",
+  "Girl and Boy are visible by default; they are arranged side by side automatically to avoid overlap.": "Girl と Boy はデフォルトで表示され、重なりを避けるため自動的に横並びになります。",
   "Give the brush a name.": "ブラシに名前を付けてください。",
   "Gizmo": "ギズモ",
   "Gizmo axis space": "ギズモ軸空間",
@@ -6524,6 +6585,7 @@ window.TailRefLocales = {
   "Interface package": "インターフェースパッケージ",
   "Interface theme": "インターフェーステーマ",
   "Interface theme for the whole app. Drawing and Reference keep their own themes in their categories.": "アプリ全体のインターフェーステーマ。お絵かきとリファレンスはそれぞれのカテゴリーで独自のテーマを保ちます。",
+  "Interfaces": "インターフェース",
   "Intersection of two selections": "2 つの選択範囲の交差",
   "Invalid color": "無効な色",
   "Invalid color: {slot}": "無効な色: {slot}",
@@ -6640,6 +6702,7 @@ window.TailRefLocales = {
   "Mode": "モード",
   "Modern · smallest": "モダン · 最小",
   "More settings": "その他の設定",
+  "Motion sensitivity": "動作感度",
   "Mouse": "マウス",
   "Mouse buttons for orbiting, panning and zooming in 3D. Industry standard: Alt + left orbits, Alt + middle pans, Alt + right zooms. Blender: middle orbits, Shift + middle pans, Ctrl + middle zooms. The wheel always zooms.": "3Dでの回転・パン・ズームに使うマウスボタン。業界標準: Alt + 左で回転、Alt + 中でパン、Alt + 右でズーム。Blender: 中で回転、Shift + 中でパン、Ctrl + 中でズーム。ホイールは常にズームします。",
   "Mouse pressure": "マウス筆圧",
@@ -7019,6 +7082,10 @@ window.TailRefLocales = {
   "Screen": "スクリーン",
   "Screen resolution": "画面の解像度",
   "Screen-space ambient occlusion": "スクリーン空間アンビエントオクルージョン",
+  "Search effects": "エフェクトを検索",
+  "Search effects…": "エフェクトを検索…",
+  "Search pose": "ポーズを検索",
+  "Search pose…": "ポーズを検索…",
   "Search settings": "設定を検索",
   "Second brush tip": "第 2 ブラシチップ",
   "Second tip scatter": "第 2 チップの散らばり",
@@ -7038,6 +7105,7 @@ window.TailRefLocales = {
   "Select the group and mark ★ Important and only the group's lines/title turn a random color; photos stay unchanged": "グループを選んで ★ 重要を付けると、グループの線 / タイトルだけがランダム色になります。写真は変わりません",
   "Select two groups (Shift + click) →": "2 つのグループを選ぶ (Shift + クリック) →",
   "Select two photos (from the first to the second) →": "2 枚の写真を選ぶ（1 枚目から 2 枚目へ） →",
+  "Selected joint": "選択した関節",
   "Selection": "選択範囲",
   "Selection Only": "選択範囲のみ",
   "Selection mode": "選択モード",
@@ -7116,6 +7184,7 @@ window.TailRefLocales = {
   "Smudge": "指先",
   "Smudge (drag colors)": "指先（色をなじませる）",
   "Smudge tool": "指先ツール",
+  "Snap": "スナップ",
   "Snap on board": "ボードでスナップ",
   "Snapping": "スナップ",
   "Soft": "ソフト",
@@ -7144,6 +7213,7 @@ window.TailRefLocales = {
   "Strength of the selected light.": "選択中の光の強さ。",
   "Strengthens text contrast and borders in every theme; also brightens secondary text.": "どのテーマでもテキストと縁のコントラストを強めます。補助テキストも明るくします。",
   "Subtract from selection": "選択範囲から引く",
+  "Support TailRef Studio on Buy Me a Coffee": "Buy Me a Coffee で TailRef Studio を支援",
   "Surface normals": "サーフェス法線",
   "Swap panels": "パネルを入れ替える",
   "Switch between industry-standard and Blender navigation in": "業界標準とBlenderのナビゲーションの切り替え:",
@@ -7210,6 +7280,8 @@ window.TailRefLocales = {
   "Theme saved": "テーマを保存しました",
   "Theme specific to Drawing mode. Applies only while drawing; Reference keeps its own theme.": "お絵かきモード専用のテーマ。描いている間だけ適用されます。リファレンスは独自のテーマを保ちます。",
   "Theme specific to the Reference board. Applies only in Reference mode.": "リファレンスボード専用のテーマ。リファレンスモードでのみ適用されます。",
+  "Themes": "テーマ",
+  "These files could not be added. Try PNG, JPG, WebP, GIF, AVIF, TIFF or BMP.": "これらのファイルを追加できませんでした。PNG、JPG、WebP、GIF、AVIF、TIFF、BMP をお試しください。",
   "These settings already have “{name}”; no new copy was created, the existing brush was selected.": "この設定にはすでに「{name}」があります。新しいコピーは作成されず、既存のブラシが選択されました。",
   "This backup will be loaded in place of the current boards. Continue?": "このバックアップが現在のボードの代わりに読み込まれます。続行しますか？",
   "This file will be loaded in place of the current boards. Continue?": "このファイルが現在のボードの代わりに読み込まれます。続行しますか？",
@@ -7264,6 +7336,7 @@ window.TailRefLocales = {
   "Undo": "取り消す",
   "Undo (Ctrl+Z)": "取り消す (Ctrl+Z)",
   "Undo / Redo": "取り消す / やり直す",
+  "Undo / redo": "元に戻す / やり直す",
   "Undo isolation": "分離を取り消す",
   "Undo pose": "ポーズを元に戻す",
   "Undo step limit": "元に戻すステップ上限",
@@ -7471,7 +7544,7 @@ window.TailRefLocales = {
   "⟲ Reset everything": "⟲ すべてリセット",
   "⟳ Rotate gizmo": "⟳ ギズモを回す",
   },
-  /* ko — 1672 anahtar */
+  /* ko — 1690 anahtar */
   "ko": {
   " (Ctrl+Shift+S also works). Choose size and background in the dialog,": " (Ctrl+Shift+S 로도 가능). 대화상자에서 크기와 배경을 고르고,",
   " hardness": " 경도",
@@ -7552,6 +7625,7 @@ window.TailRefLocales = {
   "Actual size": "실제 크기",
   "Actual size (1)": "실제 크기 (1)",
   "Add": "추가",
+  "Add Effects Layer": "효과 레이어 추가",
   "Add all ArtStation images visible on screen to the board": "화면에 보이는 ArtStation 이미지를 모두 보드에 추가",
   "Add all Pinterest images visible on screen to the board": "화면에 보이는 Pinterest 이미지를 모두 보드에 추가",
   "Add global layer": "전역 레이어 추가",
@@ -7578,6 +7652,7 @@ window.TailRefLocales = {
   "Airbrush Pack": "에어브러시 팩",
   "All axes free (XYZ)": "모든 축 자유 (XYZ)",
   "All backups look too large/too many items. With Settings → \"Open archive\" you can check old data or load a file manually with \"Choose backup file\".": "모든 백업이 너무 크거나 항목이 너무 많은 것 같습니다. 설정 → '아카이브 열기'로 이전 데이터를 확인하거나 '백업 파일 선택'으로 파일을 직접 불러올 수 있습니다.",
+  "All bones": "모든 뼈",
   "All brushes by category": "카테고리별 모든 브러시",
   "All parts visible": "모든 부품 표시",
   "All themes — built-in and your own. Clicking a card applies it immediately.": "모든 테마 — 기본 제공 및 사용자 테마. 카드를 클릭하면 즉시 적용됩니다.",
@@ -7600,6 +7675,7 @@ window.TailRefLocales = {
   "An opacity slider + ★ Important button appears on it": "불투명도 슬라이더 + ★ 중요 버튼이 나타납니다",
   "Angle": "각도",
   "Angle jitter": "각도 지터",
+  "Angle snap": "각도 스냅",
   "Aperture": "조리개",
   "App default": "앱 기본값",
   "Appearance": "모양",
@@ -7722,6 +7798,7 @@ window.TailRefLocales = {
   "Build date and engine versions of this desktop app.": "이 데스크톱 앱의 빌드 날짜와 엔진 버전.",
   "Built-in": "기본 제공",
   "Built-in themes cannot be deleted": "기본 제공 테마는 삭제할 수 없습니다",
+  "Buy me a coffee": "커피 한 잔 사주세요",
   "CALLIGRAPHY PACK · CALLIGRAPHY BRUSHES": "캘리그래피 팩 · 캘리그래피 브러시",
   "CHALK PACK · CHALK BRUSHES": "초크 팩 · 초크 브러시",
   "CHARCOAL PACK · CHARCOAL BRUSHES": "목탄 팩 · 목탄 브러시",
@@ -7989,6 +8066,7 @@ window.TailRefLocales = {
   "Fill light": "필 라이트",
   "Fill texture on every tip": "모든 팁에 텍스처 채우기",
   "Final frame with tone mapping": "톤 매핑 후 최종 프레임",
+  "Fine": "정밀",
   "Fine-adjust while the strip is focused": "스트립에 포커스가 있을 때 미세 조정",
   "Finger size (pixels)": "손가락 크기 (픽셀)",
   "Finish": "마치기",
@@ -8051,6 +8129,7 @@ window.TailRefLocales = {
   "General": "일반",
   "Generates pressure from cursor speed when drawing with a mouse that does not report pressure.": "필압을 보고하지 않는 마우스로 그릴 때 커서 속도로 필압을 만들어 냅니다.",
   "Girl": "여자",
+  "Girl and Boy are visible by default; they are arranged side by side automatically to avoid overlap.": "Girl과 Boy는 기본으로 표시되며 겹치지 않도록 자동으로 나란히 배치됩니다.",
   "Give the brush a name.": "브러시에 이름을 지정하세요.",
   "Gizmo": "기즈모",
   "Gizmo axis space": "기즈모 축 공간",
@@ -8199,6 +8278,7 @@ window.TailRefLocales = {
   "Interface package": "인터페이스 패키지",
   "Interface theme": "인터페이스 테마",
   "Interface theme for the whole app. Drawing and Reference keep their own themes in their categories.": "앱 전체 인터페이스 테마. 그리기와 레퍼런스는 각 카테고리에서 자체 테마를 유지합니다.",
+  "Interfaces": "인터페이스",
   "Intersection of two selections": "두 선택의 교차",
   "Invalid color": "잘못된 색상",
   "Invalid color: {slot}": "잘못된 색상: {slot}",
@@ -8315,6 +8395,7 @@ window.TailRefLocales = {
   "Mode": "모드",
   "Modern · smallest": "모던 · 가장 작음",
   "More settings": "더 많은 설정",
+  "Motion sensitivity": "동작 감도",
   "Mouse": "마우스",
   "Mouse buttons for orbiting, panning and zooming in 3D. Industry standard: Alt + left orbits, Alt + middle pans, Alt + right zooms. Blender: middle orbits, Shift + middle pans, Ctrl + middle zooms. The wheel always zooms.": "3D에서 회전, 이동, 확대/축소에 사용하는 마우스 버튼입니다. 업계 표준: Alt + 왼쪽 회전, Alt + 가운데 이동, Alt + 오른쪽 확대/축소. Blender: 가운데 회전, Shift + 가운데 이동, Ctrl + 가운데 확대/축소. 휠은 항상 확대/축소합니다.",
   "Mouse pressure": "마우스 필압",
@@ -8694,6 +8775,10 @@ window.TailRefLocales = {
   "Screen": "스크린",
   "Screen resolution": "화면 해상도",
   "Screen-space ambient occlusion": "스크린 공간 앰비언트 오클루전",
+  "Search effects": "효과 검색",
+  "Search effects…": "효과 검색…",
+  "Search pose": "포즈 검색",
+  "Search pose…": "포즈 검색…",
   "Search settings": "설정 검색",
   "Second brush tip": "두 번째 브러시 팁",
   "Second tip scatter": "두 번째 팁 흩뿌림",
@@ -8713,6 +8798,7 @@ window.TailRefLocales = {
   "Select the group and mark ★ Important and only the group's lines/title turn a random color; photos stay unchanged": "그룹을 선택하고 ★ 중요로 표시하면 그룹의 선/제목만 무작위 색이 됩니다. 사진은 그대로입니다",
   "Select two groups (Shift + click) →": "두 그룹을 선택 (Shift + 클릭) →",
   "Select two photos (from the first to the second) →": "두 사진을 선택 (첫 번째에서 두 번째로) →",
+  "Selected joint": "선택한 관절",
   "Selection": "선택",
   "Selection Only": "선택만",
   "Selection mode": "선택 모드",
@@ -8791,6 +8877,7 @@ window.TailRefLocales = {
   "Smudge": "손가락",
   "Smudge (drag colors)": "손가락(색을 문지를)",
   "Smudge tool": "손가락 도구",
+  "Snap": "스냅",
   "Snap on board": "보드 스냅",
   "Snapping": "스냅",
   "Soft": "부드럽게",
@@ -8819,6 +8906,7 @@ window.TailRefLocales = {
   "Strength of the selected light.": "선택한 빛의 강도.",
   "Strengthens text contrast and borders in every theme; also brightens secondary text.": "모든 테마에서 텍스트와 테두리 대비를 강화합니다; 보조 텍스트도 밝힙니다.",
   "Subtract from selection": "선택에서 빼기",
+  "Support TailRef Studio on Buy Me a Coffee": "Buy Me a Coffee에서 TailRef Studio 지원",
   "Surface normals": "표면 법선",
   "Swap panels": "패널 맞바꾸기",
   "Switch between industry-standard and Blender navigation in": "업계 표준과 Blender 탐색 전환 위치:",
@@ -8885,6 +8973,8 @@ window.TailRefLocales = {
   "Theme saved": "테마를 저장했습니다",
   "Theme specific to Drawing mode. Applies only while drawing; Reference keeps its own theme.": "그리기 모드 전용 테마. 그리는 동안에만 적용되며 레퍼런스는 자체 테마를 유지합니다.",
   "Theme specific to the Reference board. Applies only in Reference mode.": "레퍼런스 보드 전용 테마. 레퍼런스 모드에서만 적용됩니다.",
+  "Themes": "테마",
+  "These files could not be added. Try PNG, JPG, WebP, GIF, AVIF, TIFF or BMP.": "이 파일을 추가할 수 없습니다. PNG, JPG, WebP, GIF, AVIF, TIFF, BMP를 사용해 보세요.",
   "These settings already have “{name}”; no new copy was created, the existing brush was selected.": "이 설정에는 이미 '{name}'이(가) 있습니다. 새 복사본을 만들지 않고 기존 브러시를 선택했습니다.",
   "This backup will be loaded in place of the current boards. Continue?": "이 백업이 현재 보드 대신 로드됩니다. 계속할까요?",
   "This file will be loaded in place of the current boards. Continue?": "이 파일이 현재 보드 대신 로드됩니다. 계속할까요?",
@@ -8939,6 +9029,7 @@ window.TailRefLocales = {
   "Undo": "실행 취소",
   "Undo (Ctrl+Z)": "실행 취소 (Ctrl+Z)",
   "Undo / Redo": "되돌리기 / 다시 실행",
+  "Undo / redo": "실행 취소 / 다시 실행",
   "Undo isolation": "고립 되돌리기",
   "Undo pose": "포즈 실행 취소",
   "Undo step limit": "되돌리기 단계 한도",
@@ -9146,7 +9237,7 @@ window.TailRefLocales = {
   "⟲ Reset everything": "⟲ 모두 초기화",
   "⟳ Rotate gizmo": "⟳ 기즈모 회전",
   },
-  /* pt-BR — 1672 anahtar */
+  /* pt-BR — 1690 anahtar */
   "pt-BR": {
   " (Ctrl+Shift+S also works). Choose size and background in the dialog,": " (Ctrl+Shift+S também funciona). Escolha tamanho e fundo no diálogo,",
   " hardness": " dureza",
@@ -9227,6 +9318,7 @@ window.TailRefLocales = {
   "Actual size": "Tamanho real",
   "Actual size (1)": "Tamanho real (1)",
   "Add": "Adicionar",
+  "Add Effects Layer": "Adicionar camada de efeitos",
   "Add all ArtStation images visible on screen to the board": "Adicionar ao quadro todas as imagens do ArtStation visíveis na tela",
   "Add all Pinterest images visible on screen to the board": "Adicionar ao quadro todas as imagens do Pinterest visíveis na tela",
   "Add global layer": "Adicionar camada global",
@@ -9253,6 +9345,7 @@ window.TailRefLocales = {
   "Airbrush Pack": "Pacote de aerógrafo",
   "All axes free (XYZ)": "Todos os eixos livres (XYZ)",
   "All backups look too large/too many items. With Settings → \"Open archive\" you can check old data or load a file manually with \"Choose backup file\".": "Todos os backups parecem grandes demais ou com itens demais. Com Configurações → «Abrir arquivo» você pode conferir dados antigos ou carregar um arquivo manualmente com «Escolher arquivo de backup».",
+  "All bones": "Todos os ossos",
   "All brushes by category": "Todos os pincéis por categoria",
   "All parts visible": "Todas as partes visíveis",
   "All themes — built-in and your own. Clicking a card applies it immediately.": "Todos os temas — integrados e seus. Clicar em um cartão aplica o tema imediatamente.",
@@ -9275,6 +9368,7 @@ window.TailRefLocales = {
   "An opacity slider + ★ Important button appears on it": "Aparecem nele um controle de opacidade + botão ★ Importante",
   "Angle": "Ângulo",
   "Angle jitter": "Variação de ângulo",
+  "Angle snap": "Snap de ângulo",
   "Aperture": "Abertura",
   "App default": "Padrão do app",
   "Appearance": "APARÊNCIA",
@@ -9397,6 +9491,7 @@ window.TailRefLocales = {
   "Build date and engine versions of this desktop app.": "Data de compilação e versões de engine deste app de desktop.",
   "Built-in": "Integrado",
   "Built-in themes cannot be deleted": "Temas integrados não podem ser excluídos",
+  "Buy me a coffee": "Me paga um café",
   "CALLIGRAPHY PACK · CALLIGRAPHY BRUSHES": "PACOTE DE CALIGRAFIA · PINCÉIS DE CALIGRAFIA",
   "CHALK PACK · CHALK BRUSHES": "PACOTE DE GIZ · PINCÉIS DE GIZ",
   "CHARCOAL PACK · CHARCOAL BRUSHES": "PACOTE DE CARVÃO · PINCÉIS DE CARVÃO",
@@ -9664,6 +9759,7 @@ window.TailRefLocales = {
   "Fill light": "Luz de preenchimento",
   "Fill texture on every tip": "Preencher textura em cada ponta",
   "Final frame with tone mapping": "Quadro final com mapeamento de tom",
+  "Fine": "Fino",
   "Fine-adjust while the strip is focused": "Ajuste fino com a faixa em foco",
   "Finger size (pixels)": "Tamanho do dedo (pixels)",
   "Finish": "Terminar",
@@ -9726,6 +9822,7 @@ window.TailRefLocales = {
   "General": "Geral",
   "Generates pressure from cursor speed when drawing with a mouse that does not report pressure.": "Gera pressão a partir da velocidade do cursor ao desenhar com um mouse que não informa pressão.",
   "Girl": "Menina",
+  "Girl and Boy are visible by default; they are arranged side by side automatically to avoid overlap.": "Girl e Boy ficam visíveis por padrão; são organizados lado a lado automaticamente para evitar sobreposição.",
   "Give the brush a name.": "Dê um nome ao pincel.",
   "Gizmo": "Gizmo",
   "Gizmo axis space": "Espaço de eixos do gizmo",
@@ -9874,6 +9971,7 @@ window.TailRefLocales = {
   "Interface package": "Pacote de interface",
   "Interface theme": "Tema da interface",
   "Interface theme for the whole app. Drawing and Reference keep their own themes in their categories.": "Tema de interface de todo o app. Desenho e Referência guardam seus próprios temas em suas categorias.",
+  "Interfaces": "Interfaces",
   "Intersection of two selections": "Interseção de duas seleções",
   "Invalid color": "Cor inválida",
   "Invalid color: {slot}": "Cor inválida: {slot}",
@@ -9990,6 +10088,7 @@ window.TailRefLocales = {
   "Mode": "Modo",
   "Modern · smallest": "Moderno · o menor",
   "More settings": "Mais configurações",
+  "Motion sensitivity": "Sensibilidade de movimento",
   "Mouse": "Mouse",
   "Mouse buttons for orbiting, panning and zooming in 3D. Industry standard: Alt + left orbits, Alt + middle pans, Alt + right zooms. Blender: middle orbits, Shift + middle pans, Ctrl + middle zooms. The wheel always zooms.": "Botões do mouse para orbitar, deslocar e ampliar em 3D. Padrão da indústria: Alt + esquerdo orbita, Alt + meio desloca, Alt + direito amplia. Blender: meio orbita, Shift + meio desloca, Ctrl + meio amplia. A roda sempre amplia.",
   "Mouse pressure": "Pressão do mouse",
@@ -10369,6 +10468,10 @@ window.TailRefLocales = {
   "Screen": "Divisão",
   "Screen resolution": "Resolução da tela",
   "Screen-space ambient occlusion": "Oclusão de ambiente em espaço de tela",
+  "Search effects": "Pesquisar efeitos",
+  "Search effects…": "Pesquisar efeitos…",
+  "Search pose": "Pesquisar pose",
+  "Search pose…": "Pesquisar pose…",
   "Search settings": "Pesquisar configurações",
   "Second brush tip": "Segunda ponta de pincel",
   "Second tip scatter": "Dispersão da segunda ponta",
@@ -10388,6 +10491,7 @@ window.TailRefLocales = {
   "Select the group and mark ★ Important and only the group's lines/title turn a random color; photos stay unchanged": "Selecione o grupo e marque ★ Importante e só as linhas/título do grupo assumem uma cor aleatória; as fotos ficam iguais",
   "Select two groups (Shift + click) →": "Selecione dois grupos (Shift + clique) →",
   "Select two photos (from the first to the second) →": "Selecione duas fotos (da primeira para a segunda) →",
+  "Selected joint": "Articulação selecionada",
   "Selection": "Seleção",
   "Selection Only": "Só a seleção",
   "Selection mode": "Modo de seleção",
@@ -10466,6 +10570,7 @@ window.TailRefLocales = {
   "Smudge": "Dedo",
   "Smudge (drag colors)": "Dedo (arrasta as cores)",
   "Smudge tool": "Ferramenta de dedo",
+  "Snap": "Snap",
   "Snap on board": "Ajuste no quadro",
   "Snapping": "Ajuda de encaixe",
   "Soft": "Suave",
@@ -10494,6 +10599,7 @@ window.TailRefLocales = {
   "Strength of the selected light.": "Intensidade da luz selecionada.",
   "Strengthens text contrast and borders in every theme; also brightens secondary text.": "Reforça o contraste do texto e das bordas em cada tema; também clareia o texto secundário.",
   "Subtract from selection": "Subtrair da seleção",
+  "Support TailRef Studio on Buy Me a Coffee": "Apoiar o TailRef Studio no Buy Me a Coffee",
   "Surface normals": "Normais de superfície",
   "Swap panels": "Trocar painéis",
   "Switch between industry-standard and Blender navigation in": "Alterne entre a navegação padrão da indústria e Blender em",
@@ -10560,6 +10666,8 @@ window.TailRefLocales = {
   "Theme saved": "Tema salvo",
   "Theme specific to Drawing mode. Applies only while drawing; Reference keeps its own theme.": "Tema específico do modo Desenho. Vale só enquanto desenha; Referência guarda seu próprio tema.",
   "Theme specific to the Reference board. Applies only in Reference mode.": "Tema específico do quadro de referência. Vale só no modo Referência.",
+  "Themes": "Temas",
+  "These files could not be added. Try PNG, JPG, WebP, GIF, AVIF, TIFF or BMP.": "Não foi possível adicionar estes arquivos. Tente PNG, JPG, WebP, GIF, AVIF, TIFF ou BMP.",
   "These settings already have “{name}”; no new copy was created, the existing brush was selected.": "Estas configurações já têm «{name}»; nenhuma nova cópia foi criada, o pincel existente foi selecionado.",
   "This backup will be loaded in place of the current boards. Continue?": "Este backup será carregado no lugar dos quadros atuais. Continuar?",
   "This file will be loaded in place of the current boards. Continue?": "Este arquivo será carregado no lugar dos quadros atuais. Continuar?",
@@ -10614,6 +10722,7 @@ window.TailRefLocales = {
   "Undo": "Desfazer",
   "Undo (Ctrl+Z)": "Desfazer (Ctrl+Z)",
   "Undo / Redo": "Desfazer / Refazer",
+  "Undo / redo": "Desfazer / Refazer",
   "Undo isolation": "Desfazer isolamento",
   "Undo pose": "Desfazer pose",
   "Undo step limit": "Limite de passos de desfazer",
@@ -10821,7 +10930,7 @@ window.TailRefLocales = {
   "⟲ Reset everything": "⟲ Redefinir tudo",
   "⟳ Rotate gizmo": "⟳ Rotacionar gizmo",
   },
-  /* ru — 1672 anahtar */
+  /* ru — 1690 anahtar */
   "ru": {
   " (Ctrl+Shift+S also works). Choose size and background in the dialog,": " (Ctrl+Shift+S тоже работает). Выберите размер и фон в диалоге,",
   " hardness": " жёсткость",
@@ -10902,6 +11011,7 @@ window.TailRefLocales = {
   "Actual size": "Реальный размер",
   "Actual size (1)": "Реальный размер (1)",
   "Add": "Добавить",
+  "Add Effects Layer": "Добавить слой эффектов",
   "Add all ArtStation images visible on screen to the board": "Добавить на доску все видимые на экране изображения ArtStation",
   "Add all Pinterest images visible on screen to the board": "Добавить на доску все видимые на экране изображения Pinterest",
   "Add global layer": "Добавить глобальный слой",
@@ -10928,6 +11038,7 @@ window.TailRefLocales = {
   "Airbrush Pack": "Набор «Аэрограф»",
   "All axes free (XYZ)": "Все оси свободны (XYZ)",
   "All backups look too large/too many items. With Settings → \"Open archive\" you can check old data or load a file manually with \"Choose backup file\".": "Все резервные копии выглядят слишком большими или содержат слишком много объектов. В настройках → «Открыть архив» можно проверить старые данные или загрузить файл вручную через «Выбрать файл копии».",
+  "All bones": "Все кости",
   "All brushes by category": "Все кисти по категориям",
   "All parts visible": "Все части видны",
   "All themes — built-in and your own. Clicking a card applies it immediately.": "Все темы — встроенные и ваши. Нажатие на карточку сразу применяет тему.",
@@ -10950,6 +11061,7 @@ window.TailRefLocales = {
   "An opacity slider + ★ Important button appears on it": "На нём появляются ползунок прозрачности + кнопка ★ Важно",
   "Angle": "Угол",
   "Angle jitter": "Колебание угла",
+  "Angle snap": "Привязка угла",
   "Aperture": "Диафрагма",
   "App default": "Стандарт приложения",
   "Appearance": "Внешний вид",
@@ -11072,6 +11184,7 @@ window.TailRefLocales = {
   "Build date and engine versions of this desktop app.": "Дата сборки и версии движков этого настольного приложения.",
   "Built-in": "Встроенная",
   "Built-in themes cannot be deleted": "Встроенные темы нельзя удалить",
+  "Buy me a coffee": "Угостить кофе",
   "CALLIGRAPHY PACK · CALLIGRAPHY BRUSHES": "НАБОР «КАЛЛИГРАФИЯ» · КАЛЛИГРАФИЧЕСКИЕ КИСТИ",
   "CHALK PACK · CHALK BRUSHES": "НАБОР «МЕЛ» · МЕЛОВЫЕ КИСТИ",
   "CHARCOAL PACK · CHARCOAL BRUSHES": "НАБОР «УГОЛЬ» · УГОЛЬНЫЕ КИСТИ",
@@ -11339,6 +11452,7 @@ window.TailRefLocales = {
   "Fill light": "Заполняющий свет",
   "Fill texture on every tip": "Заполнять текстуру на каждом наконечнике",
   "Final frame with tone mapping": "Финальный кадр с тонмаппингом",
+  "Fine": "Точно",
   "Fine-adjust while the strip is focused": "Тонкая настройка при фокусе на полосе",
   "Finger size (pixels)": "Размер пальца (пиксели)",
   "Finish": "Завершить",
@@ -11401,6 +11515,7 @@ window.TailRefLocales = {
   "General": "Общие",
   "Generates pressure from cursor speed when drawing with a mouse that does not report pressure.": "Создаёт нажим из скорости курсора при рисовании мышью, не сообщающей нажим.",
   "Girl": "Девочка",
+  "Girl and Boy are visible by default; they are arranged side by side automatically to avoid overlap.": "Girl и Boy видимы по умолчанию; они автоматически размещаются рядом, чтобы избежать пересечения.",
   "Give the brush a name.": "Дайте кисти имя.",
   "Gizmo": "Гизмо",
   "Gizmo axis space": "Оси гизмо",
@@ -11549,6 +11664,7 @@ window.TailRefLocales = {
   "Interface package": "Пакет интерфейса",
   "Interface theme": "Тема интерфейса",
   "Interface theme for the whole app. Drawing and Reference keep their own themes in their categories.": "Тема интерфейса всего приложения. Рисование и Референс хранят собственные темы в своих категориях.",
+  "Interfaces": "Интерфейсы",
   "Intersection of two selections": "Пересечение двух выделений",
   "Invalid color": "Недопустимый цвет",
   "Invalid color: {slot}": "Недопустимый цвет: {slot}",
@@ -11665,6 +11781,7 @@ window.TailRefLocales = {
   "Mode": "Режим",
   "Modern · smallest": "Современный · самый малый",
   "More settings": "Больше настроек",
+  "Motion sensitivity": "Чувствительность движения",
   "Mouse": "Мышь",
   "Mouse buttons for orbiting, panning and zooming in 3D. Industry standard: Alt + left orbits, Alt + middle pans, Alt + right zooms. Blender: middle orbits, Shift + middle pans, Ctrl + middle zooms. The wheel always zooms.": "Кнопки мыши для вращения, панорамирования и масштабирования в 3D. Отраслевой стандарт: Alt + левая вращает, Alt + средняя панорамирует, Alt + правая масштабирует. Blender: средняя вращает, Shift + средняя панорамирует, Ctrl + средняя масштабирует. Колесо всегда масштабирует.",
   "Mouse pressure": "Нажим мыши",
@@ -12044,6 +12161,10 @@ window.TailRefLocales = {
   "Screen": "Экран",
   "Screen resolution": "Разрешение экрана",
   "Screen-space ambient occlusion": "Экранное фоновое затенение (SSAO)",
+  "Search effects": "Поиск эффектов",
+  "Search effects…": "Поиск эффектов…",
+  "Search pose": "Поиск позы",
+  "Search pose…": "Поиск позы…",
   "Search settings": "Поиск в настройках",
   "Second brush tip": "Второй наконечник кисти",
   "Second tip scatter": "Разброс второго наконечника",
@@ -12063,6 +12184,7 @@ window.TailRefLocales = {
   "Select the group and mark ★ Important and only the group's lines/title turn a random color; photos stay unchanged": "Выберите группу и отметьте ★ Важно — случайный цвет примут только линии/заголовок группы; фотографии не меняются",
   "Select two groups (Shift + click) →": "Выберите две группы (Shift + щелчок) →",
   "Select two photos (from the first to the second) →": "Выберите две фотографии (от первой ко второй) →",
+  "Selected joint": "Выбранный сустав",
   "Selection": "Выделение",
   "Selection Only": "Только выделение",
   "Selection mode": "Режим выделения",
@@ -12141,6 +12263,7 @@ window.TailRefLocales = {
   "Smudge": "Палец",
   "Smudge (drag colors)": "Палец (растушёвка цветов)",
   "Smudge tool": "Инструмент палец",
+  "Snap": "Привязка",
   "Snap on board": "Привязка на доске",
   "Snapping": "Прилипание",
   "Soft": "Мягко",
@@ -12169,6 +12292,7 @@ window.TailRefLocales = {
   "Strength of the selected light.": "Сила выбранного света.",
   "Strengthens text contrast and borders in every theme; also brightens secondary text.": "Усиливает контраст текста и рамок в каждой теме; также осветляет вторичный текст.",
   "Subtract from selection": "Вычесть из выделения",
+  "Support TailRef Studio on Buy Me a Coffee": "Поддержать TailRef Studio на Buy Me a Coffee",
   "Surface normals": "Нормали поверхности",
   "Swap panels": "Поменять панели местами",
   "Switch between industry-standard and Blender navigation in": "Переключить навигацию по отраслевому стандарту/Blender можно в",
@@ -12235,6 +12359,8 @@ window.TailRefLocales = {
   "Theme saved": "Тема сохранена",
   "Theme specific to Drawing mode. Applies only while drawing; Reference keeps its own theme.": "Тема именно режима рисования. Применяется только пока рисуете; Референс хранит свою тему.",
   "Theme specific to the Reference board. Applies only in Reference mode.": "Тема именно доски референса. Применяется только в режиме референса.",
+  "Themes": "Темы",
+  "These files could not be added. Try PNG, JPG, WebP, GIF, AVIF, TIFF or BMP.": "Не удалось добавить эти файлы. Попробуйте PNG, JPG, WebP, GIF, AVIF, TIFF или BMP.",
   "These settings already have “{name}”; no new copy was created, the existing brush was selected.": "У этих настроек уже есть «{name}»; новая копия не создана, выбрана существующая кисть.",
   "This backup will be loaded in place of the current boards. Continue?": "Эта резервная копия будет загружена вместо текущих досок. Продолжить?",
   "This file will be loaded in place of the current boards. Continue?": "Этот файл будет загружен вместо текущих досок. Продолжить?",
@@ -12289,6 +12415,7 @@ window.TailRefLocales = {
   "Undo": "Отменить",
   "Undo (Ctrl+Z)": "Отменить (Ctrl+Z)",
   "Undo / Redo": "Отменить / Повторить",
+  "Undo / redo": "Отменить / Повторить",
   "Undo isolation": "Отменить изоляцию",
   "Undo pose": "Отменить позу",
   "Undo step limit": "Лимит шагов отмены",
@@ -12496,7 +12623,7 @@ window.TailRefLocales = {
   "⟲ Reset everything": "⟲ Сбросить всё",
   "⟳ Rotate gizmo": "⟳ Поворот гизмо",
   },
-  /* tr — 1672 anahtar */
+  /* tr — 1690 anahtar */
   "tr": {
   " (Ctrl+Shift+S also works). Choose size and background in the dialog,": "'ya bas (Ctrl+Shift+S de çalışır). Pencerede ölçü ve arka plan seç,",
   " hardness": " sertlik",
@@ -12577,6 +12704,7 @@ window.TailRefLocales = {
   "Actual size": "Gerçek boyut",
   "Actual size (1)": "Gerçek boyut (1)",
   "Add": "Ekle",
+  "Add Effects Layer": "Efekt katmanı ekle",
   "Add all ArtStation images visible on screen to the board": "Ekranda görünen tüm ArtStation görsellerini tahtaya ekle",
   "Add all Pinterest images visible on screen to the board": "Ekranda görünen tüm Pinterest görsellerini tahtaya ekle",
   "Add global layer": "Genel katman ekle",
@@ -12603,6 +12731,7 @@ window.TailRefLocales = {
   "Airbrush Pack": "Hava Fırçası Paketi",
   "All axes free (XYZ)": "Tüm eksenler serbest (XYZ)",
   "All backups look too large/too many items. With Settings → \"Open archive\" you can check old data or load a file manually with \"Choose backup file\".": "Tüm yedekler çok büyük / çok öğeli görünüyor. Ayarlar → \"Arşivi aç\" ile eski verilere bakabilir veya \"Yedek dosyası seç\" ile bir dosyayı elle yükleyebilirsin.",
+  "All bones": "Tüm kemikler",
   "All brushes by category": "Kategoriye göre tüm fırçalar",
   "All parts visible": "Tüm parçalar görünür",
   "All themes — built-in and your own. Clicking a card applies it immediately.": "Tüm temalar — gömülü ve sizin olanlar. Karta tıklamak temayı anında uygular.",
@@ -12625,6 +12754,7 @@ window.TailRefLocales = {
   "An opacity slider + ★ Important button appears on it": "Üstünde opaklık kaydırıcısı + ★ Önemli düğmesi çıkar",
   "Angle": "Açı",
   "Angle jitter": "Açı titreşimi",
+  "Angle snap": "Açı snap",
   "Aperture": "Diyafram",
   "App default": "Uygulama varsayılanı",
   "Appearance": "Görünüm",
@@ -12747,6 +12877,7 @@ window.TailRefLocales = {
   "Build date and engine versions of this desktop app.": "Bu masaüstü uygulamasının yapma tarihi ve motor sürümleri.",
   "Built-in": "Yerleşik",
   "Built-in themes cannot be deleted": "Gömülü temalar silinemez",
+  "Buy me a coffee": "Bana bir kahve ısmarla",
   "CALLIGRAPHY PACK · CALLIGRAPHY BRUSHES": "HAT PAKETİ · HAT FIRÇALARI",
   "CHALK PACK · CHALK BRUSHES": "TEBEŞİR PAKETİ · TEBEŞİR FIRÇALARI",
   "CHARCOAL PACK · CHARCOAL BRUSHES": "KÖMÜR PAKETİ · KÖMÜR FIRÇALARI",
@@ -13014,6 +13145,7 @@ window.TailRefLocales = {
   "Fill light": "Dolgu ışığı",
   "Fill texture on every tip": "Dokuyu her uçta doldur",
   "Final frame with tone mapping": "Ton eşlemeli final kare",
+  "Fine": "Hassas",
   "Fine-adjust while the strip is focused": "Şeride odaklıyken küçük adımla ayarla",
   "Finger size (pixels)": "Parmak boyutu (piksel)",
   "Finish": "Bitir",
@@ -13076,6 +13208,7 @@ window.TailRefLocales = {
   "General": "Genel",
   "Generates pressure from cursor speed when drawing with a mouse that does not report pressure.": "Basınç bildirmeyen fareden çizim yaparken hareket hızından basınç üretir.",
   "Girl": "Kız",
+  "Girl and Boy are visible by default; they are arranged side by side automatically to avoid overlap.": "Kız ve Erkek varsayılan olarak görünür; çakışmayı önlemek için otomatik yan yana dizilir.",
   "Give the brush a name.": "Fırçaya bir ad ver.",
   "Gizmo": "Gizmo",
   "Gizmo axis space": "Gizmo eksen uzayı",
@@ -13224,6 +13357,7 @@ window.TailRefLocales = {
   "Interface package": "Arayüz paketi",
   "Interface theme": "Arayüz teması",
   "Interface theme for the whole app. Drawing and Reference keep their own themes in their categories.": "Tüm uygulamanın arayüz teması. Çizim ve Referans kendi temalarını kendi kategorilerinde korur.",
+  "Interfaces": "Arayüzler",
   "Intersection of two selections": "İki seçimin",
   "Invalid color": "Renk bozuk",
   "Invalid color: {slot}": "Renk bozuk: {slot}",
@@ -13340,6 +13474,7 @@ window.TailRefLocales = {
   "Mode": "Mod",
   "Modern · smallest": "Yeni nesil · en küçük",
   "More settings": "Daha fazla ayar",
+  "Motion sensitivity": "Hareket hassasiyeti",
   "Mouse": "Fare",
   "Mouse buttons for orbiting, panning and zooming in 3D. Industry standard: Alt + left orbits, Alt + middle pans, Alt + right zooms. Blender: middle orbits, Shift + middle pans, Ctrl + middle zooms. The wheel always zooms.": "3D’de yörünge, kaydırma ve yakınlaştırma için fare tuşları. Endüstri standardı: Alt + sol yörünge, Alt + orta kaydırma, Alt + sağ yakınlaştırma. Blender: orta yörünge, Shift + orta kaydırma, Ctrl + orta yakınlaştırma. Tekerlek her zaman yakınlaştırır.",
   "Mouse pressure": "Fare basıncı",
@@ -13719,6 +13854,10 @@ window.TailRefLocales = {
   "Screen": "Screen (Ekran)",
   "Screen resolution": "Ekran çözünürlüğü",
   "Screen-space ambient occlusion": "Ekran uzayı ortam gölgesi",
+  "Search effects": "Efekt ara",
+  "Search effects…": "Efekt ara…",
+  "Search pose": "Poz ara",
+  "Search pose…": "Poz ara…",
   "Search settings": "Ayarlarda ara",
   "Second brush tip": "İkinci fırça ucu",
   "Second tip scatter": "İkinci uç saçılması",
@@ -13738,6 +13877,7 @@ window.TailRefLocales = {
   "Select the group and mark ★ Important and only the group's lines/title turn a random color; photos stay unchanged": "Grubu seçip ★ Önemli dersen sadece grubun çizgileri/başlığı rastgele bir renge döner, fotoğraflar değişmez",
   "Select two groups (Shift + click) →": "İki grubu birlikte seç (Shift + tık) →",
   "Select two photos (from the first to the second) →": "İki fotoğrafı seç (ilk seçtiğinden ikincisine) →",
+  "Selected joint": "Seçili eklem",
   "Selection": "Seçim",
   "Selection Only": "Sadece Seçili",
   "Selection mode": "Seçim modu",
@@ -13816,6 +13956,7 @@ window.TailRefLocales = {
   "Smudge": "Parmak",
   "Smudge (drag colors)": "Parmak (renkleri sürükle)",
   "Smudge tool": "Parmak aracı",
+  "Snap": "Snap",
   "Snap on board": "Tahtada yapışma",
   "Snapping": "Yapışma",
   "Soft": "Yumuşak",
@@ -13844,6 +13985,7 @@ window.TailRefLocales = {
   "Strength of the selected light.": "Seçili ışığın gücü.",
   "Strengthens text contrast and borders in every theme; also brightens secondary text.": "Her temada metin kontrastını ve kenarlıkları güçlendirir; ikincil metni de parlatır.",
   "Subtract from selection": "Seçimden",
+  "Support TailRef Studio on Buy Me a Coffee": "Buy Me a Coffee'de TailRef Studio'yu destekle",
   "Surface normals": "Yüzey normalleri",
   "Swap panels": "Panelleri yer değiştir",
   "Switch between industry-standard and Blender navigation in": "Endüstri standardı ile Blender gezinmesi arasında geçiş:",
@@ -13910,6 +14052,8 @@ window.TailRefLocales = {
   "Theme saved": "Tema kaydedildi",
   "Theme specific to Drawing mode. Applies only while drawing; Reference keeps its own theme.": "Çizim moduna özel tema. Yalnız çizimde geçerli olur; Referans kendi temasını kullanır.",
   "Theme specific to the Reference board. Applies only in Reference mode.": "Referans tahtasına özel tema. Yalnız referans modunda geçerli olur.",
+  "Themes": "Temalar",
+  "These files could not be added. Try PNG, JPG, WebP, GIF, AVIF, TIFF or BMP.": "Bu dosyalar eklenemedi. PNG, JPG, WebP, GIF, AVIF, TIFF veya BMP deneyin.",
   "These settings already have “{name}”; no new copy was created, the existing brush was selected.": "Bu ayarlarda zaten “{name}” var; yeni kopya oluşturulmadı, mevcut fırça seçildi.",
   "This backup will be loaded in place of the current boards. Continue?": "Bu yedek mevcut panoların yerine yüklenecek. Devam edilsin mi?",
   "This file will be loaded in place of the current boards. Continue?": "Bu dosya mevcut panoların yerine yüklenecek. Devam edilsin mi?",
@@ -13964,6 +14108,7 @@ window.TailRefLocales = {
   "Undo": "Geri Al",
   "Undo (Ctrl+Z)": "Geri al (Ctrl+Z)",
   "Undo / Redo": "Geri al / Yinele",
+  "Undo / redo": "Geri al / yinele",
   "Undo isolation": "Yalıtımı geri al",
   "Undo pose": "Pozu geri al",
   "Undo step limit": "Geri alma adım sınırı",
@@ -14171,7 +14316,7 @@ window.TailRefLocales = {
   "⟲ Reset everything": "⟲ Her şeyi sıfırla",
   "⟳ Rotate gizmo": "⟳ Döndürme gizmosu",
   },
-  /* zh-CN — 1672 anahtar */
+  /* zh-CN — 1690 anahtar */
   "zh-CN": {
   " (Ctrl+Shift+S also works). Choose size and background in the dialog,": "（也可按 Ctrl+Shift+S）。在对话框中选择尺寸与背景，",
   " hardness": " 硬度",
@@ -14252,6 +14397,7 @@ window.TailRefLocales = {
   "Actual size": "实际大小",
   "Actual size (1)": "实际大小 (1)",
   "Add": "添加",
+  "Add Effects Layer": "添加效果图层",
   "Add all ArtStation images visible on screen to the board": "将屏幕上所有可见的 ArtStation 图片添加到画板",
   "Add all Pinterest images visible on screen to the board": "将屏幕上所有可见的 Pinterest 图片添加到画板",
   "Add global layer": "添加全局图层",
@@ -14278,6 +14424,7 @@ window.TailRefLocales = {
   "Airbrush Pack": "喷枪包",
   "All axes free (XYZ)": "全轴自由 (XYZ)",
   "All backups look too large/too many items. With Settings → \"Open archive\" you can check old data or load a file manually with \"Choose backup file\".": "所有备份看起来都太大/项目太多。通过“设置 → 打开存档”可以查看旧数据，或用“选择备份文件”手动加载文件。",
+  "All bones": "所有骨骼",
   "All brushes by category": "按分类查看所有画笔",
   "All parts visible": "所有部分可见",
   "All themes — built-in and your own. Clicking a card applies it immediately.": "所有主题——内置主题和你自己的主题。点击卡片即可立即应用。",
@@ -14300,6 +14447,7 @@ window.TailRefLocales = {
   "An opacity slider + ★ Important button appears on it": "其上会出现不透明度滑块 + ★ 重要按钮",
   "Angle": "角度",
   "Angle jitter": "角度抖动",
+  "Angle snap": "角度吸附",
   "Aperture": "光圈",
   "App default": "应用默认",
   "Appearance": "外观",
@@ -14422,6 +14570,7 @@ window.TailRefLocales = {
   "Build date and engine versions of this desktop app.": "此桌面应用的构建日期与引擎版本。",
   "Built-in": "内置",
   "Built-in themes cannot be deleted": "内置主题无法删除",
+  "Buy me a coffee": "请我喝咖啡",
   "CALLIGRAPHY PACK · CALLIGRAPHY BRUSHES": "书法包 · 书法笔",
   "CHALK PACK · CHALK BRUSHES": "粉笔包 · 粉笔",
   "CHARCOAL PACK · CHARCOAL BRUSHES": "炭笔包 · 炭笔",
@@ -14689,6 +14838,7 @@ window.TailRefLocales = {
   "Fill light": "补光",
   "Fill texture on every tip": "在每个笔尖上填充纹理",
   "Final frame with tone mapping": "色调映射后的最终画面",
+  "Fine": "精细",
   "Fine-adjust while the strip is focused": "条栏获得焦点时进行微调",
   "Finger size (pixels)": "手指大小 (像素)",
   "Finish": "完成",
@@ -14751,6 +14901,7 @@ window.TailRefLocales = {
   "General": "常规",
   "Generates pressure from cursor speed when drawing with a mouse that does not report pressure.": "在不报告压感的鼠标上作画时，根据光标速度生成压感。",
   "Girl": "女孩",
+  "Girl and Boy are visible by default; they are arranged side by side automatically to avoid overlap.": "Girl 和 Boy 默认可见；会自动并排排列以避免重叠。",
   "Give the brush a name.": "为画笔命名。",
   "Gizmo": "操纵件",
   "Gizmo axis space": "操纵件轴空间",
@@ -14899,6 +15050,7 @@ window.TailRefLocales = {
   "Interface package": "界面包",
   "Interface theme": "界面主题",
   "Interface theme for the whole app. Drawing and Reference keep their own themes in their categories.": "整个应用的界面主题。绘画与参考在各自类别中保留自己的主题。",
+  "Interfaces": "界面",
   "Intersection of two selections": "两个选择的交集",
   "Invalid color": "无效颜色",
   "Invalid color: {slot}": "无效颜色：{slot}",
@@ -15015,6 +15167,7 @@ window.TailRefLocales = {
   "Mode": "模式",
   "Modern · smallest": "现代 · 最小",
   "More settings": "更多设置",
+  "Motion sensitivity": "动作灵敏度",
   "Mouse": "鼠标",
   "Mouse buttons for orbiting, panning and zooming in 3D. Industry standard: Alt + left orbits, Alt + middle pans, Alt + right zooms. Blender: middle orbits, Shift + middle pans, Ctrl + middle zooms. The wheel always zooms.": "用于在 3D 中环绕、平移和缩放鼠标按键。行业标准：Alt + 左键环绕，Alt + 中键平移，Alt + 右键缩放。Blender：中键环绕，Shift + 中键平移，Ctrl + 中键缩放。滚轮始终缩放。",
   "Mouse pressure": "鼠标压感",
@@ -15394,6 +15547,10 @@ window.TailRefLocales = {
   "Screen": "滤色",
   "Screen resolution": "屏幕分辨率",
   "Screen-space ambient occlusion": "屏幕空间环境光遮蔽",
+  "Search effects": "搜索效果",
+  "Search effects…": "搜索效果…",
+  "Search pose": "搜索姿势",
+  "Search pose…": "搜索姿势…",
   "Search settings": "搜索设置",
   "Second brush tip": "第二画笔笔尖",
   "Second tip scatter": "第二笔尖散布",
@@ -15413,6 +15570,7 @@ window.TailRefLocales = {
   "Select the group and mark ★ Important and only the group's lines/title turn a random color; photos stay unchanged": "选中编组并标记 ★ 重要，只有编组的线条/标题会变为随机色；照片保持不变",
   "Select two groups (Shift + click) →": "选择两个编组（Shift + 点击）→",
   "Select two photos (from the first to the second) →": "选择两张照片（从第一张到第二张）→",
+  "Selected joint": "已选关节",
   "Selection": "选区",
   "Selection Only": "仅选择",
   "Selection mode": "选区模式",
@@ -15491,6 +15649,7 @@ window.TailRefLocales = {
   "Smudge": "涂抹",
   "Smudge (drag colors)": "涂抹（拖动混合颜色）",
   "Smudge tool": "涂抹工具",
+  "Snap": "吸附",
   "Snap on board": "看板吸附",
   "Snapping": "吸附",
   "Soft": "柔和",
@@ -15519,6 +15678,7 @@ window.TailRefLocales = {
   "Strength of the selected light.": "所选光的强度。",
   "Strengthens text contrast and borders in every theme; also brightens secondary text.": "在每个主题中强化文字与边框的对比；也提亮次级文字。",
   "Subtract from selection": "从选择中减去",
+  "Support TailRef Studio on Buy Me a Coffee": "在 Buy Me a Coffee 上支持 TailRef Studio",
   "Surface normals": "表面法线",
   "Swap panels": "交换面板",
   "Switch between industry-standard and Blender navigation in": "在以下位置切换行业标准和 Blender 导航：",
@@ -15585,6 +15745,8 @@ window.TailRefLocales = {
   "Theme saved": "主题已保存",
   "Theme specific to Drawing mode. Applies only while drawing; Reference keeps its own theme.": "绘画模式专属主题。仅在作画时应用；参考保留自己的主题。",
   "Theme specific to the Reference board. Applies only in Reference mode.": "参考画板专属主题。仅在参考模式下应用。",
+  "Themes": "主题",
+  "These files could not be added. Try PNG, JPG, WebP, GIF, AVIF, TIFF or BMP.": "无法添加这些文件。请尝试 PNG、JPG、WebP、GIF、AVIF、TIFF 或 BMP。",
   "These settings already have “{name}”; no new copy was created, the existing brush was selected.": "这些设置已有“{name}”；未创建新副本，已选择现有画笔。",
   "This backup will be loaded in place of the current boards. Continue?": "此备份将取代当前画板载入。要继续吗？",
   "This file will be loaded in place of the current boards. Continue?": "此文件将取代当前画板载入。要继续吗？",
@@ -15639,6 +15801,7 @@ window.TailRefLocales = {
   "Undo": "撤销",
   "Undo (Ctrl+Z)": "撤销 (Ctrl+Z)",
   "Undo / Redo": "撤销 / 重做",
+  "Undo / redo": "撤销 / 重做",
   "Undo isolation": "撤销隔离",
   "Undo pose": "撤销姿势",
   "Undo step limit": "撤销步数上限",
@@ -17933,7 +18096,14 @@ function applyView() {
       if (stage.scrollLeft || stage.scrollTop) { stage.scrollLeft = 0; stage.scrollTop = 0; }
     });
   }
-  zoomEl.textContent = Math.round(v.scale * 100) + '%';
+  const zoomPct = Math.round(v.scale * 100) + '%';
+  zoomEl.textContent = zoomPct;
+  /* Accessible name must include the visible numeric zoom label. */
+  const zoomResetButton = document.getElementById('btn100');
+  if (zoomResetButton) {
+    const resetLabel = typeof __t === 'function' ? __t('Reset zoom (Ctrl+0)') : 'Reset zoom (Ctrl+0)';
+    zoomResetButton.setAttribute('aria-label', `Zoom ${zoomPct} — ${resetLabel}`);
+  }
   if (typeof queueToolbarLayout === 'function') queueToolbarLayout();
   if (typeof updateItemBar === 'function') updateItemBar();
   if (typeof updateGroupTitles === 'function') updateGroupTitles();
@@ -18229,7 +18399,7 @@ function createItemEl(it) {
     const lockBadge = document.createElement('div');
     lockBadge.className = 'lockBadge';
     lockBadge.setAttribute('aria-hidden', 'true');
-    lockBadge.innerHTML = '<svg viewBox="0 0 24 24"><use href="#icon-lock"/></svg>';
+    lockBadge.innerHTML = '<svg viewBox="0 0 24 24"><use href="vendor/lucide/tailref-sprite.svg#icon-lock"/></svg>';
     el.appendChild(lockBadge);
   } else {
     const t = document.createElement('div');
@@ -20026,13 +20196,18 @@ async function addFiles(fileList, atWorld, options = {}) {
     try { toast('Only images and GIFs can be added to the board · video support in development', 4200); }
     catch { /* toast yoksa sessiz kalma davranışına geri dön */ }
   }
-  const files = all.filter(f => f && f.type && f.type.startsWith('image/'));
+  /* MIME'ı boş gelen dosyalar (Windows'ta HEIC, uzantısız görseller,
+     sanal klasörler) eskiden burada sessizce eleniyordu; kullanıcı
+     "dosya attım, hiçbir şey olmadı" görüyordu. Artık decode denenir:
+     içerik gerçekten görselse eklenir, değilse aşağıda uyarı çıkar. */
+  const files = all.filter(f => f && (!f.type || f.type.startsWith('image/')));
   if (!files.length) return;
   const paletteGenerated = !!options.paletteGenerated;
 
   pushUndo();
   const base = atWorld || screenToWorld({ x: stage.clientWidth / 2, y: stage.clientHeight / 2 });
   const added = [];
+  let failed = 0;
 
   for (let i = 0; i < files.length; i++) {
     const f = files[i];
@@ -20041,6 +20216,7 @@ async function addFiles(fileList, atWorld, options = {}) {
       entry = await decodeImage(f);
     } catch (e) {
       console.warn('image could not open: ', f.name, e);
+      failed += 1;
       continue;
     }
 
@@ -20074,7 +20250,13 @@ async function addFiles(fileList, atWorld, options = {}) {
     }
   }
 
-  if (!added.length) return;
+  if (!added.length) {
+    if (failed) {
+      try { toast('These files could not be added. Try PNG, JPG, WebP, GIF, AVIF, TIFF or BMP.', 4600); }
+      catch { /* toast yoksa sessiz kal */ }
+    }
+    return;
+  }
 
   // tek görsel: imlecin/tuval merkezinin tam ortasına
   // çoklu görsel: yan yana dizmek yerine boyutlarına dokunmadan kareye yakın blok
@@ -23432,6 +23614,81 @@ function drawTextItem(ctx, it) {
   });
 }
 
+/* TailRef · tek profesyonel icon system (vendored Lucide + local brand marks).
+   24px grid, 16px rendered icons, currentColor, 1.5 stroke, no emoji/Unicode controls. */
+'use strict';
+
+/* Single icon source: `src/renderer/vendor/lucide/tailref-sprite.svg`. */
+const TAILREF_ICON_SPRITE = 'vendor/lucide/tailref-sprite.svg';
+const TAILREF_ICON_NAMES = Object.freeze([
+  'close', 'undo', 'redo', 'reset', 'reset-joint', 'presentation',
+  'fullscreen', 'maximize', 'restore', 'move', 'rotate', 'scale', 'focus',
+  'capture', 'save', 'export', 'import', 'rig', 'controls', 'mirror-left',
+  'mirror-right', 'swap', 'weight', 'local', 'world', 'snap', 'normalize',
+  'fine', 'coarse', 'help'
+]);
+
+const TAILREF_ICON_SVG_NS = 'http://www.w3.org/2000/svg';
+
+function normalizeIconName(name) {
+  return String(name || '').replace(/^icon-/, '');
+}
+
+function createIcon(name, { className = 'toolIcon tailrefIcon' } = {}) {
+  const svg = document.createElementNS(TAILREF_ICON_SVG_NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+  svg.classList.add(...String(className).split(/\s+/).filter(Boolean));
+  const use = document.createElementNS(TAILREF_ICON_SVG_NS, 'use');
+  const normalized = normalizeIconName(name).replace(/^pose/, '');
+  use.setAttribute('href', `${TAILREF_ICON_SPRITE}#icon-${normalized}`);
+  svg.append(use);
+  return svg;
+}
+
+function setButtonText(button, label) {
+  if (!button) return;
+  let icon = button.querySelector('svg.toolIcon, svg.tailrefIcon');
+  if (!icon && button.dataset?.icon) icon = createIcon(button.dataset.icon);
+  const text = String(label ?? '');
+  button.replaceChildren(...(icon ? [icon] : []), document.createTextNode(text));
+  if (button.hasAttribute('aria-label')) button.setAttribute('aria-label', text);
+}
+
+function ensureIconButton(button, name) {
+  if (!button || !name || button.querySelector('svg.toolIcon, svg.tailrefIcon')) return;
+  button.prepend(createIcon(name));
+  if (!button.getAttribute('aria-label') && !button.textContent.trim()) {
+    button.setAttribute('aria-label', name);
+  }
+}
+
+function normalizeIcons(root = document) {
+  root.querySelectorAll?.('[data-icon]').forEach(element => {
+    if (element.matches('button') || element.matches('a')) ensureIconButton(element, element.dataset.icon);
+    else if (!element.querySelector('svg')) element.prepend(createIcon(element.dataset.icon, { className: 'tailrefIcon' }));
+  });
+  root.querySelectorAll?.('svg:has(> use[href*="tailref-sprite.svg"]), svg:has(> use[href^="#icon-"])').forEach(svg => {
+    if (!svg.hasAttribute('viewBox')) svg.setAttribute('viewBox', '0 0 24 24');
+    if (!svg.hasAttribute('aria-hidden')) svg.setAttribute('aria-hidden', 'true');
+    if (!svg.hasAttribute('focusable')) svg.setAttribute('focusable', 'false');
+  });
+}
+
+window.TailRefIcons = Object.freeze({
+  createIcon,
+  setButtonText,
+  ensureIconButton,
+  normalizeIcons,
+  names: TAILREF_ICON_NAMES,
+});
+
+/* Mevcut toolbar API korunur; yeni iconlar inline HTML istemez. */
+function enhanceIconButton(button, icon) { ensureIconButton(button, icon); }
+
+document.addEventListener('DOMContentLoaded', () => normalizeIcons(document));
+
 /* TailRef app · toolbar icons, range fill */
 'use strict';
 
@@ -23445,7 +23702,7 @@ const toolbarIcons = {
   btnSettings: 'settings', btnPomodoro: 'clock', btnYoutubeMusic: 'music',
   btnPose3d: 'cube', btnPinterest: 'pinterest', btnArtStation: 'artstation', btnGrid: 'grid', btnHelp: 'help', btnInspector: 'inspector',
   btnItemDup: 'copy', btnItemDel: 'trash', btnClose: 'close',
-  btnOverflow: 'wrench', btnPanelsBar: 'panels',
+  btnOverflow: 'more', btnPanelsBar: 'panels',
   btnMin: 'minus', btnMax: 'square',
   btnPose3dExpand: 'fullscreen', btnPose3dFullscreen: 'maximize',
   btnSettingsClose: 'close', btnPomodoroClose: 'close',
@@ -23465,19 +23722,14 @@ const toolbarIcons = {
 for (const [id, icon] of Object.entries(toolbarIcons)) {
   enhanceIconButton(document.getElementById(id), icon);
 }
-// ••• düğmesindeki metin, ikon eklendikten sonra kaldırılır; böylece
-// ikon düğmenin tam merkezinde kalır.
+// btnOverflow metni kaldırılır; centralized `more` icon optik merkezde kalır.
 {
   const overflowToggle = document.getElementById('btnOverflow');
   if (overflowToggle) {
     for (const node of [...overflowToggle.childNodes]) {
       if (node.nodeType === Node.TEXT_NODE) node.remove();
     }
-    /* Noktalar büyük ve net (kullanıcı: "hiç anlaşılmıyor"). CSS cascade
-       savaşlarına rağmen boyut INLINE garanti edilir — inline, yazar
-       CSS'inin tümünü geçer (15px ezici kurallar burada biter). */
-    const obSvg = overflowToggle.querySelector('svg.toolIcon');
-    if (obSvg) { obSvg.style.width = '18px'; obSvg.style.height = '18px'; obSvg.style.flex = '0 0 18px'; }
+    /* centralized Lucide `more`; no inline sizing. */
   }
 }
 
@@ -23503,7 +23755,7 @@ document.addEventListener('input', event => {
 
 for (const button of document.querySelectorAll('button[title]')) {
   button.dataset.tooltip = button.title;
-  if (!button.hasAttribute('aria-label')) button.setAttribute('aria-label', button.title);
+  if (!button.hasAttribute('aria-label') && !button.textContent.trim()) button.setAttribute('aria-label', button.title);
   button.removeAttribute('title');
 }
 
@@ -24038,6 +24290,91 @@ btnInspector.onclick = () => {
   const collapsed = document.body.classList.toggle('properties-collapsed');
   btnInspector.setAttribute('aria-pressed', collapsed ? 'false' : 'true');
 };
+/* TailRef · reusable panel state/component.
+   Mevcut app-level showPanel/hidePanel ile çakışmaz; yalnızca standard
+   class/ARIA/state + lifecycle sağlar. Floating/docking app katmanı kalır. */
+'use strict';
+
+class TailRefPanel {
+  constructor({ element, name = 'panel', storageKey = null, trigger = null } = {}) {
+    this.element = element;
+    this.name = name;
+    this.storageKey = storageKey;
+    this.trigger = trigger;
+    this.element?.classList.add('tailrefPanel');
+    this.element?.setAttribute('data-tailref-panel', name);
+    this.syncOpen();
+    this.syncCollapsed();
+  }
+
+  static attach(options) { return new TailRefPanel(options); }
+
+  get open() { return !!this.element && !this.element.hidden; }
+  get collapsed() { return !!this.element?.classList.contains('tailrefPanel--collapsed'); }
+
+  setOpen(open, { persist = true } = {}) {
+    if (!this.element) return this;
+    this.element.hidden = !open;
+    this.syncOpen();
+    this.persist('open', open, persist);
+    this.dispatch(open ? 'tailref-panel-open' : 'tailref-panel-close');
+    return this;
+  }
+
+  setCollapsed(collapsed, { persist = true } = {}) {
+    this.element?.classList.toggle('tailrefPanel--collapsed', !!collapsed);
+    this.syncCollapsed();
+    this.persist('collapsed', !!collapsed, persist);
+    return this;
+  }
+
+  syncOpen() {
+    const open = this.open;
+    this.element?.classList.toggle('tailrefPanel--open', open);
+    this.trigger?.setAttribute('aria-expanded', String(open));
+    return open;
+  }
+
+  syncCollapsed() {
+    const collapsed = this.collapsed;
+    this.element?.setAttribute('aria-expanded', String(!collapsed));
+    return collapsed;
+  }
+
+  persist(key, value, enabled) {
+    if (!enabled || !this.storageKey) return;
+    try { localStorage.setItem(`${this.storageKey}.${key}`, JSON.stringify(value)); } catch { /* noop */ }
+  }
+
+  restore() {
+    if (!this.storageKey) return this;
+    try {
+      const open = localStorage.getItem(`${this.storageKey}.open`);
+      const collapsed = localStorage.getItem(`${this.storageKey}.collapsed`);
+      if (open != null) this.setOpen(JSON.parse(open), { persist: false });
+      if (collapsed != null) this.setCollapsed(JSON.parse(collapsed), { persist: false });
+    } catch { /* bozuk kayıt */ }
+    return this;
+  }
+
+  focusFirst() {
+    const first = this.element?.querySelector('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+    first?.focus?.();
+    return first || null;
+  }
+
+  dispatch(type) {
+    this.element?.dispatchEvent(new CustomEvent(type, { bubbles: true, detail: { name: this.name } }));
+  }
+
+  destroy() {
+    this.trigger = null;
+    this.element = null;
+  }
+}
+
+window.TailRefPanel = TailRefPanel;
+
 /* TailRef app · panel docking / undocking controller
    ---------------------------------------------------------
    Ayrı panel penceresinin renderer tarafındaki tek denetleyicisi.
@@ -24552,7 +24889,7 @@ async function detachPanelToWindow(panel, options) {
     frame: { w: Math.round(placement.width), h: Math.round(placement.height) },
     theme: document.documentElement.dataset.theme || '',
     html: isV5 ? v5PanelWindowHtml(panel) : panel.outerHTML,
-    /* Simgeler <use href="#icon-..."> ile sprite'tan gelir; ayrı pencerede
+    /* Simgeler <use href="vendor/lucide/tailref-sprite.svg#icon-..."> ile sprite'tan gelir; ayrı pencerede
        de aynı simgeler görünsün diye sprite birlikte gönderilir. */
     sprite: (document.querySelector('.iconSprite') || {}).outerHTML || '',
     dockLabel: panelDockText('Return the panel to the app'),
@@ -24686,7 +25023,14 @@ function handleDetachedPanelClosed(data) {
           if (Number.isFinite(pos.left)) el.scrollLeft = pos.left;
         }
       };
-      requestAnimationFrame(() => { restore(); setTimeout(restore, 120); });
+      /* Panel boyutu/gösterimi oturmadan kaydırma ataması kırpılabilir.
+         Bir sonraki kare ve kısa düzen kontrolünde geri yüklemeyi tekrar dene. */
+      requestAnimationFrame(() => {
+        restore();
+        requestAnimationFrame(restore);
+        setTimeout(restore, 120);
+        setTimeout(restore, 250);
+      });
     }
     /* Ayrı penceredeki oynatıcı kapandı; sesin kesilmemesi için ana
        penceredeki oynatıcı kaldığı yerden devam eder. */
@@ -25142,9 +25486,10 @@ function applyDetachedPanelAction(panel, action) {
   } else if (action.type === 'scroll') {
     const top = Number(action.scrollTop);
     const left = Number(action.scrollLeft);
-    /* Panel ayrı penceredeyken ana kopya gizlidir: kaydırma orada
-       uygulanamaz, geri takılınca uygulanmak üzere saklanır. */
-    if (panel.hidden) {
+    /* Panel ayrı penceredeyken ana kopya gizlidir (veya hidePanel
+       animasyonu henüz `hidden` yazmamıştır): kaydırma orada uygulanamaz,
+       geri takılınca uygulanmak üzere saklanır. */
+    if (panel.hidden || panel.dataset.detached === '1' || panel.classList.contains('panel-leaving')) {
       const state = detachedPanelState.get(panel.id);
       if (state) {
         state.dockScroll = state.dockScroll || {};
@@ -26955,7 +27300,7 @@ if (isDesktop) {
     for (const button of [btnMax, drawMax]) {
       if (!button) continue;
       const use = button.querySelector('.toolIcon use');
-      if (use) use.setAttribute('href', full ? '#icon-restore' : '#icon-square');
+      if (use) use.setAttribute('href', `${TAILREF_ICON_SPRITE}#icon-${full ? 'restore' : 'square'}`);
       button.title = full ? __t('Exit fullscreen') : __t('Full screen');
       button.setAttribute('aria-label', button.title);
       button.setAttribute('aria-pressed', full ? 'true' : 'false');
@@ -30081,7 +30426,7 @@ class TailRefWorkspaceManager {
       close.dataset.action = 'close';
       close.setAttribute('aria-label', __t('"{name}" — close board', { name: project.name }));
       close.title = __t('Close board');
-      close.textContent = '×';
+      close.replaceChildren(window.TailRefIcons.createIcon('close', { className: 'toolIcon tailrefIcon' }));
       tab.appendChild(close);
 
       fragment.appendChild(tab);
@@ -30441,6 +30786,12 @@ const INK_BLEND_MODES = [
 ];
 const INK_MIN_SIZE = 1;
 const INK_MAX_SIZE = 400;
+const INK_STROKE_SYM_MODES = ['off', 'mirrorX', 'mirrorY', 'mirrorXY', 'radial4', 'radial8'];
+
+function inkNormalizeStrokeSym(value) {
+  const mode = typeof value === 'string' ? value : 'off';
+  return INK_STROKE_SYM_MODES.includes(mode) ? mode : 'off';
+}
 
 /* Çalışma zamanı yardımcıları — anlık görüntüye (JSON) girmez. */
 const inkRuntime = {
@@ -30582,6 +30933,8 @@ function inkCreateState() {
     flow: Number.isFinite(seed.flow) ? seed.flow : 1,
     flowJitter: Number.isFinite(seed.flowJitter) ? seed.flowJitter : 0,
     scatter: Number.isFinite(seed.scatter) ? seed.scatter : 0,
+    /* Boya kovası ayarı kalıcı ink state içinde; varsayılan değişmez. */
+    fillTolerance: Number.isFinite(seed.fillTolerance) ? seed.fillTolerance : 24,
     taperStart: Number.isFinite(seed.taperStart) ? seed.taperStart : 0,
     taperEnd: Number.isFinite(seed.taperEnd) ? seed.taperEnd : 0,
     layers: [],
@@ -30698,13 +31051,13 @@ function inkNormalizeState(raw) {
   out.flow = clamp(Number.isFinite(Number(out.flow)) ? Number(out.flow) : base.flow, 0.01, 1);
   out.flowJitter = clamp(Number.isFinite(Number(out.flowJitter)) ? Number(out.flowJitter) : base.flowJitter, 0, 1);
   out.scatter = clamp(Number.isFinite(Number(out.scatter)) ? Number(out.scatter) : base.scatter, 0, 2);
+  out.fillTolerance = clamp(Number.isFinite(Number(out.fillTolerance)) ? Number(out.fillTolerance) : base.fillTolerance, 0, 255);
   out.taperStart = clamp(Number.isFinite(Number(out.taperStart)) ? Number(out.taperStart) : base.taperStart, 0, 3);
   out.taperEnd = clamp(Number.isFinite(Number(out.taperEnd)) ? Number(out.taperEnd) : base.taperEnd, 0, 3);
   out.color = typeof out.color === 'string' && out.color ? out.color : base.color;
   out.shape = ['arrow', 'rect', 'ellipse', 'highlight', 'line', 'arc', 'circle', 'poly'].includes(out.shape) ? out.shape : 'arrow';
   // FAZ 6 madde 11: simetri beyaz listesi — yabancı/kirli kayıt off'a düşer.
-  out.symMode = ['off', 'mirrorX', 'mirrorY', 'mirrorXY', 'radial4', 'radial8']
-    .includes(out.symMode) ? out.symMode : 'off';
+  out.symMode = inkNormalizeStrokeSym(out.symMode);
   out.layers = Array.isArray(out.layers) ? out.layers.map(inkNormalizeLayer).filter(Boolean) : [];
 
   // Varsayılan yerel fırça listesi her zaman bulunsun; içe aktarılanlar
@@ -31026,6 +31379,10 @@ function inkNormalizeStroke(raw) {
     brushId: typeof raw.brushId === 'string' ? raw.brushId : '',
     scatter: Number.isFinite(raw.scatter) ? clamp(raw.scatter, 0, 2) : 0,
     closed: !!raw.closed,
+    /* Kaynak-gerçeklik alanları korunur: simetri ve oturtulmuş şekil
+       normalize/undo/`.tail` reload sonrasında da aynı vuruşu çizer. */
+    sym: inkNormalizeStrokeSym(raw.sym),
+    snapFree: raw.snapFree ? 1 : 0,
     // Vuruş başına alfa kilidi durumu: kilit daha sonra açılırsa eski
     // vuruşların davranışı değişmemelidir (referans uygulama anlambilimi);
     // bu yüzden durum katmandan değil, vuruşa kopyalanır.
@@ -31985,7 +32342,8 @@ function inkHashStroke(stroke) {
   for (let i = 0; i < meta.length; i++) h1 = Math.imul(h1 ^ meta[i], 16777619);
   const text = (stroke.color || '') + '|' + (stroke.brushId || '') + '|' +
     (stroke.tool || '') + '|' + (stroke.kind || '') + '|' + (stroke.shape || '') + '|' +
-    (stroke.closed ? '1' : '0');
+    (stroke.closed ? '1' : '0') + '|' + inkNormalizeStrokeSym(stroke.sym) + '|' +
+    (stroke.snapFree ? '1' : '0');
   for (let i = 0; i < text.length; i++) {
     const c = text.charCodeAt(i);
     h1 = Math.imul(h1 ^ c, 16777619);
@@ -36694,6 +37052,7 @@ function inkBeginFreehand(e, tool, world) {
   const pressure = inkCurvePressure(rawPressure, curve);
   const tilt = inkEventTilt(e);
   const sizeLocal = inkWorldSizeToLocal(layer, ink.size);
+  const fillTolerance = clamp(Number.isFinite(Number(ink.fillTolerance)) ? Number(ink.fillTolerance) : 24, 0, 255);
   const stroke = {
     id: 'sk_' + newId(),
     kind: tool === 'shape' ? 'shape' : ['fill', 'smudge', 'liquify', 'gradient'].includes(tool) ? tool : 'stroke',
@@ -36713,7 +37072,7 @@ function inkBeginFreehand(e, tool, world) {
     taperEnd: clamp(Number.isFinite(ink.taperEnd) ? ink.taperEnd : (brush ? brush.taperEnd : 0), 0, 3),
     brushId: ink.brushId,
     scatter: clamp(Number.isFinite(ink.scatter) ? ink.scatter : (brush ? brush.scatter : 0), 0, 2),
-    fillTolerance: 24,
+    fillTolerance,
     closed: false,
     // Alfa kilidi vuruş başına kaydedilir: kilit sonradan açılırsa eski
     // vuruşların davranışı değişmez (referans uygulama anlambilimi).
@@ -38058,7 +38417,7 @@ function inkApplyTransformFrame() {
       if (!world) { nextPoints.push({ ...p }); continue; }
       const moved = inkTransformPoint(world, t);
       const local = inkWorldToLocal(layer, moved);
-      nextPoints.push({ x: local.x, y: local.y, p: p.p });
+      nextPoints.push({ ...p, x: local.x, y: local.y });
     }
     snap.stroke.points = nextPoints;
   }
@@ -38157,7 +38516,7 @@ function inkApplyNumericTransform(target) {
         y = cy + ox * sin + oy * cos;
       }
       const local = inkWorldToLocal(layer, { x, y });
-      return { x: local.x, y: local.y, p: p.p };
+      return { ...p, x: local.x, y: local.y };
     });
   }
   const after = inkSelectionBounds() || b;
@@ -40420,7 +40779,7 @@ const INK_FLYOUTS = {
 };
 
 function inkIcon(id) {
-  return '<svg class="inkIcon" aria-hidden="true"><use href="#icon-' + id + '"/></svg>';
+  return '<svg class="inkIcon" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-' + id + '"/></svg>';
 }
 
 /* =========================================================
@@ -42204,7 +42563,8 @@ function inkLayerRow(layer) {
   row.draggable = true;
   row.tabIndex = 0;
   row.setAttribute('role', 'listitem');
-  row.setAttribute('aria-selected', active ? 'true' : 'false');
+  if (active) row.setAttribute('aria-current', 'true');
+  else row.removeAttribute('aria-current');
   row.title = inkLayerDisplayName(layer)
     + (layer.kind === 'group' ? ' (folder)' : '')
     + (layer.kind === 'attached' && layer.parentId ? ' (group member)' : '')
@@ -42255,11 +42615,7 @@ function inkLayerRow(layer) {
     const chain = document.createElement('span');
     chain.className = 'inkLayerMaskChain';
     chain.setAttribute('aria-hidden', 'true');
-    chain.innerHTML =
-      '<svg viewBox="0 0 10 14" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-      '<rect x="3.1" y="1.1" width="5.8" height="4.8" rx="2.4" stroke="currentColor" stroke-width="1.5"/>' +
-      '<rect x="1.1" y="8.1" width="5.8" height="4.8" rx="2.4" stroke="currentColor" stroke-width="1.5"/>' +
-      '</svg>';
+    chain.innerHTML = inkIcon('link');
     const maskThumb = document.createElement('canvas');
     maskThumb.className = 'inkLayerMaskThumb';
     maskThumb.width = 32;
@@ -42315,11 +42671,7 @@ function inkLayerRow(layer) {
     clipArrow.className = 'inkLayerClipArrow';
     clipArrow.setAttribute('aria-hidden', 'true');
     clipArrow.title = 'Clipped to the layer below';
-    clipArrow.innerHTML =
-      '<svg viewBox="0 0 12 13" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-      '<path d="M8.5 1v6.2a1.3 1.3 0 0 1-1.3 1.3H2.9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>' +
-      '<path d="M5.6 6.2 2.6 8.5l3 2.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' +
-      '</svg>';
+    clipArrow.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-corner-down-left"/></svg>';
     clipArrow.addEventListener('click', ev => {
       ev.preventDefault();
       ev.stopPropagation();
@@ -42345,10 +42697,7 @@ function inkLayerRow(layer) {
       fold.title = folded ? 'Open folder' : 'Collapse folder';
       fold.setAttribute('aria-label', fold.title);
       fold.setAttribute('aria-expanded', folded ? 'false' : 'true');
-      fold.innerHTML =
-        '<svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-        '<path d="M2.6 4.4 6 8l3.4-3.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>' +
-        '</svg>';
+      fold.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-chevron-down"/></svg>';
       fold.addEventListener('click', ev => {
         ev.preventDefault();
         ev.stopPropagation();
@@ -45813,7 +46162,11 @@ function inkPaintCommittedStroke(layer, stroke) {
   const supported = inkWorkerSupported() && !inkWorkerState.failed;
   // FAZ4-3: smudge vuruşlar da worker'a taşınır (advected field).
   // FAZ6-13: liquify worker DIŞI (sekansel warp tek bağlam, senkron).
-  const useWorker = (stroke.kind === 'stroke' || stroke.kind === 'smudge') && supported &&
+  // Simetri kaynak-gerçeklik `inkSymmetryStrokeClones` senkron hattında
+  // açılır. Worker bundle'ı sym açılımını bilmez; simetrili vuruşu worker'a
+  // göndermek kök yarıyı bırakıp ayna/radyal klonları kaybettirirdi.
+  const symmetric = !!stroke.sym && stroke.sym !== 'off';
+  const useWorker = !symmetric && (stroke.kind === 'stroke' || stroke.kind === 'smudge') && supported &&
     plan.workerCapable && (plan.offload || busy);
 
   if (!busy && !useWorker) {
@@ -47955,7 +48308,13 @@ function inkEditorTilePainter(tile) {
 function inkEditorTileClearUnder() {
   const ui = inkEditorUi;
   const tv = ui.tileView;
-  if (!ui.tileViewOn || ui.tileProbe || !tv || !tv.tiles.size) return false;
+  /* Vuruş sırasında çip yolu yalnız küçük bir bölgeyi günceller.
+     Ana tuvalin geri kalanını "temiz" karolar için temizlersek,
+     karo ızgarası henüz tazelenmemişse (veya bayat içerik taşırsa)
+     siyah kareler görülür. Vuruş esnasında temizlemeyi atla;
+     tam yol (vuruş sonrası / commit / undo / katman değişimi) kendi
+     kendini temizler. */
+  if (!ui.tileViewOn || ui.tileProbe || !tv || !tv.tiles.size || !!ui.stroke) return false;
   const ctx = ui.ctx;
   if (!ctx) return false;
   const dpr = tv.dpr || ui.dpr || 1;
@@ -49965,7 +50324,7 @@ function inkEditorBeginPaint(event, local, pending) {
     speedSize: clamp(Number(ink.speedSize) || 0, 0, 0.8),
     brushId: ink.brushId,
     scatter: brush ? brush.scatter : 0,
-    fillTolerance: 24,
+    fillTolerance: clamp(Number.isFinite(Number(ink.fillTolerance)) ? Number(ink.fillTolerance) : 24, 0, 255),
     closed: false,
     // Alfa kilidi vuruş başına kaydedilir (ilave, commit sonrası tutarlılık).
     lockAlpha: !!layer.alphaLock,
@@ -52116,6 +52475,7 @@ function modeSyncUi() {
     tab3d.classList.toggle('is-active', three);
     tab3d.setAttribute('aria-selected', String(three));
     tab3d.title = __t(three ? '3D pose mode active (Ctrl+3)' : '3D character pose (Ctrl+3)');
+    tab3d.setAttribute('aria-label', `${__t('3D Pose')} — ${tab3d.title}`);
   }
 
   if (drawBtn) {
@@ -52752,6 +53112,9 @@ function inkDabGlSetup() {
     s.textures.clear();
     s.texCount = 0;
   });
+  canvas.addEventListener('webglcontextrestored', () => {
+    inkDabGlRestore();
+  });
 
   s.canvas = canvas;
   s.gl = gl;
@@ -52762,6 +53125,34 @@ function inkDabGlSetup() {
   s.blend = 0;
   s.ok = true;
   return true;
+}
+
+/** GPU context restoration: discard every lost GL object, rebuild shaders,
+    buffers and caches, then invalidate preview; source strokes remain truth. */
+function inkDabGlRestore() {
+  const s = inkDabGl;
+  s.ok = false;
+  s.tried = false;
+  s.prog = null;
+  s.buf = null;
+  s.gl = null;
+  s.loc = { pos: -1, uv: -1, tex: null, alpha: null };
+  s.accTex = null;
+  s.fbo = null;
+  s.baseTex = null;
+  s.textures.clear();
+  s.texCount = 0;
+  s.blend = 0;
+  s.drawn = 0;
+  s.gw = 0;
+  s.gh = 0;
+  s.layerW = 0;
+  s.layerH = 0;
+  s.view = null;
+  s.maxTex = 0;
+  const restored = s.disabled ? false : inkDabGlSetup();
+  if (typeof inkEditorInvalidate === 'function') inkEditorInvalidate();
+  return restored;
 }
 
 /* ---------------------------------------------------------
@@ -54632,7 +55023,7 @@ function inkWorkspaceRenderTools() {
     const grip = document.createElement('span');
     grip.className = 'inkWsToolGrip';
     grip.setAttribute('aria-hidden', 'true');
-    grip.textContent = '⋮⋮';
+    grip.innerHTML = inkIcon('grip');
 
     const name = document.createElement('span');
     name.className = 'inkWsToolName';
@@ -55434,7 +55825,7 @@ function inkWorkspaceHistoryRow(raw, kind, count) {
   row.dataset.historyCount = String(count);
   const icon = document.createElement('span');
   icon.className = 'inkHistoryIcon';
-  icon.innerHTML = '<svg class="inkIcon" aria-hidden="true"><use href="#icon-' +
+  icon.innerHTML = '<svg class="inkIcon" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-' +
     (kind === 'undo' ? 'undo' : 'redo') + '"/></svg>';
   const label = document.createElement('span');
   label.className = 'inkHistoryLabel';
@@ -55883,7 +56274,7 @@ function psShellPanelEl(key) {
 }
 
 function psShellIcon(name) {
-  return '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-' + name + '"/></svg>';
+  return '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-' + name + '"/></svg>';
 }
 
 /* =========================================================
@@ -56016,7 +56407,7 @@ function psShellBuildHistory() {
       '<span class="psPanelIcon" aria-hidden="true">' + psShellIcon('undo') + '</span>' +
       '<span class="psPanelTitle">History</span>' +
       '<button id="psHistoryClose" class="psIconBtn" type="button" title="Close" aria-label="Close history">' +
-        '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-close"/></svg>' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-close"/></svg>' +
       '</button>' +
     '</header>' +
     '<div id="psHistoryBody"></div>';
@@ -56045,7 +56436,7 @@ function psShellBuildOverlay() {
     '<div id="psRefOverlayHead">' +
       '<span id="psRefOverlayTitle">Referans</span>' +
       '<button id="psRefOverlayClose" type="button" title="Close" aria-label="Close reference">' +
-        '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-close"/></svg>' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-close"/></svg>' +
       '</button>' +
     '</div>' +
     '<div id="psRefOverlayBody"><img id="psRefOverlayImg" alt=""></div>';
@@ -57007,7 +57398,7 @@ function psShellRefreshRefList() {
     open.className = 'psRefOpen';
     open.title = 'Preview';
     open.setAttribute('aria-label', row.name + ' preview its reference');
-    open.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-ink-eye"/></svg>';
+    open.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-ink-eye"/></svg>';
     el.append(thumb, meta, open);
     list.appendChild(el);
   }
@@ -57379,12 +57770,10 @@ function dpIsDraw() {
 }
 
 function dpIcon(name) {
-  return '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-' + name + '"/></svg>';
+  return '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-' + name + '"/></svg>';
 }
 
-function dpInlineIcon(paths) {
-  return '<svg viewBox="0 0 24 24" aria-hidden="true">' + paths + '</svg>';
-}
+/* no second inline icon family; use shared dpIcon/sprite. */
 
 /* =========================================================
    YÜZEN ARAÇ ÇUBUĞU
@@ -57404,7 +57793,7 @@ function dpBuildToolbar() {
   bar.innerHTML =
     '<div class="dftSelectWrap" data-dp-group="select">' +
       '<button class="dftBtn" type="button" data-dp-tool="transform" data-l10n-title="Move / Transform (V)" data-l10n-aria="Move or transform">' +
-        dpInlineIcon('<path d="m6 3 12 8-5.2 1.2L10 18z"/>') + '<span data-l10n="Select">Select</span>' +
+        dpIcon('pointer') + '<span data-l10n="Select">Select</span>' +
       '</button>' +
       '<button class="dftCaret" type="button" data-dp-menu="select" data-l10n-title="Selection tools" data-l10n-aria="Selection tools" aria-haspopup="true" aria-expanded="false">▾</button>' +
     '</div>' +
@@ -57419,11 +57808,11 @@ function dpBuildToolbar() {
     '</button>' +
     '<span class="dftSep" aria-hidden="true"></span>' +
     '<button class="dftBtn" type="button" data-dp-action="pan" data-l10n-title="Pan (Space)" data-l10n-aria="Pan" aria-pressed="false">' +
-      dpInlineIcon('<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11m0-5.5V4.5a1.5 1.5 0 0 1 3 0V11m0-6.5a1.5 1.5 0 0 1 3 0V13m0-2.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1.4a6 6 0 0 1-4.8-2.4L5 14.5a1.6 1.6 0 0 1 2.4-2.1l.6.6"/>') +
+      dpIcon('hand') +
       '<span data-l10n="Pan">Pan</span>' +
     '</button>' +
     '<button class="dftBtn" type="button" data-dp-action="zoom" data-l10n-title="Zoom in (Shift to zoom out)" data-l10n-aria="Zoom in">' +
-      dpInlineIcon('<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5M7.5 10.5h6M10.5 7.5v6"/>') +
+      dpIcon('zoom-in') +
       '<span data-l10n="Zoom in">Zoom in</span>' +
     '</button>' +
     '<span class="dftSep" aria-hidden="true"></span>' +
@@ -59457,7 +59846,7 @@ function inkLayerPanelEnhance() {
     menuBtn.title = __t('Layer menu');
     menuBtn.setAttribute('aria-label', __t('Layer menu'));
     menuBtn.setAttribute('aria-haspopup', 'menu');
-    menuBtn.innerHTML = '<span aria-hidden="true">⋯</span>';
+    menuBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-more"/></svg>';
     menuBtn.addEventListener('click', event => {
       event.preventDefault();
       event.stopPropagation();
@@ -64648,9 +65037,8 @@ function inkNativeBrushCard(brush, ink, options = {}) {
     ? brush.name + ' — remove from favorites'
     : brush.name + ' — add to favorites');
   star.title = favorite ? 'Remove from favorites' : 'Add to favorites';
-  star.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' +
-    '<path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.6l1.2-6.5L2.5 9.5l6.6-.9z"/>' +
-    '</svg>';
+  star.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+    '<use href="vendor/lucide/tailref-sprite.svg#icon-star"/></svg>';
   star.addEventListener('click', event => {
     event.preventDefault();
     event.stopPropagation();
@@ -69943,7 +70331,8 @@ function diag3dInfo() {
   const mode = String((() => { try { return localStorage.getItem('tailref-q3d-level') || 'auto'; } catch { return 'auto'; } })());
   const levelLbl = { low: 'Low', medium: 'Medium', high: 'High', auto: '' }[quality] || quality;
   const modeNote = mode !== 'auto' ? __t(' · manual') : __t(' · Auto');
-  return { calls, tris, tex, geo, quality: quality ? levelLbl + modeNote : null };
+  const profile = typeof vp.getProfile === 'function' ? vp.getProfile(5000) : null;
+  return { calls, tris, tex, geo, quality: quality ? levelLbl + modeNote : null, profile };
 }
 
 function diagBrush() {
@@ -70055,6 +70444,14 @@ function tailrefPerfDiagUpdate() {
     lines.push(['3D draw load',
       `draw call ${info.calls ?? '—'} · triangles ${info.tris == null ? '—' : info.tris.toLocaleString('en-US')}`]);
     lines.push(['3D VRAM', `doku ${info.tex ?? '—'} · geometri ${info.geo ?? '—'}`]);
+    if (info.profile) {
+      lines.push(['3D frame p95', `${info.profile.frameP95Ms.toFixed(1)} ms · render ${info.profile.renderP95Ms.toFixed(1)} ms`]);
+      lines.push(['3D long tasks', `${info.profile.longTaskCount} · max ${info.profile.longestLongTaskMs.toFixed(1)} ms${info.profile.longTasksSupported ? '' : ' · API yok'}`]);
+      const gpu = info.profile.gpuMemory;
+      lines.push(['3D GPU memory', gpu?.supported
+        ? `used ${gpu.usedKB == null ? '—' : (gpu.usedKB / 1024).toFixed(1) + ' MB'} · available ${gpu.currentAvailableKB == null ? '—' : (gpu.currentAvailableKB / 1024).toFixed(1) + ' MB'}`
+        : `API unsupported · ${info.geo ?? '—'} geometry · ${info.tex ?? '—'} textures`]);
+    }
     if (info.quality) lines.push(['3D quality', info.quality]);
   }
   const heap = diagHeap();
@@ -75032,7 +75429,7 @@ function inkSyncFxPanel() {
       del.dataset.act = 'del';
       del.title = __t('Remove effect');
       del.setAttribute('aria-label', __t('Remove effect'));
-      del.textContent = '×';
+      del.replaceChildren(window.TailRefIcons.createIcon('trash', { className: 'toolIcon tailrefIcon' }));
       row.appendChild(del);
 
       list.appendChild(row);

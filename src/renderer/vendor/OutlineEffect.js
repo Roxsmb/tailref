@@ -232,6 +232,8 @@ class OutlineEffect {
 
 		function isCompatible( object ) {
 
+			if ( object.userData?.poseController === true ) return false;
+
 			const geometry = object.geometry;
 			const hasNormals = ( geometry !== undefined ) && ( geometry.attributes.normal !== undefined );
 
@@ -404,6 +406,7 @@ class OutlineEffect {
 
 					if ( cache[ key ].keepAlive === false && cache[ key ].count > removeThresholdCount ) {
 
+						cache[ key ].material.dispose();
 						delete cache[ key ];
 
 					}
@@ -463,6 +466,18 @@ class OutlineEffect {
 			scene.background = currentSceneBackground;
 			renderer.autoClear = currentAutoClear;
 			renderer.shadowMap.enabled = currentShadowMapEnabled;
+
+		};
+
+		this.dispose = function () {
+
+			this.enabled = false;
+			Object.keys( cache ).forEach( key => {
+				cache[ key ].material.dispose();
+				delete cache[ key ];
+			} );
+			Object.keys( originalMaterials ).forEach( key => { originalMaterials[ key ] = undefined; } );
+			Object.keys( originalOnBeforeRenders ).forEach( key => { originalOnBeforeRenders[ key ] = undefined; } );
 
 		};
 

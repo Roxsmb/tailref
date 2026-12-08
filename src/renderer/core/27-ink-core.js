@@ -24,6 +24,12 @@ const INK_BLEND_MODES = [
 ];
 const INK_MIN_SIZE = 1;
 const INK_MAX_SIZE = 400;
+const INK_STROKE_SYM_MODES = ['off', 'mirrorX', 'mirrorY', 'mirrorXY', 'radial4', 'radial8'];
+
+function inkNormalizeStrokeSym(value) {
+  const mode = typeof value === 'string' ? value : 'off';
+  return INK_STROKE_SYM_MODES.includes(mode) ? mode : 'off';
+}
 
 /* Çalışma zamanı yardımcıları — anlık görüntüye (JSON) girmez. */
 const inkRuntime = {
@@ -165,6 +171,8 @@ function inkCreateState() {
     flow: Number.isFinite(seed.flow) ? seed.flow : 1,
     flowJitter: Number.isFinite(seed.flowJitter) ? seed.flowJitter : 0,
     scatter: Number.isFinite(seed.scatter) ? seed.scatter : 0,
+    /* Boya kovası ayarı kalıcı ink state içinde; varsayılan değişmez. */
+    fillTolerance: Number.isFinite(seed.fillTolerance) ? seed.fillTolerance : 24,
     taperStart: Number.isFinite(seed.taperStart) ? seed.taperStart : 0,
     taperEnd: Number.isFinite(seed.taperEnd) ? seed.taperEnd : 0,
     layers: [],
@@ -281,13 +289,13 @@ function inkNormalizeState(raw) {
   out.flow = clamp(Number.isFinite(Number(out.flow)) ? Number(out.flow) : base.flow, 0.01, 1);
   out.flowJitter = clamp(Number.isFinite(Number(out.flowJitter)) ? Number(out.flowJitter) : base.flowJitter, 0, 1);
   out.scatter = clamp(Number.isFinite(Number(out.scatter)) ? Number(out.scatter) : base.scatter, 0, 2);
+  out.fillTolerance = clamp(Number.isFinite(Number(out.fillTolerance)) ? Number(out.fillTolerance) : base.fillTolerance, 0, 255);
   out.taperStart = clamp(Number.isFinite(Number(out.taperStart)) ? Number(out.taperStart) : base.taperStart, 0, 3);
   out.taperEnd = clamp(Number.isFinite(Number(out.taperEnd)) ? Number(out.taperEnd) : base.taperEnd, 0, 3);
   out.color = typeof out.color === 'string' && out.color ? out.color : base.color;
   out.shape = ['arrow', 'rect', 'ellipse', 'highlight', 'line', 'arc', 'circle', 'poly'].includes(out.shape) ? out.shape : 'arrow';
   // FAZ 6 madde 11: simetri beyaz listesi — yabancı/kirli kayıt off'a düşer.
-  out.symMode = ['off', 'mirrorX', 'mirrorY', 'mirrorXY', 'radial4', 'radial8']
-    .includes(out.symMode) ? out.symMode : 'off';
+  out.symMode = inkNormalizeStrokeSym(out.symMode);
   out.layers = Array.isArray(out.layers) ? out.layers.map(inkNormalizeLayer).filter(Boolean) : [];
 
   // Varsayılan yerel fırça listesi her zaman bulunsun; içe aktarılanlar
@@ -609,6 +617,10 @@ function inkNormalizeStroke(raw) {
     brushId: typeof raw.brushId === 'string' ? raw.brushId : '',
     scatter: Number.isFinite(raw.scatter) ? clamp(raw.scatter, 0, 2) : 0,
     closed: !!raw.closed,
+    /* Kaynak-gerçeklik alanları korunur: simetri ve oturtulmuş şekil
+       normalize/undo/`.tail` reload sonrasında da aynı vuruşu çizer. */
+    sym: inkNormalizeStrokeSym(raw.sym),
+    snapFree: raw.snapFree ? 1 : 0,
     // Vuruş başına alfa kilidi durumu: kilit daha sonra açılırsa eski
     // vuruşların davranışı değişmemelidir (referans uygulama anlambilimi);
     // bu yüzden durum katmandan değil, vuruşa kopyalanır.
@@ -1568,7 +1580,8 @@ function inkHashStroke(stroke) {
   for (let i = 0; i < meta.length; i++) h1 = Math.imul(h1 ^ meta[i], 16777619);
   const text = (stroke.color || '') + '|' + (stroke.brushId || '') + '|' +
     (stroke.tool || '') + '|' + (stroke.kind || '') + '|' + (stroke.shape || '') + '|' +
-    (stroke.closed ? '1' : '0');
+    (stroke.closed ? '1' : '0') + '|' + inkNormalizeStrokeSym(stroke.sym) + '|' +
+    (stroke.snapFree ? '1' : '0');
   for (let i = 0; i < text.length; i++) {
     const c = text.charCodeAt(i);
     h1 = Math.imul(h1 ^ c, 16777619);

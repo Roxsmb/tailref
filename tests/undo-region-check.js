@@ -18,7 +18,17 @@ const ROOT = path.join(__dirname, '..');
 const PORT = 9350;
 const APP_PORT = 5217;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const electronPath = () => path.join(ROOT, 'node_modules', 'electron', 'dist', 'electron.exe');
+const electronPath = () => {
+  const candidates = [
+    process.env.TailRef_ELECTRON,
+    path.join(ROOT, 'node_modules', 'electron', 'dist', 'electron'),
+    path.join(ROOT, 'node_modules', 'electron', 'dist', process.platform === 'win32' ? 'electron.exe' : 'electron'),
+    path.join(ROOT, 'node_modules', 'electron', 'dist', 'Electron.app', 'Contents', 'MacOS', 'Electron'),
+  ].filter(Boolean);
+  const found = candidates.find(p => fs.existsSync(p));
+  if (!found) throw new Error('electron bulunamadı (npm install)');
+  return found;
+};
 
 const evaluate = (ws, expression) => new Promise((resolve, reject) => {
   const id = Math.floor(Math.random() * 1e6);
@@ -124,8 +134,16 @@ const check = (name, ok, detail) => {
       document.getElementById('modeDrawBtn').click();
       await wait(240);
       document.getElementById('newCanvasForm').requestSubmit();
-      for (let i = 0; i < 120 && !inkEditorIsOpen(); i += 1) await wait(100);
-      await wait(400);
+      for (let i = 0; i < 180 && !inkEditorIsOpen(); i += 1) await wait(100);
+      for (let i = 0; i < 180 && !(inkEditorUi.canvas && inkEditorUi.canvas.isConnected); i += 1) await wait(100);
+      await wait(800);
+      // Ensure canvas is fully laid out
+      for (let i = 0; i < 120 && (!inkEditorUi.canvas || !inkEditorUi.canvas.isConnected || inkEditorUi.canvas.width === 0 || inkEditorUi.canvas.height === 0); i += 1) await wait(50);
+      await wait(500);
+      // Final safety check
+      if (!inkEditorUi.canvas || !inkEditorUi.canvas.isConnected || inkEditorUi.canvas.width === 0 || inkEditorUi.canvas.height === 0) {
+        throw new Error('Canvas not ready after waiting: canvas=' + inkEditorUi.canvas + ', connected=' + (inkEditorUi.canvas?.isConnected) + ', size=' + inkEditorUi.canvas?.width + 'x' + inkEditorUi.canvas?.height);
+      }
 
       const canvasEl = inkEditorUi.canvas;
       const rect0 = canvasEl.getBoundingClientRect();

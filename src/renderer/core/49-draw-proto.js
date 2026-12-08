@@ -46,12 +46,10 @@ function dpIsDraw() {
 }
 
 function dpIcon(name) {
-  return '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-' + name + '"/></svg>';
+  return '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="vendor/lucide/tailref-sprite.svg#icon-' + name + '"/></svg>';
 }
 
-function dpInlineIcon(paths) {
-  return '<svg viewBox="0 0 24 24" aria-hidden="true">' + paths + '</svg>';
-}
+/* no second inline icon family; use shared dpIcon/sprite. */
 
 /* =========================================================
    YÜZEN ARAÇ ÇUBUĞU
@@ -71,7 +69,7 @@ function dpBuildToolbar() {
   bar.innerHTML =
     '<div class="dftSelectWrap" data-dp-group="select">' +
       '<button class="dftBtn" type="button" data-dp-tool="transform" data-l10n-title="Move / Transform (V)" data-l10n-aria="Move or transform">' +
-        dpInlineIcon('<path d="m6 3 12 8-5.2 1.2L10 18z"/>') + '<span data-l10n="Select">Select</span>' +
+        dpIcon('pointer') + '<span data-l10n="Select">Select</span>' +
       '</button>' +
       '<button class="dftCaret" type="button" data-dp-menu="select" data-l10n-title="Selection tools" data-l10n-aria="Selection tools" aria-haspopup="true" aria-expanded="false">▾</button>' +
     '</div>' +
@@ -86,11 +84,11 @@ function dpBuildToolbar() {
     '</button>' +
     '<span class="dftSep" aria-hidden="true"></span>' +
     '<button class="dftBtn" type="button" data-dp-action="pan" data-l10n-title="Pan (Space)" data-l10n-aria="Pan" aria-pressed="false">' +
-      dpInlineIcon('<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11m0-5.5V4.5a1.5 1.5 0 0 1 3 0V11m0-6.5a1.5 1.5 0 0 1 3 0V13m0-2.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1.4a6 6 0 0 1-4.8-2.4L5 14.5a1.6 1.6 0 0 1 2.4-2.1l.6.6"/>') +
+      dpIcon('hand') +
       '<span data-l10n="Pan">Pan</span>' +
     '</button>' +
     '<button class="dftBtn" type="button" data-dp-action="zoom" data-l10n-title="Zoom in (Shift to zoom out)" data-l10n-aria="Zoom in">' +
-      dpInlineIcon('<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5M7.5 10.5h6M10.5 7.5v6"/>') +
+      dpIcon('zoom-in') +
       '<span data-l10n="Zoom in">Zoom in</span>' +
     '</button>' +
     '<span class="dftSep" aria-hidden="true"></span>' +

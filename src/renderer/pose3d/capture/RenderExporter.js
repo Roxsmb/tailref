@@ -92,10 +92,11 @@ export class RenderExporter {
 
     this.busy = true;
     const saved = this._snapshot(camera);
+    saved.restoreComposer = pass === 'beauty' && !!this.pipeline?.usesComposer?.();
     let flat = null;
     try {
       this._prepare(pass, settings);
-      this._applySize(size, camera);
+      this._applySize(size, camera, saved.restoreComposer);
       if (this.pipeline?.enabled && pass === 'beauty') this.pipeline.render();
       else if (pass === 'beauty') this.viewport.outline.render(scene, camera);
       else renderer.render(scene, camera);
@@ -228,7 +229,7 @@ export class RenderExporter {
     };
   }
 
-  _applySize(size, camera) {
+  _applySize(size, camera, resizeComposer = false) {
     const renderer = this.renderer;
     renderer.setPixelRatio(1);
     renderer.setSize(size.width, size.height, false);
@@ -243,9 +244,10 @@ export class RenderExporter {
     }
     camera.updateProjectionMatrix();
 
-    if (this.pipeline) {
+    if (resizeComposer && this.pipeline) {
       this.pipeline.composer.setPixelRatio(1);
       this.pipeline.resize(size.width, size.height);
+      this.pipeline.resizeEffects();
     }
   }
 
@@ -425,9 +427,10 @@ export class RenderExporter {
     renderer.setPixelRatio(1);
     renderer.setSize(saved.size.x, saved.size.y, false);
     renderer.setPixelRatio(saved.pixelRatio);
-    if (this.pipeline) {
+    if (saved.restoreComposer && this.pipeline) {
       this.pipeline.resize(saved.size.x, saved.size.y);
       if (saved.composerRatio != null) this.pipeline.composer.setPixelRatio(saved.composerRatio);
+      this.pipeline.resizeEffects();
     }
     this.viewport.invalidate();
   }

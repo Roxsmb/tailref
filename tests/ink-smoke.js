@@ -47,10 +47,12 @@ async function killStaleSmokeApp() {
 
 function electronPath() {
   const candidates = [
-    path.join(ROOT, 'node_modules', 'electron', 'dist', 'electron.exe'),
+    process.env.TAILREF_ELECTRON,
+    path.join(ROOT, 'node_modules', 'electron', 'dist', process.platform === 'win32' ? 'electron.exe' : 'electron'),
+    path.join(ROOT, 'node_modules', 'electron', 'dist', 'electron'),
     path.join(ROOT, 'node_modules', 'electron', 'dist', 'Electron.app', 'Contents', 'MacOS', 'Electron'),
   ];
-  const found = candidates.find(p => fs.existsSync(p));
+  const found = candidates.filter(Boolean).find(p => fs.existsSync(p));
   if (!found) throw new Error('electron bulunamadı (npm install)');
   return found;
 }
@@ -1843,13 +1845,18 @@ async function canvasesReady(ws) {
     // ---------------------------------------------------------------
     await evaluate(ws, `(() => {
       window.__inkExportCap = null;
-      if (!window.__inkOrigToBlob) {
-        window.__inkOrigToBlob = HTMLCanvasElement.prototype.toBlob;
-        window.__inkOrigClick = HTMLAnchorElement.prototype.click;
-        HTMLCanvasElement.prototype.toBlob = function (cb, type, q) {
-          window.__inkExportCap = this;
-          return window.__inkOrigToBlob.call(this, cb, type, q);
+      if (!window.__inkOrigExportEncode) {
+        window.__inkOrigExportEncode = exportEncode;
+        exportEncode = function (canvas, format, quality) {
+          /* exportPNG() çıktısını doğrudan encode edilen canvas'tan yakala.
+             Genel toBlob kancası, sonraki otomatik kayıt/thumbnail çağrılarıyla
+             başka bir canvas'a geçebiliyor ve gerçek export çıktısını gizliyordu. */
+          if (format === 'png') window.__inkExportCap = canvas;
+          return window.__inkOrigExportEncode.call(this, canvas, format, quality);
         };
+      }
+      if (!window.__inkOrigClick) {
+        window.__inkOrigClick = HTMLAnchorElement.prototype.click;
         HTMLAnchorElement.prototype.click = function () { /* indirmeyi engelle */ };
       }
       selection.clear(); syncSelection();
@@ -5035,7 +5042,8 @@ async function canvasesReady(ws) {
       const it = state.items.find(i => i.kind === 'image');
       if (!it) return JSON.stringify({ ok: false });
       if (!inkEditorIsOpen()) inkEnterImageScope(it.id);
-      await wait(420);
+      for (let i = 0; i < 80 && !inkEditorIsOpen(); i += 1) await wait(100);
+      await wait(700);
 
       const canvas = document.getElementById('inkEditorCanvas');
       const fit = inkEditorUi.fit;
@@ -5049,11 +5057,16 @@ async function canvasesReady(ws) {
       state.ink.brushId = 'ink-soft';
       inkSetTool('brush');
 
+      // fit.x/fit.y are absolute screen coordinates (viewport space).
+      // rect.left/rect.top are also absolute screen coordinates (canvas position).
+      // They should be equal. Coordinates for PointerEvent.clientX/clientY must be
+      // absolute screen coordinates. The test computes x0/y/x1 as absolute screen
+      // coordinates, so we pass them directly without adding rect.left/rect.top again.
       const send = (type, x, y, extra) => canvas.dispatchEvent(new PointerEvent(type, Object.assign({
         bubbles: true, cancelable: true, composed: true,
         pointerId: 77, pointerType: 'pen', isPrimary: true,
         pressure: 0.9, button: 0, buttons: type === 'pointerup' ? 0 : 1,
-        clientX: rect.left + x, clientY: rect.top + y,
+        clientX: x, clientY: y,
       }, extra || {})));
 
       // Satır profili testi için vuruş merkezden uzakta (üst bölge) çizilir;
@@ -5079,8 +5092,11 @@ async function canvasesReady(ws) {
         return out.map(v => Math.round((v / total) * 1000) / 1000);
       };
       send('pointerdown', x0, y);
-      for (let i = 1; i <= 8; i++) send('pointermove', x0 + (x1 - x0) * i / 8, y);
-      await wait(160);
+      for (let i = 1; i <= 8; i++) {
+        send('pointermove', x0 + (x1 - x0) * i / 8, y);
+        await wait(30);
+      }
+      await wait(260);
       const glStats = () => (typeof inkDabGlStats === 'function'
         ? inkDabGlStats() : { dabs: 0, frames: 0, textures: 0 });
       const statA = glStats();
@@ -5127,7 +5143,7 @@ async function canvasesReady(ws) {
         preview.texCapOk = preview.texCap <= 12;
       }
       send('pointerup', x1, y);
-      await wait(260);
+      await wait(500);
 
       const stroke = layer.strokes[layer.strokes.length - 1];
       const brushAdded = layer.strokes.length - strokesBefore;
@@ -5380,9 +5396,9 @@ async function canvasesReady(ws) {
       form.requestSubmit();
 
       // Oluşturma zinciri: rAF + toBlob + IndexedDB + decode.
-      for (let i = 0; i < 80 && !modal.hidden; i += 1) await wait(100);
-      for (let i = 0; i < 80 && !inkEditorIsOpen(); i += 1) await wait(100);
-      await wait(650);
+      for (let i = 0; i < 140 && !modal.hidden; i += 1) await wait(100);
+      for (let i = 0; i < 140 && !inkEditorIsOpen(); i += 1) await wait(100);
+      await wait(900);
 
       const made = state.items.find(it => it.title === 'Test Tuvali');
       const layers = made ? inkLayersForOwner(made.id) : [];

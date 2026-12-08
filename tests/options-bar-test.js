@@ -15,7 +15,7 @@ const ROOT = path.join(__dirname, '..');
 const PORT = 9371;
 const APP_PORT = 5231;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const EXE = path.join(ROOT, 'node_modules', 'electron', 'dist', 'electron.exe');
+const EXE = path.join(ROOT, 'node_modules', 'electron', 'dist', process.platform === 'win32' ? 'electron.exe' : 'electron');
 
 const send = (ws, method, params = {}) => new Promise((resolve, reject) => {
   const id = Math.floor(Math.random() * 1e6);
@@ -64,7 +64,7 @@ const check = (name, ok, detail = '') => {
   await sleep(4000);
 
   await setWidth(ws, 1500, 940);
-  await evaluate(ws, `(() => { const w = document.getElementById('persistenceWelcome'); if (w && !w.hidden) { document.querySelector('.pwOption[data-mode="auto"]')?.click(); document.getElementById('pwContinue')?.click(); } })()`);
+  await evaluate(ws, `(async () => { const w = document.getElementById('persistenceWelcome'); if (w && !w.hidden) { if (typeof closePersistenceWelcome === 'function') closePersistenceWelcome('auto'); } })()`);
   await sleep(900);
   // Çizim moduna geç: tek tık yetmezse segment düğmeleri ve Oluştur devreye girer.
   await evaluate(ws, `document.getElementById('modeDrawBtn')?.click()`);
