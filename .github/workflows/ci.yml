@@ -1,4 +1,5 @@
 name: CI
+run-name: CI (${{ github.ref_name }})
 
 # Pull requests and pushes to main run the pure gates on Windows and Linux,
 # then build and validate the Linux packages so packaging regressions are

@@ -1,4 +1,5 @@
 name: Package macOS for itch.io
+run-name: itch.io macOS ${{ inputs.tag || github.ref_name }}
 
 # itch.io downloads are plain zip archives, and only a macOS runner can make a
 # zip that keeps the .app bundle's symlinks and executable bits. This manual
