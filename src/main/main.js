@@ -54,9 +54,8 @@ if (process.platform === 'linux' && process.env.FLATPAK_ID &&
   app.setDesktopName(`${process.env.FLATPAK_ID}.desktop`);
 }
 /* Windows görev çubuğu: NSIS kısayolu ile pencere aynı AppUserModelID'yi
-   kullanmalı. B9 nedeniyle exe'ye rcedit uygulanmadığı için exe'nin kendi
-   simgesi Electron kalır; AUMID eşleşince Windows kısayolun TailRef simgesini
-   kullanır ve pencere doğru gruplanır. */
+   kullanmalı. Exe artık TailRef simgesini taşıyor (B9 çözüldü); AUMID
+   eşleşmesi pencereyi doğru gruplar ve kısayol simgesini korur. */
 if (process.platform === 'win32') {
   app.setAppUserModelId('com.tailref.studio');
 }

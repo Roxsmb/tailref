@@ -7,9 +7,9 @@
   ${EndIf}
 !macroend
 
-; B9 nedeniyle exe'ye rcedit uygulanmıyor; exe'nin kendi simgesi Electron
-; kalıyor. Kısayolları resources\icon.ico'ya yönlendirerek Start menüsü,
-; masaüstü ve görev çubuğunun TailRef simgesini göstermesini sağla.
+; Exe artık TailRef simgesini taşıyor (B9 çözüldü); yine de kısayolları,
+; AUMID'yi ve .tail ProgId'sini resources\icon.ico'ya sabitleyerek kurulum
+; sonrası tüm giriş noktalarının aynı simgeyi göstermesini garantile.
 !macro customInstall
   ${If} ${FileExists} "$INSTDIR\resources\icon.ico"
     ${If} ${FileExists} "$newStartMenuLink"
@@ -23,7 +23,7 @@
     WriteRegStr SHELL_CONTEXT "${UNINSTALL_REGISTRY_KEY}" "DisplayIcon" "$INSTDIR\resources\icon.ico,0"
     ; electron-builder'ın dosya ilişkilendirmesi ProgId'yi "TailRef Board"
     ; adıyla kurar. Yükseltmelerde ve Explorer'ın eski simge önbelleğinde
-    ; DefaultIcon $appExe'ye (Electron simgesi) dönmesin diye hedefi burada
+    ; DefaultIcon eski exe simgesine dönmesin diye hedefi burada
     ; kesinleştir ve shell'e değişikliği bildir.
     WriteRegStr SHELL_CONTEXT "Software\Classes\TailRef Board\DefaultIcon" "" "$INSTDIR\resources\icon.ico,0"
     System::Call "shell32::SHChangeNotify(i,i,i,i) (0x08000000, 0x1000, 0, 0)"

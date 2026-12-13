@@ -188,7 +188,7 @@ Bu dosya kamu okur; dil kısa ve maddelidir.
   1.4.6'da B9 çözüldüğü için test artık istisna kabul etmez; üç değer de
   `true` olmalıdır.
 
-- **Windows simge düzeltmesi (1.4.6):** NSIS `customInstall`, Start menüsü/masaüstü kısayollarını, görev çubuğu AUMID'sini, `DisplayIcon` değerini ve `.tail` ProgId'sinin `DefaultIcon` kaydını `resources\icon.ico`ya bağlar; `SHChangeNotify` ile Explorer yenilenir. Exe'nin gömülü simgesi ve portable exe simgesi B9 nedeniyle Electron'da kalır. Güvenli rcedit deneyi [`WINDOWS_ICON_TEST.md`](WINDOWS_ICON_TEST.md) içinde; `win.signAndEditExecutable` bu kontrol listesi Windows'ta tamamlanmadan değiştirilmez.
+- **Windows simge düzeltmesi (1.4.6, ilk paket):** NSIS `customInstall`, Start menüsü/masaüstü kısayollarını, görev çubuğu AUMID'sini, `DisplayIcon` değerini ve `.tail` ProgId'sinin `DefaultIcon` kaydını `resources\icon.ico`ya bağlar; `SHChangeNotify` ile Explorer yenilenir. Bu adım hâlâ geçerlidir; exe ve portable simgesi ise aşağıdaki 2026-12-13 çözümüyle TailRef oldu.
 
 - **Çözüm (1.4.6, 2026-12-13):** B9'un kök nedeni doğrulandı: rcedit'in
   yazdığı kaynak bölümü (ikon/sürüm/asar damgası) bu Windows yapısında
