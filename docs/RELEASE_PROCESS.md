@@ -175,9 +175,13 @@ After the workflow is green, check:
   git push origin :refs/tags/vX.Y.Z
   ```
 
-- If a release was published with a broken asset, edit the release on GitHub or
-  delete it and re-run the workflow. `gh release create --verify-tag` fails if a
-  release for the tag already exists; delete the old release first.
+- If a release was published with a broken asset, fix the source, move the tag
+  to the corrected commit and re-run the workflow. The release job replaces the
+  existing assets in place (`gh release upload --clobber`) and updates the
+  release notes, so there is no need to delete the release first. Re-publishing
+  the same version only fixes new downloads; installations that already have
+  that version do not receive it through the updater. Bump the version for a
+  fix that must reach existing users.
 
 ## Rollback
 
