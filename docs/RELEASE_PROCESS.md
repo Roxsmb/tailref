@@ -15,7 +15,7 @@ maintainer-facing procedure. For the older Windows-only notes see
 | `test` | `ubuntu-22.04` | Installs from the lockfile, rebuilds the renderer, verifies it is committed, runs the pure gates, audits production dependencies, compiles the Linux native module |
 | `windows` | `windows-latest` | Runs the full test suite, compiles the native module, builds NSIS + portable, verifies `app.asar`, `latest.yml` and `app-update.yml` |
 | `linux` | `ubuntu-22.04` | Builds AppImage + deb + rpm, verifies `app.asar`, rejects Windows binaries in the payload, inspects package contents, installs and removes the deb, smoke-launches the AppImage under Xvfb |
-| `macos` | `macos-15` (arm64) | Compiles the native module for arm64 and x64, builds one DMG per architecture, verifies `app.asar`, Mach-O architecture, `.tail` document type and the ad-hoc signature, mounts both images and launches the packaged app |
+| `macos` | matrix: `macos-15` (arm64), `macos-15-intel` (x64) | Each native runner compiles its architecture, builds one DMG, verifies `app.asar`, app/media/native CPU architecture, Mach-O architecture, `.tail` document type and the ad-hoc signature, mounts and launches the packaged app |
 | `release` | `ubuntu-22.04` | Downloads all artifacts, confirms `latest-linux.yml` and `latest-mac.yml` are absent, writes `SHA256SUMS.txt`, generates release notes, creates the GitHub Release (a hidden draft on manual runs by default), re-checks the uploaded assets |
 
 `release` needs all five previous jobs. A failed build or a failed verification
@@ -23,9 +23,9 @@ means no release is created.
 
 ## Version and changelog
 
-The tag must be `v` + the exact `package.json` version: `v1.4.4` for
-`"version": "1.4.4"`. `prepare` rejects anything else. It also requires a
-`## [1.4.4]` section in `CHANGELOG.md` and an English `## [1.4.4]` section in
+The tag must be `v` + the exact `package.json` version: `v1.4.6` for
+`"version": "1.4.6"`. `prepare` rejects anything else. It also requires a
+`## [1.4.6]` section in `CHANGELOG.md` and an English `## [1.4.6]` section in
 `CHANGELOG.en.md`.
 
 To prepare a release:
@@ -114,7 +114,7 @@ checksums.
 `workflow_dispatch` builds and verifies without publishing by default:
 
 1. Actions → **Release** → *Run workflow*.
-2. Enter an existing tag (for example `v1.4.4`).
+2. Enter an existing tag (for example `v1.4.6`).
 3. Leave `publish` unchecked.
 
 The `windows` and `linux` jobs upload their artifacts to the workflow run.
@@ -131,7 +131,7 @@ itself is public, because the tag is part of the repository.
 To upload a real release that only you can download:
 
 1. Actions → **Release** → *Run workflow*.
-2. `tag`: the existing tag, for example `v1.4.4`.
+2. `tag`: the existing tag, for example `v1.4.6`.
 3. `publish`: **checked**.
 4. `draft`: **checked** (default).
 

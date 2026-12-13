@@ -45,6 +45,20 @@ function connect(wsUrl) {
   });
 }
 
+const send = (ws, method, params = {}) => new Promise((resolve, reject) => {
+  const id = Math.floor(Math.random() * 1e6);
+  const timer = setTimeout(() => reject(new Error(method + ' zaman aşımı')), 10000);
+  const onMsg = ev => {
+    const msg = JSON.parse(ev.data);
+    if (msg.id !== id) return;
+    clearTimeout(timer);
+    ws.removeEventListener('message', onMsg);
+    msg.error ? reject(new Error(JSON.stringify(msg.error))) : resolve(msg.result);
+  };
+  ws.addEventListener('message', onMsg);
+  ws.send(JSON.stringify({ id, method, params }));
+});
+
 const evaluate = (ws, expression) => new Promise((resolve, reject) => {
   const id = Math.floor(Math.random() * 1e6);
   const timer = setTimeout(() => reject(new Error('eval zaman aşımı')), 30000);
@@ -172,6 +186,9 @@ const PRELUDE = `
   try {
     const page = await waitForTarget();
     ws = await connect(page.webSocketDebuggerUrl);
+    /* contentEditable odak/blur olayları arka planda kaçabiliyor;
+       grup başlığı düzenleme adımlarından önce hedefi öne getir. */
+    await send(ws, 'Page.bringToFront', {});
 
     const deadline = Date.now() + 30000;
     let ready = false;

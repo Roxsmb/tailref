@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/Roxsmb/tailref/releases/latest"><img alt="TailRef Studio'yu Windows, Linux ve macOS için indirin" src="https://img.shields.io/badge/Download-Windows%20%7C%20Linux%20%7C%20macOS-2F6FB0?style=for-the-badge&logo=linux&logoColor=white"></a>
-  <a href="https://github.com/Roxsmb/tailref/releases/latest"><img alt="En son sürüm 1.4.5" src="https://img.shields.io/badge/version-1.4.5-1F6FEB?style=for-the-badge"></a>
+  <a href="https://github.com/Roxsmb/tailref/releases/latest"><img alt="En son sürüm 1.4.6" src="https://img.shields.io/badge/version-1.4.6-1F6FEB?style=for-the-badge"></a>
   <a href="LICENSE"><img alt="Lisans: GPL-3.0-or-later" src="https://img.shields.io/badge/license-GPL--3.0--or--later-2F6FB0?style=for-the-badge"></a>
   <a href="https://tailref.github.io/"><img alt="TailRef Studio web sitesi" src="https://img.shields.io/badge/website-tailref.github.io-2F6FB0?style=for-the-badge&logo=githubpages&logoColor=white"></a>
   <a href="https://www.buymeacoffee.com/roxsmb"><img alt="Bana bir kahve ısmarla" src="https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black"></a>
@@ -15,7 +15,7 @@
 <h1 align="center">TailRef Studio</h1>
 
 <p align="center">
-  <strong>Referansları topla. Üzerine çiz. 3B olarak poz ver.</strong><br>
+  <strong>Referansları topla. Videoları oynat. Üzerine çiz. 3B olarak poz ver.</strong><br>
   Windows 10/11, Linux x64 ve macOS (Apple silicon ve Intel) için ücretsiz · hesap yok, bulut yok, telemetri yok.
 </p>
 
@@ -52,8 +52,10 @@ TailRef, referanslarla çalışan sanatçılar için bir masaüstü çalışma a
 Bir görsel görüntüleyici, bir moodboard, bir çizim uygulaması ve bir poz aracı
 arasında gidip gelmek yerine tüm döngüyü tek pencerede tutarsınız:
 
-1. Görselleri sonsuz bir referans panosunda **toplayın** — sürükleyin, yapıştırın,
-   içe aktarın veya yerleşik ArtStation ve Pinterest panellerinden gönderin.
+1. Görselleri ve videoları sonsuz bir referans panosunda **toplayın** — sürükleyin,
+   yapıştırın, içe aktarın veya yerleşik ArtStation ve Pinterest panellerinden
+   gönderin. Aynı anda altıya kadar videoyu oynatın, zaman çubuğunda gezinin,
+   döngüyü açın ve geçerli kareyi yakalayın.
 2. Basınca duyarlı bir mürekkep motoru, katmanlar, maskeler ve Photoshop `.abr`
    dosyalarını içe/dışa aktaran bir fırça kitaplığıyla üzerlerine **çizin**.
 3. Yerleşik 3B mankeni **pozlayın**, kamera ve ışığı ayarlayın, ardından çekimi
@@ -97,8 +99,18 @@ makinenizde kalır.
 <a id="feature-showcase"></a>
 ## Özellik vitrini
 
-TailRef 1.4.1'den kaydedilmiş ve hızlandırılmış sekiz kısa klip. Her kare gerçek
+TailRef 1.4.1'den 1.4.6'ya kadar kaydedilmiş dokuz kısa klip. Her kare gerçek
 uygulamadır — mockup yok, stok görüntü yok.
+
+### Altı video referansını aynı anda oynatın
+
+MP4, WebM veya MKV kliplerini panoya bırakın ve altı tanesini birlikte oynatın.
+Zaman çubuğunda gezinin, döngüyü açın, sesi kapatın, kare kare ilerleyin veya
+geçerli kareyi doğrudan tuvale aktarın.
+
+![TailRef panosunda birlikte oynayan altı Big Buck Bunny videosu](assets/demos/video-playback.gif)
+
+> Demo klip: *Big Buck Bunny* © Blender Foundation, [CC-BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 
 ### 01 — Uygulamadan çıkmadan referans toplayın
 
@@ -116,7 +128,7 @@ pozlayın, Maya veya Blender navigasyonuyla yörüngede dönün, ardından kamer
 ışık düzenini ve HDR ortamını ayarlayın. Beauty, alpha, depth, normal ve wireframe
 geçişlerini 8K'ya kadar yakalayın ve doğrudan referans panosuna gönderin.
 
-> Özel FBX/GLTF/OBJ içe aktarma 1.4.5'te yoktur; desteklenen 3B karakter paketle
+> Özel FBX/GLTF/OBJ içe aktarma 1.4.6'te yoktur; desteklenen 3B karakter paketle
 > gelen mankendir.
 
 ![Pose3D manken iskeleti, poz kitaplığı ve yakalama penceresi](assets/demos/pose3d.gif)
@@ -177,6 +189,7 @@ vardır.
 | Alan | Neler var |
 |---|---|
 | **Referans panosu** | Sonsuz tuval, sürükle-bırak, yapıştırma ve çoklu dosya içe aktarma, taşıma/ölçekleme/döndürme/kırpma, ızgara ve yığın düzenleri, gruplar, kilitleme, z-sırası, metin notları, bağlantı öğeleri, geri yükleme özellikli çöp kutusu, görsel denetçisi, palet çıkarma. |
+| **Video referansları** | MP4, M4V, MOV, WebM, MKV, AVI, WMV, FLV, MPEG ve 3GP; yerel veya H.264/AAC proxy oynatma, önbelleklenmiş posterler, kare adımlı YouTube tarzı video içi denetimler ve bağımsız video zoom/pan. Birkaç video aynı anda oynayabilir; gruplanmış ayarlar paneli geçerli kareyi PNG olarak panoya ekleyebilir. |
 | **Görsel düzenleyici** | İstediğiniz sayıda referans seçin ve birlikte düzenleyin: doygunluk, parlaklık, kontrast, sıcaklık ve opaklık, 90° döndürme, çevirme, kırpma hazır ayarları ve serbest kırpma, palet çıkarma. |
 | **Çizim** | Fırça, kalem, silgi, boya kovası, degrade, smudge ve liquify; şekiller, metin, damlalık; dikdörtgen ve lasso seçimi; basınç ve eğim, stabilizatör, aralık ve sertlik; simetri, şekil yapıştırma ve radyal araç menüsü. |
 | **Katmanlar ve FX** | Maskeler, karışım modları ve gruplarla katmanlar; bölge farkındalıklı geri al/yinele; hazır ayarlar ve öncesi/sonrası önizlemesi olan bir son işlem FX yığını; Web Worker ve isteğe bağlı GL dab işleme ile döşeme tabanlı tuval. |
@@ -308,8 +321,8 @@ Get-FileHash .\Windows-TailRef-<version>-Portable.exe -Algorithm SHA256
 ```
 
 ```bash
-sha256sum Linux-TailRef-1.4.5-x86_64.AppImage
-shasum -a 256 macOS-TailRef-1.4.5-arm64.dmg     # macOS
+sha256sum Linux-TailRef-1.4.6-x86_64.AppImage
+shasum -a 256 macOS-TailRef-1.4.6-arm64.dmg     # macOS
 sha256sum -c SHA256SUMS.txt --ignore-missing   # indirdiğiniz dosyalar
 ```
 
@@ -361,23 +374,26 @@ Destek, geliştirme zamanına, yeni özelliklere ve projenin hayatta kalmasına 
 
 TailRef sık sık, iyi bilinen referans panosu uygulaması
 [PureRef](https://www.pureref.com/) ile karşılaştırılır. İkisi de görselleri sonsuz
-bir tuvale sabitlemenize izin verir ve TailRef **PureRef ile bağlantılı
-değildir** — ancak farklı kapsamlar için tasarlanmışlardır.
+bir tuvale sabitlemenize izin verir; ancak TailRef ayrıca video referanslarını
+oynatır, üzerlerine çizer ve 3B figürleri pozlar. **PureRef ile bağlantılı
+değildir** — iki uygulama farklı kapsamlar için tasarlanmıştır.
 
 Tek ihtiyacınız hafif bir pinboard ise, özel bir referans panosu bu işi iyi yapar.
-TailRef, referansın, çizimin ve pozun aynı projeye ait olduğu durum içindir:
+TailRef, referansın — görsel veya video —, çizimin ve pozun aynı projeye ait
+olduğu durum içindir:
 
 | | Yalnızca referans panosu | TailRef |
 |---|---|---|
 | Referansları topla ve düzenle | Evet | Evet — ayrıca gruplar, notlar, bağlantılar ve palet çıkarma |
+| Videoları panoda oynat | Hayır | Aynı anda altıya kadar; zaman çubuğu, döngü, sessiz, kare adımı ve kare yakalama |
 | Referansların üzerine çiz | Hayır | Mürekkep motoru, katmanlar, maskeler, seçim ve `.abr` fırçalar |
 | 3B poz ve ışık referansı | Hayır | Pose3D mankeni, IK ve gizmos, 8K yakalamalar |
 | Uygulamadan çıkmadan bitir | Hayır | Yıkıcı olmayan FX yığını ve PDF/görsel dışa aktarma |
 | Platformlar | Windows, macOS, Linux | Windows 10/11, Linux x64, macOS 12+ (Apple silicon ve Intel) |
 
 Kısacası: saf bir pinboard için özel bir referans panosu seçin; referans panosunun,
-çizim çalışma alanının ve 3B pozlama stüdyosunun tek bir projeyi ve tek bir dosyayı
-paylaşmasını istiyorsanız TailRef'i seçin.
+video incelemesinin, çizim çalışma alanının ve 3B pozlama stüdyosunun tek bir
+projeyi ve tek bir dosyayı paylaşmasını istiyorsanız TailRef'i seçin.
 
 <a id="faq"></a>
 ## SSS
@@ -419,9 +435,9 @@ duyar.
 
 ### TailRef bir PureRef alternatifi mi?
 
-Olabilir, ama daha geniştir. TailRef referans panosu iş akışını kapsar ve çizim,
-fırça kitaplığı, FX yığını ve Pose3D ekler. Bağımsız bir projedir; PureRef veya
-başka bir ürünle bağlantılı değildir. Bkz.
+Olabilir, ama daha geniştir. TailRef referans panosu iş akışını kapsar; video
+oynatma, çizim, fırça kitaplığı, FX yığını ve Pose3D ekler. Bağımsız bir projedir;
+PureRef veya başka bir ürünle bağlantılı değildir. Bkz.
 [TailRef ile özel bir referans panosu](#tailref-vs-a-dedicated-reference-board-pureref).
 
 ### TailRef'i ticari işlerde kullanabilir miyim?
@@ -458,7 +474,7 @@ Evet. Önce [`CONTRIBUTING.md`](CONTRIBUTING.md) ve
 <a id="roadmap"></a>
 ## Yol haritası
 
-TailRef 1.4.5 mevcut sürümdür. Yakın vadeli çalışmalar:
+TailRef 1.4.6 mevcut sürümdür. Yakın vadeli çalışmalar:
 
 - mürekkep motoru cilası ve [`docs/INK_STATUS.md`](docs/INK_STATUS.md) içinde
   izlenen kalan eşlik öğeleri;
@@ -504,8 +520,8 @@ npm start
 düzenlemeyin.
 
 ```bash
-npm run gates        # hızlı zincir: 31 saf gate
-npm run gates:full   # tam zincir: 86 gate (Electron + CDP, yavaş)
+npm run gates        # hızlı zincir: 33 saf gate
+npm run gates:full   # tam zincir: 88 gate (Electron + CDP, yavaş)
 npm run build:portable
 npm run build:setup
 npm run build:linux  # AppImage + deb + rpm (Linux ana bilgisayarı)

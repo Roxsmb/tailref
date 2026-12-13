@@ -6,18 +6,26 @@
    ========================================================= */
 async function addFiles(fileList, atWorld, options = {}) {
   const all = Array.from(fileList).filter(f => f);
-  /* Sessiz yutma bug'ı: video/PDF gibi desteklenmeyen dosyalar hiçbir
-     geri bildirim olmadan kayboluyordu. Kullanıcı artık nedenini görür. */
-  const skipped = all.filter(f => f.type && !f.type.startsWith('image/'));
+  /* Video kararı ana süreçte sihirli baytlarla verilir; burada yalnızca
+     dosya MIME'ı/uzantısı hangi hattı deneyeceğimizi seçer. */
+  try { await videoEnsureConfig(); } catch { /* video yoksa görseller çalışmaya devam eder */ }
+  const videoFiles = all.filter(f => videoIsCandidateFile(f));
+  const files = all.filter(f => f && !videoIsCandidateFile(f) &&
+    (!f.type || f.type.startsWith('image/')));
+  const skipped = all.filter(f => f && !videoIsCandidateFile(f) && f.type &&
+    !f.type.startsWith('image/'));
   if (skipped.length) {
-    try { toast('Only images and GIFs can be added to the board · video support in development', 4200); }
+    try { toast(__t('Only images and videos can be added to the board'), 4200); }
     catch { /* toast yoksa sessiz kalma davranışına geri dön */ }
+  }
+  if (videoFiles.length) {
+    try { await addVideoFiles(videoFiles, atWorld); }
+    catch (error) { console.warn('video import failed', error); }
   }
   /* MIME'ı boş gelen dosyalar (Windows'ta HEIC, uzantısız görseller,
      sanal klasörler) eskiden burada sessizce eleniyordu; kullanıcı
      "dosya attım, hiçbir şey olmadı" görüyordu. Artık decode denenir:
      içerik gerçekten görselse eklenir, değilse aşağıda uyarı çıkar. */
-  const files = all.filter(f => f && (!f.type || f.type.startsWith('image/')));
   if (!files.length) return;
   const paletteGenerated = !!options.paletteGenerated;
 
@@ -78,6 +86,10 @@ async function addFiles(fileList, atWorld, options = {}) {
   // tek görsel: imlecin/tuval merkezinin tam ortasına
   // çoklu görsel: yan yana dizmek yerine boyutlarına dokunmadan kareye yakın blok
   layoutAdded(added, base);
+  /* Aynı merkeze yapılan art arda eklemeler önceki öğeyi tamamen örtüyordu:
+     kullanıcı yeni görseli/videoyu eklenmemiş sanıyordu. Yalnızca neredeyse
+     tamamen örtülen yeni öğeleri en yakın boş alana taşı. */
+  placeAddedClearOfBoard(added);
 
   selection = new Set(added.map(it => it.id));
   syncAll();
@@ -125,6 +137,65 @@ function layoutAdded(items, base, gap = 22) {
     it.x = x + (colW[c] - it.w) / 2;
     it.y = y + (rowH[r] - it.h) / 2;
   });
+}
+
+/** Yeni eklenen öğe öncekinin neredeyse tamamını örtüyorsa en yakın boş
+    alana taşır. Art arda içe aktarmalarda her öğenin görünür kalmasını
+    sağlar; kullanıcı yeni videoyu eklenmemiş sanmaz. */
+function placeAddedClearOfBoard(added, gap = 24) {
+  if (!added || !added.length) return false;
+  const others = state.items.filter(it => it && !added.includes(it) && !it.hidden);
+  if (!others.length) return false;
+  const overlapArea = (a, b) => {
+    const w = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
+    const h = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+    return w > 0 && h > 0 ? w * h : 0;
+  };
+  const isClear = (a, b) =>
+    a.x + a.w + gap <= b.x || b.x + b.w + gap <= a.x ||
+    a.y + a.h + gap <= b.y || b.y + b.h + gap <= a.y;
+  const stacked = added.some(it => {
+    const area = Math.max(1, it.w * it.h);
+    return others.some(other => overlapArea(it, other) / area > 0.12);
+  });
+  if (!stacked) return false;
+
+  const batch = boundsOf(added, 0);
+  const otherBounds = others.map(it => boundsOf([it], 0));
+  const viewA = screenToWorld({ x: 0, y: 0 });
+  const viewB = screenToWorld({ x: stage.clientWidth, y: stage.clientHeight });
+  const pad = 18 / Math.max(0.05, state.view.scale);
+  const visible = {
+    x: Math.min(viewA.x, viewB.x) + pad,
+    y: Math.min(viewA.y, viewB.y) + pad,
+    w: Math.abs(viewB.x - viewA.x) - pad * 2,
+    h: Math.abs(viewB.y - viewA.y) - pad * 2,
+  };
+  const step = 48;
+  let best = null;
+  for (let ring = 1; ring <= 30 && !(best && best.visible); ring += 1) {
+    for (let gy = -ring; gy <= ring; gy += 1) {
+      for (let gx = -ring; gx <= ring; gx += 1) {
+        if (Math.max(Math.abs(gx), Math.abs(gy)) !== ring) continue;
+        const moved = { x: batch.x + gx * step, y: batch.y + gy * step, w: batch.w, h: batch.h };
+        if (otherBounds.some(b => !isClear(moved, b))) continue;
+        const fully = moved.x >= visible.x && moved.y >= visible.y &&
+          moved.x + moved.w <= visible.x + visible.w &&
+          moved.y + moved.h <= visible.y + visible.h;
+        const score = gx * gx + gy * gy;
+        if (!best || (fully && !best.visible) ||
+            (fully === best.visible && score < best.score)) {
+          best = { gx, gy, score, visible: fully };
+        }
+      }
+    }
+  }
+  if (!best) return false;
+  const dx = best.gx * step;
+  const dy = best.gy * step;
+  for (const it of added) { it.x += dx; it.y += dy; }
+  if (!best.visible) fitItemsIfNeeded(state.items, 70);
+  return true;
 }
 
 /** Blok ekrana sığmıyorsa görünümü bloğa sığdır (yakınlaştırmaz) */

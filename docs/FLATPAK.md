@@ -144,11 +144,11 @@ headers archive and the npm cache entries.
 
 ## Tag to build
 
-`flatpak/com.tailref.studio.yml` targets `tag: v1.4.4`, which was pushed on
-2026-11-24. The tag contains `build/icon.png`, `build/linux/`, `flatpak/` and
-`LICENSE`, so the manifest can build from it. Update `tag:` when a newer release
-is published; `x-checker-data` also opens an automatic PR when a new tag
-appears.
+`flatpak/com.tailref.studio.yml` targets `tag: v1.4.6` (release date
+2026-12-11). The tag must contain `build/icon.png`, `build/linux/`, `flatpak/`
+and `LICENSE`, so push it before a Flathub submission. Update `tag:` when a
+newer release is published; `x-checker-data` also opens an automatic PR when a
+new tag appears.
 
 The Flathub copy of the manifest must match the repository copy. The manifest
 itself is not read from the tag; only the application sources are.

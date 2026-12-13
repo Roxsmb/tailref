@@ -579,7 +579,7 @@ window.addEventListener('pointermove', e => {
        KENAR/ORTA tutamaç da uniform ölçek yapar — çekilen aks k uygulanır,
        karşı ucun orta noktası (mevcut hesap) sabit kalır. Alt tuşu yine
        serbest deformasyonu getirir (Shift'ten güçlü). */
-    const uniformImage = it.kind === 'image' && !e.altKey &&
+    const uniformImage = (it.kind === 'image' || it.kind === 'video') && !e.altKey &&
       (e.shiftKey || (hx !== 0 && hy !== 0));
     if (uniformImage && drag.h0) {
       const ar = drag.w0 / drag.h0;
@@ -639,7 +639,7 @@ window.addEventListener('pointermove', e => {
       if (!it) continue;
       it.w = m.w * k;
       it.h = m.h * k;
-      if (it.kind !== 'image') {
+      if (it.kind === 'text') {
         it.fontSize = clamp(m.fontSize * k, 8, 400);
         it.w = textAutoWidth(it);
       }

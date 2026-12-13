@@ -281,7 +281,7 @@ async function init() {
   let recovery = null;
   try {
     if (window.__bootMark) window.__bootMark('init-start');
-    await openDB();
+    await idbReady();
     if (window.__bootMark) window.__bootMark('database-open');
 
     /* Aşırı yük sonrası "son kayda dön" / "temiz başlat" seçildiyse önce uygula.

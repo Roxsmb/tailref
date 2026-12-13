@@ -60,7 +60,8 @@ function buildNotes(version) {
   lines.push(`# TailRef Studio ${version}`);
   lines.push('');
   lines.push('A free, open-source workspace for artists who work from references:');
-  lines.push('collect references, draw over them and pose 3D models in one window.');
+  lines.push('collect references, play video references, draw over them and pose 3D models');
+  lines.push('in one window.');
   lines.push('');
   lines.push('Every build below is version **' + version + '** and comes from the same source tree.');
   lines.push('');

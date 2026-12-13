@@ -1,21 +1,82 @@
 /* TailRef app · state, IndexedDB, snapshots */
 'use strict';
 
+let idbOpenPromise = null;
+
+function idbReportMigrationFailure(error) {
+  console.warn('[TailRef] Legacy project migration did not complete; source data was preserved.', error);
+  try {
+    window.__tailrefMigrationError = {
+      name: String(error && error.name || 'Error'),
+      message: String(error && error.message || error || 'Unknown migration error'),
+      at: Date.now(),
+    };
+    if (typeof showProjectNotice === 'function') {
+      showProjectNotice(window.__t('Some older project data could not be migrated. The original data was kept, and no existing projects were overwritten.'), 6500);
+    }
+  } catch { /* teşhis/UI hatası ana açılışı bozmasın */ }
+}
+
 function openDB() {
   return new Promise((resolve, reject) => {
+    let settled = false;
+    let connection = null;
+    let invalidated = false;
+    const finish = error => {
+      if (settled) return;
+      settled = true;
+      if (error) {
+        if (connection) { try { connection.close(); } catch { /* zaten kapalı */ } }
+        reject(error);
+      } else {
+        db = connection;
+        resolve();
+      }
+    };
+
     const req = indexedDB.open('tailref', 1);
     req.onupgradeneeded = () => {
       const d = req.result;
       if (!d.objectStoreNames.contains('images')) d.createObjectStore('images');
-      if (!d.objectStoreNames.contains('meta'))   d.createObjectStore('meta');
+      if (!d.objectStoreNames.contains('meta')) d.createObjectStore('meta');
     };
+    req.onerror = () => finish(req.error);
+    req.onblocked = () => finish(new Error('Opening the project database was blocked by another connection'));
     req.onsuccess = async () => {
-      db = req.result;
-      try { await migrateLegacyDb(); } catch { /* göç engellenmeye çalışılınca sessiz devam */ }
-      resolve();
+      if (settled) { try { req.result.close(); } catch { /* zaten kapalı */ } return; }
+      connection = req.result;
+      connection.onversionchange = () => {
+        invalidated = true;
+        try { connection.close(); } catch { /* zaten kapalı */ }
+        if (db === connection) db = null;
+      };
+      connection.onclose = () => {
+        invalidated = true;
+        if (db === connection) db = null;
+      };
+      try {
+        await migrateLegacyDb(connection);
+      } catch (error) {
+        /* Kaynak ve mevcut hedef kayıtlar korunur; uygulama mevcut DB ile
+           açılabilir. Hata hem konsolda hem kullanıcı bildiriminde görünür. */
+        idbReportMigrationFailure(error);
+      }
+      if (invalidated) finish(new Error('The project database connection closed during startup'));
+      else finish(null);
     };
-    req.onerror   = () => reject(req.error);
   });
+}
+
+function idbReady() {
+  if (idbOpenPromise) return idbOpenPromise;
+  if (db) return Promise.resolve();
+  const opening = openDB();
+  idbOpenPromise = opening;
+  opening.then(
+    () => { if (idbOpenPromise === opening) idbOpenPromise = null; },
+    () => { if (idbOpenPromise === opening) idbOpenPromise = null; },
+  );
+  return opening;
 }
 
 /* Tek seferlik veri göçü: önceki sürümlerin veritabanları → mevcut ad.
@@ -26,61 +87,92 @@ const LEGACY_DBS = [
 ];
 
 function legacyStoreCount(oldDb, store) {
-  return new Promise(res => {
-    const c = oldDb.transaction(store).objectStore(store).count();
-    c.onsuccess = () => res(c.result);
-    c.onerror = () => res(0);
+  return new Promise((resolve, reject) => {
+    let tx;
+    let request;
+    try {
+      tx = oldDb.transaction(store, 'readonly');
+      request = tx.objectStore(store).count();
+    } catch (error) { reject(error); return; }
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+    tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error || new Error('Legacy record count was aborted'));
   });
 }
 
 function legacyKeyList(oldDb, store) {
-  return new Promise(res => {
+  return new Promise((resolve, reject) => {
+    let tx;
+    let request;
     try {
-      const tx = oldDb.transaction(store, 'readonly');
-      const r = tx.objectStore(store).getAllKeys();
-      r.onsuccess = () => res(r.result || []);
-      r.onerror = () => res([]);
-    } catch { res([]); }
+      tx = oldDb.transaction(store, 'readonly');
+      request = tx.objectStore(store).getAllKeys();
+    } catch (error) { reject(error); return; }
+    request.onsuccess = () => resolve(request.result || []);
+    request.onerror = () => reject(request.error);
+    tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error || new Error('Legacy key listing was aborted'));
   });
 }
 
-/* Her kayıt kendi transaction'ında okunur: cursor'lı tek transaction'ta
-   araya `await` girince IndexedDB transaction'ı auto-commit olur ve
-   `continue()` TransactionInactiveError'a düşer (sessiz yarım göç). */
+/* Okuma hatası "kayıt yok" değildir. Reddetmek, kaynak DB'nin eksik
+   kopyalanıp sonra silinmesini önler. Her kayıt ayrı transaction'da okunur;
+   await edilen cursor transaction'ının auto-commit olması engellenir. */
 function legacyGetValue(oldDb, store, key) {
-  return new Promise(res => {
+  return new Promise((resolve, reject) => {
+    let tx;
+    let request;
     try {
-      const tx = oldDb.transaction(store, 'readonly');
-      const r = tx.objectStore(store).get(key);
-      r.onsuccess = () => res(r.result);
-      r.onerror = () => res(undefined);
-    } catch { res(undefined); }
+      tx = oldDb.transaction(store, 'readonly');
+      request = tx.objectStore(store).get(key);
+    } catch (error) { reject(error); return; }
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+    tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error || new Error('Legacy value read was aborted'));
   });
 }
 
-async function migrateLegacyDb() {
-  /* Her eski DB adı sırayla denenir: kayıt varsa mevcut DB'ye aktarılır,
-     sonra eski DB silinir. Kayıtsız/olmayan ad sessizce atlanır. */
+async function migrateLegacyDb(destinationDb) {
   for (const LEGACY_DB of LEGACY_DBS) {
-    await migrateOneLegacyDb(LEGACY_DB);
+    await migrateOneLegacyDb(LEGACY_DB, destinationDb);
   }
 }
 
-function migrateOneLegacyDb(LEGACY_DB) {
-  return new Promise((resolve) => {
+function idbDeleteDatabase(name) {
+  return new Promise((resolve, reject) => {
+    let request;
+    try { request = indexedDB.deleteDatabase(name); }
+    catch (error) { reject(error); return; }
+    request.onsuccess = () => resolve();
+    request.onerror = () => reject(request.error);
+    request.onblocked = () => reject(new Error(`Deleting the migrated ${name} database was blocked`));
+  });
+}
+
+function migrateOneLegacyDb(LEGACY_DB, destinationDb) {
+  return new Promise((resolve, reject) => {
     let upgraded = false;
     let req;
-    try { req = indexedDB.open(LEGACY_DB, 1); } catch { resolve(); return; }
+    try { req = indexedDB.open(LEGACY_DB, 1); }
+    catch (error) { reject(error); return; }
     req.onupgradeneeded = () => { upgraded = true; };
+    req.onerror = () => reject(req.error);
+    req.onblocked = () => reject(new Error(`Opening the legacy ${LEGACY_DB} database was blocked`));
     req.onsuccess = async () => {
       const oldDb = req.result;
       try {
-        /* eski adla boş bir DB açıldıysa (yoktu) kur düzgünce ve sil */
-        if (upgraded) { oldDb.close(); indexedDB.deleteDatabase(LEGACY_DB); resolve(); return; }
+        /* Yoklamak için bu istek tarafından yaratılan boş DB'yi kaldır;
+           kullanıcının mevcut bir veritabanına ait değildir. */
+        if (upgraded) {
+          oldDb.close();
+          await idbDeleteDatabase(LEGACY_DB);
+          resolve();
+          return;
+        }
         const stores = ['images', 'meta'].filter(s => oldDb.objectStoreNames.contains(s));
         if (!stores.length) { oldDb.close(); resolve(); return; }
-        /* legacy hâlâ duruyor ve en az bir kayıttı varsa göç sürücülü:
-           hedef kayıtlara ekleme yapılır (put, aynı anahtı aşar), tamamlanınca eski DB silinir. */
         let total = 0;
         for (const s of stores) total += await legacyStoreCount(oldDb, s);
         if (!total) { oldDb.close(); resolve(); return; }
@@ -88,72 +180,104 @@ function migrateOneLegacyDb(LEGACY_DB) {
           const keys = await legacyKeyList(oldDb, s);
           for (const key of keys) {
             const val = await legacyGetValue(oldDb, s, key);
-            if (val !== undefined) await idbPut(s, key, val);
+            /* Mevcut uygulama kaydı (boş array dahil) eski veriyle ezilmez.
+               Okuma + koşullu yazma aynı destination transaction'ındadır. */
+            if (val !== undefined) {
+              await idbPutWithConnection(destinationDb, s, key, val, { onlyIfMissing: true });
+            }
           }
         }
         oldDb.close();
-        indexedDB.deleteDatabase(LEGACY_DB);
+        /* Silme ancak TÜM okuma/yazma işlemleri başarılıysa denenir; hata
+           veya blocked kaynağı korur ve migration'ın tamamlanmadığını bildirir. */
+        await idbDeleteDatabase(LEGACY_DB);
         resolve();
-      } catch { try { oldDb.close(); } catch { /* zaten kapalı */ } resolve(); }
+      } catch (error) {
+        try { oldDb.close(); } catch { /* zaten kapalı */ }
+        reject(error);
+      }
     };
-    req.onerror = () => { /* legacy yok — normal koşum */ resolve(); };
   });
 }
 
-/* idb* kapıları db açılmadan çağrılırsa (erken watcher consume'u ya da
-   boot sırasında tetiklenen flushSave yarışı) açılışı bekler; db null
-   iken transaction patlamaz. openDB ikinci kez çağrılırsa ikinci bağlantı
-   zararsızdır (aynı sürüm, db global güncellenir). */
-let idbOpenPromise = null;
-function idbReady() {
-  if (db) return Promise.resolve();
-  if (!idbOpenPromise) idbOpenPromise = openDB();
-  return idbOpenPromise;
+/* Migration açılış promise'ine DEĞİL, açık hedef bağlantıya yazılır; böylece
+   idbReady tek akışı kendi kendini bekleyerek deadlock üretmez. */
+function idbPutWithConnection(connection, store, key, val, options = {}) {
+  return new Promise((resolve, reject) => {
+    let tx;
+    let settled = false;
+    const succeed = () => { if (!settled) { settled = true; resolve(); } };
+    const fail = error => { if (!settled) { settled = true; reject(error); } };
+    try {
+      tx = connection.transaction(store, 'readwrite');
+      const objectStore = tx.objectStore(store);
+      if (options.onlyIfMissing) {
+        const existing = objectStore.get(key);
+        existing.onsuccess = () => {
+          if (existing.result === undefined) objectStore.put(val, key);
+        };
+        existing.onerror = () => fail(existing.error);
+      } else {
+        objectStore.put(val, key);
+      }
+    } catch (error) { fail(error); return; }
+    tx.oncomplete = succeed;
+    tx.onerror = () => fail(tx.error);
+    tx.onabort = () => fail(tx.error || new Error(`Writing ${store}/${String(key)} was aborted`));
+  });
 }
 
 async function idbPut(store, key, val) {
   await idbReady();
-  return new Promise((res, rej) => {
-    const tx = db.transaction(store, 'readwrite');
-    tx.objectStore(store).put(val, key);
-    tx.oncomplete = () => res();
-    tx.onerror    = () => rej(tx.error);
-  });
+  return idbPutWithConnection(db, store, key, val);
 }
 
 async function idbGet(store, key) {
   await idbReady();
-  return new Promise((res, rej) => {
-    const tx = db.transaction(store, 'readonly');
-    const r  = tx.objectStore(store).get(key);
-    r.onsuccess = () => res(r.result);
-    r.onerror   = () => rej(r.error);
+  return new Promise((resolve, reject) => {
+    let tx;
+    let request;
+    try {
+      tx = db.transaction(store, 'readonly');
+      request = tx.objectStore(store).get(key);
+    } catch (error) { reject(error); return; }
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+    tx.onabort = () => reject(tx.error || new Error(`Reading ${store}/${String(key)} was aborted`));
   });
 }
 
 async function idbDel(store, key) {
   await idbReady();
-  return new Promise((res, rej) => {
-    const tx = db.transaction(store, 'readwrite');
-    tx.objectStore(store).delete(key);
-    tx.oncomplete = () => res();
-    tx.onerror    = () => rej(tx.error);
+  return new Promise((resolve, reject) => {
+    let tx;
+    try {
+      tx = db.transaction(store, 'readwrite');
+      tx.objectStore(store).delete(key);
+    } catch (error) { reject(error); return; }
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error || new Error(`Deleting ${store}/${String(key)} was aborted`));
   });
 }
 
 async function idbEntries(store) {
   await idbReady();
-  return new Promise((res, rej) => {
-    const tx = db.transaction(store, 'readonly');
-    const os = tx.objectStore(store);
+  return new Promise((resolve, reject) => {
+    let tx;
+    let request;
     const out = [];
-    const r = os.openCursor();
-    r.onsuccess = () => {
-      const c = r.result;
-      if (c) { out.push([c.key, c.value]); c.continue(); }
-      else res(out);
+    try {
+      tx = db.transaction(store, 'readonly');
+      request = tx.objectStore(store).openCursor();
+    } catch (error) { reject(error); return; }
+    request.onsuccess = () => {
+      const cursor = request.result;
+      if (cursor) { out.push([cursor.key, cursor.value]); cursor.continue(); }
+      else resolve(out);
     };
-    r.onerror = () => rej(r.error);
+    request.onerror = () => reject(request.error);
+    tx.onabort = () => reject(tx.error || new Error(`Listing ${store} was aborted`));
   });
 }
 
@@ -210,7 +334,7 @@ function createStateSnapshot() {
   };
 }
 
-function restoreSnapshot(snapshot) {
+function restoreSnapshot(snapshot, options = {}) {
   /* A3 devamı (undo mask-src dedupe): yığından gelen snapshot'ta maske
      src'si token'a (srcRef) sıkıştırılır; uygulanmadan önce yan-tablodan
      gerçek string'e döner ve yığın referansı bırakılır. Diskten gelen
@@ -219,6 +343,15 @@ function restoreSnapshot(snapshot) {
     maskSnapRehydrateParsed(snapshot); /* iade: yığın silme referansı */
   }
   state.items = Array.isArray(snapshot && snapshot.items) ? snapshot.items : [];
+  /* Video alanları isteğe bağlıdır: eski .tail dosyalarında yoktur, yeni
+     dosyalarda eksik/bozuk değer olabilir. Geçici oynatma durumu burada
+     yaşamaz; yalnız kalıcı geometri/ayarlar güvenli aralığa çekilir. */
+  if (typeof videoSanitizeBoardItems === 'function') {
+    videoSanitizeBoardItems(state.items, { dropPending: options.history !== true });
+  }
+  if (options.history === true && typeof videoRestoreImportResults === 'function') {
+    videoRestoreImportResults(state.items);
+  }
   state.view = hasFiniteView(snapshot && snapshot.view)
     ? snapshot.view
     : { x: 0, y: 0, scale: 1 };

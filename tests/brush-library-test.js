@@ -281,6 +281,21 @@ async function launch(debugPort, userData) {
 
       /* prosedürel fırça */
       inkOpenNativeBrushLibrary(null, cat.category.id, { creatorOnly: true });
+      const waitCreatorReady = async (timeoutMs = 6000) => {
+        const end = Date.now() + timeoutMs;
+        for (;;) {
+          const root = document.querySelector('.nbRoot, #nativeBrushLibrary, .nbCreator');
+          const nameInput = document.getElementById('nativeBrushCustomName');
+          const button = document.getElementById('nativeBrushCustomCreate');
+          const option = [...(document.getElementById('nativeBrushCustomCategory')?.options || [])]
+            .some(option => option.value === cat.category.id);
+          if (nameInput && button && !button.disabled && option &&
+              (!root || !root.hidden)) return true;
+          if (Date.now() > end) return false;
+          await wait(100);
+        }
+      };
+      await waitCreatorReady();
       const name = document.getElementById('nativeBrushCustomName');
       name.value = ${JSON.stringify(BRUSH_A)};
       name.dispatchEvent(new Event('input', { bubbles: true }));
@@ -288,7 +303,7 @@ async function launch(debugPort, userData) {
       catSel.value = cat.category.id;
       catSel.dispatchEvent(new Event('change', { bubbles: true }));
       document.getElementById('nativeBrushCustomCreate').click();
-      await wait(900);
+      await wait(1200);
 
       /* PNG uçlu fırça: gerçek dosya girişi */
       const c = document.createElement('canvas'); c.width = 72; c.height = 72;
@@ -317,9 +332,20 @@ async function launch(debugPort, userData) {
       await wait(900);
 
       const find = n => inkState().brushes.find(b => b.name === n) || null;
-      const a = find(${JSON.stringify(BRUSH_A)});
-      const b = find(${JSON.stringify(BRUSH_B)});
-      const c2 = find(${JSON.stringify(BRUSH_C)});
+      /* Sabit wait(900) yüklü makinede yetişmiyor; koşul gerçekleşene kadar
+         bekleyin. Bu hâlâ "fırça gerçekten oluştu" şartını zayıflatmaz. */
+      const waitBrush = async (name, timeoutMs = 6000) => {
+        const end = Date.now() + timeoutMs;
+        for (;;) {
+          const found = find(name);
+          if (found) return found;
+          if (Date.now() > end) return null;
+          await wait(100);
+        }
+      };
+      const a = await waitBrush(${JSON.stringify(BRUSH_A)});
+      const b = await waitBrush(${JSON.stringify(BRUSH_B)});
+      const c2 = await waitBrush(${JSON.stringify(BRUSH_C)});
       /* Favori yıldızı fırça listesini değiştirmez: uç PNG'leri yeniden
          yazılmamalı. idbPut'u sarıp hangi anahtarların yazıldığını say. */
       const writes = [];
@@ -347,7 +373,7 @@ async function launch(debugPort, userData) {
       catSel.dispatchEvent(new Event('change', { bubbles: true }));
       document.getElementById('nativeBrushCustomCreate').click();
       await wait(900);
-      const mover = find(${JSON.stringify(BRUSH_D)});
+      const mover = await waitBrush(${JSON.stringify(BRUSH_D)});
       const movedOk = mover && moveCat && moveCat.ok
         ? await inkNativeMoveBrushToCategory(mover.id, moveCat.category.id) : false;
       await wait(900);

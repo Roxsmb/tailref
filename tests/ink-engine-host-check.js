@@ -6,15 +6,25 @@ const fs = require('fs');
    bölgesi ev sahibi (ink-engine-host) üzerinden gerçek kanal
    işleyicilerini sınamaktadır - ipcMain taklidi ile. */
 if (!(process.versions && process.versions.electron)) {
-  const exe = path.join(__dirname, '..', 'node_modules', 'electron',
-    'dist', 'electron.exe');
-  if (!fs.existsSync(exe)) {
-    console.error('HOST: electron.exe yok');
+  const dist = path.join(__dirname, '..', 'node_modules', 'electron', 'dist');
+  const candidates = [
+    process.env.TailRef_ELECTRON,
+    path.join(dist, process.platform === 'win32' ? 'electron.exe' : 'electron'),
+    path.join(dist, 'Electron.app', 'Contents', 'MacOS', 'Electron'),
+  ].filter(Boolean);
+  const exe = candidates.find(candidate => fs.existsSync(candidate));
+  if (!exe) {
+    console.error('HOST: electron çalıştırılabilir dosyası yok');
     process.exit(3);
   }
   const { spawn } = require('child_process');
-  spawn(exe, [path.join(__filename)], { stdio: 'inherit' })
-    .on('exit', code => process.exit(code || 0))
+  const args = [path.join(__filename)];
+  /* Linux'ta SUID sandbox yardımcısı root'a ait olmadığı için Chromium
+     açılmadan abort eder; diğer Electron kapıları gibi sandbox'sız koş. */
+  if (process.platform !== 'win32') args.push('--no-sandbox');
+  spawn(exe, args, { stdio: 'inherit' })
+    .on('exit', (code, signal) => process.exit(
+      code == null ? (signal ? 1 : 0) : code))
     .on('error', err => {
       console.error('HOST: elektron başlatılamadı - ' + err);
       process.exit(5);

@@ -63,7 +63,20 @@ const evaluate = (ws, expression) => new Promise((resolve, reject) => {
     if (!mainPage) throw new Error('ana pencere açılmadı');
     const ws = new WebSocket(mainPage.webSocketDebuggerUrl);
     await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
-    await sleep(4000);
+    /* Sabit 4 sn yerine appReady bekle. İlk navigasyon/init sırasında
+       execution context yok olabilir; geçici CDP hatasını yutup yeni
+       bağlamda tekrar dene. */
+    const bootDeadline = Date.now() + 45000;
+    let bootReady = false;
+    while (Date.now() < bootDeadline) {
+      try {
+        bootReady = await evaluate(ws,
+          "typeof appReady !== 'undefined' && appReady === true");
+      } catch { bootReady = false; }
+      if (bootReady) break;
+      await sleep(400);
+    }
+    if (!bootReady) throw new Error('uygulama hazır olmadı');
     await evaluate(ws, `(async () => {
       const sleep = ms => new Promise(r => setTimeout(r, ms));
       for (let i = 0; i < 24; i++) {

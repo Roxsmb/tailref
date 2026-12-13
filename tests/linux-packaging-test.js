@@ -230,9 +230,13 @@ ok('the pinned node-gyp supports Visual Studio 2026',
 /* verify-package hedef platformun ikilisini bekler: Windows .node Linux
    paketine sızarsa kapı kırmızı olur. */
 const verify = read('scripts/verify-package.js');
+const packageArch = read('scripts/package-arch.js');
 ok('verify-package.js checks the native module format',
   /expectedFormat/.test(verify) && /binaryFormat/.test(verify) &&
   /'elf'/.test(verify) && /'pe'/.test(verify));
+ok('verify-package.js checks CPU architecture for native and media binaries',
+  /expectedArch/.test(verify) && /binaryArchitecture/.test(verify) &&
+  /architectureMatches/.test(verify) && /machoArchitectures/.test(packageArch));
 
 /* --- MIME definition --- */
 const mime = read('build/linux/tailref-mime.xml');
@@ -273,6 +277,20 @@ ok('pinned sources include Electron headers',
   sources.some((s) => s.type === 'archive' && /headers\.tar\.gz$/.test(s.url || '')));
 ok('pinned sources use POSIX paths only',
   sources.every((s) => !JSON.stringify(s).includes('\\\\')));
+const lock = JSON.parse(read('package-lock.json'));
+const pinnedUrls = new Set(sources.map((s) => s.url).filter(Boolean));
+const missingNpmSources = Object.entries(lock.packages)
+  .filter(([name, info]) => name && info.resolved && !pinnedUrls.has(info.resolved));
+ok('pinned npm sources cover the entire lockfile', missingNpmSources.length === 0,
+  missingNpmSources.slice(0, 3).map(([name]) => name).join(', '));
+const ffmpegSources = JSON.parse(read('flatpak/ffmpeg-sources.json'));
+ok('Flatpak pins the offline ffmpeg binary',
+  /- ffmpeg-sources\.json/.test(manifest) && ffmpegSources.length === 1 &&
+  /ffmpeg-linux-x64\.gz$/.test(ffmpegSources[0].url) && /^[a-f0-9]{64}$/.test(ffmpegSources[0].sha256));
+ok('Flatpak installs ffmpeg without its network install script',
+  /npm ci --no-audit --no-fund --ignore-scripts/.test(manifest) &&
+  /gzip -dc flatpak-node\/ffmpeg\/ffmpeg-linux-x64\.gz > node_modules\/ffmpeg-static\/ffmpeg/.test(manifest) &&
+  manifest.indexOf('gzip -dc flatpak-node/ffmpeg') < manifest.indexOf('electron-builder --linux dir'));
 
 const flatpakDesktop = read('flatpak/com.tailref.studio.desktop');
 ok('Flatpak desktop entry runs the launcher', /^Exec=tailref %U$/m.test(flatpakDesktop));

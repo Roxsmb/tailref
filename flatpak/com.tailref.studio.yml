@@ -16,7 +16,7 @@
 #
 # IMPORTANT: `tag:` must point at a release tag that contains the Linux
 # packaging files (build/icon.png, build/linux/, flatpak/). The v1.4.2 tag
-# predates them, so this manifest targets v1.4.4 or later. Update the tag when
+# predates them, so this manifest targets v1.4.6 or later. Update the tag when
 # a newer release exists (the sha256 values in flatpak/generated-sources.json
 # are already pinned to the Electron and npm versions in package-lock.json).
 
@@ -71,7 +71,12 @@ modules:
       # needs the extracted include/ tree.
       - tar -xzf flatpak-node/cache/node-gyp/45.4.1/node-v45.4.1-headers.tar.gz
         -C flatpak-node/cache/node-gyp/45.4.1 --strip-components=1
-      - npm ci --no-audit --no-fund
+      # ffmpeg-static downloads its executable in an install script. That is
+      # not allowed in an offline Flathub build; ffmpeg-sources.json pins the
+      # same release and the next commands install it without network access.
+      - npm ci --no-audit --no-fund --ignore-scripts
+      - gzip -dc flatpak-node/ffmpeg/ffmpeg-linux-x64.gz > node_modules/ffmpeg-static/ffmpeg
+      - chmod 755 node_modules/ffmpeg-static/ffmpeg
       - node scripts/build-app.js
       - node scripts/build-native.js
       - ./node_modules/.bin/electron-builder --linux dir --publish never
@@ -86,9 +91,10 @@ modules:
     sources:
       - type: git
         url: https://github.com/Roxsmb/tailref.git
-        tag: v1.4.4
+        tag: v1.4.6
         x-checker-data:
           type: git
           tag-pattern: ^v([\d.]+)$
           is-main-source: true
       - generated-sources.json
+      - ffmpeg-sources.json

@@ -21,7 +21,25 @@
       WinShell::SetLnkAUMI "$newDesktopLink" "${APP_ID}"
     ${EndIf}
     WriteRegStr SHELL_CONTEXT "${UNINSTALL_REGISTRY_KEY}" "DisplayIcon" "$INSTDIR\resources\icon.ico,0"
+    ; electron-builder'ın dosya ilişkilendirmesi ProgId'yi "TailRef Board"
+    ; adıyla kurar. Yükseltmelerde ve Explorer'ın eski simge önbelleğinde
+    ; DefaultIcon $appExe'ye (Electron simgesi) dönmesin diye hedefi burada
+    ; kesinleştir ve shell'e değişikliği bildir.
+    WriteRegStr SHELL_CONTEXT "Software\Classes\TailRef Board\DefaultIcon" "" "$INSTDIR\resources\icon.ico,0"
+    System::Call "shell32::SHChangeNotify(i,i,i,i) (0x08000000, 0x1000, 0, 0)"
   ${EndIf}
+!macroend
+
+; electron-builder'ın APP_UNASSOCIATE makrosu ProgId'yi siler, ancak
+; `.tail` uzantısının varsayılan değerini bırakır. Kaldırma sonrası sahipsiz
+; bir ilişkilendirme kalmasın diye yalnızca bize ait değeri temizle.
+!macro customUnInstall
+  ${ifNot} ${isUpdated}
+    ReadRegStr $0 SHELL_CONTEXT "Software\Classes\.tail" ""
+    ${If} $0 == "TailRef Board"
+      DeleteRegValue SHELL_CONTEXT "Software\Classes\.tail" ""
+    ${EndIf}
+  ${endif}
 !macroend
 
 !macro customWelcomePage

@@ -60,6 +60,13 @@ const evaluate = (ws, expression) => new Promise((resolve, reject) => {
   setTimeout(() => reject(new Error('eval zaman aşımı')), 30000);
 });
 
+/* Ayrı penceredeki bir tıklama pencereyi kapatabilir; CDP evaluate yanıtı
+   kapanış yarışında dönmeyebilir. Asıl doğrulama sonrasındaki ana durumdur. */
+const evaluateMaybeClose = (ws, expression) => Promise.race([
+  evaluate(ws, expression).catch(() => null),
+  sleep(1500),
+]);
+
 async function waitFor(fn, label, timeoutMs = 20000) {
   const deadline = Date.now() + timeoutMs;
   let lastError = null;
@@ -144,7 +151,7 @@ function launch(userDataDir) {
       JSON.stringify({ ok: helpDetached.ok, flag: helpDetached.flag, hidden: helpHidden }));
     check('ayrı penceredeki kopya panel içeriğini taşıyor', helpClone === 'ok');
 
-    await evaluate(detWs, "document.getElementById('btnHelpClose').click()");
+    await evaluateMaybeClose(detWs, "document.getElementById('btnHelpClose').click()");
     await waitFor(async () => evaluate(mainWs,
       "document.getElementById('help').hidden && document.getElementById('help').dataset.detached !== '1'"),
     'yardım panelinin × ile kapanması');
@@ -322,7 +329,9 @@ function launch(userDataDir) {
       youtube.ok === true && youtube.flag === '1' && ytClone === true, JSON.stringify(youtube));
     /* Ayrı penceredeki düğme "geri tak" olur ve requestDock köprüsünü kullanır. */
     const ytDockButton = await evaluate(detWs, "!!document.querySelector('[data-panel-popout]')");
-    await evaluate(detWs, "document.querySelector('[data-panel-popout]').click()");
+    /* Tıklama ayrı pencereyi kapatabilir; CDP evaluate yanıtı bu yüzden
+       dönmeyebilir. Asıl sözleşme ana penceredeki dock durumudur. */
+    await evaluateMaybeClose(detWs, "document.querySelector('[data-panel-popout]').click()");
     const ytDocked = await waitFor(async () => evaluate(mainWs,
       "!document.getElementById('youtubeMusicPanel').hidden && document.getElementById('youtubeMusicPanel').dataset.detached !== '1'"),
     'youtube panelinin geri takılması');
@@ -630,7 +639,9 @@ function launch(userDataDir) {
 
       if (id === 'v5ColorPanel') {
         /* Kullanıcı yolu: ayrı penceredeki "geri tak" düğmesi. */
-        await evaluate(detWs, "document.querySelector('#v5ColorPanel [data-panel-popout]').click()");
+        /* Bu tıklama da ayrı pencereyi kapatabilir; CDP yanıtını değil,
+           ana penceredeki dock durumunu bekle. */
+        await evaluateMaybeClose(detWs, "document.querySelector('#v5ColorPanel [data-panel-popout]').click()");
       } else {
         await evaluate(mainWs, `window.tailref.closePanelWindow(${JSON.stringify(id)}, true)`);
       }

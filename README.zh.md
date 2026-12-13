@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/Roxsmb/tailref/releases/latest"><img alt="下载适用于 Windows、Linux 和 macOS 的 TailRef Studio" src="https://img.shields.io/badge/Download-Windows%20%7C%20Linux%20%7C%20macOS-2F6FB0?style=for-the-badge&logo=linux&logoColor=white"></a>
-  <a href="https://github.com/Roxsmb/tailref/releases/latest"><img alt="最新版本 1.4.5" src="https://img.shields.io/badge/version-1.4.5-1F6FEB?style=for-the-badge"></a>
+  <a href="https://github.com/Roxsmb/tailref/releases/latest"><img alt="最新版本 1.4.6" src="https://img.shields.io/badge/version-1.4.6-1F6FEB?style=for-the-badge"></a>
   <a href="LICENSE"><img alt="许可证：GPL-3.0-or-later" src="https://img.shields.io/badge/license-GPL--3.0--or--later-2F6FB0?style=for-the-badge"></a>
   <a href="https://tailref.github.io/"><img alt="TailRef Studio 官网" src="https://img.shields.io/badge/website-tailref.github.io-2F6FB0?style=for-the-badge&logo=githubpages&logoColor=white"></a>
   <a href="https://www.buymeacoffee.com/roxsmb"><img alt="请我喝杯咖啡" src="https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black"></a>
@@ -15,7 +15,7 @@
 <h1 align="center">TailRef Studio</h1>
 
 <p align="center">
-  <strong>收集参考图。在其上绘制。用 3D 摆出姿势。</strong><br>
+  <strong>收集参考，播放视频，在其上绘制，并进行 3D 摆姿。</strong><br>
   Windows 10/11、Linux x64 和 macOS（Apple silicon 与 Intel）免费使用 · 无账号、无云端、无遥测。
 </p>
 
@@ -88,7 +88,15 @@ TailRef 是一个面向以参考图为创作起点的画师的桌面工作区。
 
 ## 功能展示
 
-八段短片，录制自 TailRef 1.4.1，并经过加速处理。每一帧都是真实的应用画面——没有效果图，没有素材库视频。
+九段短片，录制自 TailRef 1.4.1 至 1.4.6。每一帧都是真实的应用画面——没有效果图，没有素材库视频。
+
+### 同时播放多达六个视频参考
+
+将 MP4、WebM 或 MKV 短片拖到参考板上，最多可同时播放六个。可以拖动进度、循环、静音、逐帧前进，或把当前帧直接捕获到画布。
+
+![在 TailRef 参考板上同时播放的六个 Big Buck Bunny 视频](assets/demos/video-playback.gif)
+
+> 演示短片：*Big Buck Bunny* © Blender Foundation，[CC-BY 3.0](https://creativecommons.org/licenses/by/3.0/)。
 
 ### 01 — 无需离开应用即可收集参考图
 
@@ -100,7 +108,7 @@ TailRef 是一个面向以参考图为创作起点的画师的桌面工作区。
 
 使用内置的双人偶（Girl 和 Boy）。用 IK 和操纵器摆放骨骼，使用 Maya 或 Blender 导航方式环绕观察，然后设置相机、灯光装置和 HDR 环境。捕获 beauty、alpha、depth、normal 和 wireframe 通道，最高 8K，并直接发送到参考板。
 
-> 1.4.5 不支持自定义 FBX/GLTF/OBJ 导入；内置人偶是受支持的 3D 角色。
+> 1.4.6 不支持自定义 FBX/GLTF/OBJ 导入；内置人偶是受支持的 3D 角色。
 
 ![Pose3D 人偶绑定、姿势库和捕获对话框](assets/demos/pose3d.gif)
 
@@ -145,6 +153,7 @@ TailRef 是一个面向以参考图为创作起点的画师的桌面工作区。
 | 领域 | 你将获得 |
 |---|---|
 | **参考板** | 无限画布、拖放、粘贴和多文件导入，移动/缩放/旋转/裁剪，网格和堆叠布局，分组、锁定、z 顺序、文字笔记、链接项、可恢复的回收站、图像检查器、调色板提取。 |
+| **视频参考** | MP4、M4V、MOV、WebM、MKV、AVI、WMV、FLV、MPEG 和 3GP；原生或 H.264/AAC 代理播放、缓存海报、YouTube 风格视频内控件（支持逐帧步进与自动隐藏），以及独立的视频缩放/平移。支持多视频同时播放，分组设置面板可将当前帧以 PNG 添加到画板。 |
 | **图像编辑器** | 选择任意数量的参考图并一起编辑：饱和度、亮度、对比度、色温和不透明度，旋转 90°，翻转，裁剪预设和自由裁剪，调色板提取。 |
 | **绘制** | 画笔、铅笔、橡皮擦、油漆桶、渐变、涂抹和液化；形状、文字、吸管；矩形和套索选区；压感和倾斜、稳定器、间距和硬度；对称、形状吸附和径向工具菜单。 |
 | **图层与 FX** | 带蒙版、混合模式和组的图层；区域感知的撤销/重做；带预设和前后对比预览的后处理 FX 堆栈；基于瓦片的画布，使用 Web Worker 和可选的 GL 笔触处理。 |
@@ -251,8 +260,8 @@ Get-FileHash .\Windows-TailRef-<version>-Portable.exe -Algorithm SHA256
 ```
 
 ```bash
-sha256sum Linux-TailRef-1.4.5-x86_64.AppImage
-shasum -a 256 macOS-TailRef-1.4.5-arm64.dmg     # macOS
+sha256sum Linux-TailRef-1.4.6-x86_64.AppImage
+shasum -a 256 macOS-TailRef-1.4.6-arm64.dmg     # macOS
 sha256sum -c SHA256SUMS.txt --ignore-missing   # the files you downloaded
 ```
 
@@ -359,7 +368,7 @@ TailRef 可在 Windows 10/11、Linux x86_64（AppImage、deb、rpm）以及 macO
 
 ## 路线图
 
-TailRef 1.4.5 是当前版本。近期工作包括：
+TailRef 1.4.6 是当前版本。近期工作包括：
 
 - 墨水引擎打磨，以及 [`docs/INK_STATUS.md`](docs/INK_STATUS.md) 中跟踪的其余一致性事项；
 - 魔棒选择工具，目前是已知缺口；
@@ -386,8 +395,8 @@ npm start
 `npm start` 会重新生成渲染器包并启动 Electron。生成的 `src/renderer/app.js` 由 `src/renderer/core/*.js` 构建；切勿手动编辑它。
 
 ```bash
-npm run gates        # fast chain: 31 pure gates
-npm run gates:full   # full chain: 86 gates (Electron + CDP, slow)
+npm run gates        # fast chain: 33 pure gates
+npm run gates:full   # full chain: 88 gates (Electron + CDP, slow)
 npm run build:portable
 npm run build:setup
 npm run build:linux  # AppImage + deb + rpm (Linux host)

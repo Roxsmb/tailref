@@ -6,7 +6,7 @@ from release pages, as required by the SignPath Foundation.
 
 ## Current status
 
-Releases up to and including **1.4.4** are built locally and are **not
+Releases up to and including **1.4.6** are built locally and are **not
 code-signed**. Windows SmartScreen may therefore show an "unknown publisher"
 warning. Every release publishes `SHA256SUMS.txt`; verify a download before
 running it:

@@ -602,7 +602,7 @@ function undo() {
        kullanıcının görünümü Ctrl+Z'de eski yerine sıçrar. Görünüm korunur. */
     const keepView = state.view;
     redoStack.push(maskSnapStringify(createStateSnapshot()));
-    restoreSnapshot(parsed);
+    restoreSnapshot(parsed, { history: true });
     state.view = keepView;
     selection.clear();
     editingId = null;
@@ -639,7 +639,7 @@ function redo() {
     const prevInk = state.ink;
     const keepView = state.view;
     undoStack.push(maskSnapStringify(createStateSnapshot()));
-    restoreSnapshot(parsed);
+    restoreSnapshot(parsed, { history: true });
     state.view = keepView;
     selection.clear();
     editingId = null;
@@ -687,6 +687,7 @@ function applyView() {
   if (typeof updateGroupTitles === 'function') updateGroupTitles();
   if (typeof scheduleLinks === 'function') scheduleLinks();
   if (typeof inkViewChanged === 'function') inkViewChanged();
+  if (typeof videoPositionBar === 'function') videoPositionBar();
 }
 
 /* =========================================================

@@ -165,7 +165,12 @@ const check = (name, ok, detail) => {
           await wait(ms);
         }
         fire('pointerup', pts[pts.length - 1], 0);
-        await new Promise(r => requestAnimationFrame(r));
+        await new Promise(r => {
+          let done = false;
+          const finish = () => { if (!done) { done = true; r(); } };
+          requestAnimationFrame(finish);
+          setTimeout(finish, 150);
+        });
         await wait(90);
       };
       const grab = id => {
@@ -293,6 +298,10 @@ const check = (name, ok, detail) => {
       const C1 = grab(layerId);
       inkUndoRaster.entries.clear();
       undo();
+      /* Silgi yolundaki gibi worker'ın bölge onarımını bitirmesini bekle:
+         smudge bölgesi büyük ve worker yükü altında 160 ms sabit bekleme
+         yetmiyordu (uçta 2-3 bin piksellik yarım kalmış undo). */
+      const smudgeUndoIdle = await waitUndoWorkerIdle();
       await wait(160);
       const US = grab(layerId);
       inkRerenderLayer(layerId);
@@ -414,6 +423,7 @@ const check = (name, ok, detail) => {
         undoIn: cmpIn(U1.d, R0.d, { x: regEraseArr[0], y: regEraseArr[1], w: regEraseArr[2], h: regEraseArr[3] }),
         undoAll: cmp(U1.d, R0.d),
         redoVsS1: cmp(RD.d, S1.d),
+        smudgeUndoIdle,
         smudgeUndoAll: cmp(US.d, RS.d),
         abErase, abSmudge, abFlow,
         dirtyAfterUndo, pureTest,
@@ -466,6 +476,11 @@ const check = (name, ok, detail) => {
   check('redo (scratch bölgesel) == vuruş sonrası tam kurulum (0 px)',
     rep.redoVsS1.n === 0 && rep.redoVsS1.max === 0,
     'diffPx=' + rep.redoVsS1.n + ' maxΔ=' + rep.redoVsS1.max);
+
+  check('smudge undo worker işleri kapandı (ölçüm yarışsız)',
+    rep.smudgeUndoIdle && rep.smudgeUndoIdle.idle === true,
+    'idle=' + (rep.smudgeUndoIdle && rep.smudgeUndoIdle.idle) +
+    ' süre=' + (rep.smudgeUndoIdle && rep.smudgeUndoIdle.ms) + ' ms');
 
   check('smudge undo (scratch piksel-okumalı) == tam vektör referans (0 px)',
     rep.smudgeUndoAll.n === 0 && rep.smudgeUndoAll.max === 0,

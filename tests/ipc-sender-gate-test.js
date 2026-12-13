@@ -25,7 +25,7 @@ const ok = (name, cond, detail) => {
 const EXPECTED = {
   'artstation.js': 4,
   'ink-engine-host.js': 5,
-  'main.js': 50,
+  'main.js': 57,
   'panel-window-manager.js': 11,
   'pinterest.js': 5,
   'update-manager.js': 7,
@@ -52,7 +52,7 @@ for (const file of files) {
 ok('no direct ipcMain.handle/on outside ipc-guard.js', raw.size === 0,
   raw.size ? [...raw.entries()].map(([f, n]) => `${f}:${n}`).join(', ') : 'clean');
 
-ok('guard covers all 82 privileged channels', totalGuarded === 82, String(totalGuarded));
+ok('guard covers all 89 privileged channels', totalGuarded === 89, String(totalGuarded));
 
 for (const [file, expected] of Object.entries(EXPECTED)) {
   const actual = guarded.get(file) || 0;

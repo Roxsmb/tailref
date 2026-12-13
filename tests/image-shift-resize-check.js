@@ -102,6 +102,20 @@ const runDrag = (hx, hy, vx, vy, shift, alt) => `(async () => {
       await sleep(500);
     }
     if (!ready) throw new Error('renderer hazır olmadı');
+    /* Sabit süre yerine pano yüklemesinin bitmesini bekle: geç gelen
+       kalıcılık yüklemesi, denek görseli state.items'tan siliyordu. */
+    const ready2 = Date.now() + 30000;
+    let loaded = false;
+    while (Date.now() < ready2) {
+      try {
+        loaded = await evaluate(ws,
+          '!!(window.__tailrefWorkspace && window.__tailrefWorkspace.ready)');
+      } catch { loaded = false; }
+      if (loaded) break;
+      await sleep(300);
+    }
+    if (!loaded) throw new Error('pano yüklemesi bitmedi');
+    await sleep(500);
     await evaluate(ws, `(async () => { const w = document.getElementById('persistenceWelcome'); if (w && !w.hidden) { if (typeof closePersistenceWelcome === 'function') closePersistenceWelcome('auto'); } })()`);
     await sleep(700);
     await evaluate(ws, 'window.__errs = []; window.addEventListener("error", e => window.__errs.push(String(e.message || e))); true');

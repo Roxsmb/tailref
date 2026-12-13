@@ -32,8 +32,8 @@ npm start
 ```bash
 npm run bundle        # regenerate src/renderer/app.js only
 npm start             # bundle + launch the app
-npm run gates         # fast chain: 31 pure gates
-npm run gates:full    # full chain: 86 gates (Electron + CDP, slow)
+npm run gates         # fast chain: 33 pure gates
+npm run gates:full    # full chain: 88 gates (Electron + CDP, slow)
 npm run build:dir     # unpacked Windows build in dist/win-unpacked
 npm run build:linux   # AppImage + deb + rpm (Linux host)
 npm run build:mac     # dmg for the host architecture (macOS host)

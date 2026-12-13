@@ -63,14 +63,17 @@ The native ink module (`native/inkcore`) is optional. If it cannot be compiled
 the app falls back to the JavaScript engine; `verify-package.js` reports the
 missing module as `OK native/inkcore · yok`.
 
-### Building both architectures from one machine
+### Building both architectures
 
 `scripts/build-native.js --arch=<arch>` forwards the architecture to
-`node-gyp`, so either architecture can cross-compile the other. Build one
-architecture at a time: the packaged app embeds whichever `inkcore.node` existed
-when electron-builder ran. CI uses an Intel host because Apple silicon runners
-are frequently capacity-constrained; an Intel host cannot execute the arm64 app,
-but it can build, sign and verify it.
+`node-gyp`, so either architecture can cross-compile `inkcore.node`. A full
+package, however, must be produced on the matching host: `npm ci` installs only
+the host `@ffprobe-installer` binary and `ffmpeg-static` downloads the host
+`ffmpeg`. Building an arm64 app on an Intel host therefore embeds x64 media
+tools; `verify-package.js` now rejects that architecture mismatch. Build each
+architecture on its own Mac, or use the two native CI runners.
+
+The per-architecture commands are:
 
 ```bash
 node scripts/build-native.js --arch=arm64
@@ -82,24 +85,24 @@ npx electron-builder --mac dmg --x64 --publish never
 
 ## Continuous integration
 
-The `macos` job in `.github/workflows/release.yml` runs on `macos-15-intel`
-for every tagged release and:
+The `macos` job in `.github/workflows/release.yml` is a matrix: `macos-15` for
+`arm64` and `macos-15-intel` for `x64`. Each native job:
 
-1. builds the native module for `arm64`, packages and verifies the payload,
-2. builds the native module for `x64`, packages and verifies the payload,
-3. checks the Mach-O architecture of both the app executable and
-   `inkcore.node` with `lipo`, and checks the bundle identifier, the
-   graphics-design category and the `.tail` document type with `PlistBuddy`,
-4. requires an ad-hoc signature (`codesign --verify --deep --strict`),
-5. mounts both disk images with `hdiutil` and checks that the app and the
+1. builds the native module for its matrix architecture, packages and verifies
+   the payload (including the app, `inkcore.node`, `ffmpeg` and `ffprobe`
+   architectures),
+2. checks the Mach-O architecture of the app executable and `inkcore.node` with
+   `lipo`, and checks the bundle identifier, the graphics-design category and
+   the `.tail` document type with `PlistBuddy`,
+3. requires an ad-hoc signature (`codesign --verify --deep --strict`),
+4. mounts its disk image with `hdiutil` and checks that the app and the
    `/Applications` symlink are inside,
-6. copies the Intel bundle out of the image and **launches it** with
+5. copies the bundle out of the image and **launches it** with
    `scripts/launch-smoke.js`: an isolated user-data folder, a temporary port and
    a headless check that the renderer reaches `appReady` and renders the board
-   scene. The arm64 bundle is verified statically but cannot be launched on the
-   Intel host; test it on an Apple silicon Mac before a release if the native
-   module changed,
-7. refuses to publish `latest-mac.yml` (there is no in-app updater on macOS).
+   scene,
+6. uploads `macos-arm64-release` or `macos-x64-release`, and refuses to publish
+   `latest-mac.yml` (there is no in-app updater on macOS).
 
 Only `dmg` is produced. A `zip` target would generate an update feed that the
 app cannot use: `src/main/update-manager.js` disables the updater off Windows.
@@ -145,7 +148,6 @@ hdiutil detach "$MNT"
 - No automatic updates; download the new disk image.
 - No Mac App Store build (the app is unsandboxed).
 - Only `arm64` and `x64` are published.
-- The release workflow validates both bundles statically and launches the x64
-  package once (`scripts/launch-smoke.js`); the arm64 package is not launched in
-  CI, and no interactive GUI test runs on macOS yet, so drawing, panels and
-  `.tail` double-click still need a human.
+- The release workflow validates and launches each bundle on its matching native
+  runner (`scripts/launch-smoke.js`), but no interactive GUI test runs on macOS
+  yet, so drawing, panels and `.tail` double-click still need a human.

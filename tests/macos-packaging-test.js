@@ -4,7 +4,7 @@
    Guards the pieces that must stay in place for the macOS release:
    • electron-builder macOS targets, entitlements and artifact names,
    • the .tail document type and the app.on('open-file') handler,
-   • the arch switch in build-native.js (arm64 + Intel from one runner),
+   • the arch switch in build-native.js and the native runner per architecture,
    • the macOS job in the tag-driven release workflow,
    • the macOS section of the release-notes generator.
 
@@ -107,19 +107,25 @@ ok('build-native.js accepts x86_64 and aarch64 aliases',
 /* --- release pipeline --- */
 const release = read('.github/workflows/release.yml');
 ok('release workflow has the macos job', /^  macos:/m.test(release));
-/* macos-14 arm64 imajı GitHub tarafından kaldırıldı ("configuration
-   'macos-14-arm64-us-default' is not supported"). Desteklenen arm64
-   etiketleri: macos-15, macos-26, macos-latest. */
-ok('macos job runs on a supported Apple silicon runner',
-  /runs-on: macos-(15|26|latest)\b/.test(release) && !/runs-on: macos-14\b/.test(release));
-ok('macos job builds the native module for both architectures',
-  /build-native\.js --arch=arm64/.test(release) && /build-native\.js --arch=x64/.test(release));
-ok('macos job packages both disk images',
-  /electron-builder --mac dmg --arm64/.test(release) &&
-  /electron-builder --mac dmg --x64/.test(release));
-ok('macos job verifies both unpacked payloads',
-  /verify-package\.js dist\/mac-arm64/.test(release) &&
-  /verify-package\.js dist\/mac\b/.test(release));
+/* Her mimari kendi yerel runner'ında derlenir. npm ci yalnız host mimarisi
+   için @ffprobe-installer paketini kurar ve ffmpeg-static host ffmpeg'ini
+   indirir; tek Intel host üzerinde iki mimariyi üretmek arm64 uygulamanın
+   içine x64 medya araçları koyuyordu. */
+ok('macos job runs one native runner per architecture',
+  /runner: macos-15\b/.test(release) &&
+  /runner: macos-15-intel\b/.test(release) &&
+  /runs-on: \$\{\{ matrix\.runner \}\}/.test(release) &&
+  !/runs-on: macos-14\b/.test(release));
+ok('macos matrix maps both architectures to their output folders',
+  /arch: arm64[\s\S]{0,120}?out: mac-arm64/.test(release) &&
+  /arch: x64[\s\S]{0,120}?out: mac\b/.test(release));
+ok('macos job builds the native module for the matrix architecture',
+  /build-native\.js --arch=\$\{\{ matrix\.arch \}\}/.test(release));
+ok('macos job packages one disk image per matrix architecture',
+  /electron-builder --mac dmg --\$\{\{ matrix\.arch \}\}/.test(release) &&
+  !/electron-builder --mac dmg --arm64[\s\S]{0,400}--x64/.test(release));
+ok('macos job verifies each matrix payload',
+  /verify-package\.js dist\/\$\{\{ matrix\.out \}\}/.test(release));
 /* macOS arşivi .app paketinin içindedir; verify-package.js bu düzeni
    çözmezse iş "app.asar bulunamadı" ile düşer (2026-11-24 koşusu). */
 const verifyPackage = read('scripts/verify-package.js');
@@ -129,6 +135,56 @@ ok('verify-package.js resolves the macOS .app bundle layout',
 ok('verify-package.js derives the platform from the dist output folder',
   /lastIndexOf\('dist'\)/.test(verifyPackage));
 ok('macos job validates the Mach-O architecture', /lipo -archs/.test(release));
+
+/* --- binary architecture parser (verify-package) ---
+   Küçük endian Mach-O sabitleri `readUInt32BE` ile 0xcffaedfe görünür;
+   CPU alanı da küçük endian okunmazsa arm64/x64 paket yanlışlıkla
+   "bilinmeyen" sayılır ve macOS doğrulaması düşer. */
+const { binaryFormat, binaryArchitecture, architectureMatches } = require('../scripts/package-arch');
+function thinMacho(cpuType, littleEndian) {
+  const head = Buffer.alloc(32);
+  if (littleEndian) {
+    head.writeUInt32LE(0xfeedfacf, 0);
+    head.writeUInt32LE(cpuType, 4);
+  } else {
+    head.writeUInt32BE(0xfeedfacf, 0);
+    head.writeUInt32BE(cpuType, 4);
+  }
+  return head;
+}
+function fatMacho(cpuTypes) {
+  const head = Buffer.alloc(8 + cpuTypes.length * 20);
+  head.writeUInt32BE(0xcafebabe, 0);
+  head.writeUInt32BE(cpuTypes.length, 4);
+  cpuTypes.forEach((cpuType, index) => head.writeUInt32BE(cpuType, 8 + index * 20));
+  return head;
+}
+ok('Mach-O parser reads little-endian arm64 and x64',
+  binaryArchitecture(thinMacho(0x0100000c, true), 'macho') === 'arm64' &&
+  binaryArchitecture(thinMacho(0x01000007, true), 'macho') === 'x64');
+ok('Mach-O parser reads big-endian headers',
+  binaryArchitecture(thinMacho(0x01000007, false), 'macho') === 'x64');
+ok('Mach-O parser reads universal binaries',
+  binaryArchitecture(fatMacho([0x01000007, 0x0100000c]), 'macho') === 'x64+arm64' &&
+  architectureMatches('x64+arm64', 'arm64') &&
+  architectureMatches('x64+arm64', 'x64'));
+ok('architecture mismatch is rejected',
+  !architectureMatches('x64', 'arm64') && !architectureMatches(null, 'x64'));
+ok('PE and ELF architecture fields are decoded', (() => {
+  const pe = Buffer.alloc(0x80);
+  pe.write('MZ', 0);
+  pe.writeUInt32LE(0x40, 0x3c);
+  pe.writeUInt32LE(0x00004550, 0x40);
+  pe.writeUInt16LE(0x8664, 0x44);
+  const elf = Buffer.alloc(64);
+  elf.writeUInt32BE(0x7f454c46, 0);
+  elf[4] = 2;
+  elf[5] = 1;
+  elf.writeUInt16LE(0x3e, 18);
+  return binaryFormat(pe) === 'pe' && binaryFormat(elf) === 'elf' &&
+    binaryArchitecture(pe, 'pe') === 'x64' &&
+    binaryArchitecture(elf, 'elf') === 'x64';
+})());
 ok('macos job validates the .tail document type',
   /CFBundleDocumentTypes:0:CFBundleTypeExtensions:0/.test(release) &&
   /CFBundleDocumentTypes:0:CFBundleTypeRole/.test(release));
@@ -136,14 +192,18 @@ ok('macos job requires an ad-hoc signature', /Signature=adhoc/.test(release));
 ok('macos job mounts the produced images', /hdiutil attach/.test(release));
 ok('macos job rejects Windows binaries in the payload',
   /Windows binaries found in the macOS package/.test(release));
-ok('macos job uploads its artifacts',
-  /name: macos-release/.test(release) && /macOS-TailRef-\*-arm64\.dmg/.test(release));
+ok('macos job uploads per-architecture artifacts',
+  /artifact: macos-arm64-release/.test(release) &&
+  /artifact: macos-x64-release/.test(release) &&
+  /name: \$\{\{ matrix\.artifact \}\}/.test(release) &&
+  /macOS-TailRef-\*-\$\{\{ matrix\.arch \}\}\.dmg/.test(release));
 ok('release job waits for the macos job',
   /needs: \[prepare, test, windows, linux, macos\]/.test(release));
 ok('macos job drops the update feed', /rm -f dist\/latest-mac\.yml/.test(release));
 ok('macos job rejects a zip payload', /A zip payload was produced/.test(release));
-ok('macos job launches the packaged app from the dmg',
-  /Launch the Apple silicon build \(smoke\)/.test(release) &&
+ok('macos job launches each package on its matching native runner',
+  /Launch the packaged build \(smoke\)/.test(release) &&
+  /dmg="dist\/macOS-TailRef-\$\{VERSION\}-\$\{ARCH\}\.dmg"/.test(release) &&
   /scripts\/launch-smoke\.js/.test(release) &&
   /Contents\/MacOS\/TailRef Studio/.test(release));
 const smoke = read('scripts/launch-smoke.js');

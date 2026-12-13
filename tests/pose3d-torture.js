@@ -32,10 +32,14 @@ const APP_PORT = 5210;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 function electronPath() {
+  const electronBin = process.platform === 'win32' ? 'electron.exe' : 'electron';
+  const packaged = process.platform === 'win32'
+    ? path.join(ROOT, 'dist', 'win-unpacked', 'TailRef Studio.exe')
+    : path.join(ROOT, 'dist', 'linux-unpacked', 'tailref');
   const candidates = [
     process.env.TAILREF_ELECTRON,
-    path.join(ROOT, 'node_modules', 'electron', 'dist', 'electron'),
-    path.join(ROOT, 'dist', 'linux-unpacked', 'tailref'),
+    path.join(ROOT, 'node_modules', 'electron', 'dist', electronBin),
+    packaged,
   ].filter(Boolean);
   const found = candidates.find(p => fs.existsSync(p));
   if (!found) throw new Error('electron bulunamadı (npm install veya TAILREF_ELECTRON)');

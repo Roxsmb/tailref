@@ -269,7 +269,12 @@ async function waitForTarget(deadlineMs = 30000) {
       { let s = null;
         const t0 = Date.now();
         for (let k = 0; k < 60; k += 1) {
-          await new Promise(r => requestAnimationFrame(r));
+          await new Promise(r => {
+            let done = false;
+            const finish = () => { if (!done) { done = true; r(); } };
+            requestAnimationFrame(finish);
+            setTimeout(finish, 50);
+          });
           out.duringFrames += 1;
           const n = diffCount();
           if (n > out.duringPress) { out.duringPress = n; s = bandStats(); }

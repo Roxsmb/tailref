@@ -36,15 +36,21 @@ const EXE = (() => {
   return found;
 })();
 
-const send = (ws, method, params = {}) => new Promise((resolve, reject) => {
+const send = (ws, method, params = {}, timeout = 20000) => new Promise((resolve, reject) => {
   const id = Math.floor(Math.random() * 1e6);
+  let timer = null;
   const onMsg = ev => {
     const msg = JSON.parse(ev.data);
     if (msg.id !== id) return;
+    if (timer) clearTimeout(timer);
     ws.removeEventListener('message', onMsg);
     if (msg.error) return reject(new Error(JSON.stringify(msg.error)));
     resolve(msg.result);
   };
+  timer = setTimeout(() => {
+    ws.removeEventListener('message', onMsg);
+    reject(new Error(method + ' yanıt vermedi (' + timeout + ' ms)'));
+  }, timeout);
   ws.addEventListener('message', onMsg);
   ws.send(JSON.stringify({ id, method, params }));
 });
@@ -85,13 +91,38 @@ const check = (name, ok, detail = '') => {
   if (!page) throw new Error('pencere açılmadı');
   const ws = new WebSocket(page.webSocketDebuggerUrl);
   await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
-  await sleep(4000);
+  /* Sabit 4 sn yerine uygulamanın gerçekten hazır olmasını bekle: yüklü
+     makinede kalıcılık/DB açılışı gecikince ilk tıklamalar kayboluyordu. */
+  const readyDeadline = Date.now() + 30000;
+  let ready = false;
+  while (Date.now() < readyDeadline) {
+    try {
+      ready = await evaluate(ws,
+        '!!(window.__tailrefWorkspace && window.__tailrefWorkspace.ready)');
+    } catch { ready = false; }
+    if (ready) break;
+    await sleep(300);
+  }
+  if (!ready) throw new Error('uygulama hazır olmadı');
+  await sleep(600);
 
   await send(ws, 'Emulation.setDeviceMetricsOverride',
     { width: 1500, height: 940, deviceScaleFactor: 1, mobile: false });
   await sleep(600);
   await evaluate(ws, `(async () => { const w = document.getElementById('persistenceWelcome'); if (w && !w.hidden) { if (typeof closePersistenceWelcome === 'function') closePersistenceWelcome('auto'); } })()`);
   await sleep(900);
+  /* Taze profil açılışında "yeni tuval" penceresi kendiliğinden açılabiliyor;
+     denek görseli doğrudan tahtaya eklediğimiz için pencereyi kapatmazsak
+     üstte kalıp tüm işaretçi olaylarını yutuyor. */
+  await evaluate(ws, `(() => {
+    const m = document.getElementById('newCanvasModal');
+    if (m && !m.hidden) {
+      if (typeof newCanvasClose === 'function') newCanvasClose();
+      else m.hidden = true;
+    }
+    return true;
+  })()`);
+  await sleep(200);
 
   // ---- Denek görüntü + modal editör açılışı ----------------------
   const opened = await evaluate(ws, `(async () => {
@@ -121,11 +152,20 @@ const check = (name, ok, detail = '') => {
       syncSelection();
       await new Promise(r => setTimeout(r, 500));
       document.getElementById('modeDrawBtn').click();
-      for (let i = 0; i < 80 &&
+      for (let i = 0; i < 120 &&
         !(typeof inkEditorIsOpen === 'function' && inkEditorIsOpen()); i++) {
         await new Promise(r => setTimeout(r, 100));
       }
-      return { ok: typeof inkEditorIsOpen === 'function' && inkEditorIsOpen() };
+      await new Promise(r => setTimeout(r, 400));
+      const modal = document.getElementById('newCanvasModal');
+      return {
+        ok: typeof inkEditorIsOpen === 'function' && inkEditorIsOpen(),
+        modalHidden: !modal || modal.hidden === true,
+        mode: appModeUi.mode,
+        itemId: appModeUi.itemId,
+        selected: (typeof selectedImageItems === 'function')
+          ? selectedImageItems().map(i => i.id) : null,
+      };
     } catch (e) { return { ok: false, reason: String(e && e.message || e) }; }
   })()`);
   await sleep(600);
@@ -192,7 +232,11 @@ const check = (name, ok, detail = '') => {
     const ink = inkState();
     ink.size = 40; ink.opacity = 1; ink.color = '#ff3366';
     ink.symMode = 'mirrorX';
+    return true;
   })()`);
+  /* Araç/palet değişikliği bir tık sonra işleniyor; ilk basış kaybolmasın. */
+  await send(ws, 'Page.bringToFront');
+  await sleep(200);
   /* Baseline: "Çizim yap" sonrası Layer 1 fotoğraf olarak pişirildiği için
      katman opak olabilir. Bu yüzden "temiz" ölçütü alfa < 24 değil,
      vuruştan ÖNCEKİ renge dönmüş olmaktır. */
@@ -226,19 +270,19 @@ const check = (name, ok, detail = '') => {
     return { patched: true };
   })()`);
   // vuruş: sell merkezden kısa yatay
+  await mouse(ws, 'mouseMoved', px.cx, px.cy);
+  await sleep(60);
   await mouse(ws, 'mousePressed', px.cx, px.cy);
-  for (let i = 1; i <= 4; i++) {
-    await mouse(ws, 'mouseMoved', px.cx + i * 6, px.cy);
+  for (let i = 1; i <= 6; i++) {
+    await mouse(ws, 'mouseMoved', px.cx + i * 5, px.cy);
     await sleep(40);
   }
-  await mouse(ws, 'mouseReleased', px.cx + 24, px.cy);
+  await mouse(ws, 'mouseReleased', px.cx + 30, px.cy);
   await sleep(500);
-  // garanti commit
-  const commitGuard = await evaluate(ws, `(() => {
+  // garanti commit (bırakış kaçırılmış olsa da canlı vuruş kalmaz)
+  await evaluate(ws, `(() => {
     try { if (inkEditorUi.stroke) inkEditorCommitStroke(); } catch { /* sessiz */ }
-    return { committed: !inkEditorUi.stroke, pushLog: window.__undoPushLog };
   })()`);
-  console.log('COMMIT-DEBUG pushLog:', JSON.stringify(commitGuard.pushLog));
   // basitleştirilmiş piksel okuması: normalize → backing px
   const pixB = await evaluate(ws, `(async () => {
     await new Promise(r => setTimeout(r, 300));
@@ -363,10 +407,15 @@ const check = (name, ok, detail = '') => {
   await evaluate(ws, `(() => {
     const ink = inkState();
     ink.size = 30; ink.color = '#2266ff'; ink.symMode = 'radial4';
+    return true;
   })()`);
+  await send(ws, 'Page.bringToFront');
+  await sleep(150);
   const pxE = { cx: fit.x + fit.w * 0.35, cy: fit.y + fit.h * 0.5 };
   /* normalize −0.15 ofset yalnız fit kesirleriyle tutarlıdır:
      sabit ekran-px ofset (−40) normalize hedefi tutmaz. */
+  await mouse(ws, 'mouseMoved', pxE.cx, pxE.cy);
+  await sleep(60);
   await mouse(ws, 'mousePressed', pxE.cx, pxE.cy);
   await sleep(30);
   await mouse(ws, 'mouseMoved', pxE.cx + fit.w * 0.015, pxE.cy);
@@ -391,6 +440,15 @@ const check = (name, ok, detail = '') => {
     // dikkat: hit merkez-etraf döner; vuruş merkezin SOLUNDAydı →
     // dönmeler sağ/üst/alt bileşenleri de boyar.
     row.quad = (row.right > 60 || row.up > 60 || row.down > 60);
+    row.diag = {
+      open: typeof inkEditorIsOpen === 'function' && inkEditorIsOpen(),
+      target: layer && layer.id,
+      strokes: (layer && layer.strokes ? layer.strokes.length : -1),
+      tool: inkState().tool,
+      sym: inkState().symMode,
+      live: !!(inkEditorUi && inkEditorUi.stroke),
+      fit: inkEditorUi.fit ? Math.round(inkEditorUi.fit.w) : -1,
+    };
     return row;
   })()`);
   check('radial4: sol vuruşun dönmeleri boyandı',

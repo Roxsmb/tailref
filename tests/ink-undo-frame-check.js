@@ -256,7 +256,12 @@ async function waitForTarget(deadlineMs = 45000) {
           if (i % 5 === 0) await new Promise(r => setTimeout(r, 3));
         }
         fire('pointerup', 0.85, y1, 0);
-        await new Promise(r => requestAnimationFrame(r));
+        await new Promise(r => {
+          let done = false;
+          const finish = () => { if (!done) { done = true; r(); } };
+          requestAnimationFrame(finish);
+          setTimeout(finish, 150);
+        });
       };
       window.__draw = draw;
 

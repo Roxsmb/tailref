@@ -40,9 +40,17 @@ function createItemEl(it) {
   el.className = 'item';
   el.dataset.id = it.id;
   // Türü sınıf olarak da taşı: fotoğraflara yuvarlak köşe, yazıya ayrı davranış.
-  el.classList.add(it.kind === 'image' ? 'is-image' : 'is-text');
+  el.classList.add(it.kind === 'image' ? 'is-image' : it.kind === 'video' ? 'is-video' : 'is-text');
 
-  if (it.kind === 'image') {
+  if (it.kind === 'video') {
+    el.appendChild(videoCreateMedia(it));
+
+    const lockBadge = document.createElement('div');
+    lockBadge.className = 'lockBadge';
+    lockBadge.setAttribute('aria-hidden', 'true');
+    lockBadge.innerHTML = '<svg viewBox="0 0 24 24"><use href="vendor/lucide/tailref-sprite.svg#icon-lock"/></svg>';
+    el.appendChild(lockBadge);
+  } else if (it.kind === 'image') {
     // Filtre, opaklık ve kırpma ayrı bir sarmalayıcıda tutulur. Böylece
     // sürükleme sırasında öğenin transform katmanı ile görsel efekt
     // katmanı birbirine karışmaz; çift görüntü/hayalet oluşmaz.
@@ -199,6 +207,10 @@ function updateItemEl(it, el) {
     // Görsele bağlı çizim katmanları öğenin içinde yaşar; transformu
     // otomatik olarak görselle birlikte hareket eder.
     if (typeof inkSyncItem === 'function') inkSyncItem(it, el);
+  } else if (it.kind === 'video') {
+    const heightValue = it.h + 'px';
+    if (el.style.height !== heightValue) el.style.height = heightValue;
+    videoSyncItem(it, el);
   } else {
     if (el.style.height !== 'auto') el.style.height = 'auto';
     const t = el.firstChild;
@@ -309,6 +321,7 @@ function syncAll() {
   // Aşırı büyük tahtalarda kullanıcıyı erken uyar (kurtarma yolu gösterilir).
   if (typeof maybeWarnOverload === 'function') maybeWarnOverload();
   if (typeof inkSyncDom === 'function') inkSyncDom();
+  if (typeof videoSyncUi === 'function') videoSyncUi();
 }
 
 function syncSelection() {
@@ -324,6 +337,7 @@ function syncSelection() {
   updateLinkButton();
   // Mod anahtarı seçime göre "Drawing" düğmesini etkinleştirir/pasifleştirir.
   if (typeof modeSyncUi === 'function') modeSyncUi();
+  if (typeof videoSyncUi === 'function') videoSyncUi();
 }
 
 /* =========================================================

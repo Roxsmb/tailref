@@ -138,6 +138,11 @@ async function loadModule(relative) {
     /Industry standard: Alt \+ left = orbit/.test(nav.navPresetHint('maya')) &&
     /Blender: middle = orbit/.test(nav.navPresetHint('blender')));
 
+  /* Aynı PURE kapısı: gerçek zamanlayıcılarla çalışan küçük IndexedDB
+     sözleşmesi. Takılan migration açık zaman aşımıyla raporlanır. */
+  await require('./pose-library-test.js')(check);
+  await require('./state-db-test.js')(check);
+
   if (failures.length) {
     console.log(`\n${failures.length} test başarısız: ${failures.join(', ')}`);
     process.exitCode = 1;

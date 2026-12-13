@@ -69,6 +69,17 @@ async function waitForTarget(deadlineMs = 25000) {
     if (!ready) throw new Error('renderer hazır olmadı');
     /* Uygulama varsayılan dili İngilizce; Türkçe metinleri sınamak için geç. */
     await evaluate(ws, "window.L10N ? window.L10N.setLang('tr') : 'no-l10n'");
+    /* appReady, pano yüklemesi ve init tamamlanınca true olur. Erken
+       devam edersek geç gelen yükleme denek öğeyi siliyor; karşılama
+       penceresi de testin kapatmasından SONRA açılıp olayları yutuyor. */
+    const appDeadline = Date.now() + 30000;
+    let appOk = false;
+    while (Date.now() < appDeadline) {
+      try { appOk = await evaluate(ws, "typeof appReady !== 'undefined' && appReady === true"); } catch { appOk = false; }
+      if (appOk) break;
+      await sleep(300);
+    }
+    if (!appOk) throw new Error('uygulama hazır olmadı (appReady)');
     await evaluate(ws, `(async () => { const w = document.getElementById('persistenceWelcome'); if (w && !w.hidden) { if (typeof closePersistenceWelcome === 'function') closePersistenceWelcome('auto'); } })()`);
     await sleep(700);
     await evaluate(ws, 'window.__errs = []; window.addEventListener("error", e => window.__errs.push(String(e.message || e))); true');

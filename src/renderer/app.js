@@ -730,7 +730,7 @@ let db = null;
    Elle düzenlemeyin; locales/*.json'u değiştirip yeniden üretin.
    ========================================================= */
 window.TailRefLocales = {
-  /* de — 1690 anahtar */
+  /* de — 1758 anahtar */
   "de": {
   " (Ctrl+Shift+S also works). Choose size and background in the dialog,": " drücken (Strg+Umschalt+S funktioniert auch). Wähle Größe und Hintergrund im Dialog,",
   " hardness": " Härte",
@@ -814,6 +814,7 @@ window.TailRefLocales = {
   "Add Effects Layer": "Effektebene hinzufügen",
   "Add all ArtStation images visible on screen to the board": "Alle auf dem Bildschirm sichtbaren ArtStation-Bilder zur Tafel hinzufügen",
   "Add all Pinterest images visible on screen to the board": "Alle auf dem Bildschirm sichtbaren Pinterest-Bilder zur Tafel hinzufügen",
+  "Add current frame to board": "Aktuelles Bild zur Tafel hinzufügen",
   "Add global layer": "Globale Ebene hinzufügen",
   "Add image (Ctrl+O)": "Bild hinzufügen (Strg+O)",
   "Add image layer": "Bildebene hinzufügen",
@@ -899,6 +900,9 @@ window.TailRefLocales = {
   "BRUSH TEST AREA": "PINSEL-TESTBEREICH",
   "BRUSH TIPS": "PINSELSPITZEN",
   "Back": "Zurück",
+  "Back / forward 1 second": "1 Sekunde zurück / vor",
+  "Back / forward 5 seconds": "5 Sekunden zurück / vor",
+  "Back 5 seconds": "5 Sekunden zurück",
   "Back to auto": "Zurück zu Auto",
   "Backdrop": "Hintergrundkulisse",
   "Background": "Hintergrund",
@@ -997,6 +1001,7 @@ window.TailRefLocales = {
   "Camera type": "Kameratyp",
   "Camera: orbit, zoom in": "Kamera: Orbit, vergrößern",
   "Cancel": "Abbrechen",
+  "Cancel preparation": "Vorbereitung abbrechen",
   "Canvas": "Leinwand",
   "Canvas 1": "Leinwand 1",
   "Canvas background": "Leinwand-Hintergrund",
@@ -1042,6 +1047,7 @@ window.TailRefLocales = {
   "Close brush panel": "Pinsel-Panel schließen",
   "Close library": "Bibliothek schließen",
   "Close panel": "Panel schließen",
+  "Close player": "Player schließen",
   "Close reference board": "Referenz-Tafel schließen",
   "Close the brush creator": "Pinsel-Editor schließen",
   "Close the key guide": "Tastaturhilfe schließen",
@@ -1100,6 +1106,7 @@ window.TailRefLocales = {
   "Crosshair only": "Nur Fadenkreuz",
   "Ctrl+Shift+S opens the dialog · Ctrl+Shift+Alt+S captures straight to the board. Depth is 8-bit, not 16-bit.": "Strg+Umschalt+S öffnet den Dialog · Strg+Umschalt+Alt+S nimmt direkt zur Tafel auf. Die Tiefe ist 8-Bit, nicht 16-Bit.",
   "Current boards will be replaced by this backup; changes after the backup are lost. The current state is also stored as an \"emergency\" backup.": "Die aktuellen Pläne werden durch diese Sicherung ersetzt; Änderungen nach der Sicherung gehen verloren. Der aktuelle Zustand wird zusätzlich als „Notfall“-Sicherung gespeichert.",
+  "Current frame added to the board": "Aktuelles Bild zur Tafel hinzugefügt",
   "Current version": "Aktuelle Version",
   "Currently: Tile {tile} · 3D {q3}": "Derzeit: Kachel {tile} · 3D {q3}",
   "Currently: –": "Derzeit: –",
@@ -1157,6 +1164,9 @@ window.TailRefLocales = {
   "Document · print and sharing": "Dokument · Drucken und Teilen",
   "Double": "Doppelt",
   "Double-click (empty area)": "Doppelklick (leerer Bereich)",
+  "Double-click a video": "Doppelklicke ein Video",
+  "Double-click a video to open the player": "Doppelklicke ein Video, um den Player zu öffnen",
+  "Double-click to fit": "Zum Anpassen doppelklicken",
   "Double-click to rename": "Zum Umbenennen doppelklicken",
   "Double-click to type manually": "Doppelklick zum manuellen Eingeben",
   "Down": "Runter",
@@ -1165,6 +1175,7 @@ window.TailRefLocales = {
   "Draft": "Entwurf",
   "Drag images from here onto the canvas to use them as references.": "Bilder von hier auf die Leinwand ziehen, um sie als Referenzen zu nutzen.",
   "Drag images here": "Bilder hierher ziehen",
+  "Drag inside a zoomed video": "In einem gezoomten Video ziehen",
   "Drag to change panel width": "Ziehen, um die Panelbreite zu ändern",
   "Drag to change width": "Ziehen, um die Breite zu ändern",
   "Drag to draw; change settings and try a new stroke.": "Zeichnen durch Ziehen; ändere Einstellungen und versuche einen neuen Strich.",
@@ -1299,6 +1310,8 @@ window.TailRefLocales = {
   "Font size of newly added text items.": "Schriftgröße neu hinzugefügter Textelemente.",
   "Foreground/background jitter": "Vordergrund/Hintergrund-Jitter",
   "Format": "Format",
+  "Forward 5 seconds": "5 Sekunden vor",
+  "Frame": "Bild",
   "Frame all poses": "Alle Posen einpassen",
   "Free": "Frei",
   "Free all axes": "Alle Achsen freigeben",
@@ -1436,6 +1449,7 @@ window.TailRefLocales = {
   "Import poses from a JSON file": "Posen aus einer JSON-Datei importieren",
   "Import preferences": "Einstellungen importieren",
   "Important": "Wichtig",
+  "Importing video…": "Video wird importiert…",
   "In the POSE card, turn Controls on. A small circle appears on each joint: shoulder, elbow, knee and so on. You pose the character by grabbing these circles.": "In der POSE-Karte die Bedienelemente einschalten. An jedem Gelenk erscheint ein kleiner Ring: Schulter, Ellbogen, Knie und so weiter. Du posierst den Charakter, indem du diese Ringe greifst.",
   "In the SAVE card, press ○ Save. You can give it a name first. Click a saved pose later and the character returns to exactly that pose.": "In der Karte SPEICHERN ○ Speichern drücken. Du kannst vorher einen Namen vergeben. Wenn du später auf eine gespeicherte Pose klickst, kehrt der Charakter genau dorthin zurück.",
   "In the TOOLS card, press ◉ Capture (Ctrl+Shift+S also works). Choose a size, check it with Preview render, then press Add to board. The pose becomes an image on your board, ready to draw over.": "In der Karte WERKZEUGE ◉ Aufnehmen drücken (Ctrl+Shift+S geht auch). Größe wählen, mit Vorschau-Rendering prüfen, dann Zur Tafel hinzufügen drücken. Die Pose wird ein Bild auf deiner Tafel, über das du zeichnen kannst.",
@@ -1511,6 +1525,7 @@ window.TailRefLocales = {
   "Layout name": "Layout-Name",
   "Leave mask editing": "Maskenbearbeitung verlassen",
   "Left": "Links",
+  "Left / right arrow": "Pfeil links / rechts",
   "Light color: 2000 K candle-red warmth, 5600 K daylight, 12000 K cold ice blue.": "Lichtfarbe: 2000 K kerzenrote Wärme, 5600 K Tageslicht, 12000 K kaltes Eisblau.",
   "Light tilt: 0° hits from the horizon, 90° drops straight from above.": "Lichtneigung: 0° trifft vom Horizont, 90° fällt senkrecht von oben.",
   "Light to edit": "Zu bearbeitendes Licht",
@@ -1545,6 +1560,7 @@ window.TailRefLocales = {
   "Lock layer (no drawing)": "Ebene sperren (kein Zeichnen)",
   "Lock the selected image": "Das ausgewählte Bild sperren",
   "Login data is cleared; you will need to sign in again.": "Anmeldedaten werden gelöscht; eine erneute Anmeldung ist erforderlich.",
+  "Loop": "Schleife",
   "Lossless · transparent": "Verlustfrei · transparent",
   "Lossless; supports transparent background.": "Verlustfrei; unterstützt transparenten Hintergrund.",
   "Low": "Niedrig",
@@ -1608,6 +1624,7 @@ window.TailRefLocales = {
   "Move · Rotate · Scale modes": "Verschieben · Drehen · Skalieren-Modi",
   "Multi-select": "Mehrfachauswahl",
   "Multiply": "Multiplizieren",
+  "Mute": "Stummschalten",
   "My theme": "Mein Theme",
   "Name": "Name",
   "Name is empty": "Name ist leer",
@@ -1628,6 +1645,7 @@ window.TailRefLocales = {
   "New layer": "Neue Ebene",
   "New text defaults": "Neue-Text-Standards",
   "Next": "Weiter",
+  "Next frame": "Nächstes Bild",
   "Nib pen, broad nib, brush lettering and fixed-angle chisel tips": "Federstift, breite Feder, Pinselschrift und keilförmige Spitzen mit festem Winkel",
   "No arm bone found for A-pose": "Kein Armknochen für A-Pose gefunden",
   "No backups yet. Try again in a few minutes while Settings → \"Auto backup\" is on.": "Noch keine Sicherungen. Versuche es in ein paar Minuten erneut, während Einstellungen → „Automatische Sicherung“ an ist.",
@@ -1670,7 +1688,7 @@ window.TailRefLocales = {
   "On": "Ein",
   "On Top": "Im Vordergrund",
   "On Top (Ctrl+T)": "Im Vordergrund (Strg+T)",
-  "Only images and GIFs can be added to the board · video support in development": "Es können nur Bilder und GIFs zur Tafel hinzugefügt werden · Video-Unterstützung in Entwicklung",
+  "Only images and videos can be added to the board": "Der Tafel können nur Bilder und Videos hinzugefügt werden",
   "Opacity": "Deckkraft",
   "Opacity jitter": "Deckkraft-Jitter",
   "Opacity source": "Deckkraftquelle",
@@ -1690,6 +1708,7 @@ window.TailRefLocales = {
   "Open the floating key guide: which key does what.": "Die schwebende Tastaturhilfe öffnen: welche Taste was macht.",
   "Open the folder of the saved images": "Den Ordner der gespeicherten Bilder öffnen",
   "Open the illustrated 4-step 3D guide": "Die illustrierte 3D-Anleitung in 4 Schritten öffnen",
+  "Open the player for the selected video": "Player für das ausgewählte Video öffnen",
   "Open the simple 4-step 3D guide": "Die einfache 3D-Anleitung in 4 Schritten öffnen",
   "Open trash": "Papierkorb öffnen",
   "Open/close the key guide (Which key does what?)": "Tastaturhilfe öffnen/schließen (Welche Taste macht was?)",
@@ -1721,6 +1740,7 @@ window.TailRefLocales = {
   "Pan (H)": "Verschieben (H)",
   "Pan (Space)": "Verschieben (Leertaste)",
   "Pan the canvas": "Die Leinwand schwenken",
+  "Pan the video (the board does not move)": "Video verschieben (die Tafel bewegt sich nicht)",
   "Panel": "Panel",
   "Panel column width": "Panel-Spaltenbreite",
   "Panel opacity": "Panel-Deckkraft",
@@ -1737,6 +1757,7 @@ window.TailRefLocales = {
   "Paste a playlist link and press Load": "Playlist-Link einfügen und auf Laden drücken",
   "Paste image from clipboard": "Bild aus der Zwischenablage einfügen",
   "Path: {path}": "Pfad: {path}",
+  "Pause": "Pause",
   "Pen": "Stift",
   "Pen pressure": "Stiftdruck",
   "Pencil": "Stift",
@@ -1761,6 +1782,11 @@ window.TailRefLocales = {
   "Pinky": "Kleiner Finger",
   "Pinterest board": "Pinterest-Board",
   "Pinterest is loading…": "Pinterest lädt…",
+  "Play": "Abspielen",
+  "Play / pause": "Abspielen / Pause",
+  "Playback": "Wiedergabe",
+  "Playback speed": "Wiedergabegeschwindigkeit",
+  "Playback time": "Wiedergabezeit",
   "Playlist playing": "Playlist läuft",
   "Pointer devices this computer reports, detected live while you use the program.": "Zeigergeräte, die dieser Computer meldet — erkannt im laufenden Betrieb, während du das Programm nutzt.",
   "Pomodoro focus timer": "Pomodoro-Fokustimer",
@@ -1783,11 +1809,15 @@ window.TailRefLocales = {
   "Poses could not be exported": "Posen konnten nicht exportiert werden",
   "Poses could not be imported": "Posen konnten nicht importiert werden",
   "Posing a 3D character is easier than it looks. You pose it, you look from the angle you like, and you send it to the canvas. That's all.": "Einen 3D-Charakter zu posieren ist einfacher, als es aussieht. Du posierst ihn, schaust aus dem Winkel, der dir gefällt, und schickst ihn auf die Leinwand. Das ist alles.",
+  "Poster updated": "Vorschaubild aktualisiert",
   "Preferences backup": "Einstellungen sichern",
   "Preferences could not be saved": "Einstellungen konnten nicht gespeichert werden",
   "Preferences saved": "Einstellungen gespeichert",
+  "Preparing a large video can take several minutes.": "Die Vorbereitung eines großen Videos kann mehrere Minuten dauern.",
   "Preparing preview…": "Vorschau wird vorbereitet…",
   "Preparing to restart...": "Neustart wird vorbereitet...",
+  "Preparing video for playback… {n}%": "Video wird zur Wiedergabe vorbereitet… {n} %",
+  "Preparing video…": "Video wird vorbereitet…",
   "Presentation mode": "Präsentationsmodus",
   "Presentation mode (Esc to exit)": "Präsentationsmodus (Esc zum Beenden)",
   "Preset colors": "Vorlagenfarben",
@@ -1804,7 +1834,9 @@ window.TailRefLocales = {
   "Preview": "Vorschau",
   "Preview failed": "Vorschau fehlgeschlagen",
   "Preview render": "Vorschau-Rendering",
+  "Previous / next frame (pauses)": "Vorheriges / nächstes Bild (pausiert)",
   "Previous boards are in the archive": "Vorherige Tafeln sind im Archiv",
+  "Previous frame": "Vorheriges Bild",
   "Printmaking": "Druckgrafik",
   "Properties": "Eigenschaften",
   "Purity": "Reinheit",
@@ -1846,6 +1878,7 @@ window.TailRefLocales = {
   "Refresh": "Aktualisieren",
   "Relaxed": "Entspannt",
   "Release notes": "Versionshinweise",
+  "Relink video": "Video neu verknüpfen",
   "Remove": "Entfernen",
   "Remove HDRI environment": "HDRI-Umgebung entfernen",
   "Remove PNG tip": "PNG-Spitze entfernen",
@@ -1971,6 +2004,7 @@ window.TailRefLocales = {
   "Second tip size": "Größe der zweiten Spitze",
   "Second tip spacing": "Abstand der zweiten Spitze",
   "Secondary text": "Sekundärtext",
+  "Seek": "Spulen",
   "Select": "Auswählen",
   "Select (V)": "Auswählen (V)",
   "Select / Move (V)": "Auswählen / Verschieben (V)",
@@ -1997,6 +2031,7 @@ window.TailRefLocales = {
   "Set as pose target": "Als Posen-Ziel festlegen",
   "Set brush size by dragging": "Pinselgröße durch Ziehen festlegen",
   "Set opacity by dragging": "Deckkraft durch Ziehen festlegen",
+  "Set poster from current frame": "Vorschaubild aus aktuellem Bild setzen",
   "Set size with balloon at cursor base": "Größe mit dem Ballon am Cursorfuß festlegen",
   "Sets the pose base: T-pose opens arms fully horizontal, A-pose lowers them 45°. Saved poses are applied on top of this base.": "Legt die Posen-Basis fest: T-Pose öffnet die Arme ganz horizontal, A-Pose senkt sie um 45°. Gespeicherte Posen werden auf diese Basis angewendet.",
   "Settings": "Einstellungen",
@@ -2015,6 +2050,7 @@ window.TailRefLocales = {
   "Shape tool — each press cycles arrow → rectangle → ellipse → highlighter": "Formwerkzeug — jeder Druck wechselt Pfeil → Rechteck → Ellipse → Textmarker",
   "Shape tools": "Formwerkzeuge",
   "Shape — press again to cycle shape type (arrow, rectangle, circle…)": "Form — erneut drücken, um die Formart zu wechseln (Pfeil, Rechteck, Kreis…)",
+  "Shift + left / right arrow": "Shift + Pfeil links / rechts",
   "Shift / Ctrl + click": "Umschalt / Strg + Klick",
   "Shortcuts": "Kürzel",
   "Shoulder joint rotated — one arm raised": "Schultergelenk gedreht — ein Arm erhoben",
@@ -2071,6 +2107,7 @@ window.TailRefLocales = {
   "Soft Round": "Weich rund",
   "Soft light": "Weiches Licht",
   "Soft transitions, spray, fog and fine-detail spray tips": "Weiche Übergänge, Spray, Nebel und feine Detail-Spraydüsen",
+  "Some older project data could not be migrated. The original data was kept, and no existing projects were overwritten.": "Einige ältere Projektdaten konnten nicht migriert werden. Die Originaldaten wurden beibehalten und vorhandene Projekte wurden nicht überschrieben.",
   "Sound": "Ton",
   "Space + drag / Middle mouse": "Leertaste + ziehen / mittlere Maustaste",
   "Spacing": "Abstand",
@@ -2133,19 +2170,30 @@ window.TailRefLocales = {
   "The character is gone — press F (or ⌖ Focus) and it comes back to the middle.": "Der Charakter ist weg — drücke F (oder ⌖ Fokus), dann kommt er in die Mitte zurück.",
   "The component design of the program — how buttons, bars and windows look. Colors still come from the theme; the two layers are independent.": "Das Komponentendesign des Programms – wie Schaltflächen, Leisten und Fenster aussehen. Die Farben kommen weiterhin vom Theme; beide Ebenen sind unabhängig.",
   "The current TailRef interface — default, always available.": "Die aktuelle TailRef-Oberfläche – Standard, immer verfügbar.",
+  "The current frame could not be added.": "Das aktuelle Bild konnte nicht hinzugefügt werden.",
   "The date this desktop app was packaged. Empty means a development run.": "Das Datum, an dem diese Desktop-App gepackt wurde. Leer bedeutet einen Entwicklungslauf.",
   "The eye icon hides a part, the frame shows only that part. Background settings are in the left strip.": "Das Augensymbol versteckt ein Teil, der Rahmen zeigt nur dieses Teil. Hintergrund-Einstellungen sind im linken Streifen.",
+  "The file has no video track.": "Die Datei enthält keine Videospur.",
   "The gizmo's own X/Y/Z axes": "Die eigenen X/Y/Z-Achsen des Gizmos",
   "The graphics adapter the program renders with, as reported by your GPU driver.": "Der Grafikadapter, mit dem das Programm rendert, gemeldet vom GPU-Treiber.",
   "The key guide shows every shortcut with its action; open it any time.": "Die Tastaturhilfe zeigt jedes Kürzel mit seiner Aktion; jederzeit öffnen.",
+  "The oldest video was stopped to keep playback smooth.": "Das älteste Video wurde angehalten, damit die Wiedergabe flüssig bleibt.",
   "The panel closed — click 3D at the top to open it again.": "Das Panel ist zu — klicke oben auf 3D, um es wieder zu öffnen.",
   "The path was copied to the clipboard; paste it into the address bar to open.": "Der Pfad wurde in die Zwischenablage kopiert; füge ihn zum Öffnen in die Adressleiste ein.",
   "The pose is a mess — press ⟲ Reset in the POSE card.": "Die Pose ist durcheinander — in der POSE-Karte ⟲ Zurücksetzen drücken.",
+  "The prepared video exceeds the output size limit.": "Das vorbereitete Video überschreitet das Größenlimit für die Ausgabe.",
+  "The selected file is not a video.": "Die ausgewählte Datei ist kein Video.",
   "The seven theme colors: background, panel surface, borders, text, secondary text, accent and the text color drawn on top of the accent.": "Die sieben Theme-Farben: Hintergrund, Panel-Oberfläche, Rahmen, Text, Sekundärtext, Akzent und die Textfarbe auf dem Akzent.",
   "The slider button in the toolbox: size, opacity, hardness, spacing, smoothing and": "Die Reglerschaltfläche in der Werkzeugbox: Größe, Deckkraft, Härte, Abstand, Glättung und",
   "The underlying engine versions of this desktop app.": "Die zugrunde liegenden Engine-Versionen dieser Desktop-App.",
   "The update could not be completed.": "Das Update konnte nicht abgeschlossen werden.",
   "The version you are running right now.": "Die Version, die gerade läuft.",
+  "The video could not be prepared for playback.": "Das Video konnte nicht zur Wiedergabe vorbereitet werden.",
+  "The video could not be read.": "Das Video konnte nicht gelesen werden.",
+  "The video file path is not valid.": "Der Pfad der Videodatei ist ungültig.",
+  "The video is too large.": "Das Video ist zu groß.",
+  "The video is too long to prepare.": "Das Video ist zu lang, um es vorzubereiten.",
+  "The video tools are not available.": "Die Video-Werkzeuge sind nicht verfügbar.",
   "The window stays in front of everything including the Windows taskbar — on by default at launch. Press the button to turn it off": "Das Fenster bleibt vor allem anderen, auch der Windows-Taskleiste — beim Start standardmäßig an. Drücke die Schaltfläche, um es auszuschalten",
   "The {count} items on this board and its 3D/camera data will be deleted.": "Die {count} Elemente auf dieser Tafel und ihre 3D-/Kameradaten werden gelöscht.",
   "Theme": "Design",
@@ -2163,9 +2211,13 @@ window.TailRefLocales = {
   "These files could not be added. Try PNG, JPG, WebP, GIF, AVIF, TIFF or BMP.": "Diese Dateien konnten nicht hinzugefügt werden. Versuchen Sie es mit PNG, JPG, WebP, GIF, AVIF, TIFF oder BMP.",
   "These settings already have “{name}”; no new copy was created, the existing brush was selected.": "Diese Einstellungen haben bereits „{name}“; es wurde keine neue Kopie erstellt, der vorhandene Pinsel wurde ausgewählt.",
   "This backup will be loaded in place of the current boards. Continue?": "Dieses Backup wird anstelle der aktuellen Tafeln geladen. Fortfahren?",
+  "This file is too large to paste. Drag it from disk instead.": "Diese Datei ist zu groß zum Einfügen. Ziehe sie stattdessen von der Festplatte.",
   "This file will be loaded in place of the current boards. Continue?": "Diese Datei wird anstelle der aktuellen Tafeln geladen. Fortfahren?",
   "This interface is a work in progress — rough spots will be polished over time.": "Diese Oberfläche ist in Arbeit – raue Stellen werden mit der Zeit poliert.",
+  "This layer has reached the 5,000-stroke limit. Create a new layer to continue. No existing strokes were removed.": "Diese Ebene hat das Limit von 5.000 Strichen erreicht. Erstellen Sie eine neue Ebene, um fortzufahren. Vorhandene Striche wurden nicht entfernt.",
   "This version is skipped. A manual check still shows it.": "Diese Version ist übersprungen. Eine manuelle Prüfung zeigt sie weiterhin an.",
+  "This video file is damaged or could not be read.": "Diese Videodatei ist beschädigt oder konnte nicht gelesen werden.",
+  "This video format is not supported.": "Dieses Videoformat wird nicht unterstützt.",
   "Thumb": "Daumen",
   "Tight layout selected manually.": "Kompaktes Layout manuell gewählt.",
   "Tile and 3D quality reverted to Auto": "Kachel- und 3D-Qualität auf Auto zurückgesetzt",
@@ -2222,6 +2274,7 @@ window.TailRefLocales = {
   "Undo up to here ({n} steps)": "Bis hierher rückgängig machen ({n} Schritte)",
   "Undo visibility": "Sichtbarkeit rückgängig",
   "Ungroup (G)": "Gruppierung aufheben (G)",
+  "Unmute": "Ton einschalten",
   "Unsupported image format": "Nicht unterstütztes Bildformat",
   "Untitled Canvas": "Unbenannte Leinwand",
   "Up": "Hoch",
@@ -2238,15 +2291,26 @@ window.TailRefLocales = {
   "Version {v} is available.": "Version {v} ist verfügbar.",
   "Vertical flip chance": "Vertikale Spiegelwahrscheinlichkeit",
   "Vertical mirroring": "Vertikale Spiegelung",
+  "Video": "Video",
+  "Video (player open)": "Video (Player offen)",
+  "Video cannot be played": "Video kann nicht abgespielt werden",
+  "Video controls": "Video-Steuerung",
+  "Video is larger than {size}. Preparing it may take a long time and use extra disk space. Continue?": "Das Video ist größer als {size}. Die Vorbereitung kann lange dauern und zusätzlichen Speicherplatz belegen. Fortfahren?",
+  "Video preparation is not available in this build.": "Die Videovorbereitung ist in dieser Version nicht verfügbar.",
+  "Video preparation was cancelled.": "Die Videovorbereitung wurde abgebrochen.",
+  "Video source is missing. Relink the file to play it.": "Die Videoquelle fehlt. Verknüpfe die Datei erneut, um sie abzuspielen.",
+  "Video zoom": "Video-Zoom",
   "View": "Ansicht",
   "View auto-tightened in the small window.": "Ansicht in kleinen Fenstern automatisch zusammengezogen.",
   "View presets": "Ansichtsvoreinstellungen",
   "Vignette": "Vignette",
   "Visibility": "Sichtbarkeit",
   "Visible Area": "Sichtbarer Bereich",
+  "Volume": "Lautstärke",
   "WATERCOLOR PACK · WATERCOLOR BRUSHES": "AQUARELL-PAKET · AQUARELLPINSEL",
   "WORKSPACE": "ARBEITSBEREICH",
   "Waist": "Taille",
+  "Wait for the video frame, then try again.": "Warte, bis das Videobild bereit ist, und versuche es erneut.",
   "Waiting for key…": "Warte auf Taste…",
   "Warmth": "Wärme",
   "Watercolor": "Aquarell",
@@ -2297,6 +2361,7 @@ window.TailRefLocales = {
   "Zoom in (Shift to zoom out)": "Vergrößern (Umschalt zum Verkleinern)",
   "Zoom in (Z)": "Vergrößern (Z)",
   "Zoom in reference": "Referenz vergrößern",
+  "Zoom inside the video (100–800%)": "Im Video zoomen (100–800 %)",
   "Zoom level": "Zoomstufe",
   "Zoom out": "Verkleinern",
   "Zoom out (Ctrl+-)": "Verkleinern (Strg+-)",
@@ -2400,6 +2465,9 @@ window.TailRefLocales = {
   "{n} images saved": "{n} Bilder gespeichert",
   "{n} poses exported": "{n} Posen exportiert",
   "{n} poses imported": "{n} Posen importiert",
+  "{n} videos added": "{n} Videos hinzugefügt",
+  "{n} videos added · {m} failed": "{n} Videos hinzugefügt · {m} fehlgeschlagen",
+  "{n} videos could not be added": "{n} Videos konnten nicht hinzugefügt werden",
   "{p}%": "{p} %",
   "— the pose lands as a layer on the drawing canvas and you can paint over it.": "— die Pose landet als Ebene auf der Zeichleinwand und du kannst darüber malen.",
   "“{key}” is already used by “{action}”.": "„{key}“ wird bereits von „{action}“ verwendet.",
@@ -2465,7 +2533,7 @@ window.TailRefLocales = {
   "text_other": "texts",
   "“{key}” is already used by “{action}”.": "“{key}” is already used by “{action}”.",
   },
-  /* es — 1690 anahtar */
+  /* es — 1758 anahtar */
   "es": {
   " (Ctrl+Shift+S also works). Choose size and background in the dialog,": " (Ctrl+Mayús+S también funciona). Elige tamaño y fondo en el diálogo,",
   " hardness": " dureza",
@@ -2549,6 +2617,7 @@ window.TailRefLocales = {
   "Add Effects Layer": "Añadir capa de efectos",
   "Add all ArtStation images visible on screen to the board": "Añadir al tablero todas las imágenes de ArtStation visibles en pantalla",
   "Add all Pinterest images visible on screen to the board": "Añadir al tablero todas las imágenes de Pinterest visibles en pantalla",
+  "Add current frame to board": "Añadir el fotograma actual al tablero",
   "Add global layer": "Añadir capa global",
   "Add image (Ctrl+O)": "Añadir imagen (Ctrl+O)",
   "Add image layer": "Añadir capa de imagen",
@@ -2634,6 +2703,9 @@ window.TailRefLocales = {
   "BRUSH TEST AREA": "ZONA DE PRUEBAS DEL PINCEL",
   "BRUSH TIPS": "PUNTAS DE PINCEL",
   "Back": "Atrás",
+  "Back / forward 1 second": "Retroceder / avanzar 1 segundo",
+  "Back / forward 5 seconds": "Retroceder / avanzar 5 segundos",
+  "Back 5 seconds": "Retroceder 5 segundos",
   "Back to auto": "Volver a Auto",
   "Backdrop": "Telón de fondo",
   "Background": "Fondo",
@@ -2732,6 +2804,7 @@ window.TailRefLocales = {
   "Camera type": "Tipo de cámara",
   "Camera: orbit, zoom in": "Cámara: órbita, acercar",
   "Cancel": "Cancelar",
+  "Cancel preparation": "Cancelar preparación",
   "Canvas": "Lienzo",
   "Canvas 1": "Lienzo 1",
   "Canvas background": "Fondo del lienzo",
@@ -2777,6 +2850,7 @@ window.TailRefLocales = {
   "Close brush panel": "Cerrar panel de pinceles",
   "Close library": "Cerrar biblioteca",
   "Close panel": "Cerrar panel",
+  "Close player": "Cerrar reproductor",
   "Close reference board": "Cerrar tablero de referencia",
   "Close the brush creator": "Cerrar el creador de pinceles",
   "Close the key guide": "Cerrar la guía de teclas",
@@ -2835,6 +2909,7 @@ window.TailRefLocales = {
   "Crosshair only": "Solo cruz",
   "Ctrl+Shift+S opens the dialog · Ctrl+Shift+Alt+S captures straight to the board. Depth is 8-bit, not 16-bit.": "Ctrl+Mayús+S abre el diálogo · Ctrl+Mayús+Alt+S captura directamente al tablero. La profundidad es de 8 bits, no de 16.",
   "Current boards will be replaced by this backup; changes after the backup are lost. The current state is also stored as an \"emergency\" backup.": "Los tableros actuales se reemplazarán por esta copia; los cambios posteriores se perderán. El estado actual también se guarda como copia de «emergencia».",
+  "Current frame added to the board": "Fotograma actual añadido al tablero",
   "Current version": "Versión actual",
   "Currently: Tile {tile} · 3D {q3}": "Actualmente: Tesela {tile} · 3D {q3}",
   "Currently: –": "Actualmente: –",
@@ -2892,6 +2967,9 @@ window.TailRefLocales = {
   "Document · print and sharing": "Documento · imprimir y compartir",
   "Double": "Doble",
   "Double-click (empty area)": "Doble clic (zona vacía)",
+  "Double-click a video": "Haz doble clic en un vídeo",
+  "Double-click a video to open the player": "Haz doble clic en un vídeo para abrir el reproductor",
+  "Double-click to fit": "Doble clic para ajustar",
   "Double-click to rename": "Doble clic para cambiar el nombre",
   "Double-click to type manually": "Haz doble clic para escribir manualmente",
   "Down": "Abajo",
@@ -2900,6 +2978,7 @@ window.TailRefLocales = {
   "Draft": "Borrador",
   "Drag images from here onto the canvas to use them as references.": "Arrastra imágenes desde aquí al lienzo para usarlas como referencias.",
   "Drag images here": "Arrastra imágenes aquí",
+  "Drag inside a zoomed video": "Arrastra dentro de un vídeo ampliado",
   "Drag to change panel width": "Arrastra para cambiar el ancho del panel",
   "Drag to change width": "Arrastra para cambiar el ancho",
   "Drag to draw; change settings and try a new stroke.": "Arrastra para dibujar; cambia los ajustes y prueba un trazo nuevo.",
@@ -3034,6 +3113,8 @@ window.TailRefLocales = {
   "Font size of newly added text items.": "Tamaño de fuente de los elementos de texto nuevos.",
   "Foreground/background jitter": "Variación de primer plano/fondo",
   "Format": "Formato",
+  "Forward 5 seconds": "Avanzar 5 segundos",
+  "Frame": "Fotograma",
   "Frame all poses": "Encajar todas las poses",
   "Free": "Libre",
   "Free all axes": "Liberar todos los ejes",
@@ -3171,6 +3252,7 @@ window.TailRefLocales = {
   "Import poses from a JSON file": "Importar poses desde un archivo JSON",
   "Import preferences": "Importar preferencias",
   "Important": "Importante",
+  "Importing video…": "Importando vídeo…",
   "In the POSE card, turn Controls on. A small circle appears on each joint: shoulder, elbow, knee and so on. You pose the character by grabbing these circles.": "En la tarjeta POSE, activa Controles. Aparece un pequeño anillo en cada articulación: hombro, codo, rodilla, etc. Posas el personaje agarrando estos anillos.",
   "In the SAVE card, press ○ Save. You can give it a name first. Click a saved pose later and the character returns to exactly that pose.": "En la tarjeta GUARDAR, pulsa ○ Guardar. Puedes ponerle un nombre antes. Si luego haces clic en una pose guardada, el personaje vuelve exactamente a esa pose.",
   "In the TOOLS card, press ◉ Capture (Ctrl+Shift+S also works). Choose a size, check it with Preview render, then press Add to board. The pose becomes an image on your board, ready to draw over.": "En la tarjeta HERRAMIENTAS, pulsa ◉ Capturar (Ctrl+Shift+S también funciona). Elige un tamaño, compruébalo con Renderizado de vista previa y pulsa Añadir al tablero. La pose se convierte en una imagen sobre tu tablero, lista para dibujar encima.",
@@ -3246,6 +3328,7 @@ window.TailRefLocales = {
   "Layout name": "Nombre del diseño",
   "Leave mask editing": "Salir de la edición de máscara",
   "Left": "Izquierda",
+  "Left / right arrow": "Flecha izquierda / derecha",
   "Light color: 2000 K candle-red warmth, 5600 K daylight, 12000 K cold ice blue.": "Color de la luz: calidez roja de vela a 2000 K, luz de día a 5600 K, azul hielo frío a 12000 K.",
   "Light tilt: 0° hits from the horizon, 90° drops straight from above.": "Inclinación de la luz: 0° llega desde el horizonte, 90° cae directamente desde arriba.",
   "Light to edit": "Luz a editar",
@@ -3280,6 +3363,7 @@ window.TailRefLocales = {
   "Lock layer (no drawing)": "Bloquear capa (sin dibujo)",
   "Lock the selected image": "Bloquear la imagen seleccionada",
   "Login data is cleared; you will need to sign in again.": "Los datos de sesión se borran; tendrás que iniciar sesión de nuevo.",
+  "Loop": "Repetir",
   "Lossless · transparent": "Sin pérdida · transparente",
   "Lossless; supports transparent background.": "Sin pérdida; admite fondo transparente.",
   "Low": "Baja",
@@ -3343,6 +3427,7 @@ window.TailRefLocales = {
   "Move · Rotate · Scale modes": "Modos Mover · Rotar · Escalar",
   "Multi-select": "Selección múltiple",
   "Multiply": "Multiplicar",
+  "Mute": "Silenciar",
   "My theme": "Mi tema",
   "Name": "Nombre",
   "Name is empty": "El nombre está vacío",
@@ -3363,6 +3448,7 @@ window.TailRefLocales = {
   "New layer": "Nueva capa",
   "New text defaults": "Valores predeterminados de texto nuevo",
   "Next": "Siguiente",
+  "Next frame": "Fotograma siguiente",
   "Nib pen, broad nib, brush lettering and fixed-angle chisel tips": "Plumilla, plumilla ancha, rotulación con pincel y puntas de cincel de ángulo fijo",
   "No arm bone found for A-pose": "No se encontró hueso de brazo para la pose A",
   "No backups yet. Try again in a few minutes while Settings → \"Auto backup\" is on.": "Aún no hay copias de seguridad. Vuelve a intentarlo en unos minutos con Ajustes → «Copia automática» activado.",
@@ -3405,7 +3491,7 @@ window.TailRefLocales = {
   "On": "Activado",
   "On Top": "Encima",
   "On Top (Ctrl+T)": "Encima (Ctrl+T)",
-  "Only images and GIFs can be added to the board · video support in development": "Solo se pueden añadir imágenes y GIF al tablero · compatibilidad con vídeo en desarrollo",
+  "Only images and videos can be added to the board": "Solo se pueden añadir imágenes y vídeos al tablero",
   "Opacity": "Opacidad",
   "Opacity jitter": "Variación de opacidad",
   "Opacity source": "Fuente de opacidad",
@@ -3425,6 +3511,7 @@ window.TailRefLocales = {
   "Open the floating key guide: which key does what.": "Abre la guía de teclas flotante: qué tecla hace qué.",
   "Open the folder of the saved images": "Abrir la carpeta de las imágenes guardadas",
   "Open the illustrated 4-step 3D guide": "Abrir la guía 3D ilustrada de 4 pasos",
+  "Open the player for the selected video": "Abrir el reproductor del vídeo seleccionado",
   "Open the simple 4-step 3D guide": "Abrir la guía 3D sencilla de 4 pasos",
   "Open trash": "Abrir papelera",
   "Open/close the key guide (Which key does what?)": "Abrir/cerrar la guía de teclas (¿Qué tecla hace qué?)",
@@ -3456,6 +3543,7 @@ window.TailRefLocales = {
   "Pan (H)": "Desplazar (H)",
   "Pan (Space)": "Desplazar (Espacio)",
   "Pan the canvas": "Desplazar el lienzo",
+  "Pan the video (the board does not move)": "Desplazar el vídeo (el tablero no se mueve)",
   "Panel": "Panel",
   "Panel column width": "Anchura de la columna de paneles",
   "Panel opacity": "Opacidad de paneles",
@@ -3472,6 +3560,7 @@ window.TailRefLocales = {
   "Paste a playlist link and press Load": "Pega un enlace de lista y pulsa Cargar",
   "Paste image from clipboard": "Pegar imagen del portapapeles",
   "Path: {path}": "Ruta: {path}",
+  "Pause": "Pausa",
   "Pen": "Bolígrafo",
   "Pen pressure": "Presión del bolígrafo",
   "Pencil": "Lápiz",
@@ -3496,6 +3585,11 @@ window.TailRefLocales = {
   "Pinky": "Meñique",
   "Pinterest board": "Tablero de Pinterest",
   "Pinterest is loading…": "Pinterest está cargando…",
+  "Play": "Reproducir",
+  "Play / pause": "Reproducir / pausar",
+  "Playback": "Reproducción",
+  "Playback speed": "Velocidad de reproducción",
+  "Playback time": "Tiempo de reproducción",
   "Playlist playing": "Lista reproduciéndose",
   "Pointer devices this computer reports, detected live while you use the program.": "Dispositivos de puntero que este ordenador informa, detectados en vivo mientras usas el programa.",
   "Pomodoro focus timer": "Temporizador de enfoque Pomodoro",
@@ -3518,11 +3612,15 @@ window.TailRefLocales = {
   "Poses could not be exported": "No se pudieron exportar las poses",
   "Poses could not be imported": "No se pudieron importar las poses",
   "Posing a 3D character is easier than it looks. You pose it, you look from the angle you like, and you send it to the canvas. That's all.": "Posar un personaje 3D es más fácil de lo que parece. Lo posas, miras desde el ángulo que te gusta y lo envías al lienzo. Eso es todo.",
+  "Poster updated": "Miniatura actualizada",
   "Preferences backup": "Copia de preferencias",
   "Preferences could not be saved": "No se pudieron guardar las preferencias",
   "Preferences saved": "Preferencias guardadas",
+  "Preparing a large video can take several minutes.": "Preparar un vídeo grande puede tardar varios minutos.",
   "Preparing preview…": "Preparando vista previa…",
   "Preparing to restart...": "Preparando el reinicio...",
+  "Preparing video for playback… {n}%": "Preparando el vídeo para reproducirlo… {n} %",
+  "Preparing video…": "Preparando el vídeo…",
   "Presentation mode": "Modo presentación",
   "Presentation mode (Esc to exit)": "Modo presentación (Esc para salir)",
   "Preset colors": "Colores predefinidos",
@@ -3539,7 +3637,9 @@ window.TailRefLocales = {
   "Preview": "Vista previa",
   "Preview failed": "Error en la vista previa",
   "Preview render": "Renderizado de vista previa",
+  "Previous / next frame (pauses)": "Fotograma anterior / siguiente (pausa)",
   "Previous boards are in the archive": "Los tableros anteriores están en el archivo",
+  "Previous frame": "Fotograma anterior",
   "Printmaking": "Grabado",
   "Properties": "Propiedades",
   "Purity": "Pureza",
@@ -3581,6 +3681,7 @@ window.TailRefLocales = {
   "Refresh": "Actualizar",
   "Relaxed": "Relajado",
   "Release notes": "Notas de la versión",
+  "Relink video": "Volver a vincular vídeo",
   "Remove": "Quitar",
   "Remove HDRI environment": "Quitar entorno HDRI",
   "Remove PNG tip": "Quitar punta PNG",
@@ -3706,6 +3807,7 @@ window.TailRefLocales = {
   "Second tip size": "Tamaño de la segunda punta",
   "Second tip spacing": "Espaciado de la segunda punta",
   "Secondary text": "Texto secundario",
+  "Seek": "Buscar",
   "Select": "Seleccionar",
   "Select (V)": "Seleccionar (V)",
   "Select / Move (V)": "Seleccionar / Mover (V)",
@@ -3732,6 +3834,7 @@ window.TailRefLocales = {
   "Set as pose target": "Establecer como objetivo de pose",
   "Set brush size by dragging": "Fijar tamaño del pincel arrastrando",
   "Set opacity by dragging": "Fijar opacidad arrastrando",
+  "Set poster from current frame": "Usar el fotograma actual como miniatura",
   "Set size with balloon at cursor base": "Fija el tamaño con el globo en la base del cursor",
   "Sets the pose base: T-pose opens arms fully horizontal, A-pose lowers them 45°. Saved poses are applied on top of this base.": "Fija la base de la pose: la pose T abre los brazos totalmente horizontales, la pose A los baja 45°. Las poses guardadas se aplican sobre esta base.",
   "Settings": "Ajustes",
@@ -3750,6 +3853,7 @@ window.TailRefLocales = {
   "Shape tool — each press cycles arrow → rectangle → ellipse → highlighter": "Herramienta de forma — cada pulsación alterna flecha → rectángulo → elipse → resaltador",
   "Shape tools": "Herramientas de forma",
   "Shape — press again to cycle shape type (arrow, rectangle, circle…)": "Forma — pulsa otra vez para alternar el tipo de forma (flecha, rectángulo, círculo…)",
+  "Shift + left / right arrow": "Mayús + flecha izquierda / derecha",
   "Shift / Ctrl + click": "Mayús / Ctrl + clic",
   "Shortcuts": "Atajos",
   "Shoulder joint rotated — one arm raised": "Articulación del hombro rotada — un brazo en alto",
@@ -3806,6 +3910,7 @@ window.TailRefLocales = {
   "Soft Round": "Suave redondo",
   "Soft light": "Luz suave",
   "Soft transitions, spray, fog and fine-detail spray tips": "Transiciones suaves, aerosoles, niebla y puntas de aerosol de detalle fino",
+  "Some older project data could not be migrated. The original data was kept, and no existing projects were overwritten.": "No se pudieron migrar algunos datos de proyectos antiguos. Los datos originales se conservaron y no se sobrescribieron los proyectos existentes.",
   "Sound": "Sonido",
   "Space + drag / Middle mouse": "Espacio + arrastrar / botón central del ratón",
   "Spacing": "Espaciado",
@@ -3868,19 +3973,30 @@ window.TailRefLocales = {
   "The character is gone — press F (or ⌖ Focus) and it comes back to the middle.": "El personaje ha desaparecido — pulsa F (o ⌖ Foco) y vuelve al centro.",
   "The component design of the program — how buttons, bars and windows look. Colors still come from the theme; the two layers are independent.": "El diseño de componentes del programa: cómo se ven los botones, las barras y las ventanas. Los colores siguen viniendo del tema; las dos capas son independientes.",
   "The current TailRef interface — default, always available.": "La interfaz actual de TailRef: predeterminada, siempre disponible.",
+  "The current frame could not be added.": "No se pudo añadir el fotograma actual.",
   "The date this desktop app was packaged. Empty means a development run.": "La fecha en que se empaquetó esta aplicación de escritorio. Vacío significa una ejecución de desarrollo.",
   "The eye icon hides a part, the frame shows only that part. Background settings are in the left strip.": "El icono de ojo oculta una parte, el marco muestra solo esa parte. Los ajustes de fondo están en la franja izquierda.",
+  "The file has no video track.": "El archivo no tiene pista de vídeo.",
   "The gizmo's own X/Y/Z axes": "Los ejes X/Y/Z propios del manipulador",
   "The graphics adapter the program renders with, as reported by your GPU driver.": "El adaptador gráfico con el que renderiza el programa, según informa tu controlador de GPU.",
   "The key guide shows every shortcut with its action; open it any time.": "La guía de teclas muestra cada atajo con su acción; ábrela en cualquier momento.",
+  "The oldest video was stopped to keep playback smooth.": "Se detuvo el vídeo más antiguo para mantener una reproducción fluida.",
   "The panel closed — click 3D at the top to open it again.": "El panel se cerró — haz clic en 3D arriba para volver a abrirlo.",
   "The path was copied to the clipboard; paste it into the address bar to open.": "La ruta se copió al portapapeles; pégala en la barra de direcciones para abrirla.",
   "The pose is a mess — press ⟲ Reset in the POSE card.": "La pose es un desastre — pulsa ⟲ Restablecer en la tarjeta POSE.",
+  "The prepared video exceeds the output size limit.": "El vídeo preparado supera el límite de tamaño de salida.",
+  "The selected file is not a video.": "El archivo seleccionado no es un vídeo.",
   "The seven theme colors: background, panel surface, borders, text, secondary text, accent and the text color drawn on top of the accent.": "Los siete colores del tema: fondo, superficie del panel, bordes, texto, texto secundario, acento y el color del texto dibujado sobre el acento.",
   "The slider button in the toolbox: size, opacity, hardness, spacing, smoothing and": "El botón deslizador de la caja de herramientas: tamaño, opacidad, dureza, espaciado, suavizado y",
   "The underlying engine versions of this desktop app.": "Las versiones de motor subyacentes de esta aplicación de escritorio.",
   "The update could not be completed.": "No se pudo completar la actualización.",
   "The version you are running right now.": "La versión que estás ejecutando ahora.",
+  "The video could not be prepared for playback.": "No se pudo preparar el vídeo para reproducirlo.",
+  "The video could not be read.": "No se pudo leer el vídeo.",
+  "The video file path is not valid.": "La ruta del archivo de vídeo no es válida.",
+  "The video is too large.": "El vídeo es demasiado grande.",
+  "The video is too long to prepare.": "El vídeo es demasiado largo para prepararlo.",
+  "The video tools are not available.": "Las herramientas de vídeo no están disponibles.",
   "The window stays in front of everything including the Windows taskbar — on by default at launch. Press the button to turn it off": "La ventana se queda delante de todo, incluida la barra de tareas de Windows — activada por defecto al iniciar. Pulsa el botón para desactivarla",
   "The {count} items on this board and its 3D/camera data will be deleted.": "Los {count} elementos de este tablero y sus datos de 3D/cámara se eliminarán.",
   "Theme": "Tema",
@@ -3898,9 +4014,13 @@ window.TailRefLocales = {
   "These files could not be added. Try PNG, JPG, WebP, GIF, AVIF, TIFF or BMP.": "No se pudieron añadir estos archivos. Prueba con PNG, JPG, WebP, GIF, AVIF, TIFF o BMP.",
   "These settings already have “{name}”; no new copy was created, the existing brush was selected.": "Estos ajustes ya tienen «{name}»; no se creó una copia nueva, se seleccionó el pincel existente.",
   "This backup will be loaded in place of the current boards. Continue?": "Esta copia de seguridad se cargará en lugar de los tableros actuales. ¿Continuar?",
+  "This file is too large to paste. Drag it from disk instead.": "Este archivo es demasiado grande para pegarlo. Arrástralo desde el disco.",
   "This file will be loaded in place of the current boards. Continue?": "Este archivo se cargará en lugar de los tableros actuales. ¿Continuar?",
   "This interface is a work in progress — rough spots will be polished over time.": "Esta interfaz está en desarrollo: los detalles ásperos se pulirán con el tiempo.",
+  "This layer has reached the 5,000-stroke limit. Create a new layer to continue. No existing strokes were removed.": "Esta capa ha alcanzado el límite de 5000 trazos. Crea una capa nueva para continuar. No se han eliminado los trazos existentes.",
   "This version is skipped. A manual check still shows it.": "Esta versión está omitida. Una comprobación manual todavía la muestra.",
+  "This video file is damaged or could not be read.": "Este archivo de vídeo está dañado o no se pudo leer.",
+  "This video format is not supported.": "Este formato de vídeo no es compatible.",
   "Thumb": "Pulgar",
   "Tight layout selected manually.": "Diseño compacto seleccionado manualmente.",
   "Tile and 3D quality reverted to Auto": "Mosaico y calidad 3D vueltos a Automático",
@@ -3957,6 +4077,7 @@ window.TailRefLocales = {
   "Undo up to here ({n} steps)": "Deshacer hasta aquí ({n} pasos)",
   "Undo visibility": "Deshacer visibilidad",
   "Ungroup (G)": "Desagrupar (G)",
+  "Unmute": "Activar sonido",
   "Unsupported image format": "Formato de imagen no compatible",
   "Untitled Canvas": "Lienzo sin título",
   "Up": "Arriba",
@@ -3973,15 +4094,26 @@ window.TailRefLocales = {
   "Version {v} is available.": "La versión {v} está disponible.",
   "Vertical flip chance": "Probabilidad de volteo vertical",
   "Vertical mirroring": "Espejo vertical",
+  "Video": "Vídeo",
+  "Video (player open)": "Vídeo (reproductor abierto)",
+  "Video cannot be played": "No se puede reproducir el vídeo",
+  "Video controls": "Controles de vídeo",
+  "Video is larger than {size}. Preparing it may take a long time and use extra disk space. Continue?": "El vídeo supera {size}. Prepararlo puede tardar mucho y usar espacio adicional en disco. ¿Continuar?",
+  "Video preparation is not available in this build.": "La preparación de vídeo no está disponible en esta versión.",
+  "Video preparation was cancelled.": "Se canceló la preparación del vídeo.",
+  "Video source is missing. Relink the file to play it.": "Falta la fuente del vídeo. Vuelve a vincular el archivo para reproducirlo.",
+  "Video zoom": "Zoom de vídeo",
   "View": "Vista",
   "View auto-tightened in the small window.": "Vista compactada automáticamente en la ventana pequeña.",
   "View presets": "Vistas predefinidas",
   "Vignette": "Viñeta",
   "Visibility": "Visibilidad",
   "Visible Area": "Área visible",
+  "Volume": "Volumen",
   "WATERCOLOR PACK · WATERCOLOR BRUSHES": "PAQUETE DE ACUARELA · PINCELES DE ACUARELA",
   "WORKSPACE": "ESPACIO DE TRABAJO",
   "Waist": "Cintura",
+  "Wait for the video frame, then try again.": "Espera a que el fotograma del vídeo esté listo y vuelve a intentarlo.",
   "Waiting for key…": "Esperando tecla…",
   "Warmth": "Calidez",
   "Watercolor": "Acuarela",
@@ -4032,6 +4164,7 @@ window.TailRefLocales = {
   "Zoom in (Shift to zoom out)": "Acercar (Mayús para alejar)",
   "Zoom in (Z)": "Acercar (Z)",
   "Zoom in reference": "Acercar referencia",
+  "Zoom inside the video (100–800%)": "Zoom dentro del vídeo (100–800 %)",
   "Zoom level": "Nivel de zoom",
   "Zoom out": "Alejar",
   "Zoom out (Ctrl+-)": "Alejar (Ctrl+-)",
@@ -4135,6 +4268,9 @@ window.TailRefLocales = {
   "{n} images saved": "{n} imágenes guardadas",
   "{n} poses exported": "{n} poses exportadas",
   "{n} poses imported": "{n} poses importadas",
+  "{n} videos added": "{n} vídeos añadidos",
+  "{n} videos added · {m} failed": "{n} vídeos añadidos · {m} fallidos",
+  "{n} videos could not be added": "{n} vídeos no se pudieron añadir",
   "{p}%": "{p} %",
   "— the pose lands as a layer on the drawing canvas and you can paint over it.": "— la pose aterriza como capa en el lienzo de dibujo y puedes pintar encima.",
   "“{key}” is already used by “{action}”.": "«{key}» ya lo usa «{action}».",
@@ -4158,7 +4294,7 @@ window.TailRefLocales = {
   "⟲ Reset everything": "⟲ Restablecer todo",
   "⟳ Rotate gizmo": "⟳ Rotar manipulador",
   },
-  /* fr — 1690 anahtar */
+  /* fr — 1758 anahtar */
   "fr": {
   " (Ctrl+Shift+S also works). Choose size and background in the dialog,": " (Ctrl+Maj+S fonctionne aussi). Choisis taille et arrière-plan dans la boîte de dialogue,",
   " hardness": " dureté",
@@ -4242,6 +4378,7 @@ window.TailRefLocales = {
   "Add Effects Layer": "Ajouter un calque d’effets",
   "Add all ArtStation images visible on screen to the board": "Ajouter au tableau toutes les images ArtStation visibles à l'écran",
   "Add all Pinterest images visible on screen to the board": "Ajouter au tableau toutes les images Pinterest visibles à l'écran",
+  "Add current frame to board": "Ajouter l’image actuelle au tableau",
   "Add global layer": "Ajouter un calque global",
   "Add image (Ctrl+O)": "Ajouter une image (Ctrl+O)",
   "Add image layer": "Ajouter un calque d'image",
@@ -4327,6 +4464,9 @@ window.TailRefLocales = {
   "BRUSH TEST AREA": "ZONE DE TEST DU PINCEAU",
   "BRUSH TIPS": "POINTES DE PINCEAU",
   "Back": "Retour",
+  "Back / forward 1 second": "Reculer / avancer de 1 seconde",
+  "Back / forward 5 seconds": "Reculer / avancer de 5 secondes",
+  "Back 5 seconds": "Reculer de 5 secondes",
   "Back to auto": "Revenir à Auto",
   "Backdrop": "Fond de scène",
   "Background": "Arrière-plan",
@@ -4425,6 +4565,7 @@ window.TailRefLocales = {
   "Camera type": "Type de caméra",
   "Camera: orbit, zoom in": "Caméra : orbite, zoom avant",
   "Cancel": "Annuler",
+  "Cancel preparation": "Annuler la préparation",
   "Canvas": "Canevas",
   "Canvas 1": "Canevas 1",
   "Canvas background": "Arrière-plan du canevas",
@@ -4470,6 +4611,7 @@ window.TailRefLocales = {
   "Close brush panel": "Fermer le panneau du pinceau",
   "Close library": "Fermer la bibliothèque",
   "Close panel": "Fermer le panneau",
+  "Close player": "Fermer le lecteur",
   "Close reference board": "Fermer le tableau de référence",
   "Close the brush creator": "Fermer le créateur de pinceaux",
   "Close the key guide": "Fermer le guide des touches",
@@ -4528,6 +4670,7 @@ window.TailRefLocales = {
   "Crosshair only": "Croix seule",
   "Ctrl+Shift+S opens the dialog · Ctrl+Shift+Alt+S captures straight to the board. Depth is 8-bit, not 16-bit.": "Ctrl+Maj+S ouvre la boîte de dialogue · Ctrl+Maj+Alt+S capture directement au tableau. La profondeur est 8 bits, pas 16.",
   "Current boards will be replaced by this backup; changes after the backup are lost. The current state is also stored as an \"emergency\" backup.": "Les tableaux actuels seront remplacés par cette sauvegarde ; les modifications après la sauvegarde seront perdues. L'état actuel est aussi conservé comme sauvegarde « d'urgence ».",
+  "Current frame added to the board": "Image actuelle ajoutée au tableau",
   "Current version": "Version actuelle",
   "Currently: Tile {tile} · 3D {q3}": "Actuellement : Tuile {tile} · 3D {q3}",
   "Currently: –": "Actuellement : –",
@@ -4585,6 +4728,9 @@ window.TailRefLocales = {
   "Document · print and sharing": "Document · imprimer et partager",
   "Double": "Double",
   "Double-click (empty area)": "Double-clic (zone vide)",
+  "Double-click a video": "Double-cliquez sur une vidéo",
+  "Double-click a video to open the player": "Double-cliquez sur une vidéo pour ouvrir le lecteur",
+  "Double-click to fit": "Double-cliquez pour ajuster",
   "Double-click to rename": "Double-cliquez pour renommer",
   "Double-click to type manually": "Double-cliquez pour saisir manuellement",
   "Down": "Descendre",
@@ -4593,6 +4739,7 @@ window.TailRefLocales = {
   "Draft": "Brouillon",
   "Drag images from here onto the canvas to use them as references.": "Tirez les images d'ici vers le canevas pour les utiliser comme références.",
   "Drag images here": "Glissez des images ici",
+  "Drag inside a zoomed video": "Faites glisser dans une vidéo zoomée",
   "Drag to change panel width": "Glissez pour changer la largeur du panneau",
   "Drag to change width": "Glissez pour changer la largeur",
   "Drag to draw; change settings and try a new stroke.": "Tirez pour dessiner ; changez les réglages et essayez un nouveau trait.",
@@ -4727,6 +4874,8 @@ window.TailRefLocales = {
   "Font size of newly added text items.": "Taille de police des nouveaux éléments de texte.",
   "Foreground/background jitter": "Variation premier/arrière-plan",
   "Format": "Format",
+  "Forward 5 seconds": "Avancer de 5 secondes",
+  "Frame": "Image",
   "Frame all poses": "Cadrer toutes les poses",
   "Free": "Libre",
   "Free all axes": "Libérer tous les axes",
@@ -4864,6 +5013,7 @@ window.TailRefLocales = {
   "Import poses from a JSON file": "Importer des poses depuis un fichier JSON",
   "Import preferences": "Importer les préférences",
   "Important": "Important",
+  "Importing video…": "Importation de la vidéo…",
   "In the POSE card, turn Controls on. A small circle appears on each joint: shoulder, elbow, knee and so on. You pose the character by grabbing these circles.": "Dans la carte POSE, activez Commandes. Un petit anneau apparaît sur chaque articulation : épaule, coude, genou, etc. Vous posez le personnage en attrapant ces anneaux.",
   "In the SAVE card, press ○ Save. You can give it a name first. Click a saved pose later and the character returns to exactly that pose.": "Dans la carte ENREGISTRER, appuyez sur ○ Enregistrer. Vous pouvez d'abord lui donner un nom. Cliquez plus tard sur une pose enregistrée et le personnage reprend exactement cette pose.",
   "In the TOOLS card, press ◉ Capture (Ctrl+Shift+S also works). Choose a size, check it with Preview render, then press Add to board. The pose becomes an image on your board, ready to draw over.": "Dans la carte OUTILS, appuyez sur ◉ Capturer (Ctrl+Shift+S fonctionne aussi). Choisissez une taille, vérifiez avec Rendu d'aperçu, puis appuyez sur Ajouter au tableau. La pose devient une image sur votre tableau, prête à être dessinée par-dessus.",
@@ -4939,6 +5089,7 @@ window.TailRefLocales = {
   "Layout name": "Nom du layout",
   "Leave mask editing": "Quitter l'édition du masque",
   "Left": "Gauche",
+  "Left / right arrow": "Flèche gauche / droite",
   "Light color: 2000 K candle-red warmth, 5600 K daylight, 12000 K cold ice blue.": "Couleur de la lumière : 2000 K rouge-bougie chaleureux, 5600 K lumière du jour, 12000 K bleu glacier froid.",
   "Light tilt: 0° hits from the horizon, 90° drops straight from above.": "Inclinaison de la lumière : 0° arrive depuis l'horizon, 90° tombe à la verticale du dessus.",
   "Light to edit": "Lumière à éditer",
@@ -4973,6 +5124,7 @@ window.TailRefLocales = {
   "Lock layer (no drawing)": "Verrouiller le calque (aucun dessin)",
   "Lock the selected image": "Verrouiller l'image sélectionnée",
   "Login data is cleared; you will need to sign in again.": "Les données de session sont effacées ; vous devrez vous reconnecter.",
+  "Loop": "Boucle",
   "Lossless · transparent": "Sans perte · transparent",
   "Lossless; supports transparent background.": "Sans perte ; prend en charge un arrière-plan transparent.",
   "Low": "Basse",
@@ -5036,6 +5188,7 @@ window.TailRefLocales = {
   "Move · Rotate · Scale modes": "Modes Déplacer · Rotation · Échelle",
   "Multi-select": "Sélection multiple",
   "Multiply": "Produit",
+  "Mute": "Couper le son",
   "My theme": "Mon thème",
   "Name": "Nom",
   "Name is empty": "Le nom est vide",
@@ -5056,6 +5209,7 @@ window.TailRefLocales = {
   "New layer": "Nouveau calque",
   "New text defaults": "Valeurs par défaut du nouveau texte",
   "Next": "Suivant",
+  "Next frame": "Image suivante",
   "Nib pen, broad nib, brush lettering and fixed-angle chisel tips": "Plume, plume large, lettrage au pinceau et pointes de burin à angle fixe",
   "No arm bone found for A-pose": "Aucun os de bras trouvé pour la pose A",
   "No backups yet. Try again in a few minutes while Settings → \"Auto backup\" is on.": "Pas encore de sauvegardes. Réessayez dans quelques minutes lorsque Réglages → « Sauvegarde auto » est activé.",
@@ -5098,7 +5252,7 @@ window.TailRefLocales = {
   "On": "Activé",
   "On Top": "Au-dessus",
   "On Top (Ctrl+T)": "Au-dessus (Ctrl+T)",
-  "Only images and GIFs can be added to the board · video support in development": "Seules les images et les GIF peuvent être ajoutés au tableau · prise en charge vidéo en cours de développement",
+  "Only images and videos can be added to the board": "Seules les images et les vidéos peuvent être ajoutées au tableau",
   "Opacity": "Opacité",
   "Opacity jitter": "Variation d'opacité",
   "Opacity source": "Source d'opacité",
@@ -5118,6 +5272,7 @@ window.TailRefLocales = {
   "Open the floating key guide: which key does what.": "Ouvre le guide des touches flottant : quelle touche fait quoi.",
   "Open the folder of the saved images": "Ouvrir le dossier des images enregistrées",
   "Open the illustrated 4-step 3D guide": "Ouvre le guide 3D illustré en 4 étapes",
+  "Open the player for the selected video": "Ouvrir le lecteur pour la vidéo sélectionnée",
   "Open the simple 4-step 3D guide": "Ouvrir le guide 3D simple en 4 étapes",
   "Open trash": "Ouvrir la corbeille",
   "Open/close the key guide (Which key does what?)": "Ouvrir/fermer le guide des touches (Quelle touche fait quoi ?)",
@@ -5149,6 +5304,7 @@ window.TailRefLocales = {
   "Pan (H)": "Déplacer (H)",
   "Pan (Space)": "Déplacer (Espace)",
   "Pan the canvas": "Déplace le canevas",
+  "Pan the video (the board does not move)": "Déplacer la vidéo (le tableau ne bouge pas)",
   "Panel": "Panneau",
   "Panel column width": "Largeur de la colonne de panneaux",
   "Panel opacity": "Opacité des panneaux",
@@ -5165,6 +5321,7 @@ window.TailRefLocales = {
   "Paste a playlist link and press Load": "Collez un lien de playlist et appuyez sur Charger",
   "Paste image from clipboard": "Coller l'image depuis le presse-papiers",
   "Path: {path}": "Chemin : {path}",
+  "Pause": "Pause",
   "Pen": "Stylo",
   "Pen pressure": "Pression du stylet",
   "Pencil": "Crayon",
@@ -5189,6 +5346,11 @@ window.TailRefLocales = {
   "Pinky": "Auriculaire",
   "Pinterest board": "Tableau Pinterest",
   "Pinterest is loading…": "Pinterest se charge…",
+  "Play": "Lire",
+  "Play / pause": "Lire / pause",
+  "Playback": "Lecture",
+  "Playback speed": "Vitesse de lecture",
+  "Playback time": "Durée de lecture",
   "Playlist playing": "Playlist en lecture",
   "Pointer devices this computer reports, detected live while you use the program.": "Périphériques de pointage que cet ordinateur signale, détectés en direct pendant que vous utilisez le programme.",
   "Pomodoro focus timer": "Minuteur de focus Pomodoro",
@@ -5211,11 +5373,15 @@ window.TailRefLocales = {
   "Poses could not be exported": "Impossible d'exporter les poses",
   "Poses could not be imported": "Impossible d'importer les poses",
   "Posing a 3D character is easier than it looks. You pose it, you look from the angle you like, and you send it to the canvas. That's all.": "Poser un personnage 3D est plus simple qu'il n'y paraît. Vous posez, vous regardez sous l'angle qui vous plaît, et vous l'envoyez sur le canevas. C'est tout.",
+  "Poster updated": "Miniature mise à jour",
   "Preferences backup": "Sauvegarde des préférences",
   "Preferences could not be saved": "Les préférences n'ont pas pu être enregistrées",
   "Preferences saved": "Préférences enregistrées",
+  "Preparing a large video can take several minutes.": "La préparation d’une grande vidéo peut prendre plusieurs minutes.",
   "Preparing preview…": "Préparation de l'aperçu…",
   "Preparing to restart...": "Préparation du redémarrage...",
+  "Preparing video for playback… {n}%": "Préparation de la vidéo pour la lecture… {n} %",
+  "Preparing video…": "Préparation de la vidéo…",
   "Presentation mode": "Mode présentation",
   "Presentation mode (Esc to exit)": "Mode présentation (Échap pour sortir)",
   "Preset colors": "Couleurs prédéfinies",
@@ -5232,7 +5398,9 @@ window.TailRefLocales = {
   "Preview": "Aperçu",
   "Preview failed": "Échec de l'aperçu",
   "Preview render": "Rendu d'aperçu",
+  "Previous / next frame (pauses)": "Image précédente / suivante (met en pause)",
   "Previous boards are in the archive": "Les tableaux précédents sont dans l’archive",
+  "Previous frame": "Image précédente",
   "Printmaking": "Gravure",
   "Properties": "Propriétés",
   "Purity": "Pureté",
@@ -5274,6 +5442,7 @@ window.TailRefLocales = {
   "Refresh": "Rafraîchir",
   "Relaxed": "Détendu",
   "Release notes": "Notes de version",
+  "Relink video": "Relier la vidéo",
   "Remove": "Retirer",
   "Remove HDRI environment": "Retirer l'environnement HDRI",
   "Remove PNG tip": "Retirer la pointe PNG",
@@ -5399,6 +5568,7 @@ window.TailRefLocales = {
   "Second tip size": "Taille de la deuxième pointe",
   "Second tip spacing": "Espacement de la deuxième pointe",
   "Secondary text": "Texte secondaire",
+  "Seek": "Naviguer",
   "Select": "Sélectionner",
   "Select (V)": "Sélectionner (V)",
   "Select / Move (V)": "Sélectionner / Déplacer (V)",
@@ -5425,6 +5595,7 @@ window.TailRefLocales = {
   "Set as pose target": "Définir comme cible de pose",
   "Set brush size by dragging": "Fixer la taille du pinceau en glissant",
   "Set opacity by dragging": "Fixer l'opacité en glissant",
+  "Set poster from current frame": "Définir la miniature sur l’image actuelle",
   "Set size with balloon at cursor base": "Fixe la taille avec le ballon à la base du curseur",
   "Sets the pose base: T-pose opens arms fully horizontal, A-pose lowers them 45°. Saved poses are applied on top of this base.": "Fixe la base de la pose : la pose T ouvre les bras tout à fait horizontaux, la pose A les abaisse de 45°. Les poses enregistrées s'appliquent par-dessus cette base.",
   "Settings": "Paramètres",
@@ -5443,6 +5614,7 @@ window.TailRefLocales = {
   "Shape tool — each press cycles arrow → rectangle → ellipse → highlighter": "Outil de forme — chaque pression alterne flèche → rectangle → ellipse → surligneur",
   "Shape tools": "Outils de forme",
   "Shape — press again to cycle shape type (arrow, rectangle, circle…)": "Forme — appuyez encore pour changer le type de forme (flèche, rectangle, cercle…)",
+  "Shift + left / right arrow": "Maj + flèche gauche / droite",
   "Shift / Ctrl + click": "Maj / Ctrl + clic",
   "Shortcuts": "Raccourcis",
   "Shoulder joint rotated — one arm raised": "Articulation de l'épaule tournée — un bras levé",
@@ -5499,6 +5671,7 @@ window.TailRefLocales = {
   "Soft Round": "Doux rond",
   "Soft light": "Lumière douce",
   "Soft transitions, spray, fog and fine-detail spray tips": "Transitions douces, spray, brouillard et buses de spray fin",
+  "Some older project data could not be migrated. The original data was kept, and no existing projects were overwritten.": "Certaines données d’anciens projets n’ont pas pu être migrées. Les données d’origine ont été conservées et aucun projet existant n’a été écrasé.",
   "Sound": "Son",
   "Space + drag / Middle mouse": "Espace + glisser / souris du milieu",
   "Spacing": "Espacement",
@@ -5561,19 +5734,30 @@ window.TailRefLocales = {
   "The character is gone — press F (or ⌖ Focus) and it comes back to the middle.": "Le personnage a disparu — appuyez sur F (ou ⌖ Focus), il revient au centre.",
   "The component design of the program — how buttons, bars and windows look. Colors still come from the theme; the two layers are independent.": "Le design des composants du programme — l'apparence des boutons, barres et fenêtres. Les couleurs viennent toujours du thème ; les deux couches sont indépendantes.",
   "The current TailRef interface — default, always available.": "L'interface TailRef actuelle — par défaut, toujours disponible.",
+  "The current frame could not be added.": "L’image actuelle n’a pas pu être ajoutée.",
   "The date this desktop app was packaged. Empty means a development run.": "La date à laquelle cette application de bureau a été empaquetée. Vide signifie une exécution de développement.",
   "The eye icon hides a part, the frame shows only that part. Background settings are in the left strip.": "L'icône œil masque une partie, le cadre ne montre que cette partie. Les réglages d'arrière-plan sont dans la bande de gauche.",
+  "The file has no video track.": "Le fichier ne contient aucune piste vidéo.",
   "The gizmo's own X/Y/Z axes": "Les axes X/Y/Z propres au gimbal",
   "The graphics adapter the program renders with, as reported by your GPU driver.": "L'adaptateur graphique avec lequel le programme effectue le rendu, tel que signalé par votre pilote GPU.",
   "The key guide shows every shortcut with its action; open it any time.": "Le guide des touches montre chaque raccourci avec son action ; ouvrez-le à tout moment.",
+  "The oldest video was stopped to keep playback smooth.": "La vidéo la plus ancienne a été arrêtée pour préserver la fluidité.",
   "The panel closed — click 3D at the top to open it again.": "Le panneau s'est fermé — cliquez sur 3D en haut pour le rouvrir.",
   "The path was copied to the clipboard; paste it into the address bar to open.": "Le chemin a été copié dans le presse-papiers ; collez-le dans la barre d'adresse pour l'ouvrir.",
   "The pose is a mess — press ⟲ Reset in the POSE card.": "La pose est un désastre — appuyez sur ⟲ Réinitialiser dans la carte POSE.",
+  "The prepared video exceeds the output size limit.": "La vidéo préparée dépasse la limite de taille de sortie.",
+  "The selected file is not a video.": "Le fichier sélectionné n’est pas une vidéo.",
   "The seven theme colors: background, panel surface, borders, text, secondary text, accent and the text color drawn on top of the accent.": "Les sept couleurs du thème : arrière-plan, surface du panneau, bordures, texte, texte secondaire, accent et la couleur du texte dessiné sur l'accent.",
   "The slider button in the toolbox: size, opacity, hardness, spacing, smoothing and": "Le bouton curseur de la boîte à outils : taille, opacité, dureté, espacement, lissage et",
   "The underlying engine versions of this desktop app.": "Les versions de moteur sous-jacentes de cette application de bureau.",
   "The update could not be completed.": "La mise à jour n'a pas pu être terminée.",
   "The version you are running right now.": "La version que vous exécutez actuellement.",
+  "The video could not be prepared for playback.": "La vidéo n’a pas pu être préparée pour la lecture.",
+  "The video could not be read.": "La vidéo n’a pas pu être lue.",
+  "The video file path is not valid.": "Le chemin du fichier vidéo n’est pas valide.",
+  "The video is too large.": "La vidéo est trop volumineuse.",
+  "The video is too long to prepare.": "La vidéo est trop longue pour être préparée.",
+  "The video tools are not available.": "Les outils vidéo ne sont pas disponibles.",
   "The window stays in front of everything including the Windows taskbar — on by default at launch. Press the button to turn it off": "La fenêtre reste devant tout, y compris la barre des tâches Windows — activée par défaut au lancement. Appuyez sur le bouton pour la désactiver",
   "The {count} items on this board and its 3D/camera data will be deleted.": "Les {count} éléments de ce tableau et ses données 3D/caméra seront supprimés.",
   "Theme": "Thème",
@@ -5591,9 +5775,13 @@ window.TailRefLocales = {
   "These files could not be added. Try PNG, JPG, WebP, GIF, AVIF, TIFF or BMP.": "Ces fichiers n’ont pas pu être ajoutés. Essayez PNG, JPG, WebP, GIF, AVIF, TIFF ou BMP.",
   "These settings already have “{name}”; no new copy was created, the existing brush was selected.": "Ces réglages ont déjà « {name} » ; aucune nouvelle copie n'a été créée, le pinceau existant a été sélectionné.",
   "This backup will be loaded in place of the current boards. Continue?": "Cette sauvegarde sera chargée à la place des tableaux actuels. Continuer ?",
+  "This file is too large to paste. Drag it from disk instead.": "Ce fichier est trop volumineux pour être collé. Faites-le glisser depuis le disque.",
   "This file will be loaded in place of the current boards. Continue?": "Ce fichier sera chargé à la place des tableaux actuels. Continuer ?",
   "This interface is a work in progress — rough spots will be polished over time.": "Cette interface est en cours de développement — les aspérités seront polies avec le temps.",
+  "This layer has reached the 5,000-stroke limit. Create a new layer to continue. No existing strokes were removed.": "Ce calque a atteint la limite de 5 000 traits. Créez un nouveau calque pour continuer. Aucun trait existant n’a été supprimé.",
   "This version is skipped. A manual check still shows it.": "Cette version est ignorée. Une vérification manuelle l'affiche toujours.",
+  "This video file is damaged or could not be read.": "Ce fichier vidéo est endommagé ou illisible.",
+  "This video format is not supported.": "Ce format vidéo n’est pas pris en charge.",
   "Thumb": "Pouce",
   "Tight layout selected manually.": "Mise en page serrée choisie manuellement.",
   "Tile and 3D quality reverted to Auto": "Tuiles et qualité 3D revenus en Auto",
@@ -5650,6 +5838,7 @@ window.TailRefLocales = {
   "Undo up to here ({n} steps)": "Annuler jusqu'ici ({n} étapes)",
   "Undo visibility": "Annuler la visibilité",
   "Ungroup (G)": "Dissocier le groupe (G)",
+  "Unmute": "Activer le son",
   "Unsupported image format": "Format d'image non pris en charge",
   "Untitled Canvas": "Toile sans titre",
   "Up": "Haut",
@@ -5666,15 +5855,26 @@ window.TailRefLocales = {
   "Version {v} is available.": "La version {v} est disponible.",
   "Vertical flip chance": "Probabilité de miroir vertical",
   "Vertical mirroring": "Miroir vertical",
-  "View": "Vue",
+  "Video": "Vidéo",
+  "Video (player open)": "Vidéo (lecteur ouvert)",
+  "Video cannot be played": "Impossible de lire la vidéo",
+  "Video controls": "Commandes vidéo",
+  "Video is larger than {size}. Preparing it may take a long time and use extra disk space. Continue?": "La vidéo dépasse {size}. Sa préparation peut prendre du temps et occuper de l’espace disque supplémentaire. Continuer ?",
+  "Video preparation is not available in this build.": "La préparation vidéo n’est pas disponible dans cette version.",
+  "Video preparation was cancelled.": "La préparation de la vidéo a été annulée.",
+  "Video source is missing. Relink the file to play it.": "La source vidéo est manquante. Reliez le fichier pour le lire.",
+  "Video zoom": "Zoom vidéo",
+  "View": "Affichage",
   "View auto-tightened in the small window.": "Vue resserrée automatiquement dans la petite fenêtre.",
   "View presets": "Préréglages de vue",
   "Vignette": "Vignette",
   "Visibility": "Visibilité",
   "Visible Area": "Zone visible",
+  "Volume": "Volume",
   "WATERCOLOR PACK · WATERCOLOR BRUSHES": "PACK AQUARELLE · PINCEAUX AQUARELLE",
   "WORKSPACE": "ESPACE DE TRAVAIL",
   "Waist": "Taille",
+  "Wait for the video frame, then try again.": "Attendez que l’image de la vidéo soit prête, puis réessayez.",
   "Waiting for key…": "En attente de touche…",
   "Warmth": "Chaleur",
   "Watercolor": "Aquarelle",
@@ -5725,6 +5925,7 @@ window.TailRefLocales = {
   "Zoom in (Shift to zoom out)": "Zoom avant (Maj pour zoom arrière)",
   "Zoom in (Z)": "Zoom avant (Z)",
   "Zoom in reference": "Zoom avant référence",
+  "Zoom inside the video (100–800%)": "Zoom dans la vidéo (100–800 %)",
   "Zoom level": "Niveau de zoom",
   "Zoom out": "Zoom arrière",
   "Zoom out (Ctrl+-)": "Zoom arrière (Ctrl+-)",
@@ -5828,6 +6029,9 @@ window.TailRefLocales = {
   "{n} images saved": "{n} images enregistrées",
   "{n} poses exported": "{n} poses exportées",
   "{n} poses imported": "{n} poses importées",
+  "{n} videos added": "{n} vidéos ajoutées",
+  "{n} videos added · {m} failed": "{n} vidéos ajoutées · {m} échouées",
+  "{n} videos could not be added": "{n} vidéos n'ont pas pu être ajoutées",
   "{p}%": "{p} %",
   "— the pose lands as a layer on the drawing canvas and you can paint over it.": "— la pose se pose comme calque sur le canevas de dessin et tu peux peindre par-dessus.",
   "“{key}” is already used by “{action}”.": "« {key} » est déjà utilisé par « {action} ».",
@@ -5851,7 +6055,7 @@ window.TailRefLocales = {
   "⟲ Reset everything": "⟲ Tout réinitialiser",
   "⟳ Rotate gizmo": "⟳ Tourner le gimbal",
   },
-  /* ja — 1690 anahtar */
+  /* ja — 1758 anahtar */
   "ja": {
   " (Ctrl+Shift+S also works). Choose size and background in the dialog,": " を押す（Ctrl+Shift+S でも可）。ダイアログでサイズと背景を選んで",
   " hardness": " 硬度",
@@ -5935,6 +6139,7 @@ window.TailRefLocales = {
   "Add Effects Layer": "エフェクトレイヤーを追加",
   "Add all ArtStation images visible on screen to the board": "画面に見えている ArtStation 画像をすべてボードに追加",
   "Add all Pinterest images visible on screen to the board": "画面に見えている Pinterest 画像をすべてボードに追加",
+  "Add current frame to board": "現在のフレームをボードに追加",
   "Add global layer": "グローバルレイヤーを追加",
   "Add image (Ctrl+O)": "画像を追加 (Ctrl+O)",
   "Add image layer": "画像レイヤーを追加",
@@ -6020,6 +6225,9 @@ window.TailRefLocales = {
   "BRUSH TEST AREA": "ブラシお試しエリア",
   "BRUSH TIPS": "ブラシのチップ",
   "Back": "戻る",
+  "Back / forward 1 second": "1秒戻る / 進む",
+  "Back / forward 5 seconds": "5秒戻る / 進む",
+  "Back 5 seconds": "5秒戻る",
   "Back to auto": "自動に戻す",
   "Backdrop": "背景幕",
   "Background": "背景",
@@ -6118,6 +6326,7 @@ window.TailRefLocales = {
   "Camera type": "カメラタイプ",
   "Camera: orbit, zoom in": "カメラ: オービット、拡大",
   "Cancel": "キャンセル",
+  "Cancel preparation": "準備をキャンセル",
   "Canvas": "キャンバス",
   "Canvas 1": "キャンバス 1",
   "Canvas background": "キャンバスの背景",
@@ -6163,6 +6372,7 @@ window.TailRefLocales = {
   "Close brush panel": "ブラシパネルを閉じる",
   "Close library": "ライブラリを閉じる",
   "Close panel": "パネルを閉じる",
+  "Close player": "プレーヤーを閉じる",
   "Close reference board": "リファレンスボードを閉じる",
   "Close the brush creator": "ブラシクリエイターを閉じる",
   "Close the key guide": "キーガイドを閉じる",
@@ -6221,6 +6431,7 @@ window.TailRefLocales = {
   "Crosshair only": "十字のみ",
   "Ctrl+Shift+S opens the dialog · Ctrl+Shift+Alt+S captures straight to the board. Depth is 8-bit, not 16-bit.": "Ctrl+Shift+S でダイアログ · Ctrl+Shift+Alt+S でボードに直接キャプチャ。階調は 8 ビットで 16 ビットではありません。",
   "Current boards will be replaced by this backup; changes after the backup are lost. The current state is also stored as an \"emergency\" backup.": "現在のボードはこのバックアップに置き換えられ、バックアップ以降の変更は失われます。現在の状態も「緊急」バックアップとして保存されます。",
+  "Current frame added to the board": "現在のフレームをボードに追加しました",
   "Current version": "現在のバージョン",
   "Currently: Tile {tile} · 3D {q3}": "現在: タイル {tile} · 3D {q3}",
   "Currently: –": "現在: –",
@@ -6278,6 +6489,9 @@ window.TailRefLocales = {
   "Document · print and sharing": "ドキュメント · 印刷と共有",
   "Double": "2 倍",
   "Double-click (empty area)": "ダブルクリック（空き領域）",
+  "Double-click a video": "動画をダブルクリック",
+  "Double-click a video to open the player": "動画をダブルクリックしてプレーヤーを開く",
+  "Double-click to fit": "ダブルクリックでフィット",
   "Double-click to rename": "ダブルクリックで名前を変更",
   "Double-click to type manually": "ダブルクリックして手動入力",
   "Down": "下へ",
@@ -6286,6 +6500,7 @@ window.TailRefLocales = {
   "Draft": "下書き",
   "Drag images from here onto the canvas to use them as references.": "ここからキャンバスへ画像をドラッグすると、リファレンスとして使えます。",
   "Drag images here": "画像をここへドラッグ",
+  "Drag inside a zoomed video": "ズームした動画内をドラッグ",
   "Drag to change panel width": "ドラッグでパネルの幅を変える",
   "Drag to change width": "ドラッグで幅を変える",
   "Drag to draw; change settings and try a new stroke.": "ドラッグして描きます。設定を変えて新しいストロークを試しましょう。",
@@ -6420,6 +6635,8 @@ window.TailRefLocales = {
   "Font size of newly added text items.": "新しく追加されるテキストのフォントサイズ。",
   "Foreground/background jitter": "前後ジッター",
   "Format": "形式",
+  "Forward 5 seconds": "5秒進む",
+  "Frame": "フレーム",
   "Frame all poses": "すべてのポーズを収める",
   "Free": "フリー",
   "Free all axes": "すべての軸を解放",
@@ -6557,6 +6774,7 @@ window.TailRefLocales = {
   "Import poses from a JSON file": "JSON ファイルからポーズを読み込む",
   "Import preferences": "設定をインポート",
   "Important": "重要",
+  "Importing video…": "動画を読み込み中…",
   "In the POSE card, turn Controls on. A small circle appears on each joint: shoulder, elbow, knee and so on. You pose the character by grabbing these circles.": "POSEカードで操作部をオンにします。肩・ひじ・ひざなど、各関節に小さなリングが表示されます。このリングをつかんでポーズを付けます。",
   "In the SAVE card, press ○ Save. You can give it a name first. Click a saved pose later and the character returns to exactly that pose.": "保存カードで○保存を押します。先に名前を付けることもできます。後で保存したポーズをクリックすると、キャラクターはそのポーズに正確に戻ります。",
   "In the TOOLS card, press ◉ Capture (Ctrl+Shift+S also works). Choose a size, check it with Preview render, then press Add to board. The pose becomes an image on your board, ready to draw over.": "ツールカードで◉キャプチャを押します（Ctrl+Shift+Sでも可）。サイズを選び、プレビューレンダーで確認してからボードに追加を押します。ポーズはボード上の画像になり、上から描けます。",
@@ -6632,6 +6850,7 @@ window.TailRefLocales = {
   "Layout name": "レイアウト名",
   "Leave mask editing": "マスク編集を終了",
   "Left": "左",
+  "Left / right arrow": "左右矢印",
   "Light color: 2000 K candle-red warmth, 5600 K daylight, 12000 K cold ice blue.": "光の色: 2000 K はロウソクの赤み、5600 K は昼光、12000 K は冷たい氷の青。",
   "Light tilt: 0° hits from the horizon, 90° drops straight from above.": "光の傾き: 0° は地平線から、90° は真上から降ります。",
   "Light to edit": "編集する光",
@@ -6666,6 +6885,7 @@ window.TailRefLocales = {
   "Lock layer (no drawing)": "レイヤーをロック（描けません）",
   "Lock the selected image": "選択した画像をロック",
   "Login data is cleared; you will need to sign in again.": "サインインデータは消去されます。再度サインインが必要です。",
+  "Loop": "ループ",
   "Lossless · transparent": "ロスレス · 透過",
   "Lossless; supports transparent background.": "ロスレス。透明背景に対応します。",
   "Low": "低",
@@ -6729,6 +6949,7 @@ window.TailRefLocales = {
   "Move · Rotate · Scale modes": "移動 · 回転 · 拡大縮小モード",
   "Multi-select": "複数選択",
   "Multiply": "乗算",
+  "Mute": "ミュート",
   "My theme": "マイテーマ",
   "Name": "名前",
   "Name is empty": "名前が空です",
@@ -6749,6 +6970,7 @@ window.TailRefLocales = {
   "New layer": "新規レイヤー",
   "New text defaults": "新規テキストの既定値",
   "Next": "次へ",
+  "Next frame": "次のフレーム",
   "Nib pen, broad nib, brush lettering and fixed-angle chisel tips": "ペン先、広いペン先、ブラシレタリング、固定角度の平筆チップ",
   "No arm bone found for A-pose": "Aポーズ用の腕ボーンが見つかりません",
   "No backups yet. Try again in a few minutes while Settings → \"Auto backup\" is on.": "バックアップはまだありません。設定 →「自動バックアップ」がオンの状態で数分後に再試行してください。",
@@ -6791,7 +7013,7 @@ window.TailRefLocales = {
   "On": "オン",
   "On Top": "最前面",
   "On Top (Ctrl+T)": "最前面 (Ctrl+T)",
-  "Only images and GIFs can be added to the board · video support in development": "ボードに追加できるのは画像と GIF のみです · 動画対応は開発中",
+  "Only images and videos can be added to the board": "ボードには画像と動画のみ追加できます",
   "Opacity": "不透明度",
   "Opacity jitter": "不透明度ジッター",
   "Opacity source": "不透明度ソース",
@@ -6811,6 +7033,7 @@ window.TailRefLocales = {
   "Open the floating key guide: which key does what.": "フローティングのキーガイドを開きます: どのキーが何をするか。",
   "Open the folder of the saved images": "保存された画像のフォルダーを開く",
   "Open the illustrated 4-step 3D guide": "図解付きの 4 ステップ 3D ガイドを開く",
+  "Open the player for the selected video": "選択した動画のプレーヤーを開く",
   "Open the simple 4-step 3D guide": "やさしい4ステップの3Dガイドを開く",
   "Open trash": "ごみ箱を開く",
   "Open/close the key guide (Which key does what?)": "キーガイドを開く / 閉じる（どのキーが何をする？）",
@@ -6842,6 +7065,7 @@ window.TailRefLocales = {
   "Pan (H)": "パン (H)",
   "Pan (Space)": "パン（スペース）",
   "Pan the canvas": "キャンバスをパン",
+  "Pan the video (the board does not move)": "動画をパン（ボードは動きません）",
   "Panel": "パネル",
   "Panel column width": "パネル列の幅",
   "Panel opacity": "パネルの不透明度",
@@ -6858,6 +7082,7 @@ window.TailRefLocales = {
   "Paste a playlist link and press Load": "プレイリストのリンクを貼って読み込みを押してください",
   "Paste image from clipboard": "クリップボードの画像を貼り付け",
   "Path: {path}": "パス: {path}",
+  "Pause": "一時停止",
   "Pen": "ペン",
   "Pen pressure": "ペン筆圧",
   "Pencil": "鉛筆",
@@ -6882,6 +7107,11 @@ window.TailRefLocales = {
   "Pinky": "小指",
   "Pinterest board": "Pinterest ボード",
   "Pinterest is loading…": "Pinterest を読み込み中…",
+  "Play": "再生",
+  "Play / pause": "再生 / 一時停止",
+  "Playback": "再生",
+  "Playback speed": "再生速度",
+  "Playback time": "再生時間",
   "Playlist playing": "再生中のプレイリスト",
   "Pointer devices this computer reports, detected live while you use the program.": "このパソコンが報告するポインターデバイス。使用中にリアルタイムで検出されます。",
   "Pomodoro focus timer": "ポモドーロ集中タイマー",
@@ -6904,11 +7134,15 @@ window.TailRefLocales = {
   "Poses could not be exported": "ポーズを書き出せませんでした",
   "Poses could not be imported": "ポーズを読み込めませんでした",
   "Posing a 3D character is easier than it looks. You pose it, you look from the angle you like, and you send it to the canvas. That's all.": "3Dキャラクターのポーズは思ったより簡単です。ポーズを付けて、好きな角度から見て、キャンバスに送るだけ。",
+  "Poster updated": "ポスターを更新しました",
   "Preferences backup": "設定のバックアップ",
   "Preferences could not be saved": "設定を保存できませんでした",
   "Preferences saved": "設定を保存しました",
+  "Preparing a large video can take several minutes.": "大きな動画の準備には数分かかることがあります。",
   "Preparing preview…": "プレビューを準備中…",
   "Preparing to restart...": "再起動を準備中...",
+  "Preparing video for playback… {n}%": "動画を再生用に準備中… {n}%",
+  "Preparing video…": "動画を準備中…",
   "Presentation mode": "プレゼンテーションモード",
   "Presentation mode (Esc to exit)": "プレゼンテーションモード (Esc で終了)",
   "Preset colors": "プリセットカラー",
@@ -6925,7 +7159,9 @@ window.TailRefLocales = {
   "Preview": "プレビュー",
   "Preview failed": "プレビューに失敗しました",
   "Preview render": "プレビューレンダー",
+  "Previous / next frame (pauses)": "前 / 次のフレーム（一時停止）",
   "Previous boards are in the archive": "以前のボードはアーカイブにあります",
+  "Previous frame": "前のフレーム",
   "Printmaking": "版画",
   "Properties": "プロパティ",
   "Purity": "純度",
@@ -6967,6 +7203,7 @@ window.TailRefLocales = {
   "Refresh": "更新",
   "Relaxed": "ゆったり",
   "Release notes": "リリースノート",
+  "Relink video": "動画を再リンク",
   "Remove": "取り外す",
   "Remove HDRI environment": "HDRI 環境を外す",
   "Remove PNG tip": "PNG チップを外す",
@@ -7092,6 +7329,7 @@ window.TailRefLocales = {
   "Second tip size": "第 2 チップのサイズ",
   "Second tip spacing": "第 2 チップの間隔",
   "Secondary text": "補助テキスト",
+  "Seek": "シーク",
   "Select": "選択",
   "Select (V)": "選択 (V)",
   "Select / Move (V)": "選択 / 移動 (V)",
@@ -7118,6 +7356,7 @@ window.TailRefLocales = {
   "Set as pose target": "ポーズのターゲットに設定",
   "Set brush size by dragging": "ドラッグでブラシサイズを決める",
   "Set opacity by dragging": "ドラッグで不透明度を決める",
+  "Set poster from current frame": "現在のフレームをポスターに設定",
   "Set size with balloon at cursor base": "カーソルの根元の風船でサイズを決める",
   "Sets the pose base: T-pose opens arms fully horizontal, A-pose lowers them 45°. Saved poses are applied on top of this base.": "ポーズの基準を決めます: T ポーズは腕を完全に水平に開き、A ポーズは 45° 下げます。保存済みポーズはこの基準の上に適用されます。",
   "Settings": "設定",
@@ -7136,6 +7375,7 @@ window.TailRefLocales = {
   "Shape tool — each press cycles arrow → rectangle → ellipse → highlighter": "シェイプツール — 押すたびに 矢印 → 矩形 → 楕円 → マーカー と切り替わります",
   "Shape tools": "図形ツール",
   "Shape — press again to cycle shape type (arrow, rectangle, circle…)": "シェイプ — もう一度押すと形が切り替わります（矢印、矩形、円…）",
+  "Shift + left / right arrow": "Shift + 左右矢印",
   "Shift / Ctrl + click": "Shift / Ctrl + クリック",
   "Shortcuts": "ショートカット",
   "Shoulder joint rotated — one arm raised": "肩の関節を回した — 腕を 1 本上げた状態",
@@ -7192,6 +7432,7 @@ window.TailRefLocales = {
   "Soft Round": "ソフト丸",
   "Soft light": "ソフトライト",
   "Soft transitions, spray, fog and fine-detail spray tips": "柔らかなグラデーション、スプレー、霧、細部用スプレーチップ",
+  "Some older project data could not be migrated. The original data was kept, and no existing projects were overwritten.": "一部の古いプロジェクトデータを移行できませんでした。元のデータは保持され、既存のプロジェクトが上書きされることはありません。",
   "Sound": "サウンド",
   "Space + drag / Middle mouse": "Space + ドラッグ / マウス中央",
   "Spacing": "間隔",
@@ -7254,19 +7495,30 @@ window.TailRefLocales = {
   "The character is gone — press F (or ⌖ Focus) and it comes back to the middle.": "キャラクターが見えない — F（または⌖フォーカス）を押すと中央に戻ります。",
   "The component design of the program — how buttons, bars and windows look. Colors still come from the theme; the two layers are independent.": "プログラムのコンポーネントデザイン — ボタン、バー、ウィンドウの見た目。色は引き続きテーマから取得され、2つのレイヤーは独立しています。",
   "The current TailRef interface — default, always available.": "現在の TailRef インターフェース — 既定で常に使用できます。",
+  "The current frame could not be added.": "現在のフレームを追加できませんでした。",
   "The date this desktop app was packaged. Empty means a development run.": "このデスクトップアプリがパッケージされた日付。空欄は開発実行です。",
   "The eye icon hides a part, the frame shows only that part. Background settings are in the left strip.": "目のアイコンでパーツを隠し、枠はそのパーツだけを表示します。背景の設定は左のストリップにあります。",
+  "The file has no video track.": "このファイルには映像トラックがありません。",
   "The gizmo's own X/Y/Z axes": "ギズモ自身の X/Y/Z 軸",
   "The graphics adapter the program renders with, as reported by your GPU driver.": "プログラムが描画に使うグラフィックスアダプター。GPU ドライバーの報告によるものです。",
   "The key guide shows every shortcut with its action; open it any time.": "キーガイドはすべてのショートカットとその操作を示します。いつでも開けます。",
+  "The oldest video was stopped to keep playback smooth.": "再生を滑らかに保つため、最も古い動画を停止しました。",
   "The panel closed — click 3D at the top to open it again.": "パネルが閉じた — 上部の3Dをクリックすると再度開きます。",
   "The path was copied to the clipboard; paste it into the address bar to open.": "パスをクリップボードにコピーしました。アドレスバーに貼り付けて開いてください。",
   "The pose is a mess — press ⟲ Reset in the POSE card.": "ポーズが崩れた — POSEカードで⟲リセットを押します。",
+  "The prepared video exceeds the output size limit.": "準備した動画が出力サイズの上限を超えています。",
+  "The selected file is not a video.": "選択したファイルは動画ではありません。",
   "The seven theme colors: background, panel surface, borders, text, secondary text, accent and the text color drawn on top of the accent.": "テーマの7色: 背景、パネル表面、境界線、テキスト、補助テキスト、アクセント、およびアクセント上に描画される文字色。",
   "The slider button in the toolbox: size, opacity, hardness, spacing, smoothing and": "ツールボックスのスライダーボタン: サイズ、不透明度、硬さ、間隔、なめらかさ、",
   "The underlying engine versions of this desktop app.": "このデスクトップアプリの基盤エンジンのバージョン。",
   "The update could not be completed.": "アップデートを完了できませんでした。",
   "The version you are running right now.": "現在実行中のバージョンです。",
+  "The video could not be prepared for playback.": "動画を再生用に準備できませんでした。",
+  "The video could not be read.": "動画を読み込めませんでした。",
+  "The video file path is not valid.": "動画ファイルのパスが無効です。",
+  "The video is too large.": "動画が大きすぎます。",
+  "The video is too long to prepare.": "動画が長すぎて準備できません。",
+  "The video tools are not available.": "動画ツールを利用できません。",
   "The window stays in front of everything including the Windows taskbar — on by default at launch. Press the button to turn it off": "ウィンドウは Windows タスクバーを含むすべてより手前にあります — 起動時に既定で有効。ボタンを押すと解除されます",
   "The {count} items on this board and its 3D/camera data will be deleted.": "このボードの {count} 個のアイテムと 3D/カメラのデータは削除されます。",
   "Theme": "テーマ",
@@ -7284,9 +7536,13 @@ window.TailRefLocales = {
   "These files could not be added. Try PNG, JPG, WebP, GIF, AVIF, TIFF or BMP.": "これらのファイルを追加できませんでした。PNG、JPG、WebP、GIF、AVIF、TIFF、BMP をお試しください。",
   "These settings already have “{name}”; no new copy was created, the existing brush was selected.": "この設定にはすでに「{name}」があります。新しいコピーは作成されず、既存のブラシが選択されました。",
   "This backup will be loaded in place of the current boards. Continue?": "このバックアップが現在のボードの代わりに読み込まれます。続行しますか？",
+  "This file is too large to paste. Drag it from disk instead.": "このファイルは大きすぎて貼り付けられません。ディスクからドラッグしてください。",
   "This file will be loaded in place of the current boards. Continue?": "このファイルが現在のボードの代わりに読み込まれます。続行しますか？",
   "This interface is a work in progress — rough spots will be polished over time.": "このインターフェースは開発中です — 粗い部分は徐々に磨かれていきます。",
+  "This layer has reached the 5,000-stroke limit. Create a new layer to continue. No existing strokes were removed.": "このレイヤーは5,000ストロークの上限に達しました。続行するには新しいレイヤーを作成してください。既存のストロークは削除されていません。",
   "This version is skipped. A manual check still shows it.": "このバージョンはスキップされています。手動確認では引き続き表示されます。",
+  "This video file is damaged or could not be read.": "この動画ファイルは破損しているか、読み込めませんでした。",
+  "This video format is not supported.": "この動画形式はサポートされていません。",
   "Thumb": "親指",
   "Tight layout selected manually.": "タイトなレイアウトを手動で選択中。",
   "Tile and 3D quality reverted to Auto": "タイルと3D品質を自動に戻しました",
@@ -7343,6 +7599,7 @@ window.TailRefLocales = {
   "Undo up to here ({n} steps)": "ここまで元に戻す（{n} ステップ）",
   "Undo visibility": "表示状態を元に戻す",
   "Ungroup (G)": "グループ解除 (G)",
+  "Unmute": "ミュート解除",
   "Unsupported image format": "対応していない画像形式です",
   "Untitled Canvas": "無題キャンバス",
   "Up": "上",
@@ -7359,15 +7616,26 @@ window.TailRefLocales = {
   "Version {v} is available.": "バージョン {v} が利用可能です。",
   "Vertical flip chance": "上下反転の確率",
   "Vertical mirroring": "垂直ミラー",
-  "View": "ビュー",
+  "Video": "動画",
+  "Video (player open)": "動画（プレーヤー表示中）",
+  "Video cannot be played": "動画を再生できません",
+  "Video controls": "動画コントロール",
+  "Video is larger than {size}. Preparing it may take a long time and use extra disk space. Continue?": "動画は {size} を超えています。準備に時間がかかり、追加のディスク容量を使用する場合があります。続行しますか？",
+  "Video preparation is not available in this build.": "このビルドでは動画の準備を利用できません。",
+  "Video preparation was cancelled.": "動画の準備はキャンセルされました。",
+  "Video source is missing. Relink the file to play it.": "動画のソースが見つかりません。ファイルを再リンクすると再生できます。",
+  "Video zoom": "動画ズーム",
+  "View": "表示",
   "View auto-tightened in the small window.": "小さなウィンドウで表示が自動的に締まりました。",
   "View presets": "表示プリセット",
   "Vignette": "周辺減光",
   "Visibility": "表示",
   "Visible Area": "可視領域",
+  "Volume": "音量",
   "WATERCOLOR PACK · WATERCOLOR BRUSHES": "水彩パック · 水彩ブラシ",
   "WORKSPACE": "ワークスペース",
   "Waist": "腰",
+  "Wait for the video frame, then try again.": "動画のフレームが準備できてから、もう一度お試しください。",
   "Waiting for key…": "キーを待っています…",
   "Warmth": "色温度",
   "Watercolor": "水彩",
@@ -7418,6 +7686,7 @@ window.TailRefLocales = {
   "Zoom in (Shift to zoom out)": "拡大（Shift で縮小）",
   "Zoom in (Z)": "拡大 (Z)",
   "Zoom in reference": "リファレンス拡大",
+  "Zoom inside the video (100–800%)": "動画内をズーム（100～800%）",
   "Zoom level": "ズームレベル",
   "Zoom out": "縮小",
   "Zoom out (Ctrl+-)": "縮小 (Ctrl+-)",
@@ -7521,6 +7790,9 @@ window.TailRefLocales = {
   "{n} images saved": "{n} 枚の画像を保存しました",
   "{n} poses exported": "{n} ポーズを書き出しました",
   "{n} poses imported": "{n} ポーズを読み込みました",
+  "{n} videos added": "{n} 本の動画を追加しました",
+  "{n} videos added · {m} failed": "{n} 本追加 · {m} 本失敗",
+  "{n} videos could not be added": "{n} 本の動画を追加できませんでした",
   "{p}%": "{p}%",
   "— the pose lands as a layer on the drawing canvas and you can paint over it.": "— ポーズがお絵かきキャンバスにレイヤーとして着地し、その上から塗れます。",
   "“{key}” is already used by “{action}”.": "「{key}」は「{action}」で既に使われています。",
@@ -7544,7 +7816,7 @@ window.TailRefLocales = {
   "⟲ Reset everything": "⟲ すべてリセット",
   "⟳ Rotate gizmo": "⟳ ギズモを回す",
   },
-  /* ko — 1690 anahtar */
+  /* ko — 1758 anahtar */
   "ko": {
   " (Ctrl+Shift+S also works). Choose size and background in the dialog,": " (Ctrl+Shift+S 로도 가능). 대화상자에서 크기와 배경을 고르고,",
   " hardness": " 경도",
@@ -7628,6 +7900,7 @@ window.TailRefLocales = {
   "Add Effects Layer": "효과 레이어 추가",
   "Add all ArtStation images visible on screen to the board": "화면에 보이는 ArtStation 이미지를 모두 보드에 추가",
   "Add all Pinterest images visible on screen to the board": "화면에 보이는 Pinterest 이미지를 모두 보드에 추가",
+  "Add current frame to board": "현재 프레임을 보드에 추가",
   "Add global layer": "전역 레이어 추가",
   "Add image (Ctrl+O)": "이미지 추가 (Ctrl+O)",
   "Add image layer": "이미지 레이어 추가",
@@ -7713,6 +7986,9 @@ window.TailRefLocales = {
   "BRUSH TEST AREA": "브러시 테스트 영역",
   "BRUSH TIPS": "브러시 팁",
   "Back": "뒤로",
+  "Back / forward 1 second": "1초 뒤로 / 앞으로",
+  "Back / forward 5 seconds": "5초 뒤로 / 앞으로",
+  "Back 5 seconds": "5초 뒤로",
   "Back to auto": "자동으로 돌아가기",
   "Backdrop": "배경막",
   "Background": "배경",
@@ -7811,6 +8087,7 @@ window.TailRefLocales = {
   "Camera type": "카메라 종류",
   "Camera: orbit, zoom in": "카메라: 궤도, 확대",
   "Cancel": "취소",
+  "Cancel preparation": "준비 취소",
   "Canvas": "캔버스",
   "Canvas 1": "캔버스 1",
   "Canvas background": "캔버스 배경",
@@ -7856,6 +8133,7 @@ window.TailRefLocales = {
   "Close brush panel": "브러시 패널 닫기",
   "Close library": "라이브러리 닫기",
   "Close panel": "패널 닫기",
+  "Close player": "플레이어 닫기",
   "Close reference board": "레퍼런스 보드 닫기",
   "Close the brush creator": "브러시 제작기 닫기",
   "Close the key guide": "키 가이드 닫기",
@@ -7914,6 +8192,7 @@ window.TailRefLocales = {
   "Crosshair only": "십자만",
   "Ctrl+Shift+S opens the dialog · Ctrl+Shift+Alt+S captures straight to the board. Depth is 8-bit, not 16-bit.": "Ctrl+Shift+S 로 대화상자 · Ctrl+Shift+Alt+S 로 보드에 바로 캡처합니다. 단계는 8비트이며 16비트가 아닙니다.",
   "Current boards will be replaced by this backup; changes after the backup are lost. The current state is also stored as an \"emergency\" backup.": "현재 보드가 이 백업으로 대체되며 백업 이후 변경 사항은 사라집니다. 현재 상태도 '긴급' 백업으로 저장됩니다.",
+  "Current frame added to the board": "현재 프레임을 보드에 추가했습니다",
   "Current version": "현재 버전",
   "Currently: Tile {tile} · 3D {q3}": "현재: 타일 {tile} · 3D {q3}",
   "Currently: –": "현재: –",
@@ -7971,6 +8250,9 @@ window.TailRefLocales = {
   "Document · print and sharing": "문서 · 인쇄와 공유",
   "Double": "2배",
   "Double-click (empty area)": "두 번 클릭 (빈 영역)",
+  "Double-click a video": "동영상을 두 번 클릭",
+  "Double-click a video to open the player": "동영상을 두 번 클릭하여 플레이어 열기",
+  "Double-click to fit": "두 번 클릭하여 맞춤",
   "Double-click to rename": "더블클릭하여 이름 변경",
   "Double-click to type manually": "직접 입력하려면 두 번 클릭하세요",
   "Down": "아래로",
@@ -7979,6 +8261,7 @@ window.TailRefLocales = {
   "Draft": "초안",
   "Drag images from here onto the canvas to use them as references.": "여기서 캔버스로 이미지를 끌어다 놓으면 레퍼런스로 쓸 수 있습니다.",
   "Drag images here": "이미지를 여기로 끌어다 놓기",
+  "Drag inside a zoomed video": "확대된 동영상 안에서 끌기",
   "Drag to change panel width": "드래그로 패널 너비 변경",
   "Drag to change width": "드래그로 너비 변경",
   "Drag to draw; change settings and try a new stroke.": "드래그해서 그려 보세요. 설정을 바꾸고 새 스트로크를 시험해 봅니다.",
@@ -8113,6 +8396,8 @@ window.TailRefLocales = {
   "Font size of newly added text items.": "새로 추가되는 텍스트 항목의 글꼴 크기.",
   "Foreground/background jitter": "전경/배경 지터",
   "Format": "형식",
+  "Forward 5 seconds": "5초 앞으로",
+  "Frame": "프레임",
   "Frame all poses": "모든 포즈 맞추기",
   "Free": "자유",
   "Free all axes": "모든 축 해제",
@@ -8250,6 +8535,7 @@ window.TailRefLocales = {
   "Import poses from a JSON file": "JSON 파일에서 포즈 가져오기",
   "Import preferences": "설정 가져오기",
   "Important": "중요",
+  "Importing video…": "동영상 가져오는 중…",
   "In the POSE card, turn Controls on. A small circle appears on each joint: shoulder, elbow, knee and so on. You pose the character by grabbing these circles.": "POSE 카드에서 조작부를 켜세요. 어깨, 팔꿈치, 무릎 등 각 관절에 작은 링이 나타납니다. 이 링을 잡아 캐릭터의 포즈를 잡습니다.",
   "In the SAVE card, press ○ Save. You can give it a name first. Click a saved pose later and the character returns to exactly that pose.": "저장 카드에서 ○ 저장을 누르세요. 먼저 이름을 붙일 수 있습니다. 나중에 저장한 포즈를 클릭하면 캐릭터가 정확히 그 포즈로 돌아갑니다.",
   "In the TOOLS card, press ◉ Capture (Ctrl+Shift+S also works). Choose a size, check it with Preview render, then press Add to board. The pose becomes an image on your board, ready to draw over.": "도구 카드에서 ◉ 캡처를 누르세요(Ctrl+Shift+S도 됩니다). 크기를 고르고 프리뷰 렌더로 확인한 뒤 보드에 추가를 누르세요. 포즈가 보드 위 이미지가 되어 그 위에 그릴 수 있습니다.",
@@ -8325,6 +8611,7 @@ window.TailRefLocales = {
   "Layout name": "레이아웃 이름",
   "Leave mask editing": "마스크 편집 나가기",
   "Left": "왼쪽",
+  "Left / right arrow": "왼쪽 / 오른쪽 화살표",
   "Light color: 2000 K candle-red warmth, 5600 K daylight, 12000 K cold ice blue.": "빛의 색: 2000 K 는 촛불의 붉은기, 5600 K 는 주광, 12000 K 는 차가운 얼음 파란색.",
   "Light tilt: 0° hits from the horizon, 90° drops straight from above.": "빛의 기울기: 0° 는 지평선에서, 90° 는 바로 위에서 내려옵니다.",
   "Light to edit": "편집할 빛",
@@ -8359,6 +8646,7 @@ window.TailRefLocales = {
   "Lock layer (no drawing)": "레이어 잠금 (그리기 불가)",
   "Lock the selected image": "선택한 이미지 잠금",
   "Login data is cleared; you will need to sign in again.": "로그인 데이터가 지워집니다. 다시 로그인해야 합니다.",
+  "Loop": "반복",
   "Lossless · transparent": "무손실 · 투명",
   "Lossless; supports transparent background.": "무손실; 투명 배경을 지원합니다.",
   "Low": "낮음",
@@ -8422,6 +8710,7 @@ window.TailRefLocales = {
   "Move · Rotate · Scale modes": "이동 · 회전 · 크기 모드",
   "Multi-select": "다중 선택",
   "Multiply": "곱하기",
+  "Mute": "음소거",
   "My theme": "내 테마",
   "Name": "이름",
   "Name is empty": "이름이 비어 있습니다",
@@ -8442,6 +8731,7 @@ window.TailRefLocales = {
   "New layer": "새 레이어",
   "New text defaults": "새 텍스트 기본값",
   "Next": "다음",
+  "Next frame": "다음 프레임",
   "Nib pen, broad nib, brush lettering and fixed-angle chisel tips": "촉펜, 넓은 촉, 브러시 레터링, 고정 각도 쐐기 팁",
   "No arm bone found for A-pose": "A포즈용 팔 뼈를 찾을 수 없습니다",
   "No backups yet. Try again in a few minutes while Settings → \"Auto backup\" is on.": "아직 백업이 없습니다. 설정 → '자동 백업'이 켜진 상태에서 몇 분 후 다시 시도하세요.",
@@ -8484,7 +8774,7 @@ window.TailRefLocales = {
   "On": "켨",
   "On Top": "위에",
   "On Top (Ctrl+T)": "위에 (Ctrl+T)",
-  "Only images and GIFs can be added to the board · video support in development": "보드에는 이미지와 GIF만 추가할 수 있습니다 · 동영상 지원 개발 중",
+  "Only images and videos can be added to the board": "보드에는 이미지와 동영상만 추가할 수 있습니다",
   "Opacity": "불투명도",
   "Opacity jitter": "불투명도 지터",
   "Opacity source": "불투명도 소스",
@@ -8504,6 +8794,7 @@ window.TailRefLocales = {
   "Open the floating key guide: which key does what.": "플로팅 키 가이드를 엽니다: 어떤 키가 무엇을 하는지.",
   "Open the folder of the saved images": "저장된 이미지 폴더 열기",
   "Open the illustrated 4-step 3D guide": "그림이 있는 4단계 3D 가이드 열기",
+  "Open the player for the selected video": "선택한 동영상의 플레이어 열기",
   "Open the simple 4-step 3D guide": "쉬운 4단계 3D 안내 열기",
   "Open trash": "휴지통 열기",
   "Open/close the key guide (Which key does what?)": "키 가이드 열기 / 닫기 (어떤 키가 무엇을 하나요?)",
@@ -8535,6 +8826,7 @@ window.TailRefLocales = {
   "Pan (H)": "팬 (H)",
   "Pan (Space)": "팬 (스페이스)",
   "Pan the canvas": "캔버스 패닝",
+  "Pan the video (the board does not move)": "동영상 이동 (보드는 움직이지 않음)",
   "Panel": "패널",
   "Panel column width": "패널 열 너비",
   "Panel opacity": "패널 불투명도",
@@ -8551,6 +8843,7 @@ window.TailRefLocales = {
   "Paste a playlist link and press Load": "플레이리스트 링크를 붙여넣고 불러오기를 누르세요",
   "Paste image from clipboard": "클립보드 이미지 붙여넣기",
   "Path: {path}": "경로: {path}",
+  "Pause": "일시정지",
   "Pen": "펜",
   "Pen pressure": "펜 필압",
   "Pencil": "연필",
@@ -8575,6 +8868,11 @@ window.TailRefLocales = {
   "Pinky": "새끼",
   "Pinterest board": "Pinterest 보드",
   "Pinterest is loading…": "Pinterest 로딩 중…",
+  "Play": "재생",
+  "Play / pause": "재생 / 일시정지",
+  "Playback": "재생",
+  "Playback speed": "재생 속도",
+  "Playback time": "재생 시간",
   "Playlist playing": "재생 중인 플레이리스트",
   "Pointer devices this computer reports, detected live while you use the program.": "이 컴퓨터가 보고하는 포인터 장치. 프로그램 사용 중 실시간으로 감지됩니다.",
   "Pomodoro focus timer": "뽀모도로 집중 타이머",
@@ -8597,11 +8895,15 @@ window.TailRefLocales = {
   "Poses could not be exported": "포즈를 내보낼 수 없습니다",
   "Poses could not be imported": "포즈를 가져올 수 없습니다",
   "Posing a 3D character is easier than it looks. You pose it, you look from the angle you like, and you send it to the canvas. That's all.": "3D 캐릭터 포즈는 생각보다 쉽습니다. 포즈를 잡고, 원하는 각도에서 보고, 캔버스로 보내면 끝입니다.",
+  "Poster updated": "포스터가 업데이트되었습니다",
   "Preferences backup": "설정 백업",
   "Preferences could not be saved": "환경설정을 저장할 수 없습니다",
   "Preferences saved": "환경설정을 저장했습니다",
+  "Preparing a large video can take several minutes.": "큰 동영상을 준비하는 데 몇 분이 걸릴 수 있습니다.",
   "Preparing preview…": "미리보기 준비 중…",
   "Preparing to restart...": "재시작 준비 중...",
+  "Preparing video for playback… {n}%": "동영상을 재생용으로 준비하는 중… {n}%",
+  "Preparing video…": "동영상 준비 중…",
   "Presentation mode": "프레젠테이션 모드",
   "Presentation mode (Esc to exit)": "프레젠테이션 모드 (Esc 로 종료)",
   "Preset colors": "프리셋 색",
@@ -8618,7 +8920,9 @@ window.TailRefLocales = {
   "Preview": "미리보기",
   "Preview failed": "미리보기 실패",
   "Preview render": "프리뷰 렌더",
+  "Previous / next frame (pauses)": "이전 / 다음 프레임 (일시정지)",
   "Previous boards are in the archive": "이전 보드는 보관함에 있습니다",
+  "Previous frame": "이전 프레임",
   "Printmaking": "판화",
   "Properties": "속성",
   "Purity": "순도",
@@ -8660,6 +8964,7 @@ window.TailRefLocales = {
   "Refresh": "새로 고침",
   "Relaxed": "여유",
   "Release notes": "릴리스 노트",
+  "Relink video": "동영상 다시 연결",
   "Remove": "제거",
   "Remove HDRI environment": "HDRI 환경 제거",
   "Remove PNG tip": "PNG 팁 제거",
@@ -8785,6 +9090,7 @@ window.TailRefLocales = {
   "Second tip size": "두 번째 팁 크기",
   "Second tip spacing": "두 번째 팁 간격",
   "Secondary text": "보조 텍스트",
+  "Seek": "탐색",
   "Select": "선택",
   "Select (V)": "선택 (V)",
   "Select / Move (V)": "선택 / 이동 (V)",
@@ -8811,6 +9117,7 @@ window.TailRefLocales = {
   "Set as pose target": "포즈 대상으로 지정",
   "Set brush size by dragging": "드래그로 브러시 크기 지정",
   "Set opacity by dragging": "드래그로 불투명도 지정",
+  "Set poster from current frame": "현재 프레임을 포스터로 설정",
   "Set size with balloon at cursor base": "커서 밑 풍선으로 크기 지정",
   "Sets the pose base: T-pose opens arms fully horizontal, A-pose lowers them 45°. Saved poses are applied on top of this base.": "포즈 기준을 정합니다: T 포즈는 팔을 완전히 수평으로 벌리고, A 포즈는 45° 내립니다. 저장된 포즈는 이 기준 위에 적용됩니다.",
   "Settings": "설정",
@@ -8829,6 +9136,7 @@ window.TailRefLocales = {
   "Shape tool — each press cycles arrow → rectangle → ellipse → highlighter": "모양 도구 — 누를 때마다 화살표 → 사각형 → 타원 → 형광펜 순서로 바뀝니다",
   "Shape tools": "도형 도구",
   "Shape — press again to cycle shape type (arrow, rectangle, circle…)": "모양 — 다시 누르면 모양 종류가 바뀝니다 (화살표, 사각형, 원…)",
+  "Shift + left / right arrow": "Shift + 왼쪽 / 오른쪽 화살표",
   "Shift / Ctrl + click": "Shift / Ctrl + 클릭",
   "Shortcuts": "단축키",
   "Shoulder joint rotated — one arm raised": "어깨 관절 회전됨 — 팔 하나를 든 상태",
@@ -8885,6 +9193,7 @@ window.TailRefLocales = {
   "Soft Round": "소프트 라운드",
   "Soft light": "소프트 라이트",
   "Soft transitions, spray, fog and fine-detail spray tips": "부드러운 전환, 스프레이, 안개, 세부 묘사용 스프레이 팁",
+  "Some older project data could not be migrated. The original data was kept, and no existing projects were overwritten.": "일부 이전 프로젝트 데이터를 마이그레이션하지 못했습니다. 원본 데이터는 유지되며 기존 프로젝트를 덮어쓰지 않았습니다.",
   "Sound": "소리",
   "Space + drag / Middle mouse": "Space + 드래그 / 마우스 가운데",
   "Spacing": "간격",
@@ -8947,19 +9256,30 @@ window.TailRefLocales = {
   "The character is gone — press F (or ⌖ Focus) and it comes back to the middle.": "캐릭터가 사라졌어요 — F(또는 ⌖ 포커스)를 누르면 가운데로 돌아옵니다.",
   "The component design of the program — how buttons, bars and windows look. Colors still come from the theme; the two layers are independent.": "프로그램의 구성 요소 디자인 — 버튼, 바, 창의 모양입니다. 색상은 여전히 테마에서 가져오며 두 레이어는 독립적입니다.",
   "The current TailRef interface — default, always available.": "현재 TailRef 인터페이스 — 기본이며 항상 사용할 수 있습니다.",
+  "The current frame could not be added.": "현재 프레임을 추가하지 못했습니다.",
   "The date this desktop app was packaged. Empty means a development run.": "이 데스크톱 앱이 패키징된 날짜. 비어 있으면 개발 실행입니다.",
   "The eye icon hides a part, the frame shows only that part. Background settings are in the left strip.": "눈 아이콘은 파트를 숨기고, 테두리는 그 파트만 표시합니다. 배경 설정은 왼쪽 스트립에 있습니다.",
+  "The file has no video track.": "파일에 비디오 트랙이 없습니다.",
   "The gizmo's own X/Y/Z axes": "기즈모 자체의 X/Y/Z 축",
   "The graphics adapter the program renders with, as reported by your GPU driver.": "프로그램이 렌더링에 사용하는 그래픽 어댑터. GPU 드라이버가 보고한 값입니다.",
   "The key guide shows every shortcut with its action; open it any time.": "키 가이드는 모든 단축키와 그 동작을 보여 줍니다. 언제든 열 수 있습니다.",
+  "The oldest video was stopped to keep playback smooth.": "재생을 원활하게 유지하기 위해 가장 오래된 동영상을 중지했습니다.",
   "The panel closed — click 3D at the top to open it again.": "패널이 닫혔어요 — 위쪽의 3D를 클릭하면 다시 열립니다.",
   "The path was copied to the clipboard; paste it into the address bar to open.": "경로를 클립보드에 복사했습니다. 주소 표시줄에 붙여 넣어 여세요.",
   "The pose is a mess — press ⟲ Reset in the POSE card.": "포즈가 엉망이에요 — POSE 카드에서 ⟲ 초기화를 누르세요.",
+  "The prepared video exceeds the output size limit.": "준비된 동영상이 출력 크기 제한을 초과합니다.",
+  "The selected file is not a video.": "선택한 파일은 동영상이 아닙니다.",
   "The seven theme colors: background, panel surface, borders, text, secondary text, accent and the text color drawn on top of the accent.": "테마의 일곱 가지 색상: 배경, 패널 표면, 테두리, 텍스트, 보조 텍스트, 강조 색, 그리고 강조 색 위에 그려지는 텍스트 색.",
   "The slider button in the toolbox: size, opacity, hardness, spacing, smoothing and": "도구 상자의 슬라이더 버튼: 크기, 불투명도, 굳기, 간격, 부드럽기,",
   "The underlying engine versions of this desktop app.": "이 데스크톱 앱의 기반 엔진 버전.",
   "The update could not be completed.": "업데이트를 완료할 수 없습니다.",
   "The version you are running right now.": "지금 실행 중인 버전입니다.",
+  "The video could not be prepared for playback.": "동영상을 재생용으로 준비하지 못했습니다.",
+  "The video could not be read.": "동영상을 읽을 수 없습니다.",
+  "The video file path is not valid.": "동영상 파일 경로가 올바르지 않습니다.",
+  "The video is too large.": "동영상이 너무 큽니다.",
+  "The video is too long to prepare.": "동영상이 너무 길어 준비할 수 없습니다.",
+  "The video tools are not available.": "동영상 도구를 사용할 수 없습니다.",
   "The window stays in front of everything including the Windows taskbar — on by default at launch. Press the button to turn it off": "창은 Windows 작업 표시줄을 포함한 모든 것 위에 있습니다 — 시작 시 기본으로 켜집니다. 끄려면 버튼을 누르세요",
   "The {count} items on this board and its 3D/camera data will be deleted.": "이 보드의 {count} 개 아이템과 3D/카메라 데이터가 삭제됩니다.",
   "Theme": "테마",
@@ -8977,9 +9297,13 @@ window.TailRefLocales = {
   "These files could not be added. Try PNG, JPG, WebP, GIF, AVIF, TIFF or BMP.": "이 파일을 추가할 수 없습니다. PNG, JPG, WebP, GIF, AVIF, TIFF, BMP를 사용해 보세요.",
   "These settings already have “{name}”; no new copy was created, the existing brush was selected.": "이 설정에는 이미 '{name}'이(가) 있습니다. 새 복사본을 만들지 않고 기존 브러시를 선택했습니다.",
   "This backup will be loaded in place of the current boards. Continue?": "이 백업이 현재 보드 대신 로드됩니다. 계속할까요?",
+  "This file is too large to paste. Drag it from disk instead.": "이 파일은 붙여넣기에는 너무 큽니다. 대신 디스크에서 끌어오세요.",
   "This file will be loaded in place of the current boards. Continue?": "이 파일이 현재 보드 대신 로드됩니다. 계속할까요?",
   "This interface is a work in progress — rough spots will be polished over time.": "이 인터페이스는 작업 중입니다 — 거친 부분은 시간이 지나며 다듬어집니다.",
+  "This layer has reached the 5,000-stroke limit. Create a new layer to continue. No existing strokes were removed.": "이 레이어는 5,000개 획 제한에 도달했습니다. 계속하려면 새 레이어를 만드세요. 기존 획은 삭제되지 않았습니다.",
   "This version is skipped. A manual check still shows it.": "이 버전은 건너뛰었습니다. 수동 확인에서는 계속 표시됩니다.",
+  "This video file is damaged or could not be read.": "이 동영상 파일이 손상되었거나 읽을 수 없습니다.",
+  "This video format is not supported.": "이 동영상 형식은 지원되지 않습니다.",
   "Thumb": "엄지",
   "Tight layout selected manually.": "좁은 레이아웃이 수동으로 선택됨.",
   "Tile and 3D quality reverted to Auto": "타일과 3D 품질이 자동으로 돌아갔습니다",
@@ -9036,6 +9360,7 @@ window.TailRefLocales = {
   "Undo up to here ({n} steps)": "여기까지 실행 취소({n}단계)",
   "Undo visibility": "표시 되돌리기",
   "Ungroup (G)": "그룹 해제 (G)",
+  "Unmute": "음소거 해제",
   "Unsupported image format": "지원하지 않는 이미지 형식",
   "Untitled Canvas": "제목 없는 캔버스",
   "Up": "위",
@@ -9052,15 +9377,26 @@ window.TailRefLocales = {
   "Version {v} is available.": "버전 {v}을(를) 사용할 수 있습니다.",
   "Vertical flip chance": "수직 뒤집기 확률",
   "Vertical mirroring": "수직 미러",
-  "View": "뷰",
+  "Video": "동영상",
+  "Video (player open)": "동영상 (플레이어 열림)",
+  "Video cannot be played": "동영상을 재생할 수 없습니다",
+  "Video controls": "동영상 컨트롤",
+  "Video is larger than {size}. Preparing it may take a long time and use extra disk space. Continue?": "동영상이 {size}보다 큽니다. 준비에 시간이 오래 걸리고 추가 디스크 공간을 사용할 수 있습니다. 계속할까요?",
+  "Video preparation is not available in this build.": "이 빌드에서는 동영상 준비를 사용할 수 없습니다.",
+  "Video preparation was cancelled.": "동영상 준비가 취소되었습니다.",
+  "Video source is missing. Relink the file to play it.": "동영상 원본이 없습니다. 파일을 다시 연결하면 재생할 수 있습니다.",
+  "Video zoom": "동영상 확대/축소",
+  "View": "보기",
   "View auto-tightened in the small window.": "작은 창에서 보기가 자동으로 좁아졌습니다.",
   "View presets": "보기 프리셋",
   "Vignette": "비네트",
   "Visibility": "표시 여부",
   "Visible Area": "보이는 영역",
+  "Volume": "볼륨",
   "WATERCOLOR PACK · WATERCOLOR BRUSHES": "수채화 팩 · 수채화 브러시",
   "WORKSPACE": "작업 공간",
   "Waist": "허리",
+  "Wait for the video frame, then try again.": "동영상 프레임이 준비된 후 다시 시도하세요.",
   "Waiting for key…": "키 입력 대기 중…",
   "Warmth": "색온도",
   "Watercolor": "수채화",
@@ -9111,6 +9447,7 @@ window.TailRefLocales = {
   "Zoom in (Shift to zoom out)": "확대(Shift로 축소)",
   "Zoom in (Z)": "확대 (Z)",
   "Zoom in reference": "레퍼런스 확대",
+  "Zoom inside the video (100–800%)": "동영상 안에서 확대/축소 (100–800%)",
   "Zoom level": "줌 수준",
   "Zoom out": "축소",
   "Zoom out (Ctrl+-)": "축소 (Ctrl+-)",
@@ -9214,6 +9551,9 @@ window.TailRefLocales = {
   "{n} images saved": "{n}개 이미지 저장됨",
   "{n} poses exported": "{n}개 포즈 내보냄",
   "{n} poses imported": "{n}개 포즈 가져옴",
+  "{n} videos added": "{n}개 동영상 추가됨",
+  "{n} videos added · {m} failed": "{n}개 추가 · {m}개 실패",
+  "{n} videos could not be added": "{n}개 동영상을 추가할 수 없습니다",
   "{p}%": "{p}%",
   "— the pose lands as a layer on the drawing canvas and you can paint over it.": "— 포즈가 그리기 캔버스에 레이어로 착지하고 그 위에 덧칠할 수 있습니다.",
   "“{key}” is already used by “{action}”.": "“{key}”은(는) 이미 “{action}”에서 사용 중입니다.",
@@ -9237,7 +9577,7 @@ window.TailRefLocales = {
   "⟲ Reset everything": "⟲ 모두 초기화",
   "⟳ Rotate gizmo": "⟳ 기즈모 회전",
   },
-  /* pt-BR — 1690 anahtar */
+  /* pt-BR — 1758 anahtar */
   "pt-BR": {
   " (Ctrl+Shift+S also works). Choose size and background in the dialog,": " (Ctrl+Shift+S também funciona). Escolha tamanho e fundo no diálogo,",
   " hardness": " dureza",
@@ -9321,6 +9661,7 @@ window.TailRefLocales = {
   "Add Effects Layer": "Adicionar camada de efeitos",
   "Add all ArtStation images visible on screen to the board": "Adicionar ao quadro todas as imagens do ArtStation visíveis na tela",
   "Add all Pinterest images visible on screen to the board": "Adicionar ao quadro todas as imagens do Pinterest visíveis na tela",
+  "Add current frame to board": "Adicionar o fotograma atual ao quadro",
   "Add global layer": "Adicionar camada global",
   "Add image (Ctrl+O)": "Adicionar imagem (Ctrl+O)",
   "Add image layer": "Adicionar camada de imagem",
@@ -9406,6 +9747,9 @@ window.TailRefLocales = {
   "BRUSH TEST AREA": "ÁREA DE TESTE DO PINCEL",
   "BRUSH TIPS": "PONTAS DE PINCEL",
   "Back": "Voltar",
+  "Back / forward 1 second": "Voltar / avançar 1 segundo",
+  "Back / forward 5 seconds": "Voltar / avançar 5 segundos",
+  "Back 5 seconds": "Voltar 5 segundos",
   "Back to auto": "Voltar ao auto",
   "Backdrop": "Cenário",
   "Background": "Fundo",
@@ -9504,6 +9848,7 @@ window.TailRefLocales = {
   "Camera type": "Tipo de câmera",
   "Camera: orbit, zoom in": "Câmera: órbita, zoom",
   "Cancel": "Cancelar",
+  "Cancel preparation": "Cancelar preparação",
   "Canvas": "Tela",
   "Canvas 1": "Tela 1",
   "Canvas background": "Fundo da tela",
@@ -9549,6 +9894,7 @@ window.TailRefLocales = {
   "Close brush panel": "Fechar painel de pincel",
   "Close library": "Fechar biblioteca",
   "Close panel": "Fechar painel",
+  "Close player": "Fechar reprodutor",
   "Close reference board": "Fechar quadro de referência",
   "Close the brush creator": "Fechar o criador de pincéis",
   "Close the key guide": "Fechar o guia de teclas",
@@ -9607,6 +9953,7 @@ window.TailRefLocales = {
   "Crosshair only": "Apenas cruz",
   "Ctrl+Shift+S opens the dialog · Ctrl+Shift+Alt+S captures straight to the board. Depth is 8-bit, not 16-bit.": "Ctrl+Shift+S abre o diálogo · Ctrl+Shift+Alt+S captura direto ao quadro. A profundidade é 8 bits, não 16.",
   "Current boards will be replaced by this backup; changes after the backup are lost. The current state is also stored as an \"emergency\" backup.": "Os quadros atuais serão substituídos por este backup; alterações após o backup serão perdidas. O estado atual também é guardado como backup de «emergência».",
+  "Current frame added to the board": "Fotograma atual adicionado ao quadro",
   "Current version": "Versão atual",
   "Currently: Tile {tile} · 3D {q3}": "Atualmente: Tile {tile} · 3D {q3}",
   "Currently: –": "Atualmente: –",
@@ -9664,6 +10011,9 @@ window.TailRefLocales = {
   "Document · print and sharing": "Documento · imprimir e compartilhar",
   "Double": "Duplo",
   "Double-click (empty area)": "Clique duplo (área vazia)",
+  "Double-click a video": "Clique duas vezes em um vídeo",
+  "Double-click a video to open the player": "Clique duas vezes em um vídeo para abrir o reprodutor",
+  "Double-click to fit": "Clique duas vezes para ajustar",
   "Double-click to rename": "Clique duas vezes para renomear",
   "Double-click to type manually": "Clique duas vezes para digitar manualmente",
   "Down": "Para baixo",
@@ -9672,6 +10022,7 @@ window.TailRefLocales = {
   "Draft": "Rascunho",
   "Drag images from here onto the canvas to use them as references.": "Arraste imagens daqui para a tela para usá-las como referências.",
   "Drag images here": "Arraste imagens para cá",
+  "Drag inside a zoomed video": "Arraste dentro de um vídeo ampliado",
   "Drag to change panel width": "Arraste para mudar a largura do painel",
   "Drag to change width": "Arraste para mudar a largura",
   "Drag to draw; change settings and try a new stroke.": "Arraste para desenhar; mude as configurações e experimente um traço novo.",
@@ -9806,6 +10157,8 @@ window.TailRefLocales = {
   "Font size of newly added text items.": "Tamanho da fonte dos itens de texto recém-adicionados.",
   "Foreground/background jitter": "Variação frente/fundo",
   "Format": "Formato",
+  "Forward 5 seconds": "Avançar 5 segundos",
+  "Frame": "Fotograma",
   "Frame all poses": "Enquadrar todas as poses",
   "Free": "Livre",
   "Free all axes": "Liberar todos os eixos",
@@ -9943,6 +10296,7 @@ window.TailRefLocales = {
   "Import poses from a JSON file": "Importar poses de um arquivo JSON",
   "Import preferences": "Importar preferências",
   "Important": "Importante",
+  "Importing video…": "Importando vídeo…",
   "In the POSE card, turn Controls on. A small circle appears on each joint: shoulder, elbow, knee and so on. You pose the character by grabbing these circles.": "No cartão POSE, ative Controles. Um pequeno anel aparece em cada articulação: ombro, cotovelo, joelho e assim por diante. Você posa o personagem segurando esses anéis.",
   "In the SAVE card, press ○ Save. You can give it a name first. Click a saved pose later and the character returns to exactly that pose.": "No cartão SALVAR, pressione ○ Salvar. Você pode dar um nome antes. Depois, clique em uma pose salva e o personagem volta exatamente a ela.",
   "In the TOOLS card, press ◉ Capture (Ctrl+Shift+S also works). Choose a size, check it with Preview render, then press Add to board. The pose becomes an image on your board, ready to draw over.": "No cartão FERRAMENTAS, pressione ◉ Capturar (Ctrl+Shift+S também funciona). Escolha um tamanho, confira em Render de prévia e pressione Adicionar ao quadro. A pose vira uma imagem na sua prancha, pronta para desenhar por cima.",
@@ -10018,6 +10372,7 @@ window.TailRefLocales = {
   "Layout name": "Nome do layout",
   "Leave mask editing": "Sair da edição de máscara",
   "Left": "Esquerda",
+  "Left / right arrow": "Seta esquerda / direita",
   "Light color: 2000 K candle-red warmth, 5600 K daylight, 12000 K cold ice blue.": "Cor da luz: 2000 K vermelho-vela quente, 5600 K luz do dia, 12000 K azul gelo frio.",
   "Light tilt: 0° hits from the horizon, 90° drops straight from above.": "Inclinação da luz: 0° chega do horizonte, 90° cai direto de cima.",
   "Light to edit": "Luz a editar",
@@ -10052,6 +10407,7 @@ window.TailRefLocales = {
   "Lock layer (no drawing)": "Bloquear camada (sem desenho)",
   "Lock the selected image": "Bloquear a imagem selecionada",
   "Login data is cleared; you will need to sign in again.": "Os dados de sessão serão apagados; você precisará entrar novamente.",
+  "Loop": "Repetir",
   "Lossless · transparent": "Sem perdas · transparente",
   "Lossless; supports transparent background.": "Sem perdas; aceita fundo transparente.",
   "Low": "Baixa",
@@ -10115,6 +10471,7 @@ window.TailRefLocales = {
   "Move · Rotate · Scale modes": "Modos Mover · Rotacionar · Escalar",
   "Multi-select": "Seleção múltipla",
   "Multiply": "Multiplicar",
+  "Mute": "Silenciar",
   "My theme": "Meu tema",
   "Name": "Nome",
   "Name is empty": "O nome está vazio",
@@ -10135,6 +10492,7 @@ window.TailRefLocales = {
   "New layer": "Nova camada",
   "New text defaults": "Padrões de novo texto",
   "Next": "Próximo",
+  "Next frame": "Próximo quadro",
   "Nib pen, broad nib, brush lettering and fixed-angle chisel tips": "Pena, pena larga, letreiros com pincel e pontas de formão em ângulo fixo",
   "No arm bone found for A-pose": "Nenhum osso de braço encontrado para a pose A",
   "No backups yet. Try again in a few minutes while Settings → \"Auto backup\" is on.": "Ainda não há backups. Tente novamente em alguns minutos com Configurações → «Backup automático» ativado.",
@@ -10177,7 +10535,7 @@ window.TailRefLocales = {
   "On": "Ativado",
   "On Top": "No topo",
   "On Top (Ctrl+T)": "No topo (Ctrl+T)",
-  "Only images and GIFs can be added to the board · video support in development": "Somente imagens e GIFs podem ser adicionados ao quadro · suporte a vídeo em desenvolvimento",
+  "Only images and videos can be added to the board": "Apenas imagens e vídeos podem ser adicionados ao quadro",
   "Opacity": "Opacidade",
   "Opacity jitter": "Variação de opacidade",
   "Opacity source": "Origem da opacidade",
@@ -10197,6 +10555,7 @@ window.TailRefLocales = {
   "Open the floating key guide: which key does what.": "Abre o guia de teclas flutuante: qual tecla faz o quê.",
   "Open the folder of the saved images": "Abrir a pasta das imagens salvas",
   "Open the illustrated 4-step 3D guide": "Abre o guia 3D ilustrado de 4 passos",
+  "Open the player for the selected video": "Abrir o reprodutor do vídeo selecionado",
   "Open the simple 4-step 3D guide": "Abrir o guia 3D simples de 4 passos",
   "Open trash": "Abrir lixeira",
   "Open/close the key guide (Which key does what?)": "Abrir/fechar o guia de teclas (Qual tecla faz o quê?)",
@@ -10228,6 +10587,7 @@ window.TailRefLocales = {
   "Pan (H)": "Navegar (H)",
   "Pan (Space)": "Navegar (Espaço)",
   "Pan the canvas": "Panear a tela",
+  "Pan the video (the board does not move)": "Mover o vídeo (o quadro não se move)",
   "Panel": "Painel",
   "Panel column width": "Largura da coluna de painéis",
   "Panel opacity": "Opacidade dos painéis",
@@ -10244,6 +10604,7 @@ window.TailRefLocales = {
   "Paste a playlist link and press Load": "Cole um link de playlist e pressione Carregar",
   "Paste image from clipboard": "Colar imagem da área de transferência",
   "Path: {path}": "Caminho: {path}",
+  "Pause": "Pausar",
   "Pen": "Caneta",
   "Pen pressure": "Pressão da caneta",
   "Pencil": "Lápis",
@@ -10268,6 +10629,11 @@ window.TailRefLocales = {
   "Pinky": "Mínimo",
   "Pinterest board": "Quadro do Pinterest",
   "Pinterest is loading…": "O Pinterest está carregando…",
+  "Play": "Reproduzir",
+  "Play / pause": "Reproduzir / pausar",
+  "Playback": "Reprodução",
+  "Playback speed": "Velocidade de reprodução",
+  "Playback time": "Tempo de reprodução",
   "Playlist playing": "Playlist tocando",
   "Pointer devices this computer reports, detected live while you use the program.": "Dispositivos de ponteiro que este computador informa, detectados ao vivo enquanto você usa o programa.",
   "Pomodoro focus timer": "Cronômetro de foco Pomodoro",
@@ -10290,11 +10656,15 @@ window.TailRefLocales = {
   "Poses could not be exported": "Não foi possível exportar as poses",
   "Poses could not be imported": "Não foi possível importar as poses",
   "Posing a 3D character is easier than it looks. You pose it, you look from the angle you like, and you send it to the canvas. That's all.": "Posar um personagem 3D é mais fácil do que parece. Você posa, olha do ângulo que quiser e envia para a tela. É só isso.",
+  "Poster updated": "Pôster atualizado",
   "Preferences backup": "Backup de preferências",
   "Preferences could not be saved": "Não foi possível salvar as preferências",
   "Preferences saved": "Preferências salvas",
+  "Preparing a large video can take several minutes.": "Preparar um vídeo grande pode levar vários minutos.",
   "Preparing preview…": "Preparando visualização…",
   "Preparing to restart...": "Preparando para reiniciar...",
+  "Preparing video for playback… {n}%": "Preparando o vídeo para reprodução… {n}%",
+  "Preparing video…": "Preparando o vídeo…",
   "Presentation mode": "Modo apresentação",
   "Presentation mode (Esc to exit)": "Modo apresentação (Esc para sair)",
   "Preset colors": "Cores predefinidas",
@@ -10311,7 +10681,9 @@ window.TailRefLocales = {
   "Preview": "Prévia",
   "Preview failed": "Falha na visualização",
   "Preview render": "Render de prévia",
+  "Previous / next frame (pauses)": "Quadro anterior / próximo (pausa)",
   "Previous boards are in the archive": "Os quadros anteriores estão no arquivo",
+  "Previous frame": "Quadro anterior",
   "Printmaking": "Gravura",
   "Properties": "Propriedades",
   "Purity": "Pureza",
@@ -10353,6 +10725,7 @@ window.TailRefLocales = {
   "Refresh": "Atualizar",
   "Relaxed": "Espaçoso",
   "Release notes": "Notas da versão",
+  "Relink video": "Revincular vídeo",
   "Remove": "Remover",
   "Remove HDRI environment": "Remover ambiente HDRI",
   "Remove PNG tip": "Remover ponta PNG",
@@ -10478,6 +10851,7 @@ window.TailRefLocales = {
   "Second tip size": "Tamanho da segunda ponta",
   "Second tip spacing": "Espaçamento da segunda ponta",
   "Secondary text": "Texto secundário",
+  "Seek": "Buscar",
   "Select": "Selecionar",
   "Select (V)": "Selecionar (V)",
   "Select / Move (V)": "Selecionar / Mover (V)",
@@ -10504,6 +10878,7 @@ window.TailRefLocales = {
   "Set as pose target": "Definir como alvo de pose",
   "Set brush size by dragging": "Fixar tamanho do pincel arrastando",
   "Set opacity by dragging": "Fixar opacidade arrastando",
+  "Set poster from current frame": "Definir pôster do quadro atual",
   "Set size with balloon at cursor base": "Fixa o tamanho com o balão na base do cursor",
   "Sets the pose base: T-pose opens arms fully horizontal, A-pose lowers them 45°. Saved poses are applied on top of this base.": "Fixa a base da pose: a pose T abre os braços todo horizontais, a pose A os abaixa 45°. As poses salvas são aplicadas por cima dessa base.",
   "Settings": "Configurações",
@@ -10522,6 +10897,7 @@ window.TailRefLocales = {
   "Shape tool — each press cycles arrow → rectangle → ellipse → highlighter": "Ferramenta de forma — cada pressionada alterna seta → retângulo → elipse → marca-texto",
   "Shape tools": "Ferramentas de forma",
   "Shape — press again to cycle shape type (arrow, rectangle, circle…)": "Forma — pressione de novo para alternar o tipo de forma (seta, retângulo, círculo…)",
+  "Shift + left / right arrow": "Shift + seta esquerda / direita",
   "Shift / Ctrl + click": "Shift / Ctrl + clique",
   "Shortcuts": "Atalhos",
   "Shoulder joint rotated — one arm raised": "Articulação do ombro rotacionada — um braço erguido",
@@ -10578,6 +10954,7 @@ window.TailRefLocales = {
   "Soft Round": "Suave redondo",
   "Soft light": "Luz indireta",
   "Soft transitions, spray, fog and fine-detail spray tips": "Transições suaves, spray, névoa e pontas de spray para detalhes finos",
+  "Some older project data could not be migrated. The original data was kept, and no existing projects were overwritten.": "Não foi possível migrar alguns dados de projetos antigos. Os dados originais foram preservados e nenhum projeto existente foi sobrescrito.",
   "Sound": "Som",
   "Space + drag / Middle mouse": "Espaço + arrastar / botão do meio",
   "Spacing": "Espaçamento",
@@ -10640,19 +11017,30 @@ window.TailRefLocales = {
   "The character is gone — press F (or ⌖ Focus) and it comes back to the middle.": "O personagem sumiu — pressione F (ou ⌖ Foco) e ele volta ao centro.",
   "The component design of the program — how buttons, bars and windows look. Colors still come from the theme; the two layers are independent.": "O design dos componentes do programa — como botões, barras e janelas aparecem. As cores ainda vêm do tema; as duas camadas são independentes.",
   "The current TailRef interface — default, always available.": "A interface atual do TailRef — padrão, sempre disponível.",
+  "The current frame could not be added.": "Não foi possível adicionar o fotograma atual.",
   "The date this desktop app was packaged. Empty means a development run.": "A data em que este app de desktop foi empacotado. Vazio significa uma execução de desenvolvimento.",
   "The eye icon hides a part, the frame shows only that part. Background settings are in the left strip.": "O ícone de olho esconde uma parte, a moldura mostra só essa parte. As configurações de fundo ficam na faixa à esquerda.",
+  "The file has no video track.": "O arquivo não tem faixa de vídeo.",
   "The gizmo's own X/Y/Z axes": "Os eixos X/Y/Z próprios do gizmo",
   "The graphics adapter the program renders with, as reported by your GPU driver.": "O adaptador gráfico com que o programa renderiza, conforme informado pelo seu driver de GPU.",
   "The key guide shows every shortcut with its action; open it any time.": "O guia de teclas mostra cada atalho com sua ação; abra-o a qualquer momento.",
+  "The oldest video was stopped to keep playback smooth.": "O vídeo mais antigo foi interrompido para manter a reprodução fluida.",
   "The panel closed — click 3D at the top to open it again.": "O painel fechou — clique em 3D no topo para abri-lo de novo.",
   "The path was copied to the clipboard; paste it into the address bar to open.": "O caminho foi copiado para a área de transferência; cole na barra de endereços para abrir.",
   "The pose is a mess — press ⟲ Reset in the POSE card.": "A pose ficou uma bagunça — pressione ⟲ Redefinir no cartão POSE.",
+  "The prepared video exceeds the output size limit.": "O vídeo preparado excede o limite de tamanho de saída.",
+  "The selected file is not a video.": "O arquivo selecionado não é um vídeo.",
   "The seven theme colors: background, panel surface, borders, text, secondary text, accent and the text color drawn on top of the accent.": "As sete cores do tema: fundo, superfície do painel, bordas, texto, texto secundário, destaque e a cor do texto desenhado sobre o destaque.",
   "The slider button in the toolbox: size, opacity, hardness, spacing, smoothing and": "O botão deslizador da caixa de ferramentas: tamanho, opacidade, dureza, espaçamento, suavização e",
   "The underlying engine versions of this desktop app.": "As versões de engine subjacentes deste app de desktop.",
   "The update could not be completed.": "Não foi possível concluir a atualização.",
   "The version you are running right now.": "A versão que você está executando agora.",
+  "The video could not be prepared for playback.": "Não foi possível preparar o vídeo para reprodução.",
+  "The video could not be read.": "Não foi possível ler o vídeo.",
+  "The video file path is not valid.": "O caminho do arquivo de vídeo não é válido.",
+  "The video is too large.": "O vídeo é muito grande.",
+  "The video is too long to prepare.": "O vídeo é longo demais para preparar.",
+  "The video tools are not available.": "As ferramentas de vídeo não estão disponíveis.",
   "The window stays in front of everything including the Windows taskbar — on by default at launch. Press the button to turn it off": "A janela fica na frente de tudo, inclusive da barra de tarefas do Windows — ligada por padrão na execução. Pressione o botão para desligá-la",
   "The {count} items on this board and its 3D/camera data will be deleted.": "Os {count} itens deste quadro e seus dados de 3D/câmera serão apagados.",
   "Theme": "Tema",
@@ -10670,9 +11058,13 @@ window.TailRefLocales = {
   "These files could not be added. Try PNG, JPG, WebP, GIF, AVIF, TIFF or BMP.": "Não foi possível adicionar estes arquivos. Tente PNG, JPG, WebP, GIF, AVIF, TIFF ou BMP.",
   "These settings already have “{name}”; no new copy was created, the existing brush was selected.": "Estas configurações já têm «{name}»; nenhuma nova cópia foi criada, o pincel existente foi selecionado.",
   "This backup will be loaded in place of the current boards. Continue?": "Este backup será carregado no lugar dos quadros atuais. Continuar?",
+  "This file is too large to paste. Drag it from disk instead.": "Este arquivo é grande demais para colar. Arraste-o do disco.",
   "This file will be loaded in place of the current boards. Continue?": "Este arquivo será carregado no lugar dos quadros atuais. Continuar?",
   "This interface is a work in progress — rough spots will be polished over time.": "Esta interface está em desenvolvimento — os pontos ásperos serão polidos com o tempo.",
+  "This layer has reached the 5,000-stroke limit. Create a new layer to continue. No existing strokes were removed.": "Esta camada atingiu o limite de 5.000 traços. Crie uma nova camada para continuar. Nenhum traço existente foi removido.",
   "This version is skipped. A manual check still shows it.": "Esta versão foi pulada. Uma verificação manual ainda a mostra.",
+  "This video file is damaged or could not be read.": "Este arquivo de vídeo está danificado ou não pôde ser lido.",
+  "This video format is not supported.": "Este formato de vídeo não é compatível.",
   "Thumb": "Polegar",
   "Tight layout selected manually.": "Layout compacto selecionado manualmente.",
   "Tile and 3D quality reverted to Auto": "Ladrilho e qualidade 3D voltaram para Automático",
@@ -10729,6 +11121,7 @@ window.TailRefLocales = {
   "Undo up to here ({n} steps)": "Desfazer até aqui ({n} etapas)",
   "Undo visibility": "Desfazer visibilidade",
   "Ungroup (G)": "Desagrupar (G)",
+  "Unmute": "Ativar som",
   "Unsupported image format": "Formato de imagem não suportado",
   "Untitled Canvas": "Tela sem título",
   "Up": "Cima",
@@ -10745,15 +11138,26 @@ window.TailRefLocales = {
   "Version {v} is available.": "A versão {v} está disponível.",
   "Vertical flip chance": "Chance de espelho vertical",
   "Vertical mirroring": "Espelhamento vertical",
-  "View": "Vista",
+  "Video": "Vídeo",
+  "Video (player open)": "Vídeo (reprodutor aberto)",
+  "Video cannot be played": "Não é possível reproduzir o vídeo",
+  "Video controls": "Controles de vídeo",
+  "Video is larger than {size}. Preparing it may take a long time and use extra disk space. Continue?": "O vídeo é maior que {size}. Prepará-lo pode demorar e usar espaço extra em disco. Continuar?",
+  "Video preparation is not available in this build.": "A preparação de vídeo não está disponível nesta versão.",
+  "Video preparation was cancelled.": "A preparação do vídeo foi cancelada.",
+  "Video source is missing. Relink the file to play it.": "A origem do vídeo está ausente. Revincule o arquivo para reproduzi-lo.",
+  "Video zoom": "Zoom do vídeo",
+  "View": "Visualização",
   "View auto-tightened in the small window.": "Visão compactada automaticamente na janela pequena.",
   "View presets": "Predefinições de exibição",
   "Vignette": "Vinheta",
   "Visibility": "Visibilidade",
   "Visible Area": "Área visível",
+  "Volume": "Volume",
   "WATERCOLOR PACK · WATERCOLOR BRUSHES": "PACOTE DE AQUARELA · PINCÉIS DE AQUARELA",
   "WORKSPACE": "ESPAÇO DE TRABALHO",
   "Waist": "Cintura",
+  "Wait for the video frame, then try again.": "Aguarde o quadro do vídeo ficar pronto e tente novamente.",
   "Waiting for key…": "Aguardando tecla…",
   "Warmth": "Temperatura",
   "Watercolor": "Aquarela",
@@ -10804,6 +11208,7 @@ window.TailRefLocales = {
   "Zoom in (Shift to zoom out)": "Ampliar (Shift para reduzir)",
   "Zoom in (Z)": "Ampliar (Z)",
   "Zoom in reference": "Ampliar referência",
+  "Zoom inside the video (100–800%)": "Zoom dentro do vídeo (100–800%)",
   "Zoom level": "Nível de zoom",
   "Zoom out": "Reduzir",
   "Zoom out (Ctrl+-)": "Reduzir (Ctrl+-)",
@@ -10907,6 +11312,9 @@ window.TailRefLocales = {
   "{n} images saved": "{n} imagens salvas",
   "{n} poses exported": "{n} poses exportadas",
   "{n} poses imported": "{n} poses importadas",
+  "{n} videos added": "{n} vídeos adicionados",
+  "{n} videos added · {m} failed": "{n} vídeos adicionados · {m} falharam",
+  "{n} videos could not be added": "{n} vídeos não puderam ser adicionados",
   "{p}%": "{p}%",
   "— the pose lands as a layer on the drawing canvas and you can paint over it.": "— a pose pousa como camada na tela de desenho e você pode pintar por cima.",
   "“{key}” is already used by “{action}”.": "“{key}” já é usado por “{action}”.",
@@ -10930,7 +11338,7 @@ window.TailRefLocales = {
   "⟲ Reset everything": "⟲ Redefinir tudo",
   "⟳ Rotate gizmo": "⟳ Rotacionar gizmo",
   },
-  /* ru — 1690 anahtar */
+  /* ru — 1758 anahtar */
   "ru": {
   " (Ctrl+Shift+S also works). Choose size and background in the dialog,": " (Ctrl+Shift+S тоже работает). Выберите размер и фон в диалоге,",
   " hardness": " жёсткость",
@@ -11014,6 +11422,7 @@ window.TailRefLocales = {
   "Add Effects Layer": "Добавить слой эффектов",
   "Add all ArtStation images visible on screen to the board": "Добавить на доску все видимые на экране изображения ArtStation",
   "Add all Pinterest images visible on screen to the board": "Добавить на доску все видимые на экране изображения Pinterest",
+  "Add current frame to board": "Добавить текущий кадр на доску",
   "Add global layer": "Добавить глобальный слой",
   "Add image (Ctrl+O)": "Добавить изображение (Ctrl+O)",
   "Add image layer": "Добавить слой-изображение",
@@ -11099,6 +11508,9 @@ window.TailRefLocales = {
   "BRUSH TEST AREA": "ЗОНА ТЕСТА КИСТИ",
   "BRUSH TIPS": "НАКОНЕЧНИКИ КИСТИ",
   "Back": "Назад",
+  "Back / forward 1 second": "Назад / вперёд на 1 секунду",
+  "Back / forward 5 seconds": "Назад / вперёд на 5 секунд",
+  "Back 5 seconds": "Назад на 5 секунд",
   "Back to auto": "Вернуть авто",
   "Backdrop": "Задник",
   "Background": "Фон",
@@ -11197,6 +11609,7 @@ window.TailRefLocales = {
   "Camera type": "Тип камеры",
   "Camera: orbit, zoom in": "Камера: орбита, приблизить",
   "Cancel": "Отмена",
+  "Cancel preparation": "Отменить подготовку",
   "Canvas": "Холст",
   "Canvas 1": "Холст 1",
   "Canvas background": "Фон холста",
@@ -11242,6 +11655,7 @@ window.TailRefLocales = {
   "Close brush panel": "Закрыть панель кистей",
   "Close library": "Закрыть библиотеку",
   "Close panel": "Закрыть панель",
+  "Close player": "Закрыть проигрыватель",
   "Close reference board": "Закрыть доску референса",
   "Close the brush creator": "Закрыть редактор кистей",
   "Close the key guide": "Закрыть гид по клавишам",
@@ -11300,6 +11714,7 @@ window.TailRefLocales = {
   "Crosshair only": "Только крест",
   "Ctrl+Shift+S opens the dialog · Ctrl+Shift+Alt+S captures straight to the board. Depth is 8-bit, not 16-bit.": "Ctrl+Shift+S открывает диалог · Ctrl+Shift+Alt+S снимает сразу на доску. Глубина 8 бит, не 16.",
   "Current boards will be replaced by this backup; changes after the backup are lost. The current state is also stored as an \"emergency\" backup.": "Текущие доски будут заменены этой копией; изменения после копии будут потеряны. Текущее состояние также сохраняется как «аварийная» копия.",
+  "Current frame added to the board": "Текущий кадр добавлен на доску",
   "Current version": "Текущая версия",
   "Currently: Tile {tile} · 3D {q3}": "Сейчас: Тайл {tile} · 3D {q3}",
   "Currently: –": "Сейчас: –",
@@ -11357,6 +11772,9 @@ window.TailRefLocales = {
   "Document · print and sharing": "Документ · печать и обмен",
   "Double": "Двойной",
   "Double-click (empty area)": "Двойной щелчок (пустое место)",
+  "Double-click a video": "Дважды щёлкните видео",
+  "Double-click a video to open the player": "Дважды щёлкните видео, чтобы открыть проигрыватель",
+  "Double-click to fit": "Дважды щёлкните для вписывания",
   "Double-click to rename": "Двойной щелчок — переименовать",
   "Double-click to type manually": "Дважды щёлкните, чтобы ввести вручную",
   "Down": "Вниз",
@@ -11365,6 +11783,7 @@ window.TailRefLocales = {
   "Draft": "Черновик",
   "Drag images from here onto the canvas to use them as references.": "Перетащите изображения отсюда на холст, чтобы использовать их как референсы.",
   "Drag images here": "Перетащите изображения сюда",
+  "Drag inside a zoomed video": "Перетаскивайте внутри увеличенного видео",
   "Drag to change panel width": "Тяните, чтобы изменить ширину панели",
   "Drag to change width": "Тяните, чтобы изменить ширину",
   "Drag to draw; change settings and try a new stroke.": "Рисуйте перетаскиванием; меняйте настройки и пробуйте новый штрих.",
@@ -11499,6 +11918,8 @@ window.TailRefLocales = {
   "Font size of newly added text items.": "Размер шрифта новых текстовых элементов.",
   "Foreground/background jitter": "Колебание переднего/заднего",
   "Format": "Формат",
+  "Forward 5 seconds": "Вперёд на 5 секунд",
+  "Frame": "Кадр",
   "Frame all poses": "Вписать все позы",
   "Free": "Свободно",
   "Free all axes": "Освободить все оси",
@@ -11636,6 +12057,7 @@ window.TailRefLocales = {
   "Import poses from a JSON file": "Импортировать позы из JSON-файла",
   "Import preferences": "Импорт настроек",
   "Important": "Важно",
+  "Importing video…": "Импорт видео…",
   "In the POSE card, turn Controls on. A small circle appears on each joint: shoulder, elbow, knee and so on. You pose the character by grabbing these circles.": "В карточке POSE включите «Органы управления». На каждом суставе появляется маленькое кольцо: плечо, локоть, колено и так далее. Позу задают, удерживая эти кольца.",
   "In the SAVE card, press ○ Save. You can give it a name first. Click a saved pose later and the character returns to exactly that pose.": "В карточке «Сохранить» нажмите ○ Сохранить. Сначала можно ввести имя. Если позже нажать на сохранённую позу, персонаж вернётся точно в неё.",
   "In the TOOLS card, press ◉ Capture (Ctrl+Shift+S also works). Choose a size, check it with Preview render, then press Add to board. The pose becomes an image on your board, ready to draw over.": "В карточке «Инструменты» нажмите ◉ Снимок (Ctrl+Shift+S тоже работает). Выберите размер, проверьте в «Рендер предпросмотра», затем нажмите «Добавить на доску». Поза станет изображением на доске, поверх которого можно рисовать.",
@@ -11711,6 +12133,7 @@ window.TailRefLocales = {
   "Layout name": "Имя разметки",
   "Leave mask editing": "Выйти из редактирования маски",
   "Left": "Слева",
+  "Left / right arrow": "Стрелка влево / вправо",
   "Light color: 2000 K candle-red warmth, 5600 K daylight, 12000 K cold ice blue.": "Цвет света: 2000 K — тёплый свечной красный, 5600 K — дневной свет, 12000 K — холодный ледяной синий.",
   "Light tilt: 0° hits from the horizon, 90° drops straight from above.": "Наклон света: 0° идёт с горизонта, 90° падает прямо сверху.",
   "Light to edit": "Свет для правки",
@@ -11745,6 +12168,7 @@ window.TailRefLocales = {
   "Lock layer (no drawing)": "Заблокировать слой (без рисования)",
   "Lock the selected image": "Заблокировать выбранное изображение",
   "Login data is cleared; you will need to sign in again.": "Данные входа будут очищены; потребуется войти снова.",
+  "Loop": "Повтор",
   "Lossless · transparent": "Без потерь · прозрачный",
   "Lossless; supports transparent background.": "Без потерь; поддерживает прозрачный фон.",
   "Low": "Низкая",
@@ -11808,6 +12232,7 @@ window.TailRefLocales = {
   "Move · Rotate · Scale modes": "Режимы Перемещение · Поворот · Масштаб",
   "Multi-select": "Мультивыделение",
   "Multiply": "Умножение",
+  "Mute": "Выключить звук",
   "My theme": "Моя тема",
   "Name": "Имя",
   "Name is empty": "Имя пустое",
@@ -11828,6 +12253,7 @@ window.TailRefLocales = {
   "New layer": "Новый слой",
   "New text defaults": "Стандарты нового текста",
   "Next": "Далее",
+  "Next frame": "Следующий кадр",
   "Nib pen, broad nib, brush lettering and fixed-angle chisel tips": "Перо, широкое перо, кистевой леттеринг и наконечники-стамески с фиксированным углом",
   "No arm bone found for A-pose": "Кость руки для A-позы не найдена",
   "No backups yet. Try again in a few minutes while Settings → \"Auto backup\" is on.": "Резервных копий пока нет. Повторите через несколько минут, пока в настройках включено «Автоматическое резервирование».",
@@ -11870,7 +12296,7 @@ window.TailRefLocales = {
   "On": "Вкл.",
   "On Top": "Поверх",
   "On Top (Ctrl+T)": "Поверх (Ctrl+T)",
-  "Only images and GIFs can be added to the board · video support in development": "На доску можно добавлять только изображения и GIF · поддержка видео в разработке",
+  "Only images and videos can be added to the board": "На доску можно добавлять только изображения и видео",
   "Opacity": "Непрозрачность",
   "Opacity jitter": "Колебание прозрачности",
   "Opacity source": "Источник прозрачности",
@@ -11890,6 +12316,7 @@ window.TailRefLocales = {
   "Open the floating key guide: which key does what.": "Открывает плавающий гид по клавишам: какая клавиша что делает.",
   "Open the folder of the saved images": "Открыть папку сохранённых изображений",
   "Open the illustrated 4-step 3D guide": "Открывает иллюстрированный 4-шаговый 3D-гид",
+  "Open the player for the selected video": "Открыть проигрыватель для выбранного видео",
   "Open the simple 4-step 3D guide": "Открыть простую инструкцию по 3D из 4 шагов",
   "Open trash": "Открыть корзину",
   "Open/close the key guide (Which key does what?)": "Открыть/закрыть гид по клавишам (Какая клавиша что делает?)",
@@ -11921,6 +12348,7 @@ window.TailRefLocales = {
   "Pan (H)": "Панорама (H)",
   "Pan (Space)": "Панорама (пробел)",
   "Pan the canvas": "Панорама холста",
+  "Pan the video (the board does not move)": "Перемещение видео (доска не двигается)",
   "Panel": "Панель",
   "Panel column width": "Ширина колонки панелей",
   "Panel opacity": "Непрозрачность панелей",
@@ -11937,6 +12365,7 @@ window.TailRefLocales = {
   "Paste a playlist link and press Load": "Вставьте ссылку плейлиста и нажмите Загрузить",
   "Paste image from clipboard": "Вставить изображение из буфера обмена",
   "Path: {path}": "Путь: {path}",
+  "Pause": "Пауза",
   "Pen": "Перо",
   "Pen pressure": "Нажим пера",
   "Pencil": "Карандаш",
@@ -11961,6 +12390,11 @@ window.TailRefLocales = {
   "Pinky": "Мизинец",
   "Pinterest board": "Доска Pinterest",
   "Pinterest is loading…": "Pinterest загружается…",
+  "Play": "Воспроизвести",
+  "Play / pause": "Воспроизведение / пауза",
+  "Playback": "Воспроизведение",
+  "Playback speed": "Скорость воспроизведения",
+  "Playback time": "Время воспроизведения",
   "Playlist playing": "Плейлист играет",
   "Pointer devices this computer reports, detected live while you use the program.": "Устройства ввода, о которых сообщает этот компьютер, определяются вживую, пока вы пользуетесь программой.",
   "Pomodoro focus timer": "Таймер фокуса Помодоро",
@@ -11983,11 +12417,15 @@ window.TailRefLocales = {
   "Poses could not be exported": "Не удалось экспортировать позы",
   "Poses could not be imported": "Не удалось импортировать позы",
   "Posing a 3D character is easier than it looks. You pose it, you look from the angle you like, and you send it to the canvas. That's all.": "Позировать 3D-персонажа проще, чем кажется. Вы ставите позу, смотрите с нужного ракурса и отправляете на холст. Вот и всё.",
+  "Poster updated": "Постер обновлён",
   "Preferences backup": "Резервная копия настроек",
   "Preferences could not be saved": "Не удалось сохранить настройки",
   "Preferences saved": "Настройки сохранены",
+  "Preparing a large video can take several minutes.": "Подготовка большого видео может занять несколько минут.",
   "Preparing preview…": "Подготовка предпросмотра…",
   "Preparing to restart...": "Подготовка к перезапуску...",
+  "Preparing video for playback… {n}%": "Подготовка видео к воспроизведению… {n}%",
+  "Preparing video…": "Подготовка видео…",
   "Presentation mode": "Режим презентации",
   "Presentation mode (Esc to exit)": "Режим презентации (Esc для выхода)",
   "Preset colors": "Предустановленные цвета",
@@ -12004,7 +12442,9 @@ window.TailRefLocales = {
   "Preview": "Предпросмотр",
   "Preview failed": "Не удалось получить предпросмотр",
   "Preview render": "Рендер предпросмотра",
+  "Previous / next frame (pauses)": "Предыдущий / следующий кадр (с паузой)",
   "Previous boards are in the archive": "Предыдущие доски находятся в архиве",
+  "Previous frame": "Предыдущий кадр",
   "Printmaking": "Гравюра",
   "Properties": "Свойства",
   "Purity": "Чистота",
@@ -12046,6 +12486,7 @@ window.TailRefLocales = {
   "Refresh": "Обновить",
   "Relaxed": "Просторно",
   "Release notes": "Примечания к выпуску",
+  "Relink video": "Перепривязать видео",
   "Remove": "Убрать",
   "Remove HDRI environment": "Убрать среду HDRI",
   "Remove PNG tip": "Убрать PNG-наконечник",
@@ -12171,6 +12612,7 @@ window.TailRefLocales = {
   "Second tip size": "Размер второго наконечника",
   "Second tip spacing": "Шаг второго наконечника",
   "Secondary text": "Вторичный текст",
+  "Seek": "Перемотка",
   "Select": "Выделение",
   "Select (V)": "Выделение (V)",
   "Select / Move (V)": "Выделение / Перемещение (V)",
@@ -12197,6 +12639,7 @@ window.TailRefLocales = {
   "Set as pose target": "Сделать целью позы",
   "Set brush size by dragging": "Задать размер кисти перетаскиванием",
   "Set opacity by dragging": "Задать прозрачность перетаскиванием",
+  "Set poster from current frame": "Сделать постером текущий кадр",
   "Set size with balloon at cursor base": "Задаёт размер шариком у основания курсора",
   "Sets the pose base: T-pose opens arms fully horizontal, A-pose lowers them 45°. Saved poses are applied on top of this base.": "Задаёт основу позы: T-поза разводит руки полностью горизонтально, A-поза опускает их на 45°. Сохранённые позы накладываются на эту основу.",
   "Settings": "Настройки",
@@ -12215,6 +12658,7 @@ window.TailRefLocales = {
   "Shape tool — each press cycles arrow → rectangle → ellipse → highlighter": "Инструмент форм — каждое нажатие переключает стрелка → прямоугольник → эллипс → маркер",
   "Shape tools": "Инструменты фигур",
   "Shape — press again to cycle shape type (arrow, rectangle, circle…)": "Форма — нажмите ещё раз, чтобы сменить тип формы (стрелка, прямоугольник, круг…)",
+  "Shift + left / right arrow": "Shift + стрелка влево / вправо",
   "Shift / Ctrl + click": "Shift / Ctrl + щелчок",
   "Shortcuts": "Горячие клавиши",
   "Shoulder joint rotated — one arm raised": "Плечевой сустав повёрнут — рука поднята",
@@ -12271,6 +12715,7 @@ window.TailRefLocales = {
   "Soft Round": "Мягкий круглый",
   "Soft light": "Мягкий свет",
   "Soft transitions, spray, fog and fine-detail spray tips": "Мягкие переходы, распыление, туман и тонкие распылительные наконечники",
+  "Some older project data could not be migrated. The original data was kept, and no existing projects were overwritten.": "Не удалось перенести некоторые данные старых проектов. Исходные данные сохранены, существующие проекты не перезаписаны.",
   "Sound": "Звук",
   "Space + drag / Middle mouse": "Space + перетаскивание / средняя мышь",
   "Spacing": "Интервал",
@@ -12333,19 +12778,30 @@ window.TailRefLocales = {
   "The character is gone — press F (or ⌖ Focus) and it comes back to the middle.": "Персонаж пропал — нажмите F (или ⌖ Фокус), и он вернётся в центр.",
   "The component design of the program — how buttons, bars and windows look. Colors still come from the theme; the two layers are independent.": "Дизайн компонентов программы — как выглядят кнопки, панели и окна. Цвета по-прежнему берутся из темы; два слоя независимы.",
   "The current TailRef interface — default, always available.": "Текущий интерфейс TailRef — по умолчанию, доступен всегда.",
+  "The current frame could not be added.": "Не удалось добавить текущий кадр.",
   "The date this desktop app was packaged. Empty means a development run.": "Дата упаковки этого настольного приложения. Пусто — запуск в разработке.",
   "The eye icon hides a part, the frame shows only that part. Background settings are in the left strip.": "Иконка глаза прячет часть, рамка показывает только её. Настройки фона — в левой полосе.",
+  "The file has no video track.": "В файле нет видеодорожки.",
   "The gizmo's own X/Y/Z axes": "Собственные оси X/Y/Z гизмо",
   "The graphics adapter the program renders with, as reported by your GPU driver.": "Графический адаптер, с которым рендерит программа, по данным вашего GPU-драйвера.",
   "The key guide shows every shortcut with its action; open it any time.": "Гид по клавишам показывает каждое сочетание с его действием; открывайте когда угодно.",
+  "The oldest video was stopped to keep playback smooth.": "Самое старое видео остановлено, чтобы воспроизведение оставалось плавным.",
   "The panel closed — click 3D at the top to open it again.": "Панель закрылась — нажмите 3D вверху, чтобы открыть снова.",
   "The path was copied to the clipboard; paste it into the address bar to open.": "Путь скопирован в буфер обмена; вставьте его в адресную строку, чтобы открыть.",
   "The pose is a mess — press ⟲ Reset in the POSE card.": "Поза развалилась — нажмите ⟲ Сброс в карточке POSE.",
+  "The prepared video exceeds the output size limit.": "Подготовленное видео превышает ограничение на размер выходного файла.",
+  "The selected file is not a video.": "Выбранный файл не является видео.",
   "The seven theme colors: background, panel surface, borders, text, secondary text, accent and the text color drawn on top of the accent.": "Семь цветов темы: фон, поверхность панели, рамки, текст, вторичный текст, акцент и цвет текста поверх акцента.",
   "The slider button in the toolbox: size, opacity, hardness, spacing, smoothing and": "Кнопка-ползунок набора инструментов: размер, прозрачность, жёсткость, шаг, сглаживание и",
   "The underlying engine versions of this desktop app.": "Версии движков под этой версией приложения.",
   "The update could not be completed.": "Не удалось завершить обновление.",
   "The version you are running right now.": "Версия, которая сейчас запущена.",
+  "The video could not be prepared for playback.": "Не удалось подготовить видео к воспроизведению.",
+  "The video could not be read.": "Не удалось прочитать видео.",
+  "The video file path is not valid.": "Путь к видеофайлу недействителен.",
+  "The video is too large.": "Видео слишком большое.",
+  "The video is too long to prepare.": "Видео слишком длинное для подготовки.",
+  "The video tools are not available.": "Инструменты для работы с видео недоступны.",
   "The window stays in front of everything including the Windows taskbar — on by default at launch. Press the button to turn it off": "Окно остаётся впереди всего, включая панель задач Windows — при запуске включено по умолчанию. Нажмите кнопку, чтобы выключить",
   "The {count} items on this board and its 3D/camera data will be deleted.": "{count} элементов на этой доске и её данные 3D/камеры будут удалены.",
   "Theme": "Тема",
@@ -12363,9 +12819,13 @@ window.TailRefLocales = {
   "These files could not be added. Try PNG, JPG, WebP, GIF, AVIF, TIFF or BMP.": "Не удалось добавить эти файлы. Попробуйте PNG, JPG, WebP, GIF, AVIF, TIFF или BMP.",
   "These settings already have “{name}”; no new copy was created, the existing brush was selected.": "У этих настроек уже есть «{name}»; новая копия не создана, выбрана существующая кисть.",
   "This backup will be loaded in place of the current boards. Continue?": "Эта резервная копия будет загружена вместо текущих досок. Продолжить?",
+  "This file is too large to paste. Drag it from disk instead.": "Этот файл слишком большой для вставки. Перетащите его с диска.",
   "This file will be loaded in place of the current boards. Continue?": "Этот файл будет загружен вместо текущих досок. Продолжить?",
   "This interface is a work in progress — rough spots will be polished over time.": "Этот интерфейс в разработке — шероховатости со временем отполируются.",
+  "This layer has reached the 5,000-stroke limit. Create a new layer to continue. No existing strokes were removed.": "На этом слое достигнут предел в 5000 штрихов. Чтобы продолжить, создайте новый слой. Существующие штрихи не удалены.",
   "This version is skipped. A manual check still shows it.": "Эта версия пропущена. Ручная проверка по-прежнему её показывает.",
+  "This video file is damaged or could not be read.": "Этот видеофайл повреждён или не может быть прочитан.",
+  "This video format is not supported.": "Этот формат видео не поддерживается.",
   "Thumb": "Большой палец",
   "Tight layout selected manually.": "Плотная компоновка выбрана вручную.",
   "Tile and 3D quality reverted to Auto": "Плитка и качество 3D возвращены в режим «Авто»",
@@ -12422,6 +12882,7 @@ window.TailRefLocales = {
   "Undo up to here ({n} steps)": "Отменить до этого места ({n} шагов)",
   "Undo visibility": "Отменить видимость",
   "Ungroup (G)": "Разгруппировать (G)",
+  "Unmute": "Включить звук",
   "Unsupported image format": "Неподдерживаемый формат изображения",
   "Untitled Canvas": "Безымянный холст",
   "Up": "Вверх",
@@ -12438,15 +12899,26 @@ window.TailRefLocales = {
   "Version {v} is available.": "Доступна версия {v}.",
   "Vertical flip chance": "Вероятность вертикального отражения",
   "Vertical mirroring": "Вертикальное отражение",
+  "Video": "Видео",
+  "Video (player open)": "Видео (проигрыватель открыт)",
+  "Video cannot be played": "Не удаётся воспроизвести видео",
+  "Video controls": "Управление видео",
+  "Video is larger than {size}. Preparing it may take a long time and use extra disk space. Continue?": "Видео больше {size}. Подготовка может занять много времени и дополнительное место на диске. Продолжить?",
+  "Video preparation is not available in this build.": "Подготовка видео недоступна в этой сборке.",
+  "Video preparation was cancelled.": "Подготовка видео отменена.",
+  "Video source is missing. Relink the file to play it.": "Источник видео отсутствует. Привяжите файл заново, чтобы воспроизвести его.",
+  "Video zoom": "Масштаб видео",
   "View": "Вид",
   "View auto-tightened in the small window.": "В маленьком окне вид автоматически уплотнился.",
   "View presets": "Пресеты вида",
   "Vignette": "Виньетка",
   "Visibility": "Видимость",
   "Visible Area": "Видимая область",
+  "Volume": "Громкость",
   "WATERCOLOR PACK · WATERCOLOR BRUSHES": "НАБОР «АКВАРЕЛЬ» · АКВАРЕЛЬНЫЕ КИСТИ",
   "WORKSPACE": "РАБОЧЕЕ ПРОСТРАНСТВО",
   "Waist": "Талия",
+  "Wait for the video frame, then try again.": "Дождитесь готовности кадра видео и повторите попытку.",
   "Waiting for key…": "Ожидание клавиши…",
   "Warmth": "Тепло",
   "Watercolor": "Акварель",
@@ -12497,6 +12969,7 @@ window.TailRefLocales = {
   "Zoom in (Shift to zoom out)": "Увеличить (Shift — уменьшить)",
   "Zoom in (Z)": "Увеличить (Z)",
   "Zoom in reference": "Приблизить референс",
+  "Zoom inside the video (100–800%)": "Масштаб внутри видео (100–800 %)",
   "Zoom level": "Уровень зума",
   "Zoom out": "Уменьшить",
   "Zoom out (Ctrl+-)": "Отдалить (Ctrl+-)",
@@ -12600,6 +13073,9 @@ window.TailRefLocales = {
   "{n} images saved": "Сохранено изображений: {n}",
   "{n} poses exported": "Экспортировано поз: {n}",
   "{n} poses imported": "Импортировано поз: {n}",
+  "{n} videos added": "Добавлено видео: {n}",
+  "{n} videos added · {m} failed": "Добавлено: {n} · Ошибок: {m}",
+  "{n} videos could not be added": "Не удалось добавить видео: {n}",
   "{p}%": "{p}%",
   "— the pose lands as a layer on the drawing canvas and you can paint over it.": "— поза приземляется как слой на холст рисования, и вы можете рисовать поверх.",
   "“{key}” is already used by “{action}”.": "«{key}» уже используется для «{action}».",
@@ -12623,7 +13099,7 @@ window.TailRefLocales = {
   "⟲ Reset everything": "⟲ Сбросить всё",
   "⟳ Rotate gizmo": "⟳ Поворот гизмо",
   },
-  /* tr — 1690 anahtar */
+  /* tr — 1758 anahtar */
   "tr": {
   " (Ctrl+Shift+S also works). Choose size and background in the dialog,": "'ya bas (Ctrl+Shift+S de çalışır). Pencerede ölçü ve arka plan seç,",
   " hardness": " sertlik",
@@ -12707,6 +13183,7 @@ window.TailRefLocales = {
   "Add Effects Layer": "Efekt katmanı ekle",
   "Add all ArtStation images visible on screen to the board": "Ekranda görünen tüm ArtStation görsellerini tahtaya ekle",
   "Add all Pinterest images visible on screen to the board": "Ekranda görünen tüm Pinterest görsellerini tahtaya ekle",
+  "Add current frame to board": "Geçerli kareyi panoya ekle",
   "Add global layer": "Genel katman ekle",
   "Add image (Ctrl+O)": "Görsel ekle (Ctrl+O)",
   "Add image layer": "Görsel katman ekle",
@@ -12792,6 +13269,9 @@ window.TailRefLocales = {
   "BRUSH TEST AREA": "FIRÇA TEST ALANI",
   "BRUSH TIPS": "FIRÇA UÇLARI",
   "Back": "Vazgeç",
+  "Back / forward 1 second": "1 saniye geri / ileri",
+  "Back / forward 5 seconds": "5 saniye geri / ileri",
+  "Back 5 seconds": "5 saniye geri",
   "Back to auto": "Otomatik'e dön",
   "Backdrop": "Arkaplan",
   "Background": "Arka plan",
@@ -12890,6 +13370,7 @@ window.TailRefLocales = {
   "Camera type": "Kamera tipi",
   "Camera: orbit, zoom in": "Kamera: etrafında dolaş, yaklaş",
   "Cancel": "İptal",
+  "Cancel preparation": "Hazırlamayı iptal et",
   "Canvas": "Tuval",
   "Canvas 1": "Tuval 1",
   "Canvas background": "Tuval arka planı",
@@ -12935,6 +13416,7 @@ window.TailRefLocales = {
   "Close brush panel": "Fırça panelini kapat",
   "Close library": "Kütüphaneyi kapat",
   "Close panel": "Paneli kapat",
+  "Close player": "Oynatıcıyı kapat",
   "Close reference board": "Referans panosunu kapat",
   "Close the brush creator": "Fırça oluşturucuyu kapat",
   "Close the key guide": "Tuş rehberini kapat",
@@ -12993,6 +13475,7 @@ window.TailRefLocales = {
   "Crosshair only": "Yalnız çarpı",
   "Ctrl+Shift+S opens the dialog · Ctrl+Shift+Alt+S captures straight to the board. Depth is 8-bit, not 16-bit.": "Ctrl+Shift+S modal · Ctrl+Shift+Alt+S hızlı tahtaya. Depth 8-bit, 16-bit değil.",
   "Current boards will be replaced by this backup; changes after the backup are lost. The current state is also stored as an \"emergency\" backup.": "Mevcut panolar bu yedekle değiştirilecek; yedekten sonraki değişiklikler kaybolacak. Şimdiki durum ayrıca bir \"acil\" yedek olarak saklanır.",
+  "Current frame added to the board": "Geçerli kare panoya eklendi",
   "Current version": "Geçerli sürüm",
   "Currently: Tile {tile} · 3D {q3}": "Şu an geçerli: Karo {tile} · 3D {q3}",
   "Currently: –": "Şu an geçerli: –",
@@ -13050,6 +13533,9 @@ window.TailRefLocales = {
   "Document · print and sharing": "Belge · baskı ve paylaşım",
   "Double": "İki katı",
   "Double-click (empty area)": "Çift tık (boşluk)",
+  "Double-click a video": "Bir videoya çift tıkla",
+  "Double-click a video to open the player": "Oynatıcıyı açmak için bir videoya çift tıkla",
+  "Double-click to fit": "Sığdırmak için çift tıkla",
   "Double-click to rename": "Yeniden adlandırmak için çift tıkla",
   "Double-click to type manually": "Elle yazmak için çift tıkla",
   "Down": "Aşağı",
@@ -13058,6 +13544,7 @@ window.TailRefLocales = {
   "Draft": "Taslak",
   "Drag images from here onto the canvas to use them as references.": "Görselleri tuvale sürükleyerek referans olarak açabilirsin.",
   "Drag images here": "Görselleri buraya sürükle",
+  "Drag inside a zoomed video": "Yakınlaştırılmış videonun içinde sürükle",
   "Drag to change panel width": "Sürükleyerek panel genişliğini değiştir",
   "Drag to change width": "Sürükleyerek genişliği değiştir",
   "Drag to draw; change settings and try a new stroke.": "Çizmek için sürükle; ayarları değiştirip yeni bir çizgi dene.",
@@ -13192,6 +13679,8 @@ window.TailRefLocales = {
   "Font size of newly added text items.": "Yeni eklenen metin öğelerinin punto boyutu.",
   "Foreground/background jitter": "Ön/arka plan titreşimi",
   "Format": "Biçim",
+  "Forward 5 seconds": "5 saniye ileri",
+  "Frame": "Kare",
   "Frame all poses": "Tüm pozları sığdır",
   "Free": "Serbest",
   "Free all axes": "Tüm eksenleri serbest bırak",
@@ -13329,6 +13818,7 @@ window.TailRefLocales = {
   "Import poses from a JSON file": "JSON dosyasından poz içe aktar",
   "Import preferences": "Tercihleri içe aktar",
   "Important": "Önemli",
+  "Importing video…": "Video içe aktarılıyor…",
   "In the POSE card, turn Controls on. A small circle appears on each joint: shoulder, elbow, knee and so on. You pose the character by grabbing these circles.": "POZ kartında Kontroller'i aç. Omuz, dirsek, diz gibi her eklemde küçük bir halka belirir. Karaktere bu halkalardan tutarak poz verirsin.",
   "In the SAVE card, press ○ Save. You can give it a name first. Click a saved pose later and the character returns to exactly that pose.": "KAYDET kartında ○ Kaydet'e bas. İstersen önce bir isim ver. Kaydettiğin poza sonra tıkladığında karakter tam o poza döner.",
   "In the TOOLS card, press ◉ Capture (Ctrl+Shift+S also works). Choose a size, check it with Preview render, then press Add to board. The pose becomes an image on your board, ready to draw over.": "ARAÇLAR kartında ◉ Yakala'ya bas (Ctrl+Shift+S de çalışır). Bir boyut seç, Önizle ile kontrol et, sonra Tahtaya ekle düğmesine bas. Poz, panonda üzerine çizebileceğin bir görüntü olur.",
@@ -13404,6 +13894,7 @@ window.TailRefLocales = {
   "Layout name": "Düzen adı",
   "Leave mask editing": "Maske düzenlemeden çık",
   "Left": "Sol",
+  "Left / right arrow": "Sol / sağ ok",
   "Light color: 2000 K candle-red warmth, 5600 K daylight, 12000 K cold ice blue.": "Işık rengi: 2000 K kızıl-mum sıcaklığı, 5600 K gün ışığı, 12000 K soğuk buz mavisi.",
   "Light tilt: 0° hits from the horizon, 90° drops straight from above.": "Işığın meyli: 0° ufuk hizasından vurur, 90° tam tepeden düşer.",
   "Light to edit": "Düzenlenecek ışık",
@@ -13438,6 +13929,7 @@ window.TailRefLocales = {
   "Lock layer (no drawing)": "Katmanı kilitle (çizim engeli)",
   "Lock the selected image": "Seçili görseli kilitle",
   "Login data is cleared; you will need to sign in again.": "Oturum verileri temizlenir; tekrar giriş yapmanız gerekir.",
+  "Loop": "Döngü",
   "Lossless · transparent": "Kayıpsız · saydam",
   "Lossless; supports transparent background.": "Kayıpsız; saydam arka plan destekler.",
   "Low": "Düşük",
@@ -13501,6 +13993,7 @@ window.TailRefLocales = {
   "Move · Rotate · Scale modes": "Taşı · Döndür · Ölçek modları",
   "Multi-select": "Çoklu seçim",
   "Multiply": "Multiply (Çarp)",
+  "Mute": "Sesi kapat",
   "My theme": "Temam",
   "Name": "Ad",
   "Name is empty": "İsim boş",
@@ -13521,6 +14014,7 @@ window.TailRefLocales = {
   "New layer": "Yeni katman",
   "New text defaults": "Yeni metin varsayılanları",
   "Next": "İleri",
+  "Next frame": "Sonraki kare",
   "Nib pen, broad nib, brush lettering and fixed-angle chisel tips": "Uçlu kalem, geniş uç, fırça yazı ve sabit açılı keski uçları",
   "No arm bone found for A-pose": "A-pose için kol kemiği bulunamadı",
   "No backups yet. Try again in a few minutes while Settings → \"Auto backup\" is on.": "Henüz yedek yok. Ayarlar → \"Otomatik yedekleme\" açıkken birkaç dakika sonra yeniden dene.",
@@ -13563,7 +14057,7 @@ window.TailRefLocales = {
   "On": "Açık",
   "On Top": "Üstte",
   "On Top (Ctrl+T)": "Üstte (Ctrl+T)",
-  "Only images and GIFs can be added to the board · video support in development": "Panoya yalnızca görseller ve GIF'ler eklenebilir · video desteği geliştiriliyor",
+  "Only images and videos can be added to the board": "Panoya yalnızca görseller ve videolar eklenebilir",
   "Opacity": "Opaklık",
   "Opacity jitter": "Opaklık titreşimi",
   "Opacity source": "Opaklık kaynağı",
@@ -13583,6 +14077,7 @@ window.TailRefLocales = {
   "Open the floating key guide: which key does what.": "Yüzen tuş rehberini aç: hangi tuş ne yapar.",
   "Open the folder of the saved images": "Kaydedilen görsellerin klasörünü aç",
   "Open the illustrated 4-step 3D guide": "Resimli 4 adımlık 3D rehberini aç",
+  "Open the player for the selected video": "Seçili video için oynatıcıyı aç",
   "Open the simple 4-step 3D guide": "Basit 4 adımlık 3D rehberini aç",
   "Open trash": "Çöp kutusunu aç",
   "Open/close the key guide (Which key does what?)": "Tuş rehberini aç/kapat (Hangi tuş ne yapar?)",
@@ -13614,6 +14109,7 @@ window.TailRefLocales = {
   "Pan (H)": "Kaydır (H)",
   "Pan (Space)": "Kaydır (Boşluk)",
   "Pan the canvas": "Tuvali gezdir (pan)",
+  "Pan the video (the board does not move)": "Videoyu kaydır (pano hareket etmez)",
   "Panel": "Panel",
   "Panel column width": "Panel kolonu genişliği",
   "Panel opacity": "Panel opaklığı",
@@ -13630,6 +14126,7 @@ window.TailRefLocales = {
   "Paste a playlist link and press Load": "Playlist linki yapıştırıp Yükle'ye bas",
   "Paste image from clipboard": "Panodan görsel yapıştır",
   "Path: {path}": "Yol: {path}",
+  "Pause": "Duraklat",
   "Pen": "Kalem",
   "Pen pressure": "Kalem basıncı",
   "Pencil": "Kalem",
@@ -13654,6 +14151,11 @@ window.TailRefLocales = {
   "Pinky": "Serçe",
   "Pinterest board": "Pinterest panosu",
   "Pinterest is loading…": "Pinterest yükleniyor…",
+  "Play": "Oynat",
+  "Play / pause": "Oynat / duraklat",
+  "Playback": "Oynatma",
+  "Playback speed": "Oynatma hızı",
+  "Playback time": "Oynatma süresi",
   "Playlist playing": "Playlist oynatılıyor",
   "Pointer devices this computer reports, detected live while you use the program.": "Bu bilgisayarın bildirdiği işaretçi cihazları; programı kullanırken canlı algılanır.",
   "Pomodoro focus timer": "Pomodoro odak sayacı",
@@ -13676,11 +14178,15 @@ window.TailRefLocales = {
   "Poses could not be exported": "Pozlar dışa aktarılamadı",
   "Poses could not be imported": "Pozlar içe aktarılamadı",
   "Posing a 3D character is easier than it looks. You pose it, you look from the angle you like, and you send it to the canvas. That's all.": "3D karaktere poz vermek göründüğü kadar zor değil. Pozu verirsin, istediğin açıdan bakarsın ve tuvale gönderirsin. Hepsi bu.",
+  "Poster updated": "Kapak görseli güncellendi",
   "Preferences backup": "Tercih yedeği",
   "Preferences could not be saved": "Ayarlar kaydedilemedi",
   "Preferences saved": "Ayarlar kaydedildi",
+  "Preparing a large video can take several minutes.": "Büyük bir videoyu hazırlamak birkaç dakika sürebilir.",
   "Preparing preview…": "Önizleme hazırlanıyor…",
   "Preparing to restart...": "Yeniden başlatmaya hazırlanıyor...",
+  "Preparing video for playback… {n}%": "Video oynatma için hazırlanıyor… %{n}",
+  "Preparing video…": "Video hazırlanıyor…",
   "Presentation mode": "Sunum modu",
   "Presentation mode (Esc to exit)": "Sunum modu (Esc ile çık)",
   "Preset colors": "Hazır renkler",
@@ -13697,7 +14203,9 @@ window.TailRefLocales = {
   "Preview": "Önizleme",
   "Preview failed": "Önizleme alınamadı",
   "Preview render": "Önizle",
+  "Previous / next frame (pauses)": "Önceki / sonraki kare (duraklatır)",
   "Previous boards are in the archive": "Önceki panolar arşivde",
+  "Previous frame": "Önceki kare",
   "Printmaking": "Baskı",
   "Properties": "Özellikler",
   "Purity": "Saflık",
@@ -13739,6 +14247,7 @@ window.TailRefLocales = {
   "Refresh": "Yenile",
   "Relaxed": "Rahat",
   "Release notes": "Sürüm notları",
+  "Relink video": "Videoyu yeniden bağla",
   "Remove": "Kaldır",
   "Remove HDRI environment": "HDRI ortamını kaldır",
   "Remove PNG tip": "PNG ucunu kaldır",
@@ -13864,6 +14373,7 @@ window.TailRefLocales = {
   "Second tip size": "İkinci uç boyutu",
   "Second tip spacing": "İkinci uç aralığı",
   "Secondary text": "İkincil metin",
+  "Seek": "Ara",
   "Select": "Seç",
   "Select (V)": "Seç (V)",
   "Select / Move (V)": "Seç / Taşı (V)",
@@ -13890,6 +14400,7 @@ window.TailRefLocales = {
   "Set as pose target": "Poza koyma hedefi yap",
   "Set brush size by dragging": "Fırça boyutunu sürükleyerek ayarla",
   "Set opacity by dragging": "Opaklığı sürükleyerek ayarla",
+  "Set poster from current frame": "Geçerli kareden kapak görseli ayarla",
   "Set size with balloon at cursor base": "İmlecin dibinde balonla boyut ayarla",
   "Sets the pose base: T-pose opens arms fully horizontal, A-pose lowers them 45°. Saved poses are applied on top of this base.": "Duruş temelini kurar: T-pose kolları tam yatay açar, A-pose 45° indirir. Kayıtlı pozlar bu temel üstüne uygulanır.",
   "Settings": "Ayarlar",
@@ -13908,6 +14419,7 @@ window.TailRefLocales = {
   "Shape tool — each press cycles arrow → rectangle → ellipse → highlighter": "Şekil aracı — her basışta sırayla ok → dikdörtgen → elips → fosforlu",
   "Shape tools": "Şekil araçları",
   "Shape — press again to cycle shape type (arrow, rectangle, circle…)": "Şekil — tekrar bas: şekil türünü değiştirir (ok, dikdörtgen, daire…)",
+  "Shift + left / right arrow": "Shift + sol / sağ ok",
   "Shift / Ctrl + click": "Shift / Ctrl + tık",
   "Shortcuts": "Kısayollar",
   "Shoulder joint rotated — one arm raised": "Omuz eklemi döndürülmüş — bir kol yukarı kalkmış",
@@ -13964,6 +14476,7 @@ window.TailRefLocales = {
   "Soft Round": "Yumuşak Yuvarlak",
   "Soft light": "Soft light (Yumuşak ışık)",
   "Soft transitions, spray, fog and fine-detail spray tips": "Yumuşak geçişler, sprey, sis ve ince detay sprey uçları",
+  "Some older project data could not be migrated. The original data was kept, and no existing projects were overwritten.": "Bazı eski proje verileri aktarılamadı. Özgün veriler korundu ve mevcut projelerin üzerine yazılmadı.",
   "Sound": "Ses",
   "Space + drag / Middle mouse": "Boşluk + sürükle / Orta tuş",
   "Spacing": "Aralık",
@@ -14026,19 +14539,30 @@ window.TailRefLocales = {
   "The character is gone — press F (or ⌖ Focus) and it comes back to the middle.": "Karakter kayboldu — F'ye (veya ⌖ Odak) bas, ortaya gelir.",
   "The component design of the program — how buttons, bars and windows look. Colors still come from the theme; the two layers are independent.": "Programın bileşen tasarımı — düğmeler, çubuklar ve pencereler nasıl görünür. Renkler temadan gelir; iki katman bağımsızdır.",
   "The current TailRef interface — default, always available.": "Mevcut TailRef arayüzü — varsayılan, her zaman hazır.",
+  "The current frame could not be added.": "Geçerli kare eklenemedi.",
   "The date this desktop app was packaged. Empty means a development run.": "Bu masaüstü uygulamasının paketlendiği tarih. Boşsa geliştirme sürümü çalışıyor demektir.",
   "The eye icon hides a part, the frame shows only that part. Background settings are in the left strip.": "Göz simgesi parçayı gizler, çerçeve yalnızca o parçayı gösterir. Arkaplan ayarları soldaki şeritte.",
+  "The file has no video track.": "Dosyada video akışı yok.",
   "The gizmo's own X/Y/Z axes": "Kontrolcünün kendi X/Y/Z eksenleri",
   "The graphics adapter the program renders with, as reported by your GPU driver.": "Programın çizim yaptığı grafik birimi; GPU sürücünüzün bildirdiği gerçek donanım.",
   "The key guide shows every shortcut with its action; open it any time.": "Tuş rehberi her kısayolu eylemiyle gösterir; istediğin zaman aç.",
+  "The oldest video was stopped to keep playback smooth.": "Oynatmayı akıcı tutmak için en eski video durduruldu.",
   "The panel closed — click 3D at the top to open it again.": "Panel kapandı — yeniden açmak için üstteki 3D'ye tıkla.",
   "The path was copied to the clipboard; paste it into the address bar to open.": "Yol panoya kopyalandı; açmak için adres çubuğuna yapıştır.",
   "The pose is a mess — press ⟲ Reset in the POSE card.": "Poz karıştı — POZ kartında ⟲ Sıfırla'ya bas.",
+  "The prepared video exceeds the output size limit.": "Hazırlanan video çıktı boyutu sınırını aşıyor.",
+  "The selected file is not a video.": "Seçilen dosya bir video değil.",
   "The seven theme colors: background, panel surface, borders, text, secondary text, accent and the text color drawn on top of the accent.": "Yedi tema rengi: arka plan, panel yüzeyi, kenarlıklar, metin, ikincil metin, vurgu rengi ve vurgu üstüne çizilen metin rengi.",
   "The slider button in the toolbox: size, opacity, hardness, spacing, smoothing and": "Araç kutusundaki kaydırıcı düğmesi: boyut, opaklık, sertlik, aralık, yumuşatma ve",
   "The underlying engine versions of this desktop app.": "Bu masaüstü uygulamasının altındaki motor sürümleri.",
   "The update could not be completed.": "Güncelleme tamamlanamadı.",
   "The version you are running right now.": "Şu anda çalıştırdığınız sürüm.",
+  "The video could not be prepared for playback.": "Video oynatma için hazırlanamadı.",
+  "The video could not be read.": "Video okunamadı.",
+  "The video file path is not valid.": "Video dosyası yolu geçerli değil.",
+  "The video is too large.": "Video çok büyük.",
+  "The video is too long to prepare.": "Video hazırlamak için çok uzun.",
+  "The video tools are not available.": "Video araçları kullanılamıyor.",
   "The window stays in front of everything including the Windows taskbar — on by default at launch. Press the button to turn it off": "Pencere Windows görev çubuğu dahil her şeyin önünde kalır — açılışta varsayılan olarak açıktır. Kapatmak için düğmeye bas",
   "The {count} items on this board and its 3D/camera data will be deleted.": "Bu panodaki {count} öğe ve 3D/kamera verileri silinecek.",
   "Theme": "Tema",
@@ -14056,9 +14580,13 @@ window.TailRefLocales = {
   "These files could not be added. Try PNG, JPG, WebP, GIF, AVIF, TIFF or BMP.": "Bu dosyalar eklenemedi. PNG, JPG, WebP, GIF, AVIF, TIFF veya BMP deneyin.",
   "These settings already have “{name}”; no new copy was created, the existing brush was selected.": "Bu ayarlarda zaten “{name}” var; yeni kopya oluşturulmadı, mevcut fırça seçildi.",
   "This backup will be loaded in place of the current boards. Continue?": "Bu yedek mevcut panoların yerine yüklenecek. Devam edilsin mi?",
+  "This file is too large to paste. Drag it from disk instead.": "Bu dosya yapıştırmak için çok büyük. Bunun yerine diskten sürükle.",
   "This file will be loaded in place of the current boards. Continue?": "Bu dosya mevcut panoların yerine yüklenecek. Devam edilsin mi?",
   "This interface is a work in progress — rough spots will be polished over time.": "Bu arayüz geliştirme aşamasında — pürüzlü yerler zamanla düzeltilecek.",
+  "This layer has reached the 5,000-stroke limit. Create a new layer to continue. No existing strokes were removed.": "Bu katman 5.000 vuruş sınırına ulaştı. Devam etmek için yeni bir katman oluşturun. Mevcut vuruşlar silinmedi.",
   "This version is skipped. A manual check still shows it.": "Bu sürüm atlandı. Elle denetimde yine görünür.",
+  "This video file is damaged or could not be read.": "Bu video dosyası bozuk veya okunamadı.",
+  "This video format is not supported.": "Bu video biçimi desteklenmiyor.",
   "Thumb": "Başparmak",
   "Tight layout selected manually.": "Sıkı düzen elle seçildi.",
   "Tile and 3D quality reverted to Auto": "Karo ve 3D kalite yeniden Otomatik'e döndü",
@@ -14115,6 +14643,7 @@ window.TailRefLocales = {
   "Undo up to here ({n} steps)": "Buraya kadar geri al ({n} adım)",
   "Undo visibility": "Görünürlüğü geri al",
   "Ungroup (G)": "Grubu çöz (G)",
+  "Unmute": "Sesi aç",
   "Unsupported image format": "Desteklenmeyen görsel biçimi",
   "Untitled Canvas": "Adsız Tuval",
   "Up": "Yukarı",
@@ -14131,15 +14660,26 @@ window.TailRefLocales = {
   "Version {v} is available.": "{v} sürümü mevcut.",
   "Vertical flip chance": "Dikey çevirme şansı",
   "Vertical mirroring": "Dikey aynalama",
+  "Video": "Video",
+  "Video (player open)": "Video (oynatıcı açık)",
+  "Video cannot be played": "Video oynatılamıyor",
+  "Video controls": "Video denetimleri",
+  "Video is larger than {size}. Preparing it may take a long time and use extra disk space. Continue?": "Video {size} boyutundan büyük. Hazırlanması uzun sürebilir ve ek disk alanı kullanabilir. Devam edilsin mi?",
+  "Video preparation is not available in this build.": "Bu sürümde video hazırlama kullanılamıyor.",
+  "Video preparation was cancelled.": "Video hazırlama iptal edildi.",
+  "Video source is missing. Relink the file to play it.": "Video kaynağı eksik. Oynatmak için dosyayı yeniden bağla.",
+  "Video zoom": "Video yakınlaştırma",
   "View": "Görünüm",
   "View auto-tightened in the small window.": "Küçük pencerede görünüm otomatik sıkılaştı.",
   "View presets": "Görünüm presetleri",
   "Vignette": "Vinyet",
   "Visibility": "Görünürlük",
   "Visible Area": "Görüş Alanı",
+  "Volume": "Ses düzeyi",
   "WATERCOLOR PACK · WATERCOLOR BRUSHES": "SULUBOYA PAKETİ · SULUBOYA FIRÇALARI",
   "WORKSPACE": "ÇALIŞMA ALANI",
   "Waist": "Bel",
+  "Wait for the video frame, then try again.": "Video karesinin hazır olmasını bekleyip yeniden deneyin.",
   "Waiting for key…": "Tuş bekleniyor…",
   "Warmth": "Sıcaklık",
   "Watercolor": "Suluboya",
@@ -14190,6 +14730,7 @@ window.TailRefLocales = {
   "Zoom in (Shift to zoom out)": "Yakınlaştır (uzaklaştırmak için Shift)",
   "Zoom in (Z)": "Yakınlaştır (Z)",
   "Zoom in reference": "Referansı yakınlaştır",
+  "Zoom inside the video (100–800%)": "Video içinde yakınlaştır (%100–800)",
   "Zoom level": "Yakınlaştırma oranı",
   "Zoom out": "Uzaklaştır",
   "Zoom out (Ctrl+-)": "Uzaklaştır (Ctrl+-)",
@@ -14293,6 +14834,9 @@ window.TailRefLocales = {
   "{n} images saved": "{n} görsel kaydedildi",
   "{n} poses exported": "{n} poz dışa aktarıldı",
   "{n} poses imported": "{n} poz içe aktarıldı",
+  "{n} videos added": "{n} video eklendi",
+  "{n} videos added · {m} failed": "{n} video eklendi · {m} başarısız",
+  "{n} videos could not be added": "{n} video eklenemedi",
   "{p}%": "%{p}",
   "— the pose lands as a layer on the drawing canvas and you can paint over it.": "— poz çizim yaptığın tuvale katman olarak düşer ve üstüne çizim yapabilirsin.",
   "“{key}” is already used by “{action}”.": "“{key}” zaten “{action}” tarafından kullanılıyor.",
@@ -14316,7 +14860,7 @@ window.TailRefLocales = {
   "⟲ Reset everything": "⟲ Her şeyi sıfırla",
   "⟳ Rotate gizmo": "⟳ Döndürme gizmosu",
   },
-  /* zh-CN — 1690 anahtar */
+  /* zh-CN — 1758 anahtar */
   "zh-CN": {
   " (Ctrl+Shift+S also works). Choose size and background in the dialog,": "（也可按 Ctrl+Shift+S）。在对话框中选择尺寸与背景，",
   " hardness": " 硬度",
@@ -14400,6 +14944,7 @@ window.TailRefLocales = {
   "Add Effects Layer": "添加效果图层",
   "Add all ArtStation images visible on screen to the board": "将屏幕上所有可见的 ArtStation 图片添加到画板",
   "Add all Pinterest images visible on screen to the board": "将屏幕上所有可见的 Pinterest 图片添加到画板",
+  "Add current frame to board": "将当前帧添加到画板",
   "Add global layer": "添加全局图层",
   "Add image (Ctrl+O)": "添加图片 (Ctrl+O)",
   "Add image layer": "添加图像图层",
@@ -14485,6 +15030,9 @@ window.TailRefLocales = {
   "BRUSH TEST AREA": "画笔测试区",
   "BRUSH TIPS": "画笔笔尖",
   "Back": "返回",
+  "Back / forward 1 second": "后退 / 前进 1 秒",
+  "Back / forward 5 seconds": "后退 / 前进 5 秒",
+  "Back 5 seconds": "后退 5 秒",
   "Back to auto": "恢复为自动",
   "Backdrop": "背景幕",
   "Background": "背景",
@@ -14583,6 +15131,7 @@ window.TailRefLocales = {
   "Camera type": "相机类型",
   "Camera: orbit, zoom in": "相机：环绕、放大",
   "Cancel": "取消",
+  "Cancel preparation": "取消准备",
   "Canvas": "画布",
   "Canvas 1": "画布 1",
   "Canvas background": "画布背景",
@@ -14628,6 +15177,7 @@ window.TailRefLocales = {
   "Close brush panel": "关闭画笔面板",
   "Close library": "关闭库",
   "Close panel": "关闭面板",
+  "Close player": "关闭播放器",
   "Close reference board": "关闭参考画板",
   "Close the brush creator": "关闭画笔创建器",
   "Close the key guide": "关闭按键指南",
@@ -14686,6 +15236,7 @@ window.TailRefLocales = {
   "Crosshair only": "仅十字",
   "Ctrl+Shift+S opens the dialog · Ctrl+Shift+Alt+S captures straight to the board. Depth is 8-bit, not 16-bit.": "Ctrl+Shift+S 打开对话框 · Ctrl+Shift+Alt+S 直接捕捉到画板。深度为 8 位，不是 16 位。",
   "Current boards will be replaced by this backup; changes after the backup are lost. The current state is also stored as an \"emergency\" backup.": "当前看板将被此备份替换；备份之后的更改将丢失。当前状态也会另存为“紧急”备份。",
+  "Current frame added to the board": "当前帧已添加到画板",
   "Current version": "当前版本",
   "Currently: Tile {tile} · 3D {q3}": "当前：贴片 {tile} · 3D {q3}",
   "Currently: –": "当前：–",
@@ -14743,6 +15294,9 @@ window.TailRefLocales = {
   "Document · print and sharing": "文档 · 打印与分享",
   "Double": "双倍",
   "Double-click (empty area)": "双击（空白区域）",
+  "Double-click a video": "双击视频",
+  "Double-click a video to open the player": "双击视频以打开播放器",
+  "Double-click to fit": "双击以适配",
   "Double-click to rename": "双击以重命名",
   "Double-click to type manually": "双击以手动输入",
   "Down": "向下",
@@ -14751,6 +15305,7 @@ window.TailRefLocales = {
   "Draft": "草稿",
   "Drag images from here onto the canvas to use them as references.": "把图片从这里拖到画布上即可作为参考使用。",
   "Drag images here": "把图片拖到这里",
+  "Drag inside a zoomed video": "在放大的视频内拖动",
   "Drag to change panel width": "拖拽更改面板宽度",
   "Drag to change width": "拖拽更改宽度",
   "Drag to draw; change settings and try a new stroke.": "拖拽作画；更改设置并试画一条新笔触。",
@@ -14885,6 +15440,8 @@ window.TailRefLocales = {
   "Font size of newly added text items.": "新添加文本项目的字体大小。",
   "Foreground/background jitter": "前景/背景抖动",
   "Format": "格式",
+  "Forward 5 seconds": "前进 5 秒",
+  "Frame": "帧",
   "Frame all poses": "适配所有姿势",
   "Free": "自由",
   "Free all axes": "释放所有轴",
@@ -15022,6 +15579,7 @@ window.TailRefLocales = {
   "Import poses from a JSON file": "从 JSON 文件导入姿势",
   "Import preferences": "导入偏好设置",
   "Important": "重要",
+  "Importing video…": "正在导入视频…",
   "In the POSE card, turn Controls on. A small circle appears on each joint: shoulder, elbow, knee and so on. You pose the character by grabbing these circles.": "在 POSE 卡片中打开控件。每个关节上都会出现一个小圆环：肩、肘、膝等。抓住这些圆环就能给角色摆姿势。",
   "In the SAVE card, press ○ Save. You can give it a name first. Click a saved pose later and the character returns to exactly that pose.": "在“保存”卡片中按 ○ 保存。可以先起个名字。以后点击已保存的姿势，角色就会准确回到那个姿势。",
   "In the TOOLS card, press ◉ Capture (Ctrl+Shift+S also works). Choose a size, check it with Preview render, then press Add to board. The pose becomes an image on your board, ready to draw over.": "在“工具”卡片中按 ◉ 捕捉（Ctrl+Shift+S 也可以）。选择尺寸，用预览渲染检查，然后按添加到画板。姿势会变成画板上的一张图片，可以在上面继续画。",
@@ -15097,6 +15655,7 @@ window.TailRefLocales = {
   "Layout name": "布局名称",
   "Leave mask editing": "退出蒙版编辑",
   "Left": "左",
+  "Left / right arrow": "左 / 右箭头",
   "Light color: 2000 K candle-red warmth, 5600 K daylight, 12000 K cold ice blue.": "光的颜色：2000 K 烛焰般的暖红，5600 K 日光，12000 K 冷冽的冰蓝。",
   "Light tilt: 0° hits from the horizon, 90° drops straight from above.": "光的倾角：0° 从地平线射来，90° 从正上方落下。",
   "Light to edit": "要编辑的光",
@@ -15131,6 +15690,7 @@ window.TailRefLocales = {
   "Lock layer (no drawing)": "锁定图层（不可作画）",
   "Lock the selected image": "锁定所选图像",
   "Login data is cleared; you will need to sign in again.": "登录数据将被清除；需要重新登录。",
+  "Loop": "循环",
   "Lossless · transparent": "无损 · 透明",
   "Lossless; supports transparent background.": "无损；支持透明背景。",
   "Low": "低",
@@ -15194,6 +15754,7 @@ window.TailRefLocales = {
   "Move · Rotate · Scale modes": "移动 · 旋转 · 缩放模式",
   "Multi-select": "多选",
   "Multiply": "正片叠底",
+  "Mute": "静音",
   "My theme": "我的主题",
   "Name": "名称",
   "Name is empty": "名称为空",
@@ -15214,6 +15775,7 @@ window.TailRefLocales = {
   "New layer": "新建图层",
   "New text defaults": "新文本默认值",
   "Next": "下一步",
+  "Next frame": "下一帧",
   "Nib pen, broad nib, brush lettering and fixed-angle chisel tips": "蘸水笔、宽笔尖、毛笔字体和固定角度凿形笔尖",
   "No arm bone found for A-pose": "未找到A姿势所需的臂骨",
   "No backups yet. Try again in a few minutes while Settings → \"Auto backup\" is on.": "还没有备份。请在“设置 → 自动备份”开启的情况下几分钟后重试。",
@@ -15256,7 +15818,7 @@ window.TailRefLocales = {
   "On": "开",
   "On Top": "置顶",
   "On Top (Ctrl+T)": "置顶 (Ctrl+T)",
-  "Only images and GIFs can be added to the board · video support in development": "画板只能添加图片和 GIF · 视频支持开发中",
+  "Only images and videos can be added to the board": "只能将图片和视频添加到画板",
   "Opacity": "不透明度",
   "Opacity jitter": "不透明度抖动",
   "Opacity source": "不透明度来源",
@@ -15276,6 +15838,7 @@ window.TailRefLocales = {
   "Open the floating key guide: which key does what.": "打开浮动按键指南：哪个键做什么。",
   "Open the folder of the saved images": "打开已保存图片的文件夹",
   "Open the illustrated 4-step 3D guide": "打开 4 步图解 3D 指南",
+  "Open the player for the selected video": "为所选视频打开播放器",
   "Open the simple 4-step 3D guide": "打开简单的 4 步 3D 指南",
   "Open trash": "打开回收站",
   "Open/close the key guide (Which key does what?)": "打开/关闭按键指南（哪个键做什么？）",
@@ -15307,6 +15870,7 @@ window.TailRefLocales = {
   "Pan (H)": "平移 (H)",
   "Pan (Space)": "平移（空格）",
   "Pan the canvas": "平移画布",
+  "Pan the video (the board does not move)": "平移视频（画板不动）",
   "Panel": "面板",
   "Panel column width": "面板列宽度",
   "Panel opacity": "面板不透明度",
@@ -15323,6 +15887,7 @@ window.TailRefLocales = {
   "Paste a playlist link and press Load": "粘贴播放列表链接并点击 加载",
   "Paste image from clipboard": "粘贴剪贴板图像",
   "Path: {path}": "路径：{path}",
+  "Pause": "暂停",
   "Pen": "钢笔",
   "Pen pressure": "钢笔压感",
   "Pencil": "铅笔",
@@ -15347,6 +15912,11 @@ window.TailRefLocales = {
   "Pinky": "小指",
   "Pinterest board": "Pinterest 画板",
   "Pinterest is loading…": "Pinterest 正在加载…",
+  "Play": "播放",
+  "Play / pause": "播放 / 暂停",
+  "Playback": "播放",
+  "Playback speed": "播放速度",
+  "Playback time": "播放时间",
   "Playlist playing": "正在播放的播放列表",
   "Pointer devices this computer reports, detected live while you use the program.": "这台电脑报告的指针设备，在你使用程序时实时检测。",
   "Pomodoro focus timer": "番茄钟专注计时器",
@@ -15369,11 +15939,15 @@ window.TailRefLocales = {
   "Poses could not be exported": "无法导出姿势",
   "Poses could not be imported": "无法导入姿势",
   "Posing a 3D character is easier than it looks. You pose it, you look from the angle you like, and you send it to the canvas. That's all.": "给 3D 角色摆姿势比看起来简单。摆好姿势，从喜欢的角度看，然后发送到画布，就这么简单。",
+  "Poster updated": "封面已更新",
   "Preferences backup": "偏好设置备份",
   "Preferences could not be saved": "无法保存首选项",
   "Preferences saved": "首选项已保存",
+  "Preparing a large video can take several minutes.": "准备大型视频可能需要几分钟。",
   "Preparing preview…": "正在准备预览…",
   "Preparing to restart...": "正在准备重启...",
+  "Preparing video for playback… {n}%": "正在准备视频播放… {n}%",
+  "Preparing video…": "正在准备视频…",
   "Presentation mode": "演示模式",
   "Presentation mode (Esc to exit)": "演示模式 (Esc 退出)",
   "Preset colors": "预设颜色",
@@ -15390,7 +15964,9 @@ window.TailRefLocales = {
   "Preview": "预览",
   "Preview failed": "预览失败",
   "Preview render": "预览渲染",
+  "Previous / next frame (pauses)": "上一帧 / 下一帧（暂停）",
   "Previous boards are in the archive": "之前的画板在归档中",
+  "Previous frame": "上一帧",
   "Printmaking": "版画",
   "Properties": "属性",
   "Purity": "纯度",
@@ -15432,6 +16008,7 @@ window.TailRefLocales = {
   "Refresh": "刷新",
   "Relaxed": "宽松",
   "Release notes": "发行说明",
+  "Relink video": "重新链接视频",
   "Remove": "移除",
   "Remove HDRI environment": "移除 HDRI 环境",
   "Remove PNG tip": "移除 PNG 笔尖",
@@ -15557,6 +16134,7 @@ window.TailRefLocales = {
   "Second tip size": "第二笔尖大小",
   "Second tip spacing": "第二笔尖间距",
   "Secondary text": "次要文本",
+  "Seek": "跳转",
   "Select": "选择",
   "Select (V)": "选择 (V)",
   "Select / Move (V)": "选择 / 移动 (V)",
@@ -15583,6 +16161,7 @@ window.TailRefLocales = {
   "Set as pose target": "设为姿势目标",
   "Set brush size by dragging": "拖拽设定画笔大小",
   "Set opacity by dragging": "拖拽设定不透明度",
+  "Set poster from current frame": "将当前帧设为封面",
   "Set size with balloon at cursor base": "用光标根部的小圆设定大小",
   "Sets the pose base: T-pose opens arms fully horizontal, A-pose lowers them 45°. Saved poses are applied on top of this base.": "设定姿势基底：T 姿把双臂完全放平，A 姿把双臂下放 45°。已保存的姿势叠加在这个基底之上。",
   "Settings": "设置",
@@ -15601,6 +16180,7 @@ window.TailRefLocales = {
   "Shape tool — each press cycles arrow → rectangle → ellipse → highlighter": "形状工具——每按一次切换 箭头 → 矩形 → 椭圆 → 荧光笔",
   "Shape tools": "形状工具",
   "Shape — press again to cycle shape type (arrow, rectangle, circle…)": "形状——再按一次切换形状类型（箭头、矩形、圆…）",
+  "Shift + left / right arrow": "Shift + 左 / 右箭头",
   "Shift / Ctrl + click": "Shift / Ctrl + 点击",
   "Shortcuts": "快捷键",
   "Shoulder joint rotated — one arm raised": "肩关节已旋转——抬起一条手臂",
@@ -15657,6 +16237,7 @@ window.TailRefLocales = {
   "Soft Round": "柔圆",
   "Soft light": "柔光",
   "Soft transitions, spray, fog and fine-detail spray tips": "柔和过渡、喷雾、雾气和精细喷雾嘴",
+  "Some older project data could not be migrated. The original data was kept, and no existing projects were overwritten.": "部分旧项目数据无法迁移。原始数据已保留，现有项目未被覆盖。",
   "Sound": "声音",
   "Space + drag / Middle mouse": "Space + 拖拽 / 鼠标中键",
   "Spacing": "间距",
@@ -15719,19 +16300,30 @@ window.TailRefLocales = {
   "The character is gone — press F (or ⌖ Focus) and it comes back to the middle.": "角色不见了 — 按 F（或 ⌖ 焦点），它会回到中间。",
   "The component design of the program — how buttons, bars and windows look. Colors still come from the theme; the two layers are independent.": "程序的组件设计——按钮、栏和窗口的外观。颜色仍来自主题；这两个图层相互独立。",
   "The current TailRef interface — default, always available.": "当前的 TailRef 界面——默认，始终可用。",
+  "The current frame could not be added.": "无法添加当前帧。",
   "The date this desktop app was packaged. Empty means a development run.": "此桌面应用被打包的日期。为空表示开发运行。",
   "The eye icon hides a part, the frame shows only that part. Background settings are in the left strip.": "眼睛图标隐藏部位，边框只显示该部位。背景设置在左侧条栏。",
+  "The file has no video track.": "该文件没有视频轨道。",
   "The gizmo's own X/Y/Z axes": "操纵件自身的 X/Y/Z 轴",
   "The graphics adapter the program renders with, as reported by your GPU driver.": "程序渲染所用的图形适配器，由你的 GPU 驱动报告。",
   "The key guide shows every shortcut with its action; open it any time.": "按键指南会列出每个快捷键及其作用；随时可以打开。",
+  "The oldest video was stopped to keep playback smooth.": "为保证播放流畅，已停止最早打开的视频。",
   "The panel closed — click 3D at the top to open it again.": "面板关掉了 — 点击顶部的 3D 重新打开。",
   "The path was copied to the clipboard; paste it into the address bar to open.": "路径已复制到剪贴板；将其粘贴到地址栏即可打开。",
   "The pose is a mess — press ⟲ Reset in the POSE card.": "姿势乱了 — 在 POSE 卡片中按 ⟲ 重置。",
+  "The prepared video exceeds the output size limit.": "准备后的视频超过输出大小限制。",
+  "The selected file is not a video.": "所选文件不是视频。",
   "The seven theme colors: background, panel surface, borders, text, secondary text, accent and the text color drawn on top of the accent.": "主题的七种颜色：背景、面板表面、边框、文本、次要文本、强调色以及绘制在强调色上的文本颜色。",
   "The slider button in the toolbox: size, opacity, hardness, spacing, smoothing and": "工具箱中的滑块按钮：大小、不透明度、硬度、间距、平滑与",
   "The underlying engine versions of this desktop app.": "此桌面应用底层的引擎版本。",
   "The update could not be completed.": "无法完成更新。",
   "The version you are running right now.": "当前正在运行的版本。",
+  "The video could not be prepared for playback.": "无法准备视频播放。",
+  "The video could not be read.": "无法读取视频。",
+  "The video file path is not valid.": "视频文件路径无效。",
+  "The video is too large.": "视频过大。",
+  "The video is too long to prepare.": "视频过长，无法准备。",
+  "The video tools are not available.": "视频工具不可用。",
   "The window stays in front of everything including the Windows taskbar — on by default at launch. Press the button to turn it off": "窗口保持在一切之上，包括 Windows 任务栏——启动时默认开启。按此按钮可关闭",
   "The {count} items on this board and its 3D/camera data will be deleted.": "此画板上的 {count} 个项目及其 3D/相机数据将被删除。",
   "Theme": "主题",
@@ -15749,9 +16341,13 @@ window.TailRefLocales = {
   "These files could not be added. Try PNG, JPG, WebP, GIF, AVIF, TIFF or BMP.": "无法添加这些文件。请尝试 PNG、JPG、WebP、GIF、AVIF、TIFF 或 BMP。",
   "These settings already have “{name}”; no new copy was created, the existing brush was selected.": "这些设置已有“{name}”；未创建新副本，已选择现有画笔。",
   "This backup will be loaded in place of the current boards. Continue?": "此备份将取代当前画板载入。要继续吗？",
+  "This file is too large to paste. Drag it from disk instead.": "此文件过大，无法粘贴。请从磁盘拖入。",
   "This file will be loaded in place of the current boards. Continue?": "此文件将取代当前画板载入。要继续吗？",
   "This interface is a work in progress — rough spots will be polished over time.": "此界面仍在开发中——粗糙之处会随时间打磨。",
+  "This layer has reached the 5,000-stroke limit. Create a new layer to continue. No existing strokes were removed.": "此图层已达到 5,000 笔描边的上限。请创建新图层以继续。现有描边未被删除。",
   "This version is skipped. A manual check still shows it.": "此版本已被跳过。手动检查仍会显示它。",
+  "This video file is damaged or could not be read.": "此视频文件已损坏或无法读取。",
+  "This video format is not supported.": "不支持此视频格式。",
   "Thumb": "拇指",
   "Tight layout selected manually.": "已手动选择紧凑布局。",
   "Tile and 3D quality reverted to Auto": "分块与 3D 画质已恢复为自动",
@@ -15808,6 +16404,7 @@ window.TailRefLocales = {
   "Undo up to here ({n} steps)": "撤销到此为止（{n} 步）",
   "Undo visibility": "撤销可见性",
   "Ungroup (G)": "取消分组 (G)",
+  "Unmute": "取消静音",
   "Unsupported image format": "不支持的图片格式",
   "Untitled Canvas": "未命名画布",
   "Up": "向上",
@@ -15824,15 +16421,26 @@ window.TailRefLocales = {
   "Version {v} is available.": "版本 {v} 可用。",
   "Vertical flip chance": "垂直翻转概率",
   "Vertical mirroring": "垂直镜像",
+  "Video": "视频",
+  "Video (player open)": "视频（播放器已打开）",
+  "Video cannot be played": "无法播放视频",
+  "Video controls": "视频控制",
+  "Video is larger than {size}. Preparing it may take a long time and use extra disk space. Continue?": "视频大于 {size}。准备过程可能耗时较长并占用额外磁盘空间。是否继续？",
+  "Video preparation is not available in this build.": "此版本不支持视频准备。",
+  "Video preparation was cancelled.": "视频准备已取消。",
+  "Video source is missing. Relink the file to play it.": "视频源缺失。重新链接文件即可播放。",
+  "Video zoom": "视频缩放",
   "View": "视图",
   "View auto-tightened in the small window.": "小窗口中视图已自动收紧。",
   "View presets": "视图预设",
   "Vignette": "暗角",
   "Visibility": "可见性",
   "Visible Area": "可视区域",
+  "Volume": "音量",
   "WATERCOLOR PACK · WATERCOLOR BRUSHES": "水彩包 · 水彩笔",
   "WORKSPACE": "工作区",
   "Waist": "腰",
+  "Wait for the video frame, then try again.": "请等待视频帧准备好后重试。",
   "Waiting for key…": "等待按键…",
   "Warmth": "色温",
   "Watercolor": "水彩",
@@ -15883,6 +16491,7 @@ window.TailRefLocales = {
   "Zoom in (Shift to zoom out)": "放大（按 Shift 缩小）",
   "Zoom in (Z)": "放大 (Z)",
   "Zoom in reference": "参考放大",
+  "Zoom inside the video (100–800%)": "在视频内缩放（100–800%）",
   "Zoom level": "缩放级别",
   "Zoom out": "缩小",
   "Zoom out (Ctrl+-)": "缩小 (Ctrl+-)",
@@ -15986,6 +16595,9 @@ window.TailRefLocales = {
   "{n} images saved": "已保存{n}张图像",
   "{n} poses exported": "已导出{n}个姿势",
   "{n} poses imported": "已导入{n}个姿势",
+  "{n} videos added": "已添加 {n} 个视频",
+  "{n} videos added · {m} failed": "已添加 {n} 个视频 · {m} 个失败",
+  "{n} videos could not be added": "无法添加 {n} 个视频",
   "{p}%": "{p}%",
   "— the pose lands as a layer on the drawing canvas and you can paint over it.": "— 姿势会作为图层落到绘画画布上，你可以在其上继续作画。",
   "“{key}” is already used by “{action}”.": "“{key}”已被“{action}”使用。",
@@ -16014,21 +16626,82 @@ window.TailRefLocales = {
 /* TailRef app · state, IndexedDB, snapshots */
 'use strict';
 
+let idbOpenPromise = null;
+
+function idbReportMigrationFailure(error) {
+  console.warn('[TailRef] Legacy project migration did not complete; source data was preserved.', error);
+  try {
+    window.__tailrefMigrationError = {
+      name: String(error && error.name || 'Error'),
+      message: String(error && error.message || error || 'Unknown migration error'),
+      at: Date.now(),
+    };
+    if (typeof showProjectNotice === 'function') {
+      showProjectNotice(window.__t('Some older project data could not be migrated. The original data was kept, and no existing projects were overwritten.'), 6500);
+    }
+  } catch { /* teşhis/UI hatası ana açılışı bozmasın */ }
+}
+
 function openDB() {
   return new Promise((resolve, reject) => {
+    let settled = false;
+    let connection = null;
+    let invalidated = false;
+    const finish = error => {
+      if (settled) return;
+      settled = true;
+      if (error) {
+        if (connection) { try { connection.close(); } catch { /* zaten kapalı */ } }
+        reject(error);
+      } else {
+        db = connection;
+        resolve();
+      }
+    };
+
     const req = indexedDB.open('tailref', 1);
     req.onupgradeneeded = () => {
       const d = req.result;
       if (!d.objectStoreNames.contains('images')) d.createObjectStore('images');
-      if (!d.objectStoreNames.contains('meta'))   d.createObjectStore('meta');
+      if (!d.objectStoreNames.contains('meta')) d.createObjectStore('meta');
     };
+    req.onerror = () => finish(req.error);
+    req.onblocked = () => finish(new Error('Opening the project database was blocked by another connection'));
     req.onsuccess = async () => {
-      db = req.result;
-      try { await migrateLegacyDb(); } catch { /* göç engellenmeye çalışılınca sessiz devam */ }
-      resolve();
+      if (settled) { try { req.result.close(); } catch { /* zaten kapalı */ } return; }
+      connection = req.result;
+      connection.onversionchange = () => {
+        invalidated = true;
+        try { connection.close(); } catch { /* zaten kapalı */ }
+        if (db === connection) db = null;
+      };
+      connection.onclose = () => {
+        invalidated = true;
+        if (db === connection) db = null;
+      };
+      try {
+        await migrateLegacyDb(connection);
+      } catch (error) {
+        /* Kaynak ve mevcut hedef kayıtlar korunur; uygulama mevcut DB ile
+           açılabilir. Hata hem konsolda hem kullanıcı bildiriminde görünür. */
+        idbReportMigrationFailure(error);
+      }
+      if (invalidated) finish(new Error('The project database connection closed during startup'));
+      else finish(null);
     };
-    req.onerror   = () => reject(req.error);
   });
+}
+
+function idbReady() {
+  if (idbOpenPromise) return idbOpenPromise;
+  if (db) return Promise.resolve();
+  const opening = openDB();
+  idbOpenPromise = opening;
+  opening.then(
+    () => { if (idbOpenPromise === opening) idbOpenPromise = null; },
+    () => { if (idbOpenPromise === opening) idbOpenPromise = null; },
+  );
+  return opening;
 }
 
 /* Tek seferlik veri göçü: önceki sürümlerin veritabanları → mevcut ad.
@@ -16039,61 +16712,92 @@ const LEGACY_DBS = [
 ];
 
 function legacyStoreCount(oldDb, store) {
-  return new Promise(res => {
-    const c = oldDb.transaction(store).objectStore(store).count();
-    c.onsuccess = () => res(c.result);
-    c.onerror = () => res(0);
+  return new Promise((resolve, reject) => {
+    let tx;
+    let request;
+    try {
+      tx = oldDb.transaction(store, 'readonly');
+      request = tx.objectStore(store).count();
+    } catch (error) { reject(error); return; }
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+    tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error || new Error('Legacy record count was aborted'));
   });
 }
 
 function legacyKeyList(oldDb, store) {
-  return new Promise(res => {
+  return new Promise((resolve, reject) => {
+    let tx;
+    let request;
     try {
-      const tx = oldDb.transaction(store, 'readonly');
-      const r = tx.objectStore(store).getAllKeys();
-      r.onsuccess = () => res(r.result || []);
-      r.onerror = () => res([]);
-    } catch { res([]); }
+      tx = oldDb.transaction(store, 'readonly');
+      request = tx.objectStore(store).getAllKeys();
+    } catch (error) { reject(error); return; }
+    request.onsuccess = () => resolve(request.result || []);
+    request.onerror = () => reject(request.error);
+    tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error || new Error('Legacy key listing was aborted'));
   });
 }
 
-/* Her kayıt kendi transaction'ında okunur: cursor'lı tek transaction'ta
-   araya `await` girince IndexedDB transaction'ı auto-commit olur ve
-   `continue()` TransactionInactiveError'a düşer (sessiz yarım göç). */
+/* Okuma hatası "kayıt yok" değildir. Reddetmek, kaynak DB'nin eksik
+   kopyalanıp sonra silinmesini önler. Her kayıt ayrı transaction'da okunur;
+   await edilen cursor transaction'ının auto-commit olması engellenir. */
 function legacyGetValue(oldDb, store, key) {
-  return new Promise(res => {
+  return new Promise((resolve, reject) => {
+    let tx;
+    let request;
     try {
-      const tx = oldDb.transaction(store, 'readonly');
-      const r = tx.objectStore(store).get(key);
-      r.onsuccess = () => res(r.result);
-      r.onerror = () => res(undefined);
-    } catch { res(undefined); }
+      tx = oldDb.transaction(store, 'readonly');
+      request = tx.objectStore(store).get(key);
+    } catch (error) { reject(error); return; }
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+    tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error || new Error('Legacy value read was aborted'));
   });
 }
 
-async function migrateLegacyDb() {
-  /* Her eski DB adı sırayla denenir: kayıt varsa mevcut DB'ye aktarılır,
-     sonra eski DB silinir. Kayıtsız/olmayan ad sessizce atlanır. */
+async function migrateLegacyDb(destinationDb) {
   for (const LEGACY_DB of LEGACY_DBS) {
-    await migrateOneLegacyDb(LEGACY_DB);
+    await migrateOneLegacyDb(LEGACY_DB, destinationDb);
   }
 }
 
-function migrateOneLegacyDb(LEGACY_DB) {
-  return new Promise((resolve) => {
+function idbDeleteDatabase(name) {
+  return new Promise((resolve, reject) => {
+    let request;
+    try { request = indexedDB.deleteDatabase(name); }
+    catch (error) { reject(error); return; }
+    request.onsuccess = () => resolve();
+    request.onerror = () => reject(request.error);
+    request.onblocked = () => reject(new Error(`Deleting the migrated ${name} database was blocked`));
+  });
+}
+
+function migrateOneLegacyDb(LEGACY_DB, destinationDb) {
+  return new Promise((resolve, reject) => {
     let upgraded = false;
     let req;
-    try { req = indexedDB.open(LEGACY_DB, 1); } catch { resolve(); return; }
+    try { req = indexedDB.open(LEGACY_DB, 1); }
+    catch (error) { reject(error); return; }
     req.onupgradeneeded = () => { upgraded = true; };
+    req.onerror = () => reject(req.error);
+    req.onblocked = () => reject(new Error(`Opening the legacy ${LEGACY_DB} database was blocked`));
     req.onsuccess = async () => {
       const oldDb = req.result;
       try {
-        /* eski adla boş bir DB açıldıysa (yoktu) kur düzgünce ve sil */
-        if (upgraded) { oldDb.close(); indexedDB.deleteDatabase(LEGACY_DB); resolve(); return; }
+        /* Yoklamak için bu istek tarafından yaratılan boş DB'yi kaldır;
+           kullanıcının mevcut bir veritabanına ait değildir. */
+        if (upgraded) {
+          oldDb.close();
+          await idbDeleteDatabase(LEGACY_DB);
+          resolve();
+          return;
+        }
         const stores = ['images', 'meta'].filter(s => oldDb.objectStoreNames.contains(s));
         if (!stores.length) { oldDb.close(); resolve(); return; }
-        /* legacy hâlâ duruyor ve en az bir kayıttı varsa göç sürücülü:
-           hedef kayıtlara ekleme yapılır (put, aynı anahtı aşar), tamamlanınca eski DB silinir. */
         let total = 0;
         for (const s of stores) total += await legacyStoreCount(oldDb, s);
         if (!total) { oldDb.close(); resolve(); return; }
@@ -16101,72 +16805,104 @@ function migrateOneLegacyDb(LEGACY_DB) {
           const keys = await legacyKeyList(oldDb, s);
           for (const key of keys) {
             const val = await legacyGetValue(oldDb, s, key);
-            if (val !== undefined) await idbPut(s, key, val);
+            /* Mevcut uygulama kaydı (boş array dahil) eski veriyle ezilmez.
+               Okuma + koşullu yazma aynı destination transaction'ındadır. */
+            if (val !== undefined) {
+              await idbPutWithConnection(destinationDb, s, key, val, { onlyIfMissing: true });
+            }
           }
         }
         oldDb.close();
-        indexedDB.deleteDatabase(LEGACY_DB);
+        /* Silme ancak TÜM okuma/yazma işlemleri başarılıysa denenir; hata
+           veya blocked kaynağı korur ve migration'ın tamamlanmadığını bildirir. */
+        await idbDeleteDatabase(LEGACY_DB);
         resolve();
-      } catch { try { oldDb.close(); } catch { /* zaten kapalı */ } resolve(); }
+      } catch (error) {
+        try { oldDb.close(); } catch { /* zaten kapalı */ }
+        reject(error);
+      }
     };
-    req.onerror = () => { /* legacy yok — normal koşum */ resolve(); };
   });
 }
 
-/* idb* kapıları db açılmadan çağrılırsa (erken watcher consume'u ya da
-   boot sırasında tetiklenen flushSave yarışı) açılışı bekler; db null
-   iken transaction patlamaz. openDB ikinci kez çağrılırsa ikinci bağlantı
-   zararsızdır (aynı sürüm, db global güncellenir). */
-let idbOpenPromise = null;
-function idbReady() {
-  if (db) return Promise.resolve();
-  if (!idbOpenPromise) idbOpenPromise = openDB();
-  return idbOpenPromise;
+/* Migration açılış promise'ine DEĞİL, açık hedef bağlantıya yazılır; böylece
+   idbReady tek akışı kendi kendini bekleyerek deadlock üretmez. */
+function idbPutWithConnection(connection, store, key, val, options = {}) {
+  return new Promise((resolve, reject) => {
+    let tx;
+    let settled = false;
+    const succeed = () => { if (!settled) { settled = true; resolve(); } };
+    const fail = error => { if (!settled) { settled = true; reject(error); } };
+    try {
+      tx = connection.transaction(store, 'readwrite');
+      const objectStore = tx.objectStore(store);
+      if (options.onlyIfMissing) {
+        const existing = objectStore.get(key);
+        existing.onsuccess = () => {
+          if (existing.result === undefined) objectStore.put(val, key);
+        };
+        existing.onerror = () => fail(existing.error);
+      } else {
+        objectStore.put(val, key);
+      }
+    } catch (error) { fail(error); return; }
+    tx.oncomplete = succeed;
+    tx.onerror = () => fail(tx.error);
+    tx.onabort = () => fail(tx.error || new Error(`Writing ${store}/${String(key)} was aborted`));
+  });
 }
 
 async function idbPut(store, key, val) {
   await idbReady();
-  return new Promise((res, rej) => {
-    const tx = db.transaction(store, 'readwrite');
-    tx.objectStore(store).put(val, key);
-    tx.oncomplete = () => res();
-    tx.onerror    = () => rej(tx.error);
-  });
+  return idbPutWithConnection(db, store, key, val);
 }
 
 async function idbGet(store, key) {
   await idbReady();
-  return new Promise((res, rej) => {
-    const tx = db.transaction(store, 'readonly');
-    const r  = tx.objectStore(store).get(key);
-    r.onsuccess = () => res(r.result);
-    r.onerror   = () => rej(r.error);
+  return new Promise((resolve, reject) => {
+    let tx;
+    let request;
+    try {
+      tx = db.transaction(store, 'readonly');
+      request = tx.objectStore(store).get(key);
+    } catch (error) { reject(error); return; }
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+    tx.onabort = () => reject(tx.error || new Error(`Reading ${store}/${String(key)} was aborted`));
   });
 }
 
 async function idbDel(store, key) {
   await idbReady();
-  return new Promise((res, rej) => {
-    const tx = db.transaction(store, 'readwrite');
-    tx.objectStore(store).delete(key);
-    tx.oncomplete = () => res();
-    tx.onerror    = () => rej(tx.error);
+  return new Promise((resolve, reject) => {
+    let tx;
+    try {
+      tx = db.transaction(store, 'readwrite');
+      tx.objectStore(store).delete(key);
+    } catch (error) { reject(error); return; }
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error || new Error(`Deleting ${store}/${String(key)} was aborted`));
   });
 }
 
 async function idbEntries(store) {
   await idbReady();
-  return new Promise((res, rej) => {
-    const tx = db.transaction(store, 'readonly');
-    const os = tx.objectStore(store);
+  return new Promise((resolve, reject) => {
+    let tx;
+    let request;
     const out = [];
-    const r = os.openCursor();
-    r.onsuccess = () => {
-      const c = r.result;
-      if (c) { out.push([c.key, c.value]); c.continue(); }
-      else res(out);
+    try {
+      tx = db.transaction(store, 'readonly');
+      request = tx.objectStore(store).openCursor();
+    } catch (error) { reject(error); return; }
+    request.onsuccess = () => {
+      const cursor = request.result;
+      if (cursor) { out.push([cursor.key, cursor.value]); cursor.continue(); }
+      else resolve(out);
     };
-    r.onerror = () => rej(r.error);
+    request.onerror = () => reject(request.error);
+    tx.onabort = () => reject(tx.error || new Error(`Listing ${store} was aborted`));
   });
 }
 
@@ -16223,7 +16959,7 @@ function createStateSnapshot() {
   };
 }
 
-function restoreSnapshot(snapshot) {
+function restoreSnapshot(snapshot, options = {}) {
   /* A3 devamı (undo mask-src dedupe): yığından gelen snapshot'ta maske
      src'si token'a (srcRef) sıkıştırılır; uygulanmadan önce yan-tablodan
      gerçek string'e döner ve yığın referansı bırakılır. Diskten gelen
@@ -16232,6 +16968,15 @@ function restoreSnapshot(snapshot) {
     maskSnapRehydrateParsed(snapshot); /* iade: yığın silme referansı */
   }
   state.items = Array.isArray(snapshot && snapshot.items) ? snapshot.items : [];
+  /* Video alanları isteğe bağlıdır: eski .tail dosyalarında yoktur, yeni
+     dosyalarda eksik/bozuk değer olabilir. Geçici oynatma durumu burada
+     yaşamaz; yalnız kalıcı geometri/ayarlar güvenli aralığa çekilir. */
+  if (typeof videoSanitizeBoardItems === 'function') {
+    videoSanitizeBoardItems(state.items, { dropPending: options.history !== true });
+  }
+  if (options.history === true && typeof videoRestoreImportResults === 'function') {
+    videoRestoreImportResults(state.items);
+  }
   state.view = hasFiniteView(snapshot && snapshot.view)
     ? snapshot.view
     : { x: 0, y: 0, scale: 1 };
@@ -18024,7 +18769,7 @@ function undo() {
        kullanıcının görünümü Ctrl+Z'de eski yerine sıçrar. Görünüm korunur. */
     const keepView = state.view;
     redoStack.push(maskSnapStringify(createStateSnapshot()));
-    restoreSnapshot(parsed);
+    restoreSnapshot(parsed, { history: true });
     state.view = keepView;
     selection.clear();
     editingId = null;
@@ -18061,7 +18806,7 @@ function redo() {
     const prevInk = state.ink;
     const keepView = state.view;
     undoStack.push(maskSnapStringify(createStateSnapshot()));
-    restoreSnapshot(parsed);
+    restoreSnapshot(parsed, { history: true });
     state.view = keepView;
     selection.clear();
     editingId = null;
@@ -18109,6 +18854,7 @@ function applyView() {
   if (typeof updateGroupTitles === 'function') updateGroupTitles();
   if (typeof scheduleLinks === 'function') scheduleLinks();
   if (typeof inkViewChanged === 'function') inkViewChanged();
+  if (typeof videoPositionBar === 'function') videoPositionBar();
 }
 
 /* =========================================================
@@ -18377,9 +19123,17 @@ function createItemEl(it) {
   el.className = 'item';
   el.dataset.id = it.id;
   // Türü sınıf olarak da taşı: fotoğraflara yuvarlak köşe, yazıya ayrı davranış.
-  el.classList.add(it.kind === 'image' ? 'is-image' : 'is-text');
+  el.classList.add(it.kind === 'image' ? 'is-image' : it.kind === 'video' ? 'is-video' : 'is-text');
 
-  if (it.kind === 'image') {
+  if (it.kind === 'video') {
+    el.appendChild(videoCreateMedia(it));
+
+    const lockBadge = document.createElement('div');
+    lockBadge.className = 'lockBadge';
+    lockBadge.setAttribute('aria-hidden', 'true');
+    lockBadge.innerHTML = '<svg viewBox="0 0 24 24"><use href="vendor/lucide/tailref-sprite.svg#icon-lock"/></svg>';
+    el.appendChild(lockBadge);
+  } else if (it.kind === 'image') {
     // Filtre, opaklık ve kırpma ayrı bir sarmalayıcıda tutulur. Böylece
     // sürükleme sırasında öğenin transform katmanı ile görsel efekt
     // katmanı birbirine karışmaz; çift görüntü/hayalet oluşmaz.
@@ -18536,6 +19290,10 @@ function updateItemEl(it, el) {
     // Görsele bağlı çizim katmanları öğenin içinde yaşar; transformu
     // otomatik olarak görselle birlikte hareket eder.
     if (typeof inkSyncItem === 'function') inkSyncItem(it, el);
+  } else if (it.kind === 'video') {
+    const heightValue = it.h + 'px';
+    if (el.style.height !== heightValue) el.style.height = heightValue;
+    videoSyncItem(it, el);
   } else {
     if (el.style.height !== 'auto') el.style.height = 'auto';
     const t = el.firstChild;
@@ -18646,6 +19404,7 @@ function syncAll() {
   // Aşırı büyük tahtalarda kullanıcıyı erken uyar (kurtarma yolu gösterilir).
   if (typeof maybeWarnOverload === 'function') maybeWarnOverload();
   if (typeof inkSyncDom === 'function') inkSyncDom();
+  if (typeof videoSyncUi === 'function') videoSyncUi();
 }
 
 function syncSelection() {
@@ -18661,6 +19420,7 @@ function syncSelection() {
   updateLinkButton();
   // Mod anahtarı seçime göre "Drawing" düğmesini etkinleştirir/pasifleştirir.
   if (typeof modeSyncUi === 'function') modeSyncUi();
+  if (typeof videoSyncUi === 'function') videoSyncUi();
 }
 
 /* =========================================================
@@ -18863,6 +19623,2304 @@ function updateItemBar() {
 if (window.L10N && window.L10N.onChange) {
   window.L10N.onChange(() => { try { updateItemBar(); } catch { /* sessiz */ } });
 }
+
+/* TailRef app · video reference items and the YouTube-style player
+   ------------------------------------------------------------------
+   • Import goes through the main process (magic bytes + ffprobe); the
+     renderer only ever sees a content-hash id, metadata and /__media/…
+     URLs. Nothing here touches the filesystem.
+   • Playback is native when the exact codec string is supported;
+     otherwise the main process prepares an H.264/AAC proxy.
+   • Several videos can play at once, each with its own decoder session.
+     A small LRU cap keeps the decoder count safe; closing one session
+     pauses its element, drops the source and releases only its job.
+   • One overlay bar follows the last-opened/interacted video, fades during
+     playback and stays independent from the board selection. A second
+     double-click or Esc closes only that focused player.
+   • Playback position is deliberately transient; item geometry,
+     speed, volume, mute, loop and video zoom/pan are persisted and
+     participate in undo/redo through normal snapshots.
+   ========================================================= */
+'use strict';
+
+const VIDEO_IPC = () => (window.tailref && window.tailref.videoConfig ? window.tailref : null);
+const VIDEO_PLAYER_MIN_ZOOM = 1;
+const VIDEO_PLAYER_MAX_ZOOM = 8;
+const VIDEO_SPEEDS = [0.25, 0.5, 1, 2];
+/* Hardware decoders are a finite resource. Six concurrent references keep a
+   full board readable on modest machines without starving the UI thread. */
+const VIDEO_MAX_SESSIONS = 6;
+let videoLimitToastAt = 0;
+
+const videoState = {
+  config: null,
+  configPromise: null,
+  assets: new Map(),       // id -> { asset, source, proxy, poster }
+  transient: new Map(),    // item id -> { stage, progress, code }
+  posterBust: new Map(),   // id -> cache-bust token after "use current frame"
+  imports: new Map(),      // item id -> latest import/relink operation token
+  importResults: new Map(),// item id -> completed result waiting for redo
+  importSeq: 0,
+  sessions: new Map(),     // item id -> player session (one decoder each)
+  active: null,            // focused session: the bar and keyboard follow it
+  focusSeq: 0,
+  raf: 0,
+  relinkItemId: '',
+  undoArmed: null,
+  hideTimer: 0,
+  moreOpen: false,
+};
+
+const videoBarEl = $('#videoBar');
+const videoPlayEl = $('#videoPlay');
+const videoSeekEl = $('#videoSeek');
+const videoTimeEl = $('#videoTime');
+const videoPrevFrameEl = $('#videoPrevFrame');
+const videoNextFrameEl = $('#videoNextFrame');
+const videoBack5El = $('#videoBack5');
+const videoFwd5El = $('#videoFwd5');
+const videoSpeedEl = $('#videoSpeed');
+const videoMuteEl = $('#videoMute');
+const videoVolumeEl = $('#videoVolume');
+const videoLoopEl = $('#videoLoop');
+const videoZoomOutEl = $('#videoZoomOut');
+const videoZoomResetEl = $('#videoZoomReset');
+const videoZoomInEl = $('#videoZoomIn');
+const videoCloseEl = $('#videoClose');
+const videoRelinkEl = $('#videoRelink');
+const videoAddFrameEl = $('#videoAddFrame');
+const videoPosterEl = $('#videoSetPoster');
+const videoCancelPrepEl = $('#videoCancelPrep');
+const videoRetryPrepEl = $('#videoRetryPrep');
+const videoStatusEl = $('#videoStatus');
+const videoProgressEl = $('#videoProgress');
+const videoMoreBtnEl = $('#videoMoreBtn');
+const videoMoreEl = $('#videoMore');
+const videoRelinkInput = $('#videoRelinkInput');
+let videoSeekHintEl = null;
+
+function videoT(key, params) {
+  try { return __t(key, params); } catch { return key; }
+}
+
+function videoSessionFor(itemOrId) {
+  const id = typeof itemOrId === 'string' ? itemOrId : itemOrId && itemOrId.id;
+  return id ? (videoState.sessions.get(id) || null) : null;
+}
+
+function videoIsFocused(session) {
+  return !!session && videoState.active === session;
+}
+
+/** Bar and keyboard only follow the focused session, never a background one. */
+function videoSessionFocused(itemOrId) {
+  return videoIsFocused(videoSessionFor(itemOrId));
+}
+
+function videoNumber(value) {
+  try {
+    const lang = window.L10N && window.L10N.lang ? window.L10N.lang() : undefined;
+    return new Intl.NumberFormat(lang || undefined).format(value);
+  } catch { return String(value); }
+}
+
+function videoFormatBytes(bytes) {
+  const n = Math.max(0, Number(bytes) || 0);
+  const mb = n / (1024 * 1024);
+  if (mb >= 1024) return videoNumber(Math.round((mb / 1024) * 10) / 10) + ' GB';
+  return videoNumber(Math.round(mb)) + ' MB';
+}
+
+function videoFormatTimecode(seconds, fps) {
+  const total = Math.max(0, Number(seconds) || 0);
+  const rate = Math.max(1, Math.round(Number(fps) || 30));
+  let whole = Math.floor(total + 1e-6);
+  let frames = Math.floor((total - whole) * rate + 1e-6);
+  if (frames >= rate) { whole += 1; frames = 0; }
+  const h = Math.floor(whole / 3600);
+  const m = Math.floor((whole % 3600) / 60);
+  const s = whole % 60;
+  const ff = String(frames).padStart(2, '0');
+  const mm = String(m).padStart(2, '0');
+  const ss = String(s).padStart(2, '0');
+  return h > 0 ? `${h}:${mm}:${ss}:${ff}` : `${m}:${ss}:${ff}`;
+}
+
+function videoFormatSpeed(rate) {
+  const value = Number(rate) || 1;
+  const text = videoNumber(value) + '×';
+  return text;
+}
+
+function videoErrorText(code) {
+  const map = {
+    'video-error-not-video': 'The selected file is not a video.',
+    'video-error-corrupt': 'This video file is damaged or could not be read.',
+    'video-error-no-video': 'The file has no video track.',
+    'video-error-unsupported': 'This video format is not supported.',
+    'video-error-too-large': 'The video is too large.',
+    'video-error-duration': 'The video is too long to prepare.',
+    'video-error-output-too-large': 'The prepared video exceeds the output size limit.',
+    'video-error-transcode': 'The video could not be prepared for playback.',
+    'video-error-cancelled': 'Video preparation was cancelled.',
+    'video-error-tools-missing': 'The video tools are not available.',
+    'video-error-source-missing': 'Video source is missing. Relink the file to play it.',
+    'video-error-path': 'The video file path is not valid.',
+    'video-error-bytes-too-large': 'This file is too large to paste. Drag it from disk instead.',
+    'video-error-io': 'The video could not be read.',
+    'video-error-unavailable': 'Video preparation is not available in this build.',
+  };
+  return videoT(map[code] || 'The video could not be prepared for playback.');
+}
+
+function videoEnsureConfig() {
+  if (videoState.config) return Promise.resolve(videoState.config);
+  if (videoState.configPromise) return videoState.configPromise;
+  const api = VIDEO_IPC();
+  if (!api) return Promise.resolve(null);
+  videoState.configPromise = api.videoConfig()
+    .then(result => {
+      if (result && result.ok && result.config) videoState.config = result.config;
+      return videoState.config;
+    })
+    .catch(() => null)
+    .finally(() => { videoState.configPromise = null; });
+  return videoState.configPromise;
+}
+
+function videoIsCandidateFile(file) {
+  const type = String(file && file.type || '').toLowerCase();
+  if (type.startsWith('video/')) return true;
+  if (!file) return false;
+  const name = String(file.name || '').toLowerCase();
+  const ext = name.includes('.') ? name.slice(name.lastIndexOf('.') + 1) : '';
+  if (!ext) return false;
+  const list = videoState.config && Array.isArray(videoState.config.extensions)
+    ? videoState.config.extensions
+    : [];
+  return list.includes(ext);
+}
+
+function videoSanitizeBoardItems(items, options = {}) {
+  if (!Array.isArray(items)) return;
+  const dropPending = options.dropPending !== false;
+  for (let index = items.length - 1; index >= 0; index -= 1) {
+    const item = items[index];
+    if (!item || item.kind !== 'video') continue;
+    /* Initial project load drops a placeholder saved mid-import. History
+       restore must keep it so the tokenized import can finish on the clone. */
+    if (dropPending && !item.videoId && item.videoPending) {
+      items.splice(index, 1);
+      continue;
+    }
+    const zoom = Number(item.videoZoom);
+    item.videoZoom = Number.isFinite(zoom) ? Math.min(VIDEO_PLAYER_MAX_ZOOM, Math.max(VIDEO_PLAYER_MIN_ZOOM, zoom)) : 1;
+    const panX = Number(item.videoPanX);
+    const panY = Number(item.videoPanY);
+    item.videoPanX = Number.isFinite(panX) ? Math.min(1, Math.max(-1, panX)) : 0;
+    item.videoPanY = Number.isFinite(panY) ? Math.min(1, Math.max(-1, panY)) : 0;
+    const rate = Number(item.playbackRate);
+    item.playbackRate = VIDEO_SPEEDS.includes(rate) ? rate : 1;
+    const volume = Number(item.volume);
+    item.volume = Number.isFinite(volume) ? Math.min(1, Math.max(0, volume)) : 1;
+    item.muted = item.muted === true;
+    item.loop = item.loop === true;
+    const width = Number(item.videoW);
+    const height = Number(item.videoH);
+    item.videoW = Number.isFinite(width) && width > 0 ? width : 0;
+    item.videoH = Number.isFinite(height) && height > 0 ? height : 0;
+    const fps = Number(item.videoFps);
+    item.videoFps = Number.isFinite(fps) && fps > 0 && fps <= 240 ? fps : 30;
+    const duration = Number(item.videoDuration);
+    item.videoDuration = Number.isFinite(duration) && duration >= 0 ? duration : 0;
+    item.videoName = String(item.videoName || 'video').replace(/\s+/g, ' ').trim().slice(0, 180) || 'video';
+    if (item.videoId) item.videoPending = false;
+  }
+}
+
+function videoItemFps(item) {
+  const fps = Number(item && item.videoFps);
+  return Number.isFinite(fps) && fps > 0 ? Math.min(240, fps) : 30;
+}
+
+function videoItemDuration(item) {
+  const duration = Number(item && item.videoDuration);
+  return Number.isFinite(duration) && duration > 0 ? duration : 0;
+}
+
+function videoDisplaySize(meta, maxWidth, maxHeight) {
+  const rotation = Number(meta && meta.rotation) || 0;
+  let width = Number(meta && meta.width) || 16;
+  let height = Number(meta && meta.height) || 9;
+  if (rotation === 90 || rotation === 270) {
+    const swap = width;
+    width = height;
+    height = swap;
+  }
+  const maxW = Math.max(80, Number(maxWidth) || 640);
+  const maxH = Math.max(60, Number(maxHeight) || 360);
+  const scale = Math.min(1, maxW / width, maxH / height);
+  return {
+    w: Math.max(40, Math.round(width * scale * 100) / 100),
+    h: Math.max(30, Math.round(height * scale * 100) / 100),
+  };
+}
+
+function videoStagePlaceholder(item) {
+  const state = videoState.transient.get(item.id);
+  return state || null;
+}
+
+function videoPosterUrl(item) {
+  if (!item || !item.videoId) return '';
+  const bust = videoState.posterBust.get(item.videoId);
+  return `/__media/poster/${item.videoId}${bust ? '?v=' + bust : ''}`;
+}
+
+function videoCreateMedia(item) {
+  const media = document.createElement('div');
+  media.className = 'media videoMedia';
+
+  const content = document.createElement('div');
+  content.className = 'videoContent';
+
+  const poster = document.createElement('img');
+  poster.className = 'videoPoster';
+  poster.alt = '';
+  poster.draggable = false;
+
+  const video = document.createElement('video');
+  video.className = 'videoEl';
+  video.playsInline = true;
+  video.preload = 'none';
+  video.controls = false;
+  video.disablePictureInPicture = true;
+  video.setAttribute('aria-hidden', 'true');
+
+  const overlay = document.createElement('div');
+  overlay.className = 'videoOverlay';
+  overlay.hidden = true;
+  const spinner = document.createElement('span');
+  spinner.className = 'videoSpinner';
+  spinner.hidden = true;
+  spinner.setAttribute('aria-hidden', 'true');
+  const overlayText = document.createElement('span');
+  overlayText.className = 'videoOverlayText';
+  overlay.append(spinner, overlayText);
+
+  const badge = document.createElement('div');
+  badge.className = 'videoBadge';
+  badge.setAttribute('aria-hidden', 'true');
+
+  const hint = document.createElement('div');
+  hint.className = 'videoHint';
+  hint.setAttribute('aria-hidden', 'true');
+
+  content.append(poster, video, overlay, badge, hint);
+  media.append(content);
+
+  media.addEventListener('dblclick', event => {
+    event.preventDefault();
+    event.stopPropagation();
+    const live = getItem(item.id);
+    if (live) videoOpenPlayer(live);
+  });
+
+  return media;
+}
+
+function videoRenderOverlay(item, el) {
+  const media = el && el.querySelector('.videoMedia');
+  if (!media) return;
+  const overlay = media.querySelector('.videoOverlay');
+  const text = media.querySelector('.videoOverlayText');
+  const spinner = media.querySelector('.videoSpinner');
+  if (!overlay || !text || !spinner) return;
+  const transient = videoStagePlaceholder(item);
+  const active = !!videoSessionFor(item);
+  let label = '';
+  let busy = false;
+  if (transient) {
+    if (transient.stage === 'import') { label = videoT('Importing video…'); busy = true; }
+    else if (transient.stage === 'prepare') {
+      label = transient.progress > 0
+        ? videoT('Preparing video for playback… {n}%', { n: Math.round(transient.progress) })
+        : videoT('Preparing video…');
+      busy = true;
+    } else if (transient.stage === 'error') {
+      label = videoErrorText(transient.code);
+    }
+  }
+  if (active && transient && transient.stage === 'prepare') {
+    /* The bar already shows progress; keep the tile readable. */
+    busy = true;
+  }
+  if (active && !transient) {
+    /* Do not cover the decoded frame or poster while playing. */
+    overlay.hidden = true;
+    return;
+  }
+  if (!label && !item.videoId) {
+    label = item.videoPending ? videoT('Importing video…') : videoT('Video cannot be played');
+    busy = !!item.videoPending;
+  }
+  if (!label) {
+    overlay.hidden = true;
+    return;
+  }
+  overlay.hidden = false;
+  overlay.classList.toggle('is-error', !busy && !!label);
+  spinner.hidden = !busy;
+  if (text.textContent !== label) text.textContent = label;
+}
+
+function videoSyncMediaTransform(item, el) {
+  const media = el && el.querySelector('.videoMedia');
+  const content = media && media.querySelector('.videoContent');
+  if (!content) return;
+  const zoom = Math.min(VIDEO_PLAYER_MAX_ZOOM, Math.max(VIDEO_PLAYER_MIN_ZOOM, Number(item.videoZoom) || 1));
+  const spanX = Math.max(0, (Number(item.w) || 0) * (zoom - 1) / 2);
+  const spanY = Math.max(0, (Number(item.h) || 0) * (zoom - 1) / 2);
+  const panX = Math.min(1, Math.max(-1, Number(item.videoPanX) || 0)) * spanX;
+  const panY = Math.min(1, Math.max(-1, Number(item.videoPanY) || 0)) * spanY;
+  const next = `translate3d(${panX.toFixed(2)}px, ${panY.toFixed(2)}px, 0) scale(${zoom.toFixed(4)})`;
+  if (content.style.transform !== next) content.style.transform = next;
+}
+
+/* Küçük keşif yardımcıları: kartın süre/format rozeti ve hover'da
+   çift-tık/kapat ipucu. Oynatıcının kompakt yapısını bozmaz. */
+function videoSyncBadges(item, el) {
+  const media = el && el.querySelector('.videoMedia');
+  if (!media) return;
+  const badge = media.querySelector('.videoBadge');
+  const hint = media.querySelector('.videoHint');
+  const known = item.videoId ? videoState.assets.get(item.videoId) : null;
+  const container = known && known.asset && known.asset.container
+    ? String(known.asset.container).toUpperCase()
+    : (String(item.videoName || '').includes('.')
+      ? String(item.videoName).split('.').pop().toUpperCase() : '');
+  const duration = videoItemDuration(item);
+  const parts = [];
+  if (duration > 0) parts.push(videoFormatTimecode(duration, videoItemFps(item)));
+  if (container) parts.push(container);
+  if (badge) {
+    const text = parts.join(' · ');
+    if (badge.textContent !== text) badge.textContent = text;
+    badge.hidden = !text;
+    badge.classList.toggle('is-muted', item.muted === true);
+  }
+  if (hint) {
+    const active = videoSessionFocused(item);
+    const transient = videoState.transient.get(item.id);
+    const busy = !!item.videoPending || !!(transient && ['import', 'prepare'].includes(transient.stage));
+    const text = active ? videoT('Close player') + ' · Esc' : videoT('Double-click a video');
+    if (hint.textContent !== text) hint.textContent = text;
+    hint.classList.toggle('is-active', !!active);
+    hint.hidden = busy;
+    if (media.title !== text) media.title = text;
+  }
+}
+
+function videoSyncItem(item, el) {
+  if (!el) return;
+  const media = el.querySelector('.videoMedia');
+  if (!media) return;
+  const content = media.querySelector('.videoContent');
+  const poster = media.querySelector('.videoPoster');
+  const video = media.querySelector('.videoEl');
+  if (!content || !poster || !video) return;
+
+  if (poster.dataset.videoId !== (item.videoId || '')) {
+    poster.dataset.videoId = item.videoId || '';
+    poster.dataset.retries = '0';
+    if (item.videoId) {
+      poster.src = videoPosterUrl(item);
+      poster.hidden = false;
+    } else {
+      poster.removeAttribute('src');
+      poster.hidden = true;
+    }
+  } else if (item.videoId && videoPosterUrl(item) !== poster.getAttribute('src') &&
+             videoState.posterBust.has(item.videoId)) {
+    poster.src = videoPosterUrl(item);
+  }
+
+  videoEnsureAssetKnown(item);
+  const known = item.videoId ? videoState.assets.get(item.videoId) : null;
+  const knownMissing = !!known && (known.ok === false ||
+    (known.ok === true && known.source === false && known.proxy === false));
+  if (knownMissing) {
+    const error = videoState.transient.get(item.id);
+    if (!error || error.code !== 'video-error-source-missing') {
+      videoSetTransient(item, 'error', { code: 'video-error-source-missing' });
+    }
+  } else if (known && known.ok === true) {
+    const error = videoState.transient.get(item.id);
+    if (error && error.code === 'video-error-source-missing') videoSetTransient(item, null);
+  }
+
+  const session = videoSessionFor(item);
+  const focused = videoIsFocused(session);
+  content.classList.toggle('is-active', !!session);
+  videoSyncMediaTransform(item, el);
+  videoRenderOverlay(item, el);
+  videoSyncBadges(item, el);
+
+  const isZoomed = (Number(item.videoZoom) || 1) > 1.001;
+  media.classList.toggle('can-pan', !!focused && isZoomed);
+  el.classList.toggle('is-playing', !!(session && session.video && !session.video.paused));
+
+  if (session && session.video) {
+    const v = session.video;
+    if (v.muted !== (item.muted === true)) v.muted = item.muted === true;
+    if (v.loop !== (item.loop === true)) v.loop = item.loop === true;
+    const rate = VIDEO_SPEEDS.includes(Number(item.playbackRate)) ? Number(item.playbackRate) : 1;
+    if (v.playbackRate !== rate) v.playbackRate = rate;
+    const volume = Number.isFinite(Number(item.volume)) ? Math.min(1, Math.max(0, Number(item.volume))) : 1;
+    if (Math.abs(v.volume - volume) > 1e-4) v.volume = volume;
+  }
+
+  const name = item.videoName || '';
+  const title = name
+    ? name + ' · ' + videoT('Double-click a video')
+    : videoT('Double-click a video');
+  if (el.title !== title) el.title = title;
+}
+
+function videoPosterRetry(itemId, poster) {
+  if (!poster || !poster.isConnected) return;
+  const tries = Number(poster.dataset.retries) || 0;
+  if (tries >= 3) return;
+  poster.dataset.retries = String(tries + 1);
+  setTimeout(() => {
+    if (!poster.isConnected) return;
+    const item = getItem(itemId);
+    if (!item || !item.videoId) return;
+    const bust = videoState.posterBust.get(item.videoId);
+    poster.src = `/__media/poster/${item.videoId}?r=${tries + 1}${bust ? '&v=' + bust : ''}`;
+  }, 900 + tries * 1200);
+}
+
+function videoBindPosterErrors() {
+  world.addEventListener('error', event => {
+    const img = event.target;
+    if (!img || !img.classList || !img.classList.contains('videoPoster')) return;
+    const itemEl = img.closest && img.closest('.item');
+    if (!itemEl) return;
+    videoPosterRetry(itemEl.dataset.id, img);
+  }, true);
+}
+
+function videoCacheStatus(id, status) {
+  if (!id) return;
+  /* A successful (re)import invalidates an earlier missing-source probe. */
+  if (status === null) videoState.assets.delete(id);
+  else if (status) videoState.assets.set(id, status);
+}
+
+/** One status probe per asset, even when the item re-renders often. The
+    result tells the tile whether the managed source still exists on this
+    machine (project moved without its Media folder). */
+function videoEnsureAssetKnown(item) {
+  if (!item || !item.videoId || videoState.assets.has(item.videoId)) return;
+  const api = VIDEO_IPC();
+  if (!api) return;
+  videoState.assets.set(item.videoId, { ok: true, pending: true });
+  api.videoStatus(item.videoId).then(status => {
+    videoState.assets.set(item.videoId,
+      status && status.ok ? status : { ok: false, code: status && status.code || 'video-error-source-missing' });
+    const live = getItem(item.id);
+    if (live && live.videoId === item.videoId) {
+      const el = elMap.get(live.id);
+      if (el) updateItemEl(live, el);
+    }
+  }).catch(() => {
+    videoState.assets.set(item.videoId, { ok: false, code: 'video-error-io' });
+    const live = getItem(item.id);
+    if (live && live.videoId === item.videoId) {
+      const el = elMap.get(live.id);
+      if (el) updateItemEl(live, el);
+    }
+  });
+}
+
+function videoApplyAssetToItem(item, asset) {
+  if (!item || !asset) return;
+  const meta = asset.meta && typeof asset.meta === 'object' ? asset.meta : {};
+  item.videoId = asset.id;
+  item.videoPending = false;
+  item.videoName = asset.name || item.videoName || 'video';
+  item.videoW = Number(meta.width) || item.videoW || 0;
+  item.videoH = Number(meta.height) || item.videoH || 0;
+  item.videoDuration = Number(meta.duration) || 0;
+  const fps = Number(meta.fps);
+  item.videoFps = Number.isFinite(fps) && fps > 0 ? fps : 30;
+  item.videoZoom = 1;
+  item.videoPanX = 0;
+  item.videoPanY = 0;
+
+  const maxW = (stage.clientWidth / state.view.scale) * 0.55;
+  const maxH = (stage.clientHeight / state.view.scale) * 0.55;
+  const size = videoDisplaySize(meta, maxW, maxH);
+  const centerX = (Number(item.x) || 0) + (Number(item.w) || 0) / 2;
+  const centerY = (Number(item.y) || 0) + (Number(item.h) || 0) / 2;
+  item.w = size.w;
+  item.h = size.h;
+  item.x = centerX - item.w / 2;
+  item.y = centerY - item.h / 2;
+  videoState.transient.delete(item.id);
+}
+
+function videoSetTransient(item, stageName, extra = {}) {
+  if (stageName === null) videoState.transient.delete(item.id);
+  else videoState.transient.set(item.id, { stage: stageName, progress: 0, ...extra });
+  const el = elMap.get(item.id);
+  if (el) {
+    updateItemEl(item, el);
+    videoRenderOverlay(item, el);
+  }
+}
+
+function videoBeginImport(itemId) {
+  const token = ++videoState.importSeq;
+  videoState.imports.set(itemId, token);
+  return token;
+}
+
+function videoImportItem(itemId, token) {
+  /* Undo/redo replaces item objects. Re-resolve by id so a completed import
+     updates the live clone, never a detached object from an old snapshot. */
+  if (videoState.imports.get(itemId) !== token) return null;
+  return getItem(itemId);
+}
+
+function videoEndImport(itemId, token) {
+  if (videoState.imports.get(itemId) === token) videoState.imports.delete(itemId);
+}
+
+function videoRestoreImportResults(items) {
+  /* An import can finish after its addition was undone. Keep that outcome
+     until redo restores the placeholder; otherwise the tile is pending
+     forever with no operation left to complete it. */
+  if (!Array.isArray(items)) return;
+  for (const [itemId, result] of [...videoState.importResults]) {
+    const index = items.findIndex(candidate => candidate && candidate.id === itemId);
+    if (index < 0) continue;
+    const item = items[index];
+    const runningToken = videoState.imports.get(itemId);
+    if (item.videoId || (runningToken && runningToken !== result.token)) {
+      videoState.importResults.delete(itemId);
+      continue;
+    }
+    videoState.importResults.delete(itemId);
+    if (result.asset) {
+      videoApplyAssetToItem(item, result.asset);
+      videoCacheStatus(result.asset.id, null);
+    } else {
+      /* A failed import must not redo into an unresolvable pending tile. */
+      items.splice(index, 1);
+      selection.delete(itemId);
+      videoState.transient.delete(itemId);
+    }
+  }
+}
+
+function videoRemovePlaceholder(item) {
+  if (!item) return;
+  state.items = state.items.filter(candidate => candidate && candidate.id !== item.id);
+  selection.delete(item.id);
+  const el = elMap.get(item.id);
+  if (el) {
+    elMap.delete(item.id);
+    retireItemEl(el);
+  }
+  videoState.transient.delete(item.id);
+  syncAll();
+}
+
+function videoStoreImportResult(itemId, token, result) {
+  if (videoState.imports.get(itemId) !== token) return;
+  videoState.importResults.set(itemId, {
+    token,
+    asset: result && result.ok && result.asset ? result.asset : null,
+    error: result && result.ok ? '' : (result && result.code) || 'video-error-cancelled',
+  });
+}
+
+async function videoImportFile(file, placeholder, options = {}) {
+  const itemId = placeholder.id;
+  const token = videoBeginImport(itemId);
+  const anchor = { x: Number(placeholder.x) || 0, y: Number(placeholder.y) || 0 };
+  const api = VIDEO_IPC();
+  if (!api) {
+    videoStoreImportResult(itemId, token, { ok: false, code: 'video-error-unavailable' });
+    videoRemovePlaceholder(videoImportItem(itemId, token));
+    videoEndImport(itemId, token);
+    toast(videoT('Video preparation is not available in this build.'), 4600);
+    return false;
+  }
+  const config = await videoEnsureConfig();
+  let item = videoImportItem(itemId, token);
+  if (!item) {
+    videoStoreImportResult(itemId, token, { ok: false, code: 'video-error-cancelled' });
+    videoEndImport(itemId, token);
+    return false;
+  }
+  if (config && file.size > config.limits.WARN_SOURCE_BYTES) {
+    const ok = await appConfirm(
+      videoT('Video is larger than {size}. Preparing it may take a long time and use extra disk space. Continue?', {
+        size: videoFormatBytes(config.limits.WARN_SOURCE_BYTES),
+      }),
+      videoT('Preparing a large video can take several minutes.'),
+    );
+    item = videoImportItem(itemId, token);
+    if (!item) {
+      videoStoreImportResult(itemId, token, { ok: false, code: 'video-error-cancelled' });
+      videoEndImport(itemId, token);
+      return false;
+    }
+    if (!ok) {
+      videoStoreImportResult(itemId, token, { ok: false, code: 'video-error-cancelled' });
+      videoRemovePlaceholder(item);
+      videoEndImport(itemId, token);
+      return false;
+    }
+  }
+
+  let result = null;
+  try {
+    let filePath = '';
+    try {
+      if (api.pathForDroppedFile) filePath = api.pathForDroppedFile(file) || '';
+    } catch { filePath = ''; }
+    if (filePath) {
+      result = await api.videoImportPath(filePath);
+    } else {
+      if (config && file.size > config.limits.MAX_IPC_BYTES) {
+        result = { ok: false, code: 'video-error-bytes-too-large' };
+      } else {
+        const buffer = new Uint8Array(await file.arrayBuffer());
+        result = await api.videoImportBytes(buffer, file.name || 'video');
+      }
+    }
+  } catch (error) {
+    console.warn('video import failed', error);
+    result = { ok: false, code: 'video-error-io' };
+  }
+
+  item = videoImportItem(itemId, token);
+  if (!item) {
+    videoStoreImportResult(itemId, token, result);
+    videoEndImport(itemId, token);
+    return false;
+  }
+  if (!result || !result.ok || !result.asset) {
+    videoStoreImportResult(itemId, token, result);
+    videoRemovePlaceholder(item);
+    videoEndImport(itemId, token);
+    /* Toplu importta her dosya için ayrı toast yağmuru yerine çağıran
+       özet gösterir; tek dosyada ayrıntılı hata korunur. */
+    if (options.silent !== true) toast(videoErrorText(result && result.code), 5200);
+    return false;
+  }
+  videoState.importResults.delete(itemId);
+  /* The placeholder was 320×240; the real frame is usually larger and could
+     now cover a neighbour. Re-check placement with the final geometry, but
+     only when the user has not moved the pending tile in the meantime. */
+  const unmoved = item.x === anchor.x && item.y === anchor.y;
+  videoApplyAssetToItem(item, result.asset);
+  videoCacheStatus(result.asset.id, null);
+  videoEndImport(itemId, token);
+  if (unmoved) placeAddedClearOfBoard([item]);
+  syncAll();
+  scheduleSave();
+  return true;
+}
+
+async function addVideoFiles(files, atWorld) {
+  const list = Array.from(files || []).filter(Boolean);
+  if (!list.length) return [];
+  const api = VIDEO_IPC();
+  if (!api) {
+    toast(videoT('Video preparation is not available in this build.'), 4400);
+    return [];
+  }
+  await videoEnsureConfig();
+  pushUndo();
+  const base = atWorld || screenToWorld({ x: stage.clientWidth / 2, y: stage.clientHeight / 2 });
+  const maxW = (stage.clientWidth / state.view.scale) * 0.55;
+  const maxH = (stage.clientHeight / state.view.scale) * 0.55;
+  const size = videoDisplaySize(null, maxW, maxH);
+  const added = [];
+  for (const file of list) {
+    const item = {
+      id: 'it_' + newId(),
+      kind: 'video',
+      videoId: '',
+      videoPending: true,
+      videoName: file.name || 'video',
+      x: base.x - size.w / 2,
+      y: base.y - size.h / 2,
+      w: size.w,
+      h: size.h,
+      rot: 0,
+      z: nextZ(),
+      videoZoom: 1,
+      videoPanX: 0,
+      videoPanY: 0,
+      playbackRate: 1,
+      volume: 1,
+      muted: false,
+      loop: false,
+    };
+    state.items.push(item);
+    added.push(item);
+    videoState.transient.set(item.id, { stage: 'import', progress: 0 });
+  }
+  layoutAdded(added, base);
+  placeAddedClearOfBoard(added);
+  selection = new Set(added.map(item => item.id));
+  syncAll();
+  syncSelection();
+
+  let succeeded = 0;
+  let failed = 0;
+  for (let index = 0; index < added.length; index += 1) {
+    const item = added[index];
+    const ok = await videoImportFile(list[index], item, { silent: list.length > 1 });
+    if (ok) succeeded += 1;
+    else failed += 1;
+  }
+  if (list.length > 1) {
+    if (succeeded && !failed) toast(videoT('{n} videos added', { n: succeeded }), 3200);
+    else if (!succeeded && failed) toast(videoT('{n} videos could not be added', { n: failed }), 5200);
+    else if (succeeded && failed) toast(videoT('{n} videos added · {m} failed', { n: succeeded, m: failed }), 4600);
+  }
+  return added;
+}
+
+function videoSerializePlayerSettings(item) {
+  return {
+    videoZoom: item.videoZoom,
+    videoPanX: item.videoPanX,
+    videoPanY: item.videoPanY,
+    playbackRate: item.playbackRate,
+    volume: item.volume,
+    muted: item.muted,
+    loop: item.loop,
+  };
+}
+
+function videoSetStatus(text, isError) {
+  if (!videoStatusEl) return;
+  const value = String(text || '');
+  if (videoStatusEl.textContent !== value) videoStatusEl.textContent = value;
+  videoStatusEl.classList.toggle('is-error', !!isError);
+  videoStatusEl.hidden = !value;
+  /* A status message must stay readable even while the mouse is still. */
+  if (value && videoState.active) videoBarShow();
+}
+
+function videoRefreshLocalizedStatus() {
+  const active = videoState.active;
+  if (!active) return;
+  const item = getItem(active.itemId);
+  if (!item) return;
+  const transient = videoState.transient.get(item.id);
+  if (!transient) return;
+  if (transient.stage === 'error') {
+    videoSetStatus(videoErrorText(transient.code), true);
+  } else if (transient.stage === 'prepare') {
+    const progress = Number(transient.progress) || 0;
+    videoSetStatus(progress > 0
+      ? videoT('Preparing video for playback… {n}%', { n: Math.round(progress) })
+      : videoT('Preparing video…'), false);
+  } else if (transient.stage === 'import') {
+    videoSetStatus(videoT('Importing video…'), false);
+  }
+}
+
+function videoSetProgress(percent) {
+  if (!videoProgressEl) return;
+  const value = Math.max(0, Math.min(100, Number(percent) || 0));
+  videoProgressEl.value = value;
+  videoProgressEl.hidden = !(value > 0 && value < 100);
+}
+
+function videoUpdateBar(item) {
+  if (!videoBarEl || !item) return;
+  const active = videoState.active && videoState.active.itemId === item.id ? videoState.active : null;
+  const video = active && active.video;
+  const duration = video && Number.isFinite(video.duration) && video.duration > 0
+    ? video.duration
+    : videoItemDuration(item);
+  const current = video && Number.isFinite(video.currentTime) ? video.currentTime : 0;
+  const fps = videoItemFps(item);
+  const playing = !!(video && !video.paused && !video.ended);
+  const hasSource = !!(video && video.getAttribute('src'));
+  videoBarEl.classList.toggle('is-playing', playing);
+
+  if (videoPlayEl) {
+    const label = playing ? videoT('Pause') : videoT('Play');
+    videoPlayEl.dataset.state = playing ? 'pause' : 'play';
+    videoPlayEl.setAttribute('aria-label', label);
+    videoPlayEl.setAttribute('title', label);
+    const icon = videoPlayEl.querySelector('svg');
+    if (icon) icon.innerHTML = playing
+      ? '<path d="M8 5h3v14H8zM13 5h3v14h-3z"/>'
+      : '<path d="M8 5v14l11-7z"/>';
+  }
+  if (videoSeekEl) {
+    const max = duration > 0 ? 1000 : 0;
+    videoSeekEl.disabled = !(duration > 0);
+    if (document.activeElement !== videoSeekEl) {
+      const next = duration > 0 ? Math.round((current / duration) * 1000) : 0;
+      if (videoSeekEl.value !== String(next)) videoSeekEl.value = String(next);
+    }
+    videoSeekEl.setAttribute('aria-valuetext', videoFormatTimecode(current, fps) + ' / ' + videoFormatTimecode(duration, fps));
+    videoSeekEl.setAttribute('aria-label', videoT('Seek'));
+  }
+  if (videoTimeEl) {
+    const text = videoFormatTimecode(current, fps) + ' / ' + videoFormatTimecode(duration, fps);
+    if (videoTimeEl.textContent !== text) videoTimeEl.textContent = text;
+    videoTimeEl.setAttribute('aria-label', videoT('Playback time'));
+  }
+  if (videoSpeedEl) {
+    const rate = VIDEO_SPEEDS.includes(Number(item.playbackRate)) ? Number(item.playbackRate) : 1;
+    if (videoSpeedEl.value !== String(rate)) videoSpeedEl.value = String(rate);
+  }
+  if (videoVolumeEl) {
+    const volume = Number.isFinite(Number(item.volume)) ? Math.min(1, Math.max(0, Number(item.volume))) : 1;
+    const value = String(Math.round(volume * 100));
+    if (videoVolumeEl.value !== value) videoVolumeEl.value = value;
+    videoVolumeEl.setAttribute('aria-label', videoT('Volume'));
+  }
+  if (videoMuteEl) {
+    const muted = item.muted === true;
+    videoMuteEl.dataset.muted = muted ? 'true' : 'false';
+    videoMuteEl.setAttribute('aria-pressed', muted ? 'true' : 'false');
+    const label = muted ? videoT('Unmute') : videoT('Mute');
+    videoMuteEl.setAttribute('aria-label', label);
+    videoMuteEl.setAttribute('title', label);
+  }
+  if (videoLoopEl) {
+    const loop = item.loop === true;
+    const label = videoT('Loop');
+    videoLoopEl.setAttribute('aria-pressed', loop ? 'true' : 'false');
+    videoLoopEl.setAttribute('aria-label', label);
+    videoLoopEl.setAttribute('title', label);
+    if (videoLoopEl.textContent !== label) videoLoopEl.textContent = label;
+  }
+  if (videoZoomResetEl) {
+    const zoom = Math.round((Number(item.videoZoom) || 1) * 100);
+    const label = videoNumber(zoom) + '%';
+    if (videoZoomResetEl.textContent !== label) videoZoomResetEl.textContent = label;
+    videoZoomResetEl.setAttribute('aria-label', videoT('Video zoom') + ': ' + label);
+    videoZoomResetEl.setAttribute('title', videoT('Double-click to fit'));
+  }
+  const hasAsset = !!item.videoId;
+  const known = hasAsset ? videoState.assets.get(item.videoId) : null;
+  const knownMissing = !!known && (known.ok === false ||
+    (known.ok === true && known.source === false && known.proxy === false));
+  const missing = !hasAsset || knownMissing ||
+    (videoState.transient.get(item.id) || {}).code === 'video-error-source-missing';
+  if (videoRelinkEl) videoRelinkEl.hidden = !missing;
+  const hasFrame = !!(video && video.readyState >= 2 && video.videoWidth > 0 && video.videoHeight > 0);
+  if (videoAddFrameEl) videoAddFrameEl.hidden = !active || !hasSource || !hasFrame;
+  if (videoPosterEl) videoPosterEl.hidden = !active || !hasAsset || !hasSource || !video;
+  if (videoCancelPrepEl) videoCancelPrepEl.hidden = !(active && active.jobId);
+  if (videoRetryPrepEl) {
+    const transient = videoState.transient.get(item.id);
+    const show = !!(active && transient && transient.stage === 'error' && !active.jobId);
+    videoRetryPrepEl.hidden = !show;
+    const label = videoT('Try again');
+    videoRetryPrepEl.setAttribute('aria-label', label);
+    videoRetryPrepEl.setAttribute('title', label);
+    if (videoRetryPrepEl.textContent !== label) videoRetryPrepEl.textContent = label;
+  }
+  const busy = active && active.jobId;
+  if (videoProgressEl) videoProgressEl.hidden = !busy;
+  if (videoSeekEl) videoSeekEl.disabled = !(duration > 0) || !!busy || !hasSource;
+}
+
+function videoSyncUi() {
+  if (!videoBarEl) return;
+  /* Re-render may delete or hide items. Close every session whose tile is
+     gone; each close pauses only its own decoder. */
+  for (const session of [...videoState.sessions.values()]) {
+    const live = getItem(session.itemId);
+    if (!live || live.kind !== 'video' || live.hidden) videoClosePlayer(session.itemId);
+  }
+  const active = videoState.active;
+  if (!active) {
+    if (!videoBarEl.hidden) videoBarEl.hidden = true;
+    videoStopTicker();
+    return;
+  }
+  /* Playback is independent from the selection: clicking the board to draw
+     or selecting another item must not stop the reference video. Only an
+     explicit close, a second double-click or deleting the item ends it. */
+  const item = getItem(active.itemId);
+  if (!item || item.kind !== 'video' || item.hidden) {
+    videoClosePlayer(active.itemId);
+    return;
+  }
+  const wasHidden = videoBarEl.hidden;
+  videoBarEl.hidden = false;
+  videoUpdateBar(item);
+  videoPositionBar();
+  if (wasHidden) videoBarShow();
+}
+
+/** Makes an existing session the one the bar and keyboard control. */
+function videoFocusSession(session, options = {}) {
+  if (!session || videoState.sessions.get(session.itemId) !== session) return;
+  const item = getItem(session.itemId);
+  if (!item || item.kind !== 'video' || item.hidden) return;
+  session.focusedAt = ++videoState.focusSeq;
+  videoState.active = session;
+  if (!videoBarEl) return;
+  const wasHidden = videoBarEl.hidden;
+  videoBarEl.hidden = false;
+  videoUpdateBar(item);
+  const transient = videoState.transient.get(item.id);
+  if (transient) {
+    videoSetProgress(transient.stage === 'prepare' ? Number(transient.progress) || 0 : 0);
+    videoRefreshLocalizedStatus();
+  } else {
+    videoSetProgress(0);
+    videoSetStatus('', false);
+  }
+  videoPositionBar();
+  if (options.show !== false && wasHidden) videoBarShow();
+  videoStartTicker();
+}
+
+/* ---------------- YouTube-style overlay chrome ---------------- */
+
+const VIDEO_BAR_IDLE_MS = 2400;
+
+function videoBarPlaying() {
+  const active = videoState.active;
+  return !!(active && active.video && !active.video.paused && !active.video.ended);
+}
+
+function videoBarShow() {
+  if (!videoBarEl) return;
+  if (videoState.hideTimer) {
+    clearTimeout(videoState.hideTimer);
+    videoState.hideTimer = 0;
+  }
+  videoBarEl.classList.remove('is-idle');
+  const active = videoState.active;
+  if (active && active.el) active.el.classList.remove('is-video-idle');
+}
+
+function videoBarScheduleHide() {
+  if (!videoBarEl) return;
+  if (videoState.hideTimer) {
+    clearTimeout(videoState.hideTimer);
+    videoState.hideTimer = 0;
+  }
+  if (!videoBarPlaying() || videoState.moreOpen) return;
+  videoState.hideTimer = setTimeout(() => {
+    videoState.hideTimer = 0;
+    if (!videoBarPlaying() || videoState.moreOpen) return;
+    /* Never fade the controls out from under the pointer or keyboard focus. */
+    if (videoBarEl.matches(':hover') || videoBarEl.contains(document.activeElement)) return;
+    videoBarEl.classList.add('is-idle');
+    const active = videoState.active;
+    if (active && active.el) active.el.classList.add('is-video-idle');
+  }, VIDEO_BAR_IDLE_MS);
+}
+
+function videoBarWake() {
+  if (!videoBarEl) return;
+  videoBarShow();
+  videoBarScheduleHide();
+}
+
+function videoSetMoreOpen(open) {
+  const next = !!open && !!videoMoreEl;
+  videoState.moreOpen = next;
+  if (videoMoreEl) videoMoreEl.hidden = !next;
+  if (videoMoreBtnEl) videoMoreBtnEl.setAttribute('aria-expanded', next ? 'true' : 'false');
+  if (next) videoBarShow();
+  else videoBarScheduleHide();
+  videoPositionBar();
+}
+
+/* The main toolbar is a fixed dock above the stage. A video settings panel
+   can fit inside the viewport and still slide underneath it, so its bottom
+   edge is the real top limit for the panel. */
+function videoToolbarDockRect() {
+  const dock = document.getElementById('barDock') || document.getElementById('bar');
+  if (!dock) return null;
+  const rect = dock.getBoundingClientRect();
+  if (rect.width < 2 || rect.height < 2 || rect.top > innerHeight / 2) return null;
+  return rect;
+}
+
+function videoPositionBar() {
+  if (!videoBarEl || videoBarEl.hidden) return;
+  const active = videoState.active;
+  if (!active) return;
+  const el = elMap.get(active.itemId) || active.el;
+  if (!el || !el.isConnected) return;
+  const rect = el.getBoundingClientRect();
+  if (!(rect.width > 0) || !(rect.height > 0)) return;
+  const margin = 8;
+  const maxWidth = Math.max(220, innerWidth - margin * 2);
+  const width = Math.max(240, Math.min(rect.width, maxWidth));
+  const roundedWidth = Math.round(width) + 'px';
+  if (videoBarEl.style.width !== roundedWidth) videoBarEl.style.width = roundedWidth;
+  const barHeight = videoBarEl.offsetHeight || 46;
+  let left = rect.left + (rect.width - width) / 2;
+  left = Math.max(margin, Math.min(left, innerWidth - width - margin));
+  let top = rect.bottom - barHeight - 4;
+  if (top + barHeight > innerHeight - margin) top = innerHeight - margin - barHeight;
+  if (top < margin) top = margin;
+  const nextLeft = Math.round(left) + 'px';
+  const nextTop = Math.round(top) + 'px';
+  if (videoBarEl.style.left !== nextLeft) videoBarEl.style.left = nextLeft;
+  if (videoBarEl.style.top !== nextTop) videoBarEl.style.top = nextTop;
+  videoBarEl.classList.toggle('is-narrow', width < 380);
+  /* Place the settings panel above the bar unless it would leave the viewport
+     or slide under the main toolbar. offsetHeight is layout-stable regardless
+     of which side the panel uses. */
+  if (videoState.moreOpen && videoMoreEl) {
+    const panelWidth = videoMoreEl.offsetWidth || 304;
+    const panelHeight = videoMoreEl.offsetHeight || 0;
+    /* A short bar near the left edge would push a right-anchored panel off
+       screen; align it to the bar's left edge when that side has room. */
+    const rightAnchoredLeft = left + width - 6 - panelWidth;
+    const leftAnchoredLeft = left + 6;
+    const alignLeft = rightAnchoredLeft < margin &&
+      leftAnchoredLeft + panelWidth <= innerWidth - margin;
+    videoBarEl.classList.toggle('is-more-left', alignLeft);
+    const panelLeft = alignLeft ? leftAnchoredLeft : rightAnchoredLeft;
+    const aboveTop = top - 6 - panelHeight;
+    const dock = videoToolbarDockRect();
+    const overlapsDock = !!dock && panelLeft < dock.right &&
+      panelLeft + panelWidth > dock.left && aboveTop < dock.bottom;
+    const safeTop = overlapsDock ? Math.max(margin, dock.bottom + 12) : margin;
+    const belowTop = top + barHeight + 6;
+    const spaceAbove = Math.max(0, top - 6 - safeTop);
+    const spaceBelow = Math.max(0, innerHeight - margin - belowTop);
+    const fitsAbove = panelHeight <= spaceAbove;
+    const fitsBelow = panelHeight <= spaceBelow;
+    const below = !fitsAbove && (fitsBelow || spaceBelow > spaceAbove);
+    videoBarEl.classList.toggle('is-more-below', below);
+    /* On very short windows neither side fits; cap the panel so it can never
+       cover the toolbar or leave the viewport. */
+    const available = below ? spaceBelow : spaceAbove;
+    if (panelHeight > available + 0.5) {
+      videoMoreEl.style.maxHeight = Math.max(96, Math.floor(available)) + 'px';
+    } else if (videoMoreEl.style.maxHeight) {
+      videoMoreEl.style.maxHeight = '';
+    }
+  } else {
+    videoBarEl.classList.remove('is-more-below', 'is-more-left');
+    if (videoMoreEl && videoMoreEl.style.maxHeight) videoMoreEl.style.maxHeight = '';
+  }
+}
+
+function videoStartTicker() {
+  if (!videoState.active || videoState.raf) return;
+  const tick = () => {
+    videoState.raf = 0;
+    const active = videoState.active;
+    if (!active || videoState.sessions.get(active.itemId) !== active) return;
+    const item = getItem(active.itemId);
+    if (item) {
+      if (!active.video || !active.video.paused) videoUpdateBar(item);
+      videoPositionBar();
+    }
+    videoState.raf = requestAnimationFrame(tick);
+  };
+  videoState.raf = requestAnimationFrame(tick);
+}
+
+function videoStopTicker() {
+  if (videoState.raf) {
+    cancelAnimationFrame(videoState.raf);
+    videoState.raf = 0;
+  }
+}
+
+function videoPlayUrl(active, url, usingProxy) {
+  if (!active || !url || videoState.sessions.get(active.itemId) !== active) return;
+  const video = active.video;
+  if (!video) return;
+  active.url = url;
+  active.usingProxy = !!usingProxy;
+  if (video.getAttribute('src') !== url) {
+    video.src = url;
+    video.load();
+  }
+  const playAttempt = video.play();
+  if (playAttempt && typeof playAttempt.catch === 'function') {
+    playAttempt.catch(error => {
+      if (videoState.sessions.get(active.itemId) !== active) return;
+      if (!error || error.name === 'AbortError') return;
+      if (error.name === 'NotAllowedError') {
+        if (videoIsFocused(active)) videoSetStatus(videoT('Play'), false);
+        return;
+      }
+      if (!active.usingProxy) {
+        active.forceProxy = true;
+        videoRequestProxy(active);
+      } else if (videoIsFocused(active)) {
+        videoSetStatus(videoErrorText('video-error-transcode'), true);
+      }
+    });
+  }
+}
+
+async function videoRequestProxy(active) {
+  if (!active) return;
+  const api = VIDEO_IPC();
+  const item = getItem(active.itemId);
+  if (!api || !item || !item.videoId) return;
+  const assetId = item.videoId;
+  active.proxyWaiting = true;
+  active.proxySettled = false;
+  videoSetTransient(item, 'prepare', { progress: 0 });
+  if (videoIsFocused(active)) videoSetStatus(videoT('Preparing video…'), false);
+  try {
+    const result = await api.videoRequestProxy(assetId);
+    active.proxyWaiting = false;
+    if (videoState.sessions.get(active.itemId) !== active) {
+      /* Close/reopen while invoke was in flight. Do not leave an unowned
+         transcode running, but never cancel a job adopted by another live
+         session for the same asset. */
+      if (result && result.ok && result.jobId) {
+        let adopted = false;
+        for (const session of videoState.sessions.values()) {
+          const live = getItem(session.itemId);
+          if (live && live.videoId === assetId &&
+              (session.proxyWaiting || session.jobId === result.jobId)) {
+            adopted = true;
+            break;
+          }
+        }
+        if (!adopted) api.videoCancel(result.jobId).catch(() => { /* already gone */ });
+      }
+      return;
+    }
+    /* A terminal job event may have arrived before the invoke response. */
+    if (active.proxySettled) return;
+    if (result && result.ok && result.cached) {
+      active.proxySettled = true;
+      videoPlayUrl(active, `/__media/proxy/${assetId}`, true);
+      videoSetTransient(item, null);
+      if (videoIsFocused(active)) videoSetStatus('', false);
+      if (videoIsFocused(active)) videoSetProgress(0);
+      return;
+    }
+    if (result && result.ok && result.jobId) {
+      active.jobId = result.jobId;
+      const pending = active.pendingJobEvents && active.pendingJobEvents.get(result.jobId);
+      if (active.pendingJobEvents) active.pendingJobEvents.clear();
+      if (pending) {
+        videoHandleJobEvent(pending);
+        if (active.proxySettled) return;
+      }
+      if (videoIsFocused(active)) videoSetStatus(videoT('Preparing video…'), false);
+      if (videoIsFocused(active)) videoUpdateBar(item);
+      return;
+    }
+    active.proxySettled = true;
+    const code = result && result.code || 'video-error-transcode';
+    videoSetTransient(item, 'error', { code });
+    if (videoIsFocused(active)) videoSetStatus(videoErrorText(code), true);
+  } catch {
+    active.proxyWaiting = false;
+    if (videoState.sessions.get(active.itemId) !== active || active.proxySettled) return;
+    active.proxySettled = true;
+    videoSetTransient(item, 'error', { code: 'video-error-transcode' });
+    if (videoIsFocused(active)) videoSetStatus(videoErrorText('video-error-transcode'), true);
+  }
+}
+
+async function videoOpenPlayer(item) {
+  if (!item || item.kind !== 'video') return;
+  const existing = videoSessionFor(item);
+  if (existing) {
+    /* A second double-click on the focused tile closes it. A double-click on
+       another playing tile moves the bar there without stopping either. */
+    if (videoIsFocused(existing)) videoClosePlayer(item.id);
+    else videoFocusSession(existing);
+    return;
+  }
+  const api = VIDEO_IPC();
+  if (!api) {
+    toast(videoT('Video preparation is not available in this build.'), 4200);
+    return;
+  }
+  const el = elMap.get(item.id);
+  if (!el) return;
+  const video = el.querySelector('.videoEl');
+  if (!video) return;
+  /* Decoder cap: stop the least recently controlled video first. */
+  let evicted = false;
+  while (videoState.sessions.size >= VIDEO_MAX_SESSIONS) {
+    let oldest = null;
+    for (const session of videoState.sessions.values()) {
+      if (!oldest || (session.focusedAt || 0) < (oldest.focusedAt || 0)) oldest = session;
+    }
+    if (!oldest) break;
+    videoClosePlayer(oldest.itemId);
+    evicted = true;
+  }
+  if (evicted && Date.now() - videoLimitToastAt > 5000) {
+    videoLimitToastAt = Date.now();
+    toast(videoT('The oldest video was stopped to keep playback smooth.'), 3400);
+  }
+
+  const session = {
+    itemId: item.id,
+    video,
+    el,
+    url: '',
+    jobId: '',
+    usingProxy: false,
+    proxyWaiting: false,
+    proxySettled: false,
+    forceProxy: false,
+    token: 'vopen_' + Date.now(),
+    focusedAt: ++videoState.focusSeq,
+  };
+  videoState.sessions.set(item.id, session);
+  videoState.active = session;
+  videoBarEl.hidden = false;
+  videoPositionBar();
+  videoStartTicker();
+
+  if (!item.videoId) {
+    videoSetTransient(item, 'error', { code: 'video-error-source-missing' });
+    videoSetStatus(videoErrorText('video-error-source-missing'), true);
+    videoUpdateBar(item);
+    videoBarShow();
+    return;
+  }
+
+  videoSetStatus(videoT('Preparing video…'), false);
+  videoSetProgress(0);
+  videoUpdateBar(item);
+  videoBarShow();
+
+  video.onplay = () => {
+    session.el.classList.add('is-playing');
+    videoStartTicker();
+    if (!videoIsFocused(session)) return;
+    const current = getItem(session.itemId);
+    if (current) videoUpdateBar(current);
+    videoBarWake();
+  };
+  video.onpause = () => {
+    session.el.classList.remove('is-playing');
+    /* Keep the positioning ticker alive; the bar must follow a paused item
+       while the board is panned, zoomed or dragged. */
+    if (!videoIsFocused(session)) return;
+    const current = getItem(session.itemId);
+    if (current) videoUpdateBar(current);
+    videoBarShow();
+  };
+  video.onended = () => {
+    if (!videoIsFocused(session)) return;
+    const current = getItem(session.itemId);
+    if (current) videoUpdateBar(current);
+    videoBarShow();
+  };
+  video.ontimeupdate = () => {
+    if (!videoIsFocused(session)) return;
+    const current = getItem(session.itemId);
+    if (current) videoUpdateBar(current);
+  };
+  video.ondurationchange = () => {
+    const current = getItem(session.itemId);
+    if (current && Number.isFinite(video.duration) && video.duration > 0) {
+      current.videoDuration = video.duration;
+      scheduleSave();
+      if (videoIsFocused(session)) videoUpdateBar(current);
+    }
+  };
+  video.onloadeddata = () => {
+    const media = session.el.querySelector('.videoMedia');
+    if (media) media.classList.add('has-frame');
+    if (!videoIsFocused(session)) return;
+    const current = getItem(session.itemId);
+    if (current) videoUpdateBar(current);
+  };
+  video.onerror = () => {
+    if (videoState.sessions.get(session.itemId) !== session) return;
+    const current = getItem(session.itemId);
+    if (!session.usingProxy && !session.forceProxy) {
+      session.forceProxy = true;
+      videoRequestProxy(session);
+      return;
+    }
+    if (current) videoSetTransient(current, 'error', { code: 'video-error-transcode' });
+    if (videoIsFocused(session)) videoSetStatus(videoErrorText('video-error-transcode'), true);
+  };
+
+  try {
+    const videoId = item.videoId;
+    const status = await api.videoStatus(videoId);
+    if (videoState.sessions.get(session.itemId) !== session) return;
+    if (status && status.ok) {
+      videoCacheStatus(videoId, status);
+      const asset = status.asset || null;
+      const meta = asset && asset.meta ? asset.meta : {};
+      if (!item.videoW && meta.width) item.videoW = meta.width;
+      if (!item.videoH && meta.height) item.videoH = meta.height;
+      if (!item.videoDuration && meta.duration) item.videoDuration = meta.duration;
+      if (meta.fps) item.videoFps = meta.fps;
+      const native = asset && asset.native;
+      let canNative = false;
+      if (native && native.candidate && native.mimeWithCodecs) {
+        try { canNative = video.canPlayType(native.mimeWithCodecs) !== ''; } catch { canNative = false; }
+      }
+      if (status.proxy) {
+        videoPlayUrl(session, status.asset.urls.proxy, true);
+        videoSetTransient(item, null);
+        if (videoIsFocused(session)) videoSetStatus('', false);
+      } else if (canNative && status.source) {
+        videoPlayUrl(session, status.asset.urls.source, false);
+        videoSetTransient(item, null);
+        if (videoIsFocused(session)) videoSetStatus('', false);
+      } else if (status.source || status.proxy) {
+        session.jobId = '';
+        videoSetTransient(item, 'prepare', { progress: 0 });
+        await videoRequestProxy(session);
+      } else {
+        videoSetTransient(item, 'error', { code: 'video-error-source-missing' });
+        if (videoIsFocused(session)) videoSetStatus(videoErrorText('video-error-source-missing'), true);
+      }
+    } else {
+      const code = status && status.code || 'video-error-source-missing';
+      videoSetTransient(item, 'error', { code });
+      if (videoIsFocused(session)) videoSetStatus(videoErrorText(code), true);
+    }
+  } catch {
+    if (videoIsFocused(session)) videoSetStatus(videoErrorText('video-error-io'), true);
+  }
+}
+
+function videoTogglePlay() {
+  const active = videoState.active;
+  if (!active) return;
+  const video = active.video;
+  if (!video || !video.getAttribute('src')) return;
+  if (video.paused || video.ended) {
+    if (video.ended) video.currentTime = 0;
+    const attempt = video.play();
+    if (attempt && attempt.catch) attempt.catch(() => { /* bar shows pause/play state */ });
+  } else {
+    video.pause();
+  }
+}
+
+function videoSeekBy(seconds) {
+  const active = videoState.active;
+  if (!active || !active.video) return;
+  const video = active.video;
+  const duration = Number.isFinite(video.duration) ? video.duration : 0;
+  if (!(duration > 0)) return;
+  const next = Math.min(Math.max(0, video.currentTime + Number(seconds || 0)), Math.max(0, duration - 1e-3));
+  video.currentTime = next;
+  const item = getItem(active.itemId);
+  if (item) videoUpdateBar(item);
+}
+
+function videoStepFrame(direction) {
+  const active = videoState.active;
+  if (!active || !active.video) return;
+  const item = getItem(active.itemId);
+  if (!item) return;
+  const video = active.video;
+  if (!video.paused) video.pause();
+  const step = 1 / videoItemFps(item);
+  const duration = Number.isFinite(video.duration) ? video.duration : 0;
+  const next = Math.min(Math.max(0, video.currentTime + direction * step), Math.max(0, duration - 1e-3));
+  video.currentTime = next;
+  videoUpdateBar(item);
+}
+
+function videoSetZoom(item, zoom, anchor) {
+  if (!item || item.kind !== 'video') return;
+  const next = Math.min(VIDEO_PLAYER_MAX_ZOOM, Math.max(VIDEO_PLAYER_MIN_ZOOM, Number(zoom) || 1));
+  item.videoZoom = Math.round(next * 1000) / 1000;
+  if (item.videoZoom <= 1.001) {
+    item.videoZoom = 1;
+    item.videoPanX = 0;
+    item.videoPanY = 0;
+  } else if (item.videoPanX || item.videoPanY) {
+    item.videoPanX = Math.min(1, Math.max(-1, Number(item.videoPanX) || 0));
+    item.videoPanY = Math.min(1, Math.max(-1, Number(item.videoPanY) || 0));
+  }
+  const el = elMap.get(item.id);
+  if (el) updateItemEl(item, el);
+  if (videoState.active && videoState.active.itemId === item.id) videoUpdateBar(item);
+  if (anchor !== false) scheduleSave();
+}
+
+let videoZoomUndoAt = 0;
+let videoZoomUndoKey = '';
+
+function videoZoomBy(item, factor, pushSnapshot) {
+  if (!item) return;
+  if (pushSnapshot) {
+    /* Holding +/− is one gesture, but an unrelated undoable edit in between
+       always starts a new snapshot. Stack depth is part of the identity. */
+    const now = Date.now();
+    const before = `${item.id}|${undoStack.length}|${redoStack.length}`;
+    if (videoZoomUndoKey !== before || now - videoZoomUndoAt > 900) {
+      pushUndo();
+      videoZoomUndoAt = now;
+      videoZoomUndoKey = `${item.id}|${undoStack.length}|${redoStack.length}`;
+    }
+  }
+  videoSetZoom(item, (Number(item.videoZoom) || 1) * factor, false);
+  scheduleSave();
+}
+
+function videoSetSourceMissing(item, code) {
+  if (!item) return;
+  videoSetTransient(item, 'error', { code });
+  if (videoSessionFocused(item)) {
+    videoSetStatus(videoErrorText(code), true);
+  }
+}
+
+function videoClosePlayer(itemId = '') {
+  const targetId = itemId || (videoState.active && videoState.active.itemId) || '';
+  const session = targetId ? videoState.sessions.get(targetId) : null;
+  if (!session) {
+    if (videoState.active) return;
+    if (videoBarEl) {
+      videoBarEl.hidden = true;
+      videoBarEl.classList.remove('is-idle');
+    }
+    if (videoMoreEl) videoMoreEl.hidden = true;
+    if (videoMoreBtnEl) videoMoreBtnEl.setAttribute('aria-expanded', 'false');
+    return;
+  }
+  const focused = videoIsFocused(session);
+  /* Fully synchronous: opening/closing another video must not be followed by
+     an awaited cancellation that later hides the surviving player's bar. */
+  videoState.sessions.delete(targetId);
+  if (focused) {
+    videoState.active = null;
+    if (videoState.hideTimer) {
+      clearTimeout(videoState.hideTimer);
+      videoState.hideTimer = 0;
+    }
+    videoState.moreOpen = false;
+    if (videoBarEl) videoBarEl.classList.remove('is-idle', 'is-more-below');
+    if (videoMoreEl) videoMoreEl.hidden = true;
+    if (videoMoreBtnEl) videoMoreBtnEl.setAttribute('aria-expanded', 'false');
+  }
+  session.proxyWaiting = false;
+  session.proxySettled = true;
+  const item = getItem(targetId);
+  if (session.jobId) {
+    const jobId = session.jobId;
+    session.jobId = '';
+    /* Closing one duplicate must not cancel a transcode another live session
+       is still waiting for. */
+    let shared = false;
+    for (const other of videoState.sessions.values()) {
+      const live = getItem(other.itemId);
+      if (other.jobId === jobId ||
+          (item && live && live.videoId === item.videoId && other.proxyWaiting)) {
+        shared = true;
+        break;
+      }
+    }
+    if (!shared) {
+      const api = VIDEO_IPC();
+      if (api) api.videoCancel(jobId).catch(() => { /* job may be gone */ });
+    }
+  }
+  const video = session.video;
+  if (video) {
+    try { video.pause(); } catch { /* element may be gone */ }
+    video.onplay = null;
+    video.onpause = null;
+    video.onended = null;
+    video.ontimeupdate = null;
+    video.ondurationchange = null;
+    video.onloadeddata = null;
+    video.onerror = null;
+    try {
+      video.removeAttribute('src');
+      video.load();
+    } catch { /* element may be gone */ }
+  }
+  if (session.el) {
+    session.el.classList.remove('is-playing', 'is-video-idle');
+    const media = session.el.querySelector('.videoMedia');
+    if (media) media.classList.remove('has-frame');
+  }
+  if (item) {
+    if (item.videoId) videoSetTransient(item, null);
+    else videoRenderOverlay(item, elMap.get(item.id));
+  }
+  if (!focused) return;
+
+  videoSetProgress(0);
+  videoSeekPreviewHide();
+  videoSetStatus('', false);
+  /* The bar moves to the most recently controlled surviving video. */
+  let next = null;
+  for (const candidate of videoState.sessions.values()) {
+    const live = getItem(candidate.itemId);
+    if (!live || live.kind !== 'video' || live.hidden) continue;
+    if (!next || (candidate.focusedAt || 0) > (next.focusedAt || 0)) next = candidate;
+  }
+  if (next) {
+    videoFocusSession(next, { show: false });
+    videoBarShow();
+    videoBarScheduleHide();
+    return;
+  }
+  videoStopTicker();
+  if (videoBarEl) videoBarEl.hidden = true;
+  try { stage.focus({ preventScroll: true }); } catch { /* stage may not be focusable */ }
+}
+
+/** Project switches and page teardown release every decoder, not just one. */
+function videoCloseAllPlayers() {
+  for (const id of [...videoState.sessions.keys()]) videoClosePlayer(id);
+  /* Defensive: a partially constructed session must not keep the bar alive. */
+  videoState.sessions.clear();
+  videoState.active = null;
+  videoStopTicker();
+  if (videoBarEl) {
+    videoBarEl.hidden = true;
+    videoBarEl.classList.remove('is-idle', 'is-more-below');
+  }
+  if (videoMoreEl) videoMoreEl.hidden = true;
+  if (videoMoreBtnEl) videoMoreBtnEl.setAttribute('aria-expanded', 'false');
+  videoSetProgress(0);
+  videoSetStatus('', false);
+}
+
+function videoCancelPreparation() {
+  const active = videoState.active;
+  if (!active || !active.jobId) return;
+  const api = VIDEO_IPC();
+  if (api) api.videoCancel(active.jobId).catch(() => { /* already gone */ });
+  active.jobId = '';
+  active.proxyWaiting = false;
+  active.proxySettled = true;
+  const item = getItem(active.itemId);
+  if (item) videoSetTransient(item, 'error', { code: 'video-error-cancelled' });
+  videoSetStatus(videoErrorText('video-error-cancelled'), true);
+  videoSetProgress(0);
+  if (item) videoUpdateBar(item);
+}
+
+function videoHandleJobEvent(payload) {
+  if (!payload || payload.type !== 'video-job' || !payload.jobId) return;
+  /* Proxy jobs are per asset; route the event to every live session that
+     uses it. Unfocused sessions update their tile silently. */
+  for (const active of [...videoState.sessions.values()]) {
+    const item = getItem(active.itemId);
+    if (!item || item.videoId !== payload.assetId) continue;
+    videoHandleSessionJobEvent(active, item, payload);
+  }
+}
+
+function videoHandleSessionJobEvent(active, item, payload) {
+  const focused = videoIsFocused(active);
+  if (!active.jobId) {
+    /* The invoke response has not told us which job this session owns yet.
+       Never adopt an unknown job: only remember terminal events so the exact
+       job can be reconciled when its response arrives. */
+    if (!active.proxyWaiting || active.proxySettled) return;
+    if (['done', 'cancelled', 'error'].includes(payload.status)) {
+      if (!active.pendingJobEvents) active.pendingJobEvents = new Map();
+      active.pendingJobEvents.set(payload.jobId, payload);
+    }
+    return;
+  }
+  if (active.jobId !== payload.jobId || active.proxySettled) return;
+  if (payload.status === 'queued' || payload.status === 'running') {
+    const progress = Number(payload.progress) || 0;
+    videoSetTransient(item, 'prepare', { progress });
+    if (focused) {
+      videoSetProgress(progress);
+      videoSetStatus(videoT('Preparing video for playback… {n}%', { n: Math.round(progress) }), false);
+      videoUpdateBar(item);
+    }
+    return;
+  }
+  /* Terminal events from an older job must not cancel, fail or start the
+     newer session for the same asset. */
+  active.proxySettled = true;
+  if (payload.status === 'done') {
+    active.jobId = '';
+    videoSetTransient(item, null);
+    if (focused) {
+      videoSetProgress(0);
+      videoSetStatus('', false);
+    }
+    videoPlayUrl(active, `/__media/proxy/${payload.assetId}`, true);
+    return;
+  }
+  if (payload.status === 'cancelled') {
+    active.jobId = '';
+    videoSetTransient(item, 'error', { code: 'video-error-cancelled' });
+    if (focused) {
+      videoSetProgress(0);
+      videoSetStatus(videoErrorText('video-error-cancelled'), true);
+    }
+    return;
+  }
+  active.jobId = '';
+  videoSetTransient(item, 'error', { code: payload.code || 'video-error-transcode' });
+  if (focused) {
+    videoSetProgress(0);
+    videoSetStatus(videoErrorText(payload.code || 'video-error-transcode'), true);
+    videoUpdateBar(item);
+  }
+}
+
+/* ---------------- video zoom/pan pointer + wheel ---------------- */
+
+let videoPanDrag = null;
+
+stage.addEventListener('pointerdown', event => {
+  if (event.button !== 0) return;
+  const media = event.target.closest && event.target.closest('.videoMedia');
+  const itemEl = media && media.closest('.item');
+  /* Touching any playing video hands the single overlay bar to it while all
+     other videos keep running. */
+  if (itemEl) {
+    const touched = videoState.sessions.get(itemEl.dataset.id);
+    if (touched && !videoIsFocused(touched)) videoFocusSession(touched);
+  }
+  const active = videoState.active;
+  if (!active || !itemEl || itemEl.dataset.id !== active.itemId) return;
+  const item = getItem(active.itemId);
+  if (!item || (Number(item.videoZoom) || 1) <= 1.001) return;
+  event.preventDefault();
+  event.stopPropagation();
+  videoPanDrag = {
+    pointerId: event.pointerId,
+    itemId: item.id,
+    sx: event.clientX,
+    sy: event.clientY,
+    panX: Number(item.videoPanX) || 0,
+    panY: Number(item.videoPanY) || 0,
+    undo: false,
+  };
+}, true);
+
+window.addEventListener('pointermove', event => {
+  if (!videoPanDrag || event.pointerId !== videoPanDrag.pointerId) return;
+  const item = getItem(videoPanDrag.itemId);
+  if (!item) { videoPanDrag = null; return; }
+  const zoom = Math.max(1, Number(item.videoZoom) || 1);
+  const spanX = Math.max(1, (Number(item.w) || 0) * (zoom - 1) / 2);
+  const spanY = Math.max(1, (Number(item.h) || 0) * (zoom - 1) / 2);
+  const dx = (event.clientX - videoPanDrag.sx) / Math.max(0.0001, state.view.scale);
+  const dy = (event.clientY - videoPanDrag.sy) / Math.max(0.0001, state.view.scale);
+  if (!dx && !dy) return;
+  /* A click without movement (including a double-click) is not an undo step. */
+  if (!videoPanDrag.undo) {
+    pushUndo();
+    videoPanDrag.undo = true;
+  }
+  item.videoPanX = Math.min(1, Math.max(-1, videoPanDrag.panX + dx / spanX));
+  item.videoPanY = Math.min(1, Math.max(-1, videoPanDrag.panY + dy / spanY));
+  const el = elMap.get(item.id);
+  if (el) updateItemEl(item, el);
+  scheduleSave();
+});
+
+function videoEndPan(event) {
+  if (!videoPanDrag) return;
+  if (event && event.pointerId !== undefined && event.pointerId !== videoPanDrag.pointerId) return;
+  videoPanDrag = null;
+  scheduleSave();
+}
+window.addEventListener('pointerup', videoEndPan);
+window.addEventListener('pointercancel', videoEndPan);
+
+let videoWheelUndoAt = 0;
+let videoWheelUndoKey = '';
+stage.addEventListener('wheel', event => {
+  if (!event.ctrlKey) return;
+  const media = event.target.closest && event.target.closest('.videoMedia');
+  const itemEl = media && media.closest('.item');
+  if (itemEl) {
+    const touched = videoState.sessions.get(itemEl.dataset.id);
+    if (touched && !videoIsFocused(touched)) videoFocusSession(touched);
+  }
+  const active = videoState.active;
+  if (!active || !itemEl || itemEl.dataset.id !== active.itemId) return;
+  event.preventDefault();
+  event.stopPropagation();
+  const item = getItem(active.itemId);
+  if (!item) return;
+  const now = Date.now();
+  const before = `${item.id}|${undoStack.length}|${redoStack.length}`;
+  if (videoWheelUndoKey !== before || now - videoWheelUndoAt > 900) {
+    pushUndo();
+    videoWheelUndoAt = now;
+    videoWheelUndoKey = `${item.id}|${undoStack.length}|${redoStack.length}`;
+  }
+  const factor = Math.exp(-event.deltaY * (event.deltaMode === 1 ? 0.05 : 0.0015) * 2);
+  videoSetZoom(item, (Number(item.videoZoom) || 1) * factor, false);
+  scheduleSave();
+}, { capture: true, passive: false });
+
+/* ---------------- keyboard: only the selected video ---------------- */
+
+function videoKeyboardTarget(item) {
+  if (!item || item.kind !== 'video') return false;
+  if (selection.size !== 1 || !selection.has(item.id)) return false;
+  const ae = document.activeElement;
+  if (!ae) return true;
+  if (ae.isContentEditable) return false;
+  if (/^(INPUT|SELECT|TEXTAREA|BUTTON|A|SUMMARY)$/.test(ae.tagName)) return false;
+  if (ae.closest && ae.closest('#videoBar')) return false;
+  return true;
+}
+
+function videoKeyboardActive(item) {
+  if (!videoState.active || !item) return false;
+  if (videoState.active.itemId !== item.id) return false;
+  return videoKeyboardTarget(item);
+}
+
+window.addEventListener('keydown', event => {
+  const active = videoState.active;
+  const key = String(event.key || '');
+  if (!active) {
+    /* Keyboard users can open the selected video without a mouse. */
+    if (key !== 'Enter' || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (selection.size !== 1) return;
+    const only = getItem([...selection][0]);
+    if (!videoKeyboardTarget(only)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    videoOpenPlayer(only);
+    return;
+  }
+  /* Escape always closes the floating player, even after the item lost the
+     selection while the video kept playing. */
+  if (key === 'Escape') {
+    event.preventDefault();
+    event.stopPropagation();
+    videoClosePlayer();
+    return;
+  }
+  const item = getItem(active.itemId);
+  if (!videoKeyboardActive(item)) return;
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.code === 'Space' || key === ' ') {
+    event.preventDefault();
+    event.stopPropagation();
+    videoTogglePlay();
+    return;
+  }
+  if (key === ',' || event.code === 'Comma') {
+    event.preventDefault();
+    event.stopPropagation();
+    videoStepFrame(-1);
+    return;
+  }
+  if (key === '.' || event.code === 'Period') {
+    event.preventDefault();
+    event.stopPropagation();
+    videoStepFrame(1);
+    return;
+  }
+  if (key === 'ArrowLeft' || key === 'ArrowRight') {
+    event.preventDefault();
+    event.stopPropagation();
+    const amount = (key === 'ArrowLeft' ? -1 : 1) * (event.shiftKey ? 1 : 5);
+    videoSeekBy(amount);
+    return;
+  }
+  if (key === '+' || key === '=' || key === '_' || key === '-') {
+    event.preventDefault();
+    event.stopPropagation();
+    videoZoomBy(item, key === '+' || key === '=' ? 1.25 : 0.8, true);
+  }
+}, true);
+
+/* ---------------- import, relink and poster controls ---------------- */
+
+async function videoRelink(item, file) {
+  if (!item || !file) return false;
+  const api = VIDEO_IPC();
+  if (!api) return false;
+  const itemId = item.id;
+  const token = videoBeginImport(itemId);
+  const originPlayer = videoSessionFor(itemId);
+  pushUndo();
+  videoSetStatus(videoT('Importing video…'), false);
+  let result = null;
+  try {
+    let filePath = '';
+    try { if (api.pathForDroppedFile) filePath = api.pathForDroppedFile(file) || ''; } catch { filePath = ''; }
+    if (filePath) result = await api.videoImportPath(filePath);
+    else {
+      const buffer = new Uint8Array(await file.arrayBuffer());
+      result = await api.videoImportBytes(buffer, file.name || 'video');
+    }
+  } catch {
+    result = { ok: false, code: 'video-error-io' };
+  }
+  const live = videoImportItem(itemId, token);
+  if (!live) { videoEndImport(itemId, token); return false; }
+  if (!result || !result.ok || !result.asset) {
+    videoEndImport(itemId, token);
+    videoSetStatus(videoErrorText(result && result.code), true);
+    toast(videoErrorText(result && result.code), 5000);
+    return false;
+  }
+  videoApplyAssetToItem(live, result.asset);
+  videoCacheStatus(result.asset.id, null);
+  videoSetTransient(live, null);
+  videoSetStatus('', false);
+  videoEndImport(itemId, token);
+  syncAll();
+  scheduleSave();
+  /* Closing or selecting another player during relink is a user decision;
+     completion applies the asset but must not reopen the old session. */
+  if (originPlayer && videoSessionFor(itemId) === originPlayer && videoIsFocused(originPlayer) &&
+      selection.size === 1 && selection.has(itemId)) {
+    videoClosePlayer(itemId);
+    videoOpenPlayer(live);
+  }
+  return true;
+}
+
+async function videoUseCurrentFrameAsPoster() {
+  const active = videoState.active;
+  if (!active) return;
+  const item = getItem(active.itemId);
+  const api = VIDEO_IPC();
+  if (!item || !item.videoId || !api || !api.videoSetPoster) return;
+  const seconds = Number(active.video.currentTime) || 0;
+  try {
+    const result = await api.videoSetPoster(item.videoId, seconds);
+    if (result && result.ok) {
+      videoState.posterBust.set(item.videoId, String(Date.now()));
+      const el = elMap.get(item.id);
+      if (el) updateItemEl(item, el);
+      if (videoIsFocused(active)) {
+        videoSetStatus(videoT('Poster updated'), false);
+        setTimeout(() => {
+          if (videoIsFocused(active)) videoSetStatus('', false);
+        }, 2200);
+      }
+    } else if (videoIsFocused(active)) {
+      videoSetStatus(videoErrorText(result && result.code || 'video-error-transcode'), true);
+    }
+  } catch {
+    if (videoIsFocused(active)) videoSetStatus(videoErrorText('video-error-transcode'), true);
+  }
+}
+
+/** Grabs the focused video's current frame as a PNG and adds it beside the
+    source item. The poster action stays separate: it replaces the thumbnail,
+    while this creates a normal board image. */
+/* The captured frame lands to the right of its source. If that edge is off
+   screen or under the floating selection panel, pan just enough to reveal the
+   pair instead of zooming in on the whole board. */
+function videoRevealFrameItem(added) {
+  if (!added) return;
+  const scale = Number(state.view.scale) || 1;
+  const vw = stage.clientWidth;
+  const vh = stage.clientHeight;
+  const panel = document.getElementById('itemBar');
+  let rightInset = 0;
+  if (panel && !panel.hidden && panel.dataset.detached !== '1') {
+    const rect = panel.getBoundingClientRect();
+    const stageRect = stage.getBoundingClientRect();
+    /* Only reserve space when the floating panel really covers the right
+       side; a user-dragged panel on the left must not push the frame away. */
+    if (rect.width > 0 && rect.left > stageRect.left + stageRect.width / 2) {
+      rightInset = Math.min(stageRect.width / 2, stageRect.right - rect.left + 16);
+    }
+  }
+  const pad = 40;
+  const left = added.x * scale + state.view.x;
+  const right = (added.x + added.w) * scale + state.view.x;
+  const top = added.y * scale + state.view.y;
+  const bottom = (added.y + added.h) * scale + state.view.y;
+  let dx = 0;
+  let dy = 0;
+  const maxRight = vw - rightInset - pad;
+  if (right > maxRight) dx = maxRight - right;
+  else if (left < pad) dx = pad - left;
+  if (bottom > vh - pad) dy = vh - pad - bottom;
+  else if (top < pad) dy = pad - top;
+  if (!dx && !dy) return;
+  state.view.x += dx;
+  state.view.y += dy;
+  applyView();
+}
+
+async function videoAddCurrentFrameToBoard() {
+  const active = videoState.active;
+  if (!active || videoState.sessions.get(active.itemId) !== active) return;
+  const item = getItem(active.itemId);
+  const video = active.video;
+  if (!item || !video) return;
+  if (!(video.readyState >= 2) || !(video.videoWidth > 0) || !(video.videoHeight > 0)) {
+    videoSetStatus(videoT('Wait for the video frame, then try again.'), true);
+    return;
+  }
+  let file = null;
+  try {
+    const canvas = document.createElement('canvas');
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('canvas');
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise((resolve, reject) => {
+      canvas.toBlob(result => result ? resolve(result) : reject(new Error('blob')), 'image/png');
+    });
+    const base = String(item.videoName || 'video').replace(/\.[^.]+$/, '') || 'video';
+    const stamp = videoFormatTimecode(Number(video.currentTime) || 0, videoItemFps(item))
+      .replace(/[:.]/g, '-');
+    file = new File([blob], `${base}-frame-${stamp}.png`, { type: 'image/png' });
+  } catch {
+    videoSetStatus(videoT('The current frame could not be added.'), true);
+    return;
+  }
+  const before = new Set(state.items.map(candidate => candidate && candidate.id));
+  try {
+    await addFiles([file], { x: item.x + item.w + 260, y: item.y + item.h / 2 });
+  } catch {
+    videoSetStatus(videoT('The current frame could not be added.'), true);
+    return;
+  }
+  const added = state.items.find(candidate => candidate && !before.has(candidate.id));
+  if (!added) {
+    videoSetStatus(videoT('The current frame could not be added.'), true);
+    return;
+  }
+  /* addFiles centered the image on an estimated point; snap it flush to the
+     video's right edge so the pair reads as one reference block. */
+  added.x = item.x + item.w + 28;
+  added.y = item.y + (item.h - added.h) / 2;
+  const el = elMap.get(added.id);
+  if (el) updateItemEl(added, el);
+  syncAll();
+  fitItemsIfNeeded([item, added], 90);
+  videoRevealFrameItem(added);
+  scheduleSave();
+  if (videoIsFocused(active)) {
+    videoSetStatus(videoT('Current frame added to the board'), false);
+    setTimeout(() => {
+      if (videoIsFocused(active)) videoSetStatus('', false);
+    }, 2200);
+  }
+}
+
+/* ---------------- controls ---------------- */
+
+function videoSeekPreviewHide() {
+  if (videoSeekHintEl) videoSeekHintEl.hidden = true;
+}
+
+/* Seek üzerinde gezinirken/sürüklerken hedef zamanı göster; videoTime
+   yalnız gerçek oynatma konumunu göstermeye devam eder. */
+function videoSeekPreviewShow(ratio) {
+  const active = videoState.active;
+  if (!active || !active.video || !videoSeekEl || !videoSeekHintEl || videoSeekEl.disabled) {
+    videoSeekPreviewHide();
+    return;
+  }
+  const item = getItem(active.itemId);
+  const video = active.video;
+  const duration = Number.isFinite(video.duration) && video.duration > 0
+    ? video.duration : videoItemDuration(item);
+  if (!(duration > 0)) { videoSeekPreviewHide(); return; }
+  const rect = videoSeekEl.getBoundingClientRect();
+  if (!(rect.width > 0)) { videoSeekPreviewHide(); return; }
+  const value = Math.min(1, Math.max(0, Number(ratio) || 0));
+  const fps = videoItemFps(item);
+  const text = videoFormatTimecode(value * duration, fps) + ' / ' + videoFormatTimecode(duration, fps);
+  if (videoSeekHintEl.textContent !== text) videoSeekHintEl.textContent = text;
+  const barRect = videoBarEl.getBoundingClientRect();
+  const left = rect.left - barRect.left + value * rect.width;
+  videoSeekHintEl.style.left = Math.max(8, Math.min(barRect.width - 8, left)) + 'px';
+  videoSeekHintEl.hidden = false;
+}
+
+function videoBindControls() {
+  if (!videoBarEl) return;
+  videoPlayEl?.addEventListener('click', event => {
+    event.preventDefault();
+    videoTogglePlay();
+  });
+  videoCloseEl?.addEventListener('click', event => {
+    event.preventDefault();
+    videoClosePlayer();
+  });
+  videoMoreBtnEl?.addEventListener('click', event => {
+    event.preventDefault();
+    videoSetMoreOpen(!videoState.moreOpen);
+  });
+  /* Keep the overlay awake while the pointer or keyboard is on it. */
+  videoBarEl.addEventListener('pointerenter', videoBarShow);
+  videoBarEl.addEventListener('pointermove', () => {
+    if (videoBarEl.classList.contains('is-idle')) videoBarWake();
+  });
+  videoBarEl.addEventListener('pointerleave', videoBarScheduleHide);
+  videoBarEl.addEventListener('focusin', videoBarShow);
+  videoBarEl.addEventListener('focusout', () => {
+    setTimeout(() => {
+      if (!videoBarEl.contains(document.activeElement)) videoBarScheduleHide();
+    }, 0);
+  });
+  /* Clicking anywhere else dismisses the settings popover, not the player. */
+  stage.addEventListener('pointerdown', event => {
+    if (!videoState.moreOpen) return;
+    if (videoBarEl.contains(event.target)) return;
+    videoSetMoreOpen(false);
+  }, true);
+  /* Moving over the playing video reveals the controls, YouTube style. */
+  const wakeOverActiveVideo = event => {
+    const active = videoState.active;
+    if (!active) return;
+    const el = elMap.get(active.itemId) || active.el;
+    if (el && el.contains(event.target)) videoBarWake();
+  };
+  stage.addEventListener('pointermove', wakeOverActiveVideo, { passive: true });
+  stage.addEventListener('pointerdown', wakeOverActiveVideo, true);
+  videoSeekEl?.addEventListener('input', () => {
+    const active = videoState.active;
+    if (!active || !active.video) return;
+    const video = active.video;
+    const duration = Number(video.duration);
+    if (!(duration > 0)) return;
+    video.currentTime = (Number(videoSeekEl.value) / 1000) * duration;
+    const item = getItem(active.itemId);
+    if (item) videoUpdateBar(item);
+  });
+  videoPrevFrameEl?.addEventListener('click', () => videoStepFrame(-1));
+  videoNextFrameEl?.addEventListener('click', () => videoStepFrame(1));
+  videoBack5El?.addEventListener('click', () => videoSeekBy(-5));
+  videoFwd5El?.addEventListener('click', () => videoSeekBy(5));
+  videoSpeedEl?.addEventListener('change', () => {
+    const active = videoState.active;
+    const item = active && getItem(active.itemId);
+    const rate = Number(videoSpeedEl.value);
+    if (!item || !VIDEO_SPEEDS.includes(rate)) return;
+    item.playbackRate = rate;
+    if (active.video) active.video.playbackRate = rate;
+    scheduleSave();
+    videoUpdateBar(item);
+  });
+  videoVolumeEl?.addEventListener('input', () => {
+    const active = videoState.active;
+    const item = active && getItem(active.itemId);
+    if (!item) return;
+    const volume = Math.min(1, Math.max(0, Number(videoVolumeEl.value) / 100));
+    item.volume = volume;
+    if (volume > 0 && item.muted) item.muted = false;
+    if (active.video) {
+      active.video.volume = volume;
+      active.video.muted = item.muted === true;
+    }
+    scheduleSave();
+    videoUpdateBar(item);
+  });
+  videoMuteEl?.addEventListener('click', event => {
+    event.preventDefault();
+    const active = videoState.active;
+    const item = active && getItem(active.itemId);
+    if (!item) return;
+    pushUndo();
+    item.muted = !item.muted;
+    if (active.video) active.video.muted = item.muted;
+    scheduleSave();
+    videoUpdateBar(item);
+  });
+  videoLoopEl?.addEventListener('click', event => {
+    event.preventDefault();
+    const active = videoState.active;
+    const item = active && getItem(active.itemId);
+    if (!item) return;
+    pushUndo();
+    item.loop = !item.loop;
+    if (active.video) active.video.loop = item.loop;
+    scheduleSave();
+    videoUpdateBar(item);
+  });
+  videoZoomOutEl?.addEventListener('click', () => {
+    const active = videoState.active;
+    const item = active && getItem(active.itemId);
+    if (item) videoZoomBy(item, 0.8, true);
+  });
+  videoZoomInEl?.addEventListener('click', () => {
+    const active = videoState.active;
+    const item = active && getItem(active.itemId);
+    if (item) videoZoomBy(item, 1.25, true);
+  });
+  const resetZoom = event => {
+    const active = videoState.active;
+    const item = active && getItem(active.itemId);
+    if (!item) return;
+    event.preventDefault();
+    if ((Number(item.videoZoom) || 1) <= 1.001 &&
+        !(Number(item.videoPanX) || 0) && !(Number(item.videoPanY) || 0)) return;
+    pushUndo();
+    videoSetZoom(item, 1, false);
+    scheduleSave();
+  };
+  /* Both the button and a double-click on it mean "fit"; the guard above
+     makes the second click of a double-click a no-op (one undo step). */
+  videoZoomResetEl?.addEventListener('click', resetZoom);
+  videoRelinkEl?.addEventListener('click', () => {
+    const active = videoState.active;
+    if (!active) return;
+    videoState.relinkItemId = active.itemId;
+    if (videoRelinkInput) {
+      const config = videoState.config;
+      if (config && Array.isArray(config.extensions)) {
+        videoRelinkInput.accept = config.extensions.map(ext => '.' + ext).join(',');
+      }
+      videoRelinkInput.value = '';
+      videoRelinkInput.click();
+    }
+  });
+  videoAddFrameEl?.addEventListener('click', event => {
+    event.preventDefault();
+    videoSetMoreOpen(false);
+    videoAddCurrentFrameToBoard();
+  });
+  videoPosterEl?.addEventListener('click', () => videoUseCurrentFrameAsPoster());
+  videoCancelPrepEl?.addEventListener('click', () => videoCancelPreparation());
+  videoRetryPrepEl?.addEventListener('click', event => {
+    event.preventDefault();
+    const active = videoState.active;
+    const item = active && getItem(active.itemId);
+    if (!item) return;
+    videoClosePlayer();
+    videoOpenPlayer(item);
+  });
+
+  if (videoSeekEl && !videoSeekHintEl) {
+    videoSeekHintEl = document.createElement('span');
+    videoSeekHintEl.className = 'videoSeekHint';
+    videoSeekHintEl.setAttribute('aria-hidden', 'true');
+    videoSeekHintEl.hidden = true;
+    videoSeekEl.insertAdjacentElement('afterend', videoSeekHintEl);
+  }
+  videoSeekEl?.addEventListener('pointermove', event => {
+    const rect = videoSeekEl.getBoundingClientRect();
+    if (rect.width > 0) videoSeekPreviewShow((event.clientX - rect.left) / rect.width);
+  });
+  videoSeekEl?.addEventListener('input', () => {
+    videoSeekPreviewShow(Number(videoSeekEl.value) / 1000);
+  });
+  for (const type of ['pointerleave', 'pointercancel', 'pointerup', 'blur']) {
+    videoSeekEl?.addEventListener(type, videoSeekPreviewHide);
+  }
+
+  /* Persistent setting controls take one undo snapshot per pointer gesture. */
+  videoBarEl.addEventListener('pointerdown', event => {
+    const control = event.target.closest && event.target.closest('[data-video-undo]');
+    if (!control) return;
+    pushUndo();
+    videoState.undoArmed = control;
+  });
+  videoBarEl.addEventListener('keydown', event => {
+    const control = event.target.closest && event.target.closest('[data-video-undo]');
+    if (!control) return;
+    if (videoState.undoArmed === control) return;
+    const keys = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End', 'PageUp', 'PageDown'];
+    if (!keys.includes(event.key)) return;
+    pushUndo();
+    videoState.undoArmed = control;
+  });
+  videoBarEl.addEventListener('pointerup', () => {
+    setTimeout(() => { videoState.undoArmed = null; }, 0);
+  });
+  videoBarEl.addEventListener('keyup', event => {
+    const keys = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End', 'PageUp', 'PageDown'];
+    if (keys.includes(event.key)) videoState.undoArmed = null;
+  });
+  videoBarEl.addEventListener('change', () => {
+    videoState.undoArmed = null;
+  });
+  videoBarEl.addEventListener('focusout', () => {
+    setTimeout(() => {
+      if (!videoBarEl.contains(document.activeElement)) videoState.undoArmed = null;
+    }, 0);
+  });
+
+  videoRelinkInput?.addEventListener('change', async () => {
+    const file = videoRelinkInput.files && videoRelinkInput.files[0];
+    videoRelinkInput.value = '';
+    const item = getItem(videoState.relinkItemId);
+    videoState.relinkItemId = '';
+    if (file && item) await videoRelink(item, file);
+  });
+}
+
+function videoBindJobEvents() {
+  const api = VIDEO_IPC();
+  if (!api || !api.onVideoJob) return;
+  api.onVideoJob(payload => {
+    try { videoHandleJobEvent(payload); } catch (error) { console.warn('video job event', error); }
+  });
+}
+
+function videoInit() {
+  videoBindControls();
+  videoBindPosterErrors();
+  videoBindJobEvents();
+  window.addEventListener('resize', () => videoPositionBar());
+  if (window.L10N && window.L10N.onChange) {
+    window.L10N.onChange(() => {
+      try {
+        const active = videoState.active;
+        if (active) {
+          const item = getItem(active.itemId);
+          if (item) {
+            videoUpdateBar(item);
+            videoRefreshLocalizedStatus();
+          }
+        }
+        document.querySelectorAll('.item.is-video').forEach(el => {
+          const item = getItem(el.dataset.id);
+          if (item) videoSyncItem(item, el);
+        });
+      } catch { /* silent */ }
+    });
+  }
+  const releaseAll = () => {
+    videoCloseAllPlayers();
+    videoState.assets.clear();
+    videoState.transient.clear();
+    videoState.posterBust.clear();
+    videoState.imports.clear();
+    videoState.importResults.clear();
+  };
+  window.addEventListener('pagehide', releaseAll);
+  window.addEventListener('beforeunload', releaseAll);
+  window.addEventListener('tailref-project-changed', () => {
+    videoState.imports.clear();
+    videoState.importResults.clear();
+  });
+}
+
+videoInit();
 
 /* TailRef app · groups, titles, frames, group selection */
 'use strict';
@@ -20189,18 +23247,26 @@ window.addEventListener('resize', () => {
    ========================================================= */
 async function addFiles(fileList, atWorld, options = {}) {
   const all = Array.from(fileList).filter(f => f);
-  /* Sessiz yutma bug'ı: video/PDF gibi desteklenmeyen dosyalar hiçbir
-     geri bildirim olmadan kayboluyordu. Kullanıcı artık nedenini görür. */
-  const skipped = all.filter(f => f.type && !f.type.startsWith('image/'));
+  /* Video kararı ana süreçte sihirli baytlarla verilir; burada yalnızca
+     dosya MIME'ı/uzantısı hangi hattı deneyeceğimizi seçer. */
+  try { await videoEnsureConfig(); } catch { /* video yoksa görseller çalışmaya devam eder */ }
+  const videoFiles = all.filter(f => videoIsCandidateFile(f));
+  const files = all.filter(f => f && !videoIsCandidateFile(f) &&
+    (!f.type || f.type.startsWith('image/')));
+  const skipped = all.filter(f => f && !videoIsCandidateFile(f) && f.type &&
+    !f.type.startsWith('image/'));
   if (skipped.length) {
-    try { toast('Only images and GIFs can be added to the board · video support in development', 4200); }
+    try { toast(__t('Only images and videos can be added to the board'), 4200); }
     catch { /* toast yoksa sessiz kalma davranışına geri dön */ }
+  }
+  if (videoFiles.length) {
+    try { await addVideoFiles(videoFiles, atWorld); }
+    catch (error) { console.warn('video import failed', error); }
   }
   /* MIME'ı boş gelen dosyalar (Windows'ta HEIC, uzantısız görseller,
      sanal klasörler) eskiden burada sessizce eleniyordu; kullanıcı
      "dosya attım, hiçbir şey olmadı" görüyordu. Artık decode denenir:
      içerik gerçekten görselse eklenir, değilse aşağıda uyarı çıkar. */
-  const files = all.filter(f => f && (!f.type || f.type.startsWith('image/')));
   if (!files.length) return;
   const paletteGenerated = !!options.paletteGenerated;
 
@@ -20261,6 +23327,10 @@ async function addFiles(fileList, atWorld, options = {}) {
   // tek görsel: imlecin/tuval merkezinin tam ortasına
   // çoklu görsel: yan yana dizmek yerine boyutlarına dokunmadan kareye yakın blok
   layoutAdded(added, base);
+  /* Aynı merkeze yapılan art arda eklemeler önceki öğeyi tamamen örtüyordu:
+     kullanıcı yeni görseli/videoyu eklenmemiş sanıyordu. Yalnızca neredeyse
+     tamamen örtülen yeni öğeleri en yakın boş alana taşı. */
+  placeAddedClearOfBoard(added);
 
   selection = new Set(added.map(it => it.id));
   syncAll();
@@ -20308,6 +23378,65 @@ function layoutAdded(items, base, gap = 22) {
     it.x = x + (colW[c] - it.w) / 2;
     it.y = y + (rowH[r] - it.h) / 2;
   });
+}
+
+/** Yeni eklenen öğe öncekinin neredeyse tamamını örtüyorsa en yakın boş
+    alana taşır. Art arda içe aktarmalarda her öğenin görünür kalmasını
+    sağlar; kullanıcı yeni videoyu eklenmemiş sanmaz. */
+function placeAddedClearOfBoard(added, gap = 24) {
+  if (!added || !added.length) return false;
+  const others = state.items.filter(it => it && !added.includes(it) && !it.hidden);
+  if (!others.length) return false;
+  const overlapArea = (a, b) => {
+    const w = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
+    const h = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+    return w > 0 && h > 0 ? w * h : 0;
+  };
+  const isClear = (a, b) =>
+    a.x + a.w + gap <= b.x || b.x + b.w + gap <= a.x ||
+    a.y + a.h + gap <= b.y || b.y + b.h + gap <= a.y;
+  const stacked = added.some(it => {
+    const area = Math.max(1, it.w * it.h);
+    return others.some(other => overlapArea(it, other) / area > 0.12);
+  });
+  if (!stacked) return false;
+
+  const batch = boundsOf(added, 0);
+  const otherBounds = others.map(it => boundsOf([it], 0));
+  const viewA = screenToWorld({ x: 0, y: 0 });
+  const viewB = screenToWorld({ x: stage.clientWidth, y: stage.clientHeight });
+  const pad = 18 / Math.max(0.05, state.view.scale);
+  const visible = {
+    x: Math.min(viewA.x, viewB.x) + pad,
+    y: Math.min(viewA.y, viewB.y) + pad,
+    w: Math.abs(viewB.x - viewA.x) - pad * 2,
+    h: Math.abs(viewB.y - viewA.y) - pad * 2,
+  };
+  const step = 48;
+  let best = null;
+  for (let ring = 1; ring <= 30 && !(best && best.visible); ring += 1) {
+    for (let gy = -ring; gy <= ring; gy += 1) {
+      for (let gx = -ring; gx <= ring; gx += 1) {
+        if (Math.max(Math.abs(gx), Math.abs(gy)) !== ring) continue;
+        const moved = { x: batch.x + gx * step, y: batch.y + gy * step, w: batch.w, h: batch.h };
+        if (otherBounds.some(b => !isClear(moved, b))) continue;
+        const fully = moved.x >= visible.x && moved.y >= visible.y &&
+          moved.x + moved.w <= visible.x + visible.w &&
+          moved.y + moved.h <= visible.y + visible.h;
+        const score = gx * gx + gy * gy;
+        if (!best || (fully && !best.visible) ||
+            (fully === best.visible && score < best.score)) {
+          best = { gx, gy, score, visible: fully };
+        }
+      }
+    }
+  }
+  if (!best) return false;
+  const dx = best.gx * step;
+  const dy = best.gy * step;
+  for (const it of added) { it.x += dx; it.y += dy; }
+  if (!best.visible) fitItemsIfNeeded(state.items, 70);
+  return true;
 }
 
 /** Blok ekrana sığmıyorsa görünümü bloğa sığdır (yakınlaştırmaz) */
@@ -20863,6 +23992,13 @@ function renderTrashList() {
       img.draggable = false;
       thumb.appendChild(img);
       hydrateTrashThumb(entry, thumb, img);
+    } else if (entry.item.kind === 'video') {
+      thumb.classList.add('videoThumb', 'ready');
+      const img = document.createElement('img');
+      img.alt = '';
+      img.draggable = false;
+      if (entry.item.videoId) img.src = `/__media/poster/${entry.item.videoId}`;
+      thumb.appendChild(img);
     } else {
       thumb.classList.add('textThumb');
       thumb.textContent = 'Aa';
@@ -20871,10 +24007,12 @@ function renderTrashList() {
     const meta = document.createElement('div');
     meta.className = 'trashMeta';
     const name = document.createElement('b');
-    name.textContent = entry.item.kind === 'image' ? 'Photo' : 'Text';
+    name.textContent = entry.item.kind === 'image' ? 'Photo' : entry.item.kind === 'video' ? __t('Video') : 'Text';
     const detail = document.createElement('span');
     if (entry.item.kind === 'image') {
       detail.textContent = (imgCache.get(entry.item.imageId) && imgCache.get(entry.item.imageId).name) || 'Image';
+    } else if (entry.item.kind === 'video') {
+      detail.textContent = String(entry.item.videoName || 'Video').replace(/\s+/g, ' ').slice(0, 48) || 'Video';
     } else {
       detail.textContent = String(entry.item.text || 'Empty text').replace(/\s+/g, ' ').slice(0, 48) || 'Empty text';
     }
@@ -21879,7 +25017,7 @@ window.addEventListener('pointermove', e => {
        KENAR/ORTA tutamaç da uniform ölçek yapar — çekilen aks k uygulanır,
        karşı ucun orta noktası (mevcut hesap) sabit kalır. Alt tuşu yine
        serbest deformasyonu getirir (Shift'ten güçlü). */
-    const uniformImage = it.kind === 'image' && !e.altKey &&
+    const uniformImage = (it.kind === 'image' || it.kind === 'video') && !e.altKey &&
       (e.shiftKey || (hx !== 0 && hy !== 0));
     if (uniformImage && drag.h0) {
       const ar = drag.w0 / drag.h0;
@@ -21939,7 +25077,7 @@ window.addEventListener('pointermove', e => {
       if (!it) continue;
       it.w = m.w * k;
       it.h = m.h * k;
-      if (it.kind !== 'image') {
+      if (it.kind === 'text') {
         it.fontSize = clamp(m.fontSize * k, 8, 400);
         it.w = textAutoWidth(it);
       }
@@ -22168,6 +25306,8 @@ stage.addEventListener('dblclick', e => {
     const it = getItem(itemEl.dataset.id);
     // yazıya çift tık -> düzenle, görsele çift tık -> üstüne yazı ekle
     if (it && it.kind === 'text') { startEdit(it); return; }
+    // Video medya düğümü kendi çift-tık dinleyicisinde oynatıcıyı açar.
+    if (it && it.kind === 'video') { e.preventDefault(); return; }
   }
   
   addText(screenToWorld({ x: e.clientX, y: e.clientY }));
@@ -22493,10 +25633,13 @@ window.addEventListener('paste', e => {
   if (!items) return;
   const files = [];
   for (const it of items) {
-    if (it.kind === 'file' && it.type.startsWith('image/')) {
-      const f = it.getAsFile();
-      if (f) files.push(f);
-    }
+    if (it.kind !== 'file') continue;
+    /* Görsel + video: video kararını ana süreç sihirli baytlarla verir.
+       Panodan gelen videonun disk yolu yoktur; sınırlı IPC yolu kullanılır. */
+    const type = String(it.type || '').toLowerCase();
+    if (!type.startsWith('image/') && !type.startsWith('video/')) continue;
+    const f = it.getAsFile();
+    if (f) files.push(f);
   }
   if (files.length) {
     e.preventDefault();
@@ -22583,16 +25726,103 @@ function exportComputeBounds(scope, sketchOnly) {
   return { items, b };
 }
 
+const exportVideoPosterCache = new Map(); // cacheKey -> Promise<HTMLImageElement> | HTMLImageElement
+
+function exportVideoCacheKey(it) {
+  const bust = videoState.posterBust.get(it.videoId) || '';
+  return `${it.videoId}?v=${bust}`;
+}
+
+function exportVideoLiveSource(it) {
+  const active = videoState.active && videoState.active.itemId === it.id ? videoState.active : null;
+  const live = active && active.video;
+  return live && live.getAttribute('src') && live.readyState >= 2 && live.videoWidth ? live : null;
+}
+
+function exportVideoSource(it) {
+  const live = exportVideoLiveSource(it);
+  if (live) return live;
+  const el = elMap.get(it.id);
+  const poster = el && el.querySelector('.videoPoster');
+  if (poster && poster.complete && poster.naturalWidth) return poster;
+  const cached = exportVideoPosterCache.get(exportVideoCacheKey(it));
+  return cached && typeof cached.then !== 'function' ? cached : null;
+}
+
+async function ensureVideoExportPoster(it) {
+  if (exportVideoSource(it) || !it.videoId) return;
+  const key = exportVideoCacheKey(it);
+  let task = exportVideoPosterCache.get(key);
+  if (!task) {
+    task = (async () => {
+      const img = new Image();
+      img.src = typeof videoPosterUrl === 'function' ? videoPosterUrl(it) : `/__media/poster/${it.videoId}`;
+      if (typeof img.decode === 'function') await img.decode();
+      else await new Promise((resolve, reject) => {
+        img.onload = resolve;
+        img.onerror = reject;
+      });
+      return img;
+    })();
+    exportVideoPosterCache.set(key, task);
+  }
+  try {
+    const img = await task;
+    exportVideoPosterCache.set(key, img);
+  } catch {
+    exportVideoPosterCache.delete(key);
+  }
+}
+
+window.addEventListener('pagehide', () => exportVideoPosterCache.clear());
+window.addEventListener('tailref-project-changed', () => exportVideoPosterCache.clear());
+
+function drawVideoItemForExport(ctx, it) {
+  const source = exportVideoSource(it);
+  if (!source) return;
+  const live = exportVideoLiveSource(it);
+  let sourceW = Number(source.videoWidth || source.naturalWidth) || it.videoW || it.w;
+  let sourceH = Number(source.videoHeight || source.naturalHeight) || it.videoH || it.h;
+  if (source === live) {
+    const known = videoState.assets.get(it.videoId);
+    const rotation = Number(known && known.asset && known.asset.meta && known.asset.meta.rotation) || 0;
+    if (rotation === 90 || rotation === 270) [sourceW, sourceH] = [sourceH, sourceW];
+  }
+  if (!(sourceW > 0) || !(sourceH > 0)) return;
+  ctx.save();
+  const r = Math.min(3, it.w / 2, it.h / 2);
+  ctx.beginPath();
+  if (typeof ctx.roundRect === 'function') ctx.roundRect(-it.w / 2, -it.h / 2, it.w, it.h, r);
+  else ctx.rect(-it.w / 2, -it.h / 2, it.w, it.h);
+  ctx.clip();
+  const zoom = Math.min(8, Math.max(1, Number(it.videoZoom) || 1));
+  const spanX = Math.max(0, it.w * (zoom - 1) / 2);
+  const spanY = Math.max(0, it.h * (zoom - 1) / 2);
+  const panX = Math.min(1, Math.max(-1, Number(it.videoPanX) || 0)) * spanX;
+  const panY = Math.min(1, Math.max(-1, Number(it.videoPanY) || 0)) * spanY;
+  ctx.translate(panX, panY);
+  ctx.scale(zoom, zoom);
+  /* CSS object-fit: contain — free-resized items must not stretch the source. */
+  const contain = Math.min(it.w / sourceW, it.h / sourceH);
+  const drawW = sourceW * contain;
+  const drawH = sourceH * contain;
+  ctx.drawImage(source, -drawW / 2, -drawH / 2, drawW, drawH);
+  ctx.restore();
+}
+
 /* Verilen öğe listesini ve dünya dikdörtgenini tuvale çizer. Dışa
    aktarma kapsamları ile ayrı penceredeki canlı referans görüntüsü aynı
    çizim hattını paylaşır. opts: {includeInk, pad, finalW, finalH, bg, bgColor} */
 async function renderExportCanvas(items, b, opts) {
   const pad = opts.pad | 0;
 
-  // Dışa aktarımda görsel eksik kalmasın: seçili görselleri önbelleğe al.
-  await Promise.all(items
-    .filter(it => it.kind === 'image' && it.imageId)
-    .map(it => ensureImageCached(it.imageId).catch(() => null)));
+  // Dışa aktarımda görsel/video eksik kalmasın: görselleri ve posterleri
+  // önbelleğe al; poster decode tamamlanmadan canvas çizimine geçme.
+  await Promise.all(items.map(it => {
+    if (it.kind === 'image' && it.imageId) return ensureImageCached(it.imageId).catch(() => null);
+    if (it.kind === 'video') return ensureVideoExportPoster(it).catch(() => null);
+    return null;
+  }));
 
   const W = Math.max(1, Math.ceil(b.w + pad * 2));
   const H = Math.max(1, Math.ceil(b.h + pad * 2));
@@ -22696,6 +25926,8 @@ async function renderExportCanvas(items, b, opts) {
         ctx.restore();
         if (opts.includeInk !== false && typeof inkDrawAttachedForExport === 'function') inkDrawAttachedForExport(ctx, it);
       }
+    } else if (it.kind === 'video') {
+      drawVideoItemForExport(ctx, it);
     } else {
       drawTextItem(ctx, it);
     }
@@ -25015,22 +28247,37 @@ function handleDetachedPanelClosed(data) {
     prepareFloatingPanel(panel);
     raiseFloatingPanel(panel);
     if (dockScroll) {
+      /* Kapanış anındaki ana kopya değerleri: geri yükleme yalnız bunlar
+         değişmediyse uygulanır. Kullanıcı dock'tan sonra kaydırırsa onun
+         yeni konumu zamanlanmış tekrarlarla ezilmez. */
+      const baseline = new Map();
+      for (const id of Object.keys(dockScroll)) {
+        const el = document.getElementById(id);
+        if (el) baseline.set(id, { top: el.scrollTop, left: el.scrollLeft });
+      }
       const restore = () => {
         for (const [id, pos] of Object.entries(dockScroll)) {
           const el = document.getElementById(id);
           if (!el) continue;
+          const base = baseline.get(id);
+          const atTarget = el.scrollTop === pos.top && el.scrollLeft === pos.left;
+          const atBaseline = !!base && el.scrollTop === base.top && el.scrollLeft === base.left;
+          /* Layout kırpması tabana döndüyse hedefi tekrar uygula; arada
+             farklı bir değer varsa bu kullanıcı müdahalesidir, ezme. */
+          if (!atTarget && !atBaseline) continue;
           if (Number.isFinite(pos.top)) el.scrollTop = pos.top;
           if (Number.isFinite(pos.left)) el.scrollLeft = pos.left;
         }
       };
       /* Panel boyutu/gösterimi oturmadan kaydırma ataması kırpılabilir.
-         Bir sonraki kare ve kısa düzen kontrolünde geri yüklemeyi tekrar dene. */
-      requestAnimationFrame(() => {
-        restore();
-        requestAnimationFrame(restore);
-        setTimeout(restore, 120);
-        setTimeout(restore, 250);
-      });
+         Bir sonraki kare ve kısa düzen kontrolünde geri yüklemeyi tekrar dene.
+         rAF (Wayland/Electron'da bazen durur) tek kapı olmasın: zamanlayıcılar
+         bağımsız çalışır; restore idempotent olduğundan tekrarlar zararsızdır. */
+      restore();
+      if (typeof requestAnimationFrame === 'function') requestAnimationFrame(restore);
+      setTimeout(restore, 60);
+      setTimeout(restore, 120);
+      setTimeout(restore, 250);
     }
     /* Ayrı penceredeki oynatıcı kapandı; sesin kesilmemesi için ana
        penceredeki oynatıcı kaldığı yerden devam eder. */
@@ -27536,7 +30783,7 @@ async function init() {
   let recovery = null;
   try {
     if (window.__bootMark) window.__bootMark('init-start');
-    await openDB();
+    await idbReady();
     if (window.__bootMark) window.__bootMark('database-open');
 
     /* Aşırı yük sonrası "son kayda dön" / "temiz başlat" seçildiyse önce uygula.
@@ -30306,6 +33553,9 @@ class TailRefWorkspaceManager {
     const project = this.projects.get(id);
     if (!project) return;
 
+    /* Close against the OLD item set: after project.apply() the close path
+       cannot find the old item and would leave its preparation overlay alive. */
+    if (typeof videoCloseAllPlayers === 'function') videoCloseAllPlayers();
     this.activeId = id;
     project.apply();
     this._resetBoardDom();
@@ -31306,6 +34556,22 @@ function inkNormalizeBrush(raw) {
       }
       : null,
   };
+}
+
+/* Kaynak vuruşlar yeniden rasterın gerçek verisidir; belleği sınırlamak için
+   eski kayıtları sessizce düşürmek rebuild/undo sonrasında görsel veri kaybı
+   üretir. Sınır yalnızca yeni vuruş BAŞLANGICINDA uygulanır. Maske vuruşları
+   layer.strokes yerine maskenin kendi rasterına yazdığından bu kotaya girmez. */
+const INK_LAYER_STROKE_LIMIT = 5000;
+function inkLayerStrokeCapacityAvailable(layer) {
+  if (!layer || !Array.isArray(layer.strokes) || layer.strokes.length < INK_LAYER_STROKE_LIMIT) return true;
+  const ink = inkState();
+  return !!(layer.kind === 'attached' && layer.mask && ink.maskEditId === layer.id);
+}
+function inkShowLayerStrokeLimitNotice() {
+  if (typeof showProjectNotice === 'function') {
+    showProjectNotice(window.__t('This layer has reached the 5,000-stroke limit. Create a new layer to continue. No existing strokes were removed.'), 5200);
+  }
 }
 
 function inkNormalizeLayer(raw) {
@@ -37044,6 +40310,7 @@ function inkBeginFreehand(e, tool, world) {
     return false;
   }
   if (layer.locked) return false;
+  if (!inkLayerStrokeCapacityAvailable(layer)) return false;
 
   const brush = inkGetBrush(ink.brushId);
   const local = inkClampScopeLocal(layer, inkWorldToLocal(layer, world));
@@ -37691,7 +40958,9 @@ function inkOnPointerDown(e) {
     const toolNow = inkState().tool;
     const ok = inkBeginFreehand(e, toolNow, world);
     if (!ok) {
-      if (typeof showProjectNotice === 'function') showProjectNotice('Layer locked. Select another layer.', 2600);
+      const rejectedLayer = inkResolveDrawLayer(world);
+      if (!inkLayerStrokeCapacityAvailable(rejectedLayer)) inkShowLayerStrokeLimitNotice();
+      else if (typeof showProjectNotice === 'function') showProjectNotice('Layer locked. Select another layer.', 2600);
       inkPenEraserRestore();
       return;
     }
@@ -38070,8 +41339,10 @@ function inkCommitFreehand() {
   else pushUndo();
   // Ölçüm: geri al anlık görüntüsü ayrı sayılır, commit raster + defter.
   const commitStart = performance.now();
+  /* Kota vuruş başında uygulanır; kaynak-gerçeklik kayıtları burada asla
+     budanmaz. Vuruş sırasındaki nadir bir dış mutasyon kotayı aşarsa bile
+     eski veriyi korumak sınırı katı biçimde uygulamaktan daha önemlidir. */
   layer.strokes.push(stroke);
-  if (layer.strokes.length > 5000) layer.strokes.splice(0, layer.strokes.length - 5000);
 
   // Vuruşu boya: hafif vuruşlar ana iş parçacığında, ağır olanlar worker'da.
   // Asenkron yolda canlı önizleme, bitmap uygulanana kadar ekranda kalır.
@@ -50279,6 +53550,10 @@ function inkEditorBeginPaint(event, local, pending) {
 
   const layer = inkEditorResolvePaintLayer();
   if (!layer || layer.locked) return false;
+  if (!inkLayerStrokeCapacityAvailable(layer)) {
+    inkShowLayerStrokeLimitNotice();
+    return false;
+  }
   if (tool === 'fill' && layer.kind !== 'attached') {
     if (typeof showProjectNotice === 'function') {
       showProjectNotice('The paint bucket currently works only on image-linked layers.', 3200);
@@ -51939,8 +55214,9 @@ function inkEditorCommitStroke() {
 
   if (typeof inkPushUndoStroke === 'function') inkPushUndoStroke(layer, stroke);
   else if (typeof pushUndo === 'function') pushUndo();
+  /* Kota vuruş başında uygulanır; önceki kaynak vuruşlar commit sırasında
+     sessizce budanmaz (rebuild/undo/save aynı kayıtları kullanır). */
   layer.strokes.push(stroke);
-  if (layer.strokes.length > 5000) layer.strokes.splice(0, layer.strokes.length - 5000);
 
   // FAZ 1B (Layer Mask): maskeli katmanda artımlı yama maskeyi iki kez
   // çarpar (tuval pikselleri zaten maskeli). Kaynak vuruşlardan tam

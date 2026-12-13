@@ -186,6 +186,8 @@ Bu dosya kamu okur; dil kısa ve maddelidir.
   yeşili, B9'daki packaged Windows smoke testinin yerini tutmaz. Hiçbir
   kullanıcı verisi, cookie veya `.tail` formatı migration'ı yapılmaz.
 
+- **Windows simge düzeltmesi (1.4.6):** NSIS `customInstall`, Start menüsü/masaüstü kısayollarını, görev çubuğu AUMID'sini, `DisplayIcon` değerini ve `.tail` ProgId'sinin `DefaultIcon` kaydını `resources\icon.ico`ya bağlar; `SHChangeNotify` ile Explorer yenilenir. Exe'nin gömülü simgesi ve portable exe simgesi B9 nedeniyle Electron'da kalır. Güvenli rcedit deneyi [`WINDOWS_ICON_TEST.md`](WINDOWS_ICON_TEST.md) içinde; `win.signAndEditExecutable` bu kontrol listesi Windows'ta tamamlanmadan değiştirilmez.
+
 ## 2026-12-04 · 3D posing kararlılığı ve performansı
 
 ### B10 · Rig sürüklerken sıçrıyor/katlanıyor, uzuvlar gövdeye giriyordu
@@ -240,3 +242,122 @@ Bu dosya kamu okur; dil kısa ve maddelidir.
   veya yüzen panel üzerine bırakılan dosya hâlâ sessiz no-op'tur. Bu bir
   ürün/etkileşim kararıdır; global drop yakalayıcı `.tail`, fırça ve
   katman sürükleme yollarını ezmemek için bilinçli olarak eklenmedi.
+
+## 2026-12-11 — Video referansları: poster ve paketli medya araçları
+
+### B13 — FLV'de ilk kare posteri boş kalıyor, paketli sürümde ffprobe bulunamıyordu
+- **Kökenler:** Poster komutu her zaman `-ss 0` içeriyordu. İlk video
+  zaman damgası 25 ms olan FLV akışında ffmpeg sıfır kare yazmasına rağmen
+  0 ile çıkıyor; `_ensurePoster` da boş çıktıyı başarı sayabiliyordu. Ayrıca
+  sınırlı aralıklı FLV/MPEG YUV verisi yeni ffmpeg sürümlerinde MJPEG
+  kodlayıcı tarafından "non full-range YUV" nedeniyle reddediliyordu.
+  Video özelliğinin ilk taslağı ffprobe'u yalnız geliştirme makinesindeki
+  PATH'ten buluyordu; paketli uygulamada doğrulama yapılamayacağı için hiçbir
+  video içe aktarılamıyordu.
+- **Düzeltme:** Varsayılan ilk-kare posterinde seek atlanır; pozitif poster
+  konumlarında seek korunur. JPEG çıktısı tam aralıklı `yuvj420p` olarak
+  sabitlenir. `ffmpeg-static` ve `@ffprobe-installer/ffprobe` üretim
+  bağımlılığıdır; ikililer `app.asar.unpacked` altından, yalnız ana süreçte,
+  shell olmadan çalışır. Paket denetimi iki aracın varlığını ve PE/ELF/Mach-O
+  biçimini doğrular.
+- **Kanıt:** ffmpeg/ffprobe ile üretilmiş bir saniyelik sentetik kliplerin
+  10 kapsayıcısı (MP4, M4V, MOV, WebM, MKV, AVI, WMV, FLV, MPEG, 3GP) için
+  magic-byte algılama, içe aktarma, H.264/yuv420p/AAC proxy ve poster yeşil.
+  Linux unpacked pakette native MP4 ve MKV proxy playback/seek dahil 23/23
+  Electron kontrolü geçti; `npm run test:package` her iki aracı da ELF
+  olarak doğruladı.
+- **Kalan sınır:** Bu kayıt Linux paketini kanıtlar; Windows ve macOS
+  ikilileri kendi platform paketlerinde aynı `verify-package` denetiminden
+  geçmelidir. Sistem ffmpeg'i artık gerekli değildir.
+
+### B14 — Video import/proxy oturum yarışları ve çevrimdışı Flatpak bağımlılığı
+- **Kökenler:** Başarısız yeniden içe aktarım mevcut hash kaynağını silebiliyor,
+  bozuk manifest sessizce boş kütüphaneye düşüyor ve undo/redo sırasında tamamlanan
+  import ayrılmış öğe nesnesine yazıyordu. Proxy invoke yanıtı kapanan oturumdan
+  sonra sahipsiz transcode bırakabiliyor; terminal olaylar eski işi yeni oturuma
+  uygulayabiliyor; dequeue ile spawn arasındaki iptal ffmpeg'i yine başlatıyor ve
+  `error`+`close` çift finalize üretebiliyordu. İlk poster ile seçilen kare de
+  bağımsız ffmpeg süreçlerinde son yazanın belirsiz olduğu bir yarışa sahipti.
+- **Düzeltme:** Kaynak yalnız yeni ve referanssızsa geri alınır; manifest
+  okuma/yazma hataları fail-closed davranır. Import/relink işlemleri item id ve
+  operation token kullanır. Playback oturumu proxy bekleme/sonuç ve jobId
+  kimliğini doğrular; başlangıç iptali, idempotent finalize ve varlık başına seri
+  poster yazımı uygulanır. Poster route `no-store`, byte import önce tür/uzunluk
+  denetimi, streamed path import sırasında gerçek 4 GiB sınırı uygular. Board
+  export artık poster/aktif kareyi zoom/pan ile çizer; board reset oynatıcıyı
+  hemen kapatır. Flatpak için tüm yeni npm tarballs cache'e eklendi ve ffmpeg
+  binary ayrı pinned kaynak olarak çevrimdışı açılır.
+- **Kanıt:** `tests/video-integration-test.js` 155/155 (reimport koruması,
+  manifest yazım hatası, başlangıç iptali, tek finalize, poster sıralaması,
+  `no-store`, IPC path sızıntısı ve renderer sözleşmeleri). Geliştirme ve
+  Linux paketli Electron video duman testi 26/26; 10 gerçek kapsayıcı için
+  import/proxy/poster tekrar yeşil.
+
+## 2026-12-13 — Panel dock kaydırması ve video kullanılabilirliği
+
+### B15 — Geri takılan panelin kaydırması rAF donunca geri gelmiyordu
+- **Bulmak:** `panel-window-test` aralıklı olarak `settingsPages.scrollTop`
+  değerini 420 yerine 0 okuyordu. `dockScroll` oluşuyordu; ancak
+  `handleDetachedPanelClosed` geri yüklemeyi yalnız `requestAnimationFrame`
+  zincirinden zamanlıyordu. Wayland/Electron'da rAF durduğunda bağımsız
+  zamanlayıcılar da bu zincirin içinde kaldığı için geri yükleme hiç
+  çalışmıyordu.
+- **Düzeltme:** `17b-panel-dock.js` — restore hemen bir kez uygulanır;
+  rAF'a ek olarak 60/120/250 ms bağımsız zamanlayıcılarla tekrarlanır.
+  İşlem idempotent olduğundan olası çift çağrılar zararsızdır. Ayrıca
+  kapanış tabanı ve hedef değer karşılaştırılır; arada farklı bir kaydırma
+  değeri varsa kullanıcı müdahalesi sayılır ve zamanlanmış tekrarlar onu ezmez.
+- **Kanıt:** `panel-window-test` art arda üç kez 31/31; `npm run
+  gates:full` 88/88 ve `npm run test:package` → `PAKET GÜNCEL`.
+  `tests/_qa/ux-edge-probes.js`: rAF=0 geri yükleme, kullanıcı kaydırmasını
+  koruma, karışık/tamamen başarısız import özeti ve retry/seek 12/12.
+- **Aynı turdaki video UX iyileştirmeleri:** Kartta süre/format rozeti,
+  kapalı/açık duruma göre çift-tık/kapat ipucu, seek hedef-zaman baloncuğu,
+  hazırlık hatasında "Try again" ve toplu importta tek özet. Yeni metinler
+  9 dile eklendi (`MAX_UNTRANSLATED=0` korunur); video torture 116/116.
+
+### B16 — Ard arda video import'u tek video gösteriyordu; oynatıcı seçime bağlıydı
+- **Kökenler:** Ayrı ayrı içe aktarılan videolar gerçek boyutlarına göre aynı
+  merkeze yerleşiyor, farklı boyutlu kartlar birbirini tamamen örtüyordu;
+  kullanıcı yeni videoyu "eklenmemiş" sanıyordu. Denetim çubuğu seçime bağlı
+  olduğu için panoda başka bir öğe seçmek veya çizim yapmak oynatmayı
+  durduruyor, ikinci çift tık da videoyu yeniden açıyordu. Ayrıca paketlenen
+  ffmpeg 6.1.1 açık `-autorotate` bayrağını reddettiğinden proxy gerektiren
+  tüm kaplar ve poster üretimi `video-error-transcode` ile düşüyordu.
+- **Düzeltme:** Yeni öğe gerçek boyutuyla en yakın boş alana taşınır; tam
+  görünür yer yoksa görünüm tüm öğeleri sığdıracak şekilde ölçeklenir. Kullanıcı
+  bekleyen kartı taşıdıysa otomatik yerleştirme ona dokunmaz. Denetimler
+  videonun alt kenarına yerleşen YouTube tarzı katmana dönüştü; oynatırken
+  2,4 sn sonra kaybolur, fare videoya gelince geri gelir. Oynatma seçimden
+  bağımsızdır; ikinci çift tık veya Esc kapatır. `-autorotate` kaldırıldı
+  (varsayılan açık), dönüş meta verisi korunur.
+- **Kanıt:** `video-torture` 116/116, `ux-edge-probes` 12/12,
+  `video-integration-test` 156/156, paketli Windows proxy/poster smoke 7/7.
+  Üç gerçek video art arda tek tek içe aktarıldı: 0 örtüşme, görünüm %74'e
+  sığdı. `npm test` 26/26, `npm run gates` 33/33, `gates:full` 88/88.
+
+### B17 — Tek decoder sınırı, sıkışık video ayarları ve kareyi panoya alma eksikliği
+- **Kökenler:** Oynatıcı bilinçli olarak tek decoder'a kilitliydi; ikinci videoyu
+  açmak birincisini kapatıyordu, bu yüzden iki kareyi yan yana karşılaştırmak
+  imkânsızdı. Taşma menüsü tek sütunda üst üste yığılmış, etiketsiz ve dar bir
+  panel açıyordu. Geçerli kareyi panoya görsel olarak alma yolu yoktu; poster
+  değiştirme tek kare eylemiydi ve kaynak videoyu değiştiriyordu.
+- **Düzeltme:** `videoState.sessions` öğe kimliği → oturum eşlemesine geçildi;
+  `videoState.active` artık çubuğu ve klavyeyi sahiplenen odaklı oturum. Aynı
+  anda en fazla `VIDEO_MAX_SESSIONS = 6` decoder açılır; sınır aşılırsa en eski
+  odaklanan oturum kapatılır ve kullanıcıya bildirilir. Çubuk, rozetler ve
+  ilerleme odaklı oturuma göre çizilir; diğer videolar oynamaya devam eder.
+  Proxy işi ve IPC yanıtları oturum kimliğiyle korunur; aynı kaynağı bekleyen
+  başka bir canlı oturum varsa kapanan oturum transkodu iptal etmez. Ayarlar
+  paneli Oynatma/Görünüm/Kare bölümlerine ayrıldı; hız seçimi, segmentli kare
+  adımı, döngü çipi, zoom kontrolleri, poster ve yeni kare eylemi gruplandı;
+  üst kenara yakın paneller çubuğun altına açılır; ana araç çubuğunun
+  (`#barDock`) altına girecek paneller de aşağı açılır ve kısa pencerelerde
+  yükseklikleri kırpılır. Yeni `#videoAddFrame`
+  eylemi `/__media/` videosundan `canvas.drawImage()` ile kareyi PNG `File`
+  yapar, `addFiles()` ile panoya ekler ve görseli kaynak videonun sağına
+  hizalar; poster eylemi ayrı kalır.
+- **Kanıt:** `video-torture` 131/131 (üç eşzamanlı decoder, odak devri, 7.
+  videoda LRU tahliyesi, kare yakalama, görünür alana kaydırma ve dar/üst
+  konumda ana araç çubuğunun altında kalan ayarlar paneli sondaları dahil),
+  `ux-edge-probes` 12/12, `video-integration-test` 164/164, `npm test` 26/26.

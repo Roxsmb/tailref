@@ -65,7 +65,8 @@ function resolvePath(root, urlPath) {
   return filePath;
 }
 
-function createHandler(root) {
+function createHandler(root, options = {}) {
+  const mediaHandler = typeof options.mediaHandler === 'function' ? options.mediaHandler : null;
   return (req, res) => {
     let urlPath;
     try {
@@ -86,6 +87,33 @@ function createHandler(root) {
         'X-Content-Type-Options': 'nosniff',
       });
       res.end('bad request');
+      return;
+    }
+
+    /* Video medya rotaları ayrı bir işleyicide; statik kök altında medya
+       dosyası yoktur ve /__media/ yolu asla dosya sistemine çevrilmez. */
+    if (mediaHandler && urlPath.startsWith('/__media/')) {
+      Promise.resolve()
+        .then(() => mediaHandler(req, res))
+        .then(handled => {
+          if (handled || res.writableEnded || res.headersSent) return;
+          res.writeHead(404, {
+            'Content-Type': 'text/plain; charset=utf-8',
+            'X-Content-Type-Options': 'nosniff',
+          });
+          res.end('not found');
+        })
+        .catch(() => {
+          if (!res.headersSent) {
+            res.writeHead(500, {
+              'Content-Type': 'text/plain; charset=utf-8',
+              'X-Content-Type-Options': 'nosniff',
+            });
+            res.end('media error');
+          } else {
+            res.destroy();
+          }
+        });
       return;
     }
 
@@ -141,9 +169,9 @@ function createHandler(root) {
  * @param {{root:string, port:number, host?:string}} options
  * @returns {Promise<import('http').Server>}
  */
-function startStaticServer({ root, port, host = '127.0.0.1' }) {
+function startStaticServer({ root, port, host = '127.0.0.1', mediaHandler = null }) {
   return new Promise((resolve, reject) => {
-    const server = http.createServer(createHandler(root));
+    const server = http.createServer(createHandler(root, { mediaHandler }));
     server.once('error', reject);
     server.listen(port, host, () => {
       server.removeListener('error', reject);

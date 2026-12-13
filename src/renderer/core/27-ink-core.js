@@ -546,6 +546,22 @@ function inkNormalizeBrush(raw) {
   };
 }
 
+/* Kaynak vuruşlar yeniden rasterın gerçek verisidir; belleği sınırlamak için
+   eski kayıtları sessizce düşürmek rebuild/undo sonrasında görsel veri kaybı
+   üretir. Sınır yalnızca yeni vuruş BAŞLANGICINDA uygulanır. Maske vuruşları
+   layer.strokes yerine maskenin kendi rasterına yazdığından bu kotaya girmez. */
+const INK_LAYER_STROKE_LIMIT = 5000;
+function inkLayerStrokeCapacityAvailable(layer) {
+  if (!layer || !Array.isArray(layer.strokes) || layer.strokes.length < INK_LAYER_STROKE_LIMIT) return true;
+  const ink = inkState();
+  return !!(layer.kind === 'attached' && layer.mask && ink.maskEditId === layer.id);
+}
+function inkShowLayerStrokeLimitNotice() {
+  if (typeof showProjectNotice === 'function') {
+    showProjectNotice(window.__t('This layer has reached the 5,000-stroke limit. Create a new layer to continue. No existing strokes were removed.'), 5200);
+  }
+}
+
 function inkNormalizeLayer(raw) {
   if (!raw || typeof raw !== 'object' || !raw.id) return null;
   /* FAZ 1 (gruplar): kind = attached | global | group.

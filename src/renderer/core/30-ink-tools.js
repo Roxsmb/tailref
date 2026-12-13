@@ -567,6 +567,7 @@ function inkBeginFreehand(e, tool, world) {
     return false;
   }
   if (layer.locked) return false;
+  if (!inkLayerStrokeCapacityAvailable(layer)) return false;
 
   const brush = inkGetBrush(ink.brushId);
   const local = inkClampScopeLocal(layer, inkWorldToLocal(layer, world));
@@ -1214,7 +1215,9 @@ function inkOnPointerDown(e) {
     const toolNow = inkState().tool;
     const ok = inkBeginFreehand(e, toolNow, world);
     if (!ok) {
-      if (typeof showProjectNotice === 'function') showProjectNotice('Layer locked. Select another layer.', 2600);
+      const rejectedLayer = inkResolveDrawLayer(world);
+      if (!inkLayerStrokeCapacityAvailable(rejectedLayer)) inkShowLayerStrokeLimitNotice();
+      else if (typeof showProjectNotice === 'function') showProjectNotice('Layer locked. Select another layer.', 2600);
       inkPenEraserRestore();
       return;
     }
@@ -1593,8 +1596,10 @@ function inkCommitFreehand() {
   else pushUndo();
   // Ölçüm: geri al anlık görüntüsü ayrı sayılır, commit raster + defter.
   const commitStart = performance.now();
+  /* Kota vuruş başında uygulanır; kaynak-gerçeklik kayıtları burada asla
+     budanmaz. Vuruş sırasındaki nadir bir dış mutasyon kotayı aşarsa bile
+     eski veriyi korumak sınırı katı biçimde uygulamaktan daha önemlidir. */
   layer.strokes.push(stroke);
-  if (layer.strokes.length > 5000) layer.strokes.splice(0, layer.strokes.length - 5000);
 
   // Vuruşu boya: hafif vuruşlar ana iş parçacığında, ağır olanlar worker'da.
   // Asenkron yolda canlı önizleme, bitmap uygulanana kadar ekranda kalır.

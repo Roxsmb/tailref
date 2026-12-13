@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/Roxsmb/tailref/releases/latest"><img alt="Baixe o TailRef Studio para Windows, Linux e macOS" src="https://img.shields.io/badge/Download-Windows%20%7C%20Linux%20%7C%20macOS-2F6FB0?style=for-the-badge&logo=linux&logoColor=white"></a>
-  <a href="https://github.com/Roxsmb/tailref/releases/latest"><img alt="Versão mais recente 1.4.5" src="https://img.shields.io/badge/version-1.4.5-1F6FEB?style=for-the-badge"></a>
+  <a href="https://github.com/Roxsmb/tailref/releases/latest"><img alt="Versão mais recente 1.4.6" src="https://img.shields.io/badge/version-1.4.6-1F6FEB?style=for-the-badge"></a>
   <a href="LICENSE"><img alt="Licença: GPL-3.0-or-later" src="https://img.shields.io/badge/license-GPL--3.0--or--later-2F6FB0?style=for-the-badge"></a>
   <a href="https://tailref.github.io/"><img alt="Site do TailRef Studio" src="https://img.shields.io/badge/website-tailref.github.io-2F6FB0?style=for-the-badge&logo=githubpages&logoColor=white"></a>
   <a href="https://www.buymeacoffee.com/roxsmb"><img alt="Pague-me um café" src="https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black"></a>
@@ -15,7 +15,7 @@
 <h1 align="center">TailRef Studio</h1>
 
 <p align="center">
-  <strong>Reúna referências. Desenhe sobre elas. Posicione em 3D.</strong><br>
+  <strong>Reúna referências. Reproduza vídeos. Desenhe sobre elas. Posicione em 3D.</strong><br>
   Grátis para Windows 10/11, Linux x64 e macOS (Apple silicon e Intel) · sem conta, sem nuvem, sem telemetria.
 </p>
 
@@ -100,8 +100,18 @@ na sua máquina.
 <a id="feature-showcase"></a>
 ## Vitrine de recursos
 
-Oito clipes curtos, gravados no TailRef 1.4.1 e acelerados. Cada quadro é o
+Nove clipes curtos, gravados do TailRef 1.4.1 ao 1.4.6. Cada quadro é o
 aplicativo real — sem mockups, sem imagens de banco.
+
+### Reproduza até seis referências de vídeo ao mesmo tempo
+
+Solte clipes MP4, WebM ou MKV na prancheta e reproduza até seis juntos. Avance
+pela linha do tempo, ative o loop, silencie, mova quadro a quadro ou capture o
+quadro atual direto no canvas.
+
+![Seis vídeos do Big Buck Bunny tocando juntos em uma prancheta do TailRef](assets/demos/video-playback.gif)
+
+> Clipe de demonstração: *Big Buck Bunny* © Blender Foundation, [CC-BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 
 ### 01 — Reúna referências sem sair do aplicativo
 
@@ -120,7 +130,7 @@ esquema de iluminação e o ambiente HDR. Capture passes beauty, alpha,
 profundidade, normal e wireframe em até 8K e envie direto para a prancheta de
 referências.
 
-> A importação personalizada de FBX/GLTF/OBJ não está disponível na 1.4.5; o
+> A importação personalizada de FBX/GLTF/OBJ não está disponível na 1.4.6; o
 > manequim incluído é o personagem 3D compatível.
 
 ![Rig do manequim Pose3D, biblioteca de poses e diálogo de captura](assets/demos/pose3d.gif)
@@ -182,6 +192,7 @@ central de configurações pesquisável e um mapa de teclas central.
 | Área | O que você recebe |
 |---|---|
 | **Prancheta de referências** | Tela infinita, arrastar e soltar, colar e importar vários arquivos, mover/escalar/girar/recortar, layouts de grade e pilha, grupos, bloqueio, ordem Z, notas de texto, itens de link, lixeira com restauração, inspetor de imagens, extração de paleta. |
+| **Referências de vídeo** | MP4, M4V, MOV, WebM, MKV, AVI, WMV, FLV, MPEG e 3GP; reprodução nativa ou por proxy H.264/AAC, pôsteres em cache, controles sobrepostos no estilo YouTube com avanço quadro a quadro e ocultação automática, além de zoom/pan independente do vídeo. Vários vídeos podem tocar ao mesmo tempo, e um painel de ajustes agrupado pode adicionar o fotograma atual ao quadro como PNG. |
 | **Editor de imagens** | Selecione qualquer número de referências e edite-as juntas: saturação, brilho, contraste, temperatura e opacidade, girar 90°, inverter, presets de recorte e recorte livre, extração de paleta. |
 | **Desenho** | Pincel, lápis, borracha, balde de tinta, gradiente, esfumar e liquefazer; formas, texto, conta-gotas; seleção retangular e laço; pressão e inclinação, estabilizador, espaçamento e dureza; simetria, encaixe de formas e menu radial de ferramentas. |
 | **Camadas e FX** | Camadas com máscaras, modos de mesclagem e grupos; desfazer/refazer ciente de regiões; pilha de FX de pós-processamento com presets e prévia antes/depois; tela baseada em tiles com Web Worker e processamento GL opcional. |
@@ -315,8 +326,8 @@ Get-FileHash .\Windows-TailRef-<version>-Portable.exe -Algorithm SHA256
 ```
 
 ```bash
-sha256sum Linux-TailRef-1.4.5-x86_64.AppImage
-shasum -a 256 macOS-TailRef-1.4.5-arm64.dmg     # macOS
+sha256sum Linux-TailRef-1.4.6-x86_64.AppImage
+shasum -a 256 macOS-TailRef-1.4.6-arm64.dmg     # macOS
 sha256sum -c SHA256SUMS.txt --ignore-missing   # os arquivos que você baixou
 ```
 
@@ -469,7 +480,7 @@ autorais do seu trabalho. As contribuições são aceitas sob GPL-3.0-or-later
 <a id="roadmap"></a>
 ## Roteiro
 
-O TailRef 1.4.5 é a versão atual. O trabalho de curto prazo é:
+O TailRef 1.4.6 é a versão atual. O trabalho de curto prazo é:
 
 - polir o motor de tinta e os itens de paridade restantes acompanhados em
   [`docs/INK_STATUS.md`](docs/INK_STATUS.md);

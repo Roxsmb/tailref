@@ -144,6 +144,13 @@ function renderTrashList() {
       img.draggable = false;
       thumb.appendChild(img);
       hydrateTrashThumb(entry, thumb, img);
+    } else if (entry.item.kind === 'video') {
+      thumb.classList.add('videoThumb', 'ready');
+      const img = document.createElement('img');
+      img.alt = '';
+      img.draggable = false;
+      if (entry.item.videoId) img.src = `/__media/poster/${entry.item.videoId}`;
+      thumb.appendChild(img);
     } else {
       thumb.classList.add('textThumb');
       thumb.textContent = 'Aa';
@@ -152,10 +159,12 @@ function renderTrashList() {
     const meta = document.createElement('div');
     meta.className = 'trashMeta';
     const name = document.createElement('b');
-    name.textContent = entry.item.kind === 'image' ? 'Photo' : 'Text';
+    name.textContent = entry.item.kind === 'image' ? 'Photo' : entry.item.kind === 'video' ? __t('Video') : 'Text';
     const detail = document.createElement('span');
     if (entry.item.kind === 'image') {
       detail.textContent = (imgCache.get(entry.item.imageId) && imgCache.get(entry.item.imageId).name) || 'Image';
+    } else if (entry.item.kind === 'video') {
+      detail.textContent = String(entry.item.videoName || 'Video').replace(/\s+/g, ' ').slice(0, 48) || 'Video';
     } else {
       detail.textContent = String(entry.item.text || 'Empty text').replace(/\s+/g, ' ').slice(0, 48) || 'Empty text';
     }

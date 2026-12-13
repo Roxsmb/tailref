@@ -62,6 +62,11 @@ const PURE = [
   'browser-server-test.js',
   /* .tail kapsayıcısı: imza, sürüm, bozuk gövde, geçersiz JSON, sınırlar. */
   'tail-format-test.js',
+  /* Video: 10 konteyner, native/proxy kararı ve güvenli öğe varsayılanları. */
+  'video-formats-test.js',
+  /* Video: hash depo, poster/proxy cache, kuyruk/iptal, Range ve renderer
+     tek-decoder/kısayol/undo/yerelleştirme sözleşmesi. */
+  'video-integration-test.js',
   /* Elektron güvenlik duruşu: CSP, sandbox, webview allowlist, fuses. */
   'security-static-test.js',
   /* IPC sender validation: every channel through one gate, panel allowlist
@@ -157,12 +162,82 @@ const FULL_EXTRA = [
   'desktop-smoke.js',
 ];
 
+/* Kapı başına üst sınır: bir Electron penceresi kare üretmeyi bırakırsa
+   (Wayland'de rAF donması) testin 15 dakikalık kendi eval zaman aşımını
+   beklemek yerine burada kesilir. TAILREF_GATE_TIMEOUT_MS ile değiştirilir. */
+const GATE_TIMEOUT_MS = Math.max(10000,
+  Number(process.env.TAILREF_GATE_TIMEOUT_MS) || 180000);
+let activeChild = null;
+
+/* Kapı ve onun açtığı Electron ağacını birlikte öldür. POSIX'te kapı kendi
+   süreç grubunda başlar; aksi hâlde test çıkınca Electron ana süreci portu
+   tutmaya devam eder ve sonraki kapı "hata ayıklama portu açılmadı" der. */
+function killTree(child) {
+  if (!child || !child.pid) return;
+  if (process.platform === 'win32') {
+    try {
+      spawn('taskkill', ['/pid', String(child.pid), '/T', '/F'],
+        { stdio: 'ignore' });
+    } catch { /* süreç zaten bitmiş olabilir */ }
+    return;
+  }
+  try { process.kill(-child.pid, 'SIGKILL'); } catch { /* grup yok */ }
+}
+
 function run(file) {
   return new Promise(resolve => {
-    const child = spawn(process.execPath,
-      [gatePath(file)], { stdio: 'inherit' });
-    child.on('exit', code => resolve(code || 0));
-    child.on('error', () => resolve(1));
+    const started = Date.now();
+    let settled = false;
+    const child = spawn(process.execPath, [gatePath(file)], {
+      stdio: 'inherit',
+      detached: process.platform !== 'win32',
+    });
+    activeChild = child;
+    let timer = null;
+    const finish = code => {
+      if (settled) return;
+      settled = true;
+      if (timer) clearTimeout(timer);
+      activeChild = null;
+      /* Normal çıkışta da artık Electron süreçleri kalmasın. */
+      killTree(child);
+      const seconds = (Date.now() - started) / 1000;
+      if (seconds >= 5) {
+        console.log('  · kapı süresi ' + seconds.toFixed(1) + 's');
+      }
+      /* Portlar ölmeden sonraki kapı/retry başlamasın: süreç grubu
+         gerçekten boşalana kadar kısa bir poll (genelde <50 ms). */
+      const done = () => resolve(code);
+      if (process.platform === 'win32') {
+        setTimeout(done, 300);
+        return;
+      }
+      const limit = Date.now() + 3000;
+      const poll = () => {
+        let alive = false;
+        try { process.kill(-child.pid, 0); alive = true; } catch { /* grup boş */ }
+        if (!alive || Date.now() > limit) { done(); return; }
+        setTimeout(poll, 50);
+      };
+      poll();
+    };
+    timer = setTimeout(() => {
+      if (settled) return;
+      const seconds = Math.round((Date.now() - started) / 1000);
+      console.error('\nKAPI ZAMAN AŞIMI: ' + file + ' → ' + seconds +
+        's (sınır ' + Math.round(GATE_TIMEOUT_MS / 1000) + 's)');
+      finish(124);
+    }, GATE_TIMEOUT_MS);
+    child.on('exit', code => finish(code || 0));
+    child.on('error', () => finish(1));
+  });
+}
+
+/* Ctrl+C tek başına npm sürecini bırakmasın: aktif kapı ağacını da kapat. */
+for (const signal of ['SIGINT', 'SIGTERM']) {
+  process.on(signal, () => {
+    if (activeChild) killTree(activeChild);
+    process.exit(signal === 'SIGINT' ? 130 : 143);
   });
 }
 

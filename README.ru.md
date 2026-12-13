@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/Roxsmb/tailref/releases/latest"><img alt="Скачайте TailRef Studio для Windows, Linux и macOS" src="https://img.shields.io/badge/Download-Windows%20%7C%20Linux%20%7C%20macOS-2F6FB0?style=for-the-badge&logo=linux&logoColor=white"></a>
-  <a href="https://github.com/Roxsmb/tailref/releases/latest"><img alt="Последняя версия 1.4.5" src="https://img.shields.io/badge/version-1.4.5-1F6FEB?style=for-the-badge"></a>
+  <a href="https://github.com/Roxsmb/tailref/releases/latest"><img alt="Последняя версия 1.4.6" src="https://img.shields.io/badge/version-1.4.6-1F6FEB?style=for-the-badge"></a>
   <a href="LICENSE"><img alt="Лицензия: GPL-3.0-or-later" src="https://img.shields.io/badge/license-GPL--3.0--or--later-2F6FB0?style=for-the-badge"></a>
   <a href="https://tailref.github.io/"><img alt="Сайт TailRef Studio" src="https://img.shields.io/badge/website-tailref.github.io-2F6FB0?style=for-the-badge&logo=githubpages&logoColor=white"></a>
   <a href="https://www.buymeacoffee.com/roxsmb"><img alt="Угостите меня кофе" src="https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black"></a>
@@ -15,7 +15,7 @@
 <h1 align="center">TailRef Studio</h1>
 
 <p align="center">
-  <strong>Собирайте референсы. Рисуйте поверх них. Позируйте в 3D.</strong><br>
+  <strong>Собирайте референсы. Воспроизводите видео. Рисуйте поверх них. Позируйте в 3D.</strong><br>
   Бесплатно для Windows 10/11, Linux x64 и macOS (Apple silicon и Intel) · без аккаунта, без облака, без телеметрии.
 </p>
 
@@ -101,8 +101,18 @@ TailRef — это настольное рабочее пространство 
 <a id="feature-showcase"></a>
 ## Витрина возможностей
 
-Восемь коротких клипов, записанных в TailRef 1.4.1 и ускоренных. Каждый кадр —
+Девять коротких клипов, записанных в TailRef с 1.4.1 по 1.4.6. Каждый кадр —
 это настоящее приложение: без макетов и стоковых кадров.
+
+### Воспроизводите до шести видеореференсов одновременно
+
+Перетащите на доску клипы MP4, WebM или MKV и воспроизводите до шести вместе.
+Перематывайте, включайте цикл, отключайте звук, переходите кадр за кадром или
+добавляйте текущий кадр прямо на холст.
+
+![Шесть видео Big Buck Bunny, воспроизводимых вместе на доске TailRef](assets/demos/video-playback.gif)
+
+> Демо-клип: *Big Buck Bunny* © Blender Foundation, [CC-BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 
 ### 01 — Собирайте референсы, не выходя из приложения
 
@@ -121,7 +131,7 @@ TailRef — это настольное рабочее пространство 
 alpha, depth, normal и wireframe до 8K и отправляйте их прямо на доску
 референсов.
 
-> Пользовательский импорт FBX/GLTF/OBJ в 1.4.5 недоступен; поддерживаемый
+> Пользовательский импорт FBX/GLTF/OBJ в 1.4.6 недоступен; поддерживаемый
 > 3D-персонаж — это встроенный манекен.
 
 ![Риг манекена Pose3D, библиотека поз и диалог захвата](assets/demos/pose3d.gif)
@@ -184,6 +194,7 @@ alpha, depth, normal и wireframe до 8K и отправляйте их пря�
 | Область | Что вы получаете |
 |---|---|
 | **Доска референсов** | Бесконечный холст, перетаскивание, вставка и импорт нескольких файлов, перемещение/масштабирование/поворот/обрезка, сетка и стековые раскладки, группы, блокировка, z-порядок, текстовые заметки, элементы-ссылки, корзина с восстановлением, инспектор изображений, извлечение палитры. |
+| **Видеореференсы** | MP4, M4V, MOV, WebM, MKV, AVI, WMV, FLV, MPEG и 3GP; нативное воспроизведение или прокси H.264/AAC, кешированные постеры, наложенные элементы управления в стиле YouTube с покадровым шагом и автоскрытием, а также независимый масштаб/панорамирование видео. Несколько видео могут воспроизводиться одновременно, а сгруппированная панель настроек позволяет добавить текущий кадр на доску в формате PNG. |
 | **Редактор изображений** | Выберите любое количество референсов и редактируйте их вместе: насыщенность, яркость, контраст, теплота и непрозрачность, поворот на 90°, отражение, пресеты обрезки и свободная обрезка, извлечение палитры. |
 | **Рисование** | Кисть, карандаш, ластик, заливка, градиент, размытие и пластика; фигуры, текст, пипетка; прямоугольное и лассо-выделение; давление и наклон, стабилизатор, интервал и жёсткость; симметрия, привязка фигур и радиальное меню инструментов. |
 | **Слои и FX** | Слои с масками, режимами смешивания и группами; отмена/повтор с учётом областей; стек постобработки FX с пресетами и предпросмотром до/после; тайловый холст с Web Worker и опциональной GL-обработкой мазков. |
@@ -315,8 +326,8 @@ Get-FileHash .\Windows-TailRef-<version>-Portable.exe -Algorithm SHA256
 ```
 
 ```bash
-sha256sum Linux-TailRef-1.4.5-x86_64.AppImage
-shasum -a 256 macOS-TailRef-1.4.5-arm64.dmg     # macOS
+sha256sum Linux-TailRef-1.4.6-x86_64.AppImage
+shasum -a 256 macOS-TailRef-1.4.6-arm64.dmg     # macOS
 sha256sum -c SHA256SUMS.txt --ignore-missing   # скачанные вами файлы
 ```
 
@@ -468,7 +479,7 @@ CLA или передача авторских прав не требуются.
 <a id="roadmap"></a>
 ## План развития
 
-TailRef 1.4.5 — текущий релиз. Ближайшая работа:
+TailRef 1.4.6 — текущий релиз. Ближайшая работа:
 
 - доводка движка туши и оставшиеся пункты паритета, отслеживаемые в
   [`docs/INK_STATUS.md`](docs/INK_STATUS.md);

@@ -393,18 +393,28 @@ jobs:
             dist/Linux-TailRef-*.rpm
 
   macos:
-    name: Build and validate macOS artifacts
+    name: Build and validate macOS (${{ matrix.arch }})
     needs: prepare
-    # Intel runner on purpose. Apple silicon runners are frequently
-    # capacity-constrained and GitHub cancels a queued job after about 15
-    # minutes. Both architectures are still built here: node-gyp cross-compiles
-    # arm64 with clang and electron-builder packages it. The payload, arch,
-    # signature and DMG checks run for both; only the runtime smoke test covers
-    # the x64 build because an arm64 app cannot execute on an Intel host.
-    # mac.identity "-" in package.json selects ad-hoc signing: no Apple
-    # Developer ID is required, but the app is neither signed for distribution
-    # nor notarized. See docs/MACOS.md.
-    runs-on: macos-15-intel
+    # Native runner per architecture. This is not cosmetic: `npm ci` installs
+    # the host-only @ffprobe-installer binary and ffmpeg-static downloads the
+    # host ffmpeg. Building both arches on one Intel host produced an arm64
+    # app containing x64 media tools; verify-package now rejects that.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            arch: arm64
+            lipo: arm64
+            out: mac-arm64
+            artifact: macos-arm64-release
+          - runner: macos-15-intel
+            arch: x64
+            lipo: x86_64
+            out: mac
+            artifact: macos-x64-release
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -425,36 +435,27 @@ jobs:
       - name: Build renderer bundle
         run: node scripts/build-app.js
 
-      - name: Build the native inkcore module (arm64)
-        run: node scripts/build-native.js --arch=arm64
+      - name: Build the native inkcore module
+        run: node scripts/build-native.js --arch=${{ matrix.arch }}
 
-      - name: Build the Apple silicon disk image
-        run: npx electron-builder --mac dmg --arm64 --publish never
+      - name: Build the disk image
+        run: npx electron-builder --mac dmg --${{ matrix.arch }} --publish never
 
-      - name: Verify the arm64 payload
-        run: node scripts/verify-package.js dist/mac-arm64
-
-      - name: Build the native inkcore module (x64)
-        run: node scripts/build-native.js --arch=x64
-
-      - name: Build the Intel disk image
-        run: npx electron-builder --mac dmg --x64 --publish never
-
-      - name: Verify the x64 payload
-        run: node scripts/verify-package.js dist/mac
+      - name: Verify the payload
+        run: node scripts/verify-package.js dist/${{ matrix.out }}
 
       - name: Validate architecture, document type and signature
         shell: bash
         env:
           VERSION: ${{ needs.prepare.outputs.version }}
+          OUT: ${{ matrix.out }}
+          WANT: ${{ matrix.lipo }}
+          ARCH: ${{ matrix.arch }}
         run: |
           set -euo pipefail
-          ARM="dist/macOS-TailRef-${VERSION}-arm64.dmg"
-          X64="dist/macOS-TailRef-${VERSION}-x64.dmg"
-          for f in "$ARM" "$X64"; do
-            if [ ! -f "$f" ]; then echo "Missing artifact: $f" >&2; exit 1; fi
-            echo "OK $f ($(stat -f%z "$f") bytes)"
-          done
+          DMG="dist/macOS-TailRef-${VERSION}-${ARCH}.dmg"
+          if [ ! -f "$DMG" ]; then echo "Missing artifact: $DMG" >&2; exit 1; fi
+          echo "OK $DMG ($(stat -f%z "$DMG") bytes)"
           # macOS has no in-app updater: electron-builder may still write an
           # update feed next to a dmg. Drop it, and reject a zip payload that
           # would imply a working updater.
@@ -463,7 +464,7 @@ jobs:
             echo "A zip payload was produced; macOS updates are not supported" >&2
             exit 1
           fi
-          leaked="$(find dist/mac dist/mac-arm64 -type f \
+          leaked="$(find "dist/$OUT" -type f \
             \( -name '*.exe' -o -name '*.dll' -o -name '*.ico' \) || true)"
           if [ -n "$leaked" ]; then
             echo "Windows binaries found in the macOS package:" >&2
@@ -471,7 +472,8 @@ jobs:
             exit 1
           fi
           check_app() {
-            local dir="$1" want="$2" app plist bin archs
+            local dir="$1" want="$2" app plist bin archs native native_archs
+            local ffmpeg ffprobe tool tool_archs
             app="$(find "$dir" -maxdepth 1 -name '*.app' -print -quit)"
             if [ -z "$app" ]; then echo "No .app bundle in $dir" >&2; exit 1; fi
             plist="$app/Contents/Info.plist"
@@ -503,37 +505,48 @@ jobs:
               *"$want"*) ;;
               *) echo "Expected $want in native module ($native_archs)" >&2; exit 1 ;;
             esac
+            ffmpeg="$app/Contents/Resources/app.asar.unpacked/node_modules/ffmpeg-static/ffmpeg"
+            ffprobe="$app/Contents/Resources/app.asar.unpacked/node_modules/@ffprobe-installer/darwin-${ARCH}/ffprobe"
+            for tool in "$ffmpeg" "$ffprobe"; do
+              if [ ! -f "$tool" ]; then echo "Missing media tool: $tool" >&2; exit 1; fi
+              tool_archs="$(lipo -archs "$tool")"
+              echo "    $(basename "$tool"): $tool_archs"
+              case "$tool_archs" in
+                *"$want"*) ;;
+                *) echo "Expected $want in $tool ($tool_archs)" >&2; exit 1 ;;
+              esac
+            done
             codesign --verify --deep --strict --verbose=2 "$app"
             codesign -dv "$app" 2>&1 | grep -q 'Signature=adhoc'
             echo "OK $app · $want · ad-hoc signed"
           }
-          check_app dist/mac-arm64 arm64
-          check_app dist/mac x86_64
+          check_app "dist/$OUT" "$WANT"
 
-      - name: Mount both disk images
+      - name: Mount the disk image
         shell: bash
         env:
           VERSION: ${{ needs.prepare.outputs.version }}
+          ARCH: ${{ matrix.arch }}
         run: |
           set -euo pipefail
-          for arch in arm64 x64; do
-            dmg="dist/macOS-TailRef-${VERSION}-${arch}.dmg"
-            mnt="$(mktemp -d)"
-            hdiutil attach "$dmg" -mountpoint "$mnt" -nobrowse -readonly -quiet
-            test -d "$mnt/TailRef Studio.app"
-            test -L "$mnt/Applications"
-            hdiutil detach "$mnt" -quiet
-            echo "OK $dmg mounts and contains TailRef Studio.app"
-          done
+          dmg="dist/macOS-TailRef-${VERSION}-${ARCH}.dmg"
+          mnt="$(mktemp -d)"
+          hdiutil attach "$dmg" -mountpoint "$mnt" -nobrowse -readonly -quiet
+          test -d "$mnt/TailRef Studio.app"
+          test -L "$mnt/Applications"
+          hdiutil detach "$mnt" -quiet
+          echo "OK $dmg mounts and contains TailRef Studio.app"
 
-      - name: Launch the Intel build (smoke)
+      - name: Launch the packaged build (smoke)
+        shell: bash
         env:
           VERSION: ${{ needs.prepare.outputs.version }}
+          ARCH: ${{ matrix.arch }}
         run: |
           set -euo pipefail
           work="$(mktemp -d)"
           mnt="$(mktemp -d)"
-          dmg="dist/macOS-TailRef-${VERSION}-x64.dmg"
+          dmg="dist/macOS-TailRef-${VERSION}-${ARCH}.dmg"
           hdiutil attach "$dmg" -mountpoint "$mnt" -nobrowse -readonly -quiet
           cp -R "$mnt/TailRef Studio.app" "$work/"
           hdiutil detach "$mnt" -quiet
@@ -547,12 +560,10 @@ jobs:
       - name: Upload macOS artifacts
         uses: actions/upload-artifact@v7
         with:
-          name: macos-release
+          name: ${{ matrix.artifact }}
           if-no-files-found: error
           retention-days: 14
-          path: |
-            dist/macOS-TailRef-*-arm64.dmg
-            dist/macOS-TailRef-*-x64.dmg
+          path: dist/macOS-TailRef-*-${{ matrix.arch }}.dmg
 
   release:
     name: Create GitHub Release (draft or published)

@@ -117,4 +117,4 @@ data, should follow [`SECURITY.md`](SECURITY.md) instead of a public issue.
 This statement covers the TailRef Studio desktop application on Windows 10/11,
 Linux x86_64 and macOS 12 or newer. It is reviewed with each release.
 
-Last updated: 2026-12-08 for TailRef Studio 1.4.5.
+Last updated: 2026-12-11 for TailRef Studio 1.4.6.

@@ -21,6 +21,8 @@ components alongside GPL-3.0-or-later software:
 | BSD-3-Clause | Chromium | Compatible (permissive) |
 | BSD-2-Clause, ISC | transitive build dependencies | Compatible (permissive) |
 | Apache-2.0 | transitive build dependencies | Compatible with GPLv3 |
+| GPL-3.0-or-later | bundled ffmpeg / ffprobe static binaries | Same license family; compatible and not relicensed |
+| LGPL-2.1 | `@ffprobe-installer/ffprobe` JavaScript wrapper | Compatible with GPLv3; the ffprobe binary itself is GPL-3.0 |
 | SIL Open Font License 1.1 | Inter, Nunito Sans | Compatible; the font files stay under the OFL and are not relicensed as GPL |
 | Mixamo / Adobe terms | Pose3D base models (`*.fbx`) | **Not verified** — see [Bundled 3D models](#bundled-3d-models--review-required); not relicensed under the GPL |
 | ZBrush export | `female-base.obj` | **Provenance undocumented** — see the same section |
@@ -36,16 +38,21 @@ redistribution are listed under
 
 | Component | Version | License | Location / notes |
 |---|---|---|---|
-| Electron | 45.0.0 | MIT | `node_modules/electron`; `LICENSE.electron.txt` is shipped by electron-builder |
+| Electron | 45.4.1 | MIT | `node_modules/electron`; `LICENSE.electron.txt` is shipped by electron-builder |
 | Chromium | bundled with Electron 45 | BSD-3-Clause + third-party licenses | `LICENSES.chromium.html` is shipped by electron-builder |
 | three.js | r170 | MIT | `src/renderer/vendor/three.module.js` and `vendor/**` (examples, postprocessing, shaders) |
 | fflate | 0.8.2 | MIT | `src/renderer/vendor/libs/fflate.module.js` |
 | SimplexNoise | three.js r170 example (`examples/jsm/math/SimplexNoise.js`) | MIT | `src/renderer/vendor/math/SimplexNoise.js` |
 | Lucide | 1.88.0 | ISC | `src/renderer/vendor/lucide/tailref-sprite.svg` (generated subset for TailRef UI icons); license kept at `src/renderer/vendor/lucide/LICENSE` |
+| ffmpeg | 6.1.1 static build, distributed by `ffmpeg-static` 5.3.0 | GPL-3.0-or-later | `node_modules/ffmpeg-static`; used only in the main process for video proxies and posters. Platform builds come from <https://www.gyan.dev/ffmpeg/builds/> (Windows), <https://johnvansickle.com/ffmpeg/> (Linux) and <https://evermeet.cx/ffmpeg/> / <https://osxexperts.net/> (macOS). |
+| ffprobe | `@ffprobe-installer/ffprobe` 2.1.2 platform builds: Windows `2023-02-13-git-2296078397` essentials, Linux `20230721-c2b3861`, macOS `20230213-f8d6d0f` | Binary: GPL-3.0-or-later; npm wrapper: LGPL-2.1 | `node_modules/@ffprobe-installer`; used only in the main process for media validation. Binary sources: <https://www.gyan.dev/ffmpeg/builds/>, <https://johnvansickle.com/ffmpeg/> and <https://evermeet.cx/ffmpeg/>. |
 
 License texts: [`three.js-MIT.txt`](docs/licenses/three.js-MIT.txt),
 [`fflate-MIT.txt`](docs/licenses/fflate-MIT.txt),
-[`lucide-ISC.txt`](docs/licenses/lucide-ISC.txt).
+[`lucide-ISC.txt`](docs/licenses/lucide-ISC.txt),
+[`ffmpeg-GPL-3.0.txt`](docs/licenses/ffmpeg-GPL-3.0.txt). The ffmpeg and
+ffprobe executables are unpacked next to `app.asar` because they must run as
+operating-system processes; they are never loaded into the renderer.
 
 ## Build-only tools
 
@@ -90,16 +97,19 @@ feature, so they are kept and flagged instead of being silently relicensed.
 ## Brand assets
 
 `assets/tailref_logo_*`, `assets/favicon-*`, `assets/tailref-mark.svg`,
-`assets/logo-source/*`, `assets/brand/*`, `assets/demos/*`, `assets/shots/*`,
+`assets/logo-source/*`, `assets/brand/*`, `assets/shots/*`,
 `build/icon*` and `build/installer*` belong to **Emre Melik Nameli** and are
 published under the **TailRef Studio** brand. They are distributed with the
 application under GPL-3.0-or-later, but the GPL does not grant trademark rights
 in the name or logo; see [`TRADEMARK.md`](TRADEMARK.md).
 
 The files under `assets/demos/` and `assets/shots/` are captures of the
-application and the author's own artwork. They are not third-party material.
-When adding new captures, do not include reference images or artwork that you do
-not own or license.
+application and the author's own artwork, except
+`assets/demos/video-playback.gif`. That demo contains frames from *Big Buck
+Bunny*, © Blender Foundation, licensed under
+[CC-BY 3.0](https://creativecommons.org/licenses/by/3.0/), and is included only
+to demonstrate video playback. When adding new captures, do not include
+reference images or artwork that you do not own or license.
 
 `assets/logo-source/logo-paint-master.png` is the hand-drawn paint master for
 the brand. It is not loaded by the application.

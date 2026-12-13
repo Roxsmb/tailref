@@ -31,6 +31,7 @@ pnpm-debug.log*
 
 # Local scratch / migration helpers
 /.tmp-ref/
+/.tmp-diag/
 /scripts/_migrate-*.js
 /scripts/_*.js
 /scripts/_*.txt

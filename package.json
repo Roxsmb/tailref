@@ -1,12 +1,21 @@
 {
   "name": "tailref",
-  "version": "1.4.5",
-  "description": "TailRef — a free and open-source reference board, drawing workspace and 3D posing tool for artists.",
+  "version": "1.4.6",
+  "description": "TailRef — a free and open-source reference board with video playback, drawing workspace and 3D posing tool for artists.",
   "desktopName": "tailref.desktop",
   "main": "src/main/main.js",
   "author": "Emre Melik Nameli",
   "license": "GPL-3.0-or-later",
   "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Roxsmb/tailref.git"
+  },
+  "homepage": "https://github.com/Roxsmb/tailref#readme",
+  "bugs": {
+    "url": "https://github.com/Roxsmb/tailref/issues"
+  },
+  "type": "commonjs",
   "keywords": [
     "art",
     "drawing",
@@ -90,7 +99,10 @@
       "docs/licenses/**"
     ],
     "asarUnpack": [
-      "native/inkcore/build/Release/inkcore.node"
+      "native/inkcore/build/Release/inkcore.node",
+      "node_modules/ffmpeg-static/ffmpeg",
+      "node_modules/ffmpeg-static/ffmpeg.exe",
+      "node_modules/@ffprobe-installer/**"
     ],
     "directories": {
       "output": "dist",
@@ -154,8 +166,8 @@
       "icon": "build/icon.png",
       "executableName": "tailref",
       "category": "Graphics",
-      "synopsis": "Reference board, drawing workspace and 3D posing tool for artists",
-      "description": "TailRef Studio is a free, open-source desktop workspace for artists who work from references. Collect reference images on an infinite board, draw over them with a pressure-sensitive ink engine, and pose 3D models in one offline project.",
+      "synopsis": "Reference board with video playback, drawing workspace and 3D posing tool for artists",
+      "description": "TailRef Studio is a free, open-source desktop workspace for artists who work from references. Collect reference images and videos on an infinite board, play up to six videos at once, draw over them with a pressure-sensitive ink engine, and pose 3D models in one offline project.",
       "maintainer": "Emre Melik Nameli <tailrefstudio@gmail.com>",
       "vendor": "Emre Melik Nameli",
       "syncDesktopName": true,
@@ -273,6 +285,8 @@
     "electron@45.4.1": true
   },
   "dependencies": {
-    "electron-updater": "^6.8.11"
+    "@ffprobe-installer/ffprobe": "^2.1.2",
+    "electron-updater": "^6.8.11",
+    "ffmpeg-static": "^5.3.0"
   }
 }

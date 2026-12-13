@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/Roxsmb/tailref/releases/latest"><img alt="Windows, Linux और macOS के लिए TailRef Studio डाउनलोड करें" src="https://img.shields.io/badge/Download-Windows%20%7C%20Linux%20%7C%20macOS-2F6FB0?style=for-the-badge&logo=linux&logoColor=white"></a>
-  <a href="https://github.com/Roxsmb/tailref/releases/latest"><img alt="नवीनतम संस्करण 1.4.5" src="https://img.shields.io/badge/version-1.4.5-1F6FEB?style=for-the-badge"></a>
+  <a href="https://github.com/Roxsmb/tailref/releases/latest"><img alt="नवीनतम संस्करण 1.4.6" src="https://img.shields.io/badge/version-1.4.6-1F6FEB?style=for-the-badge"></a>
   <a href="LICENSE"><img alt="लाइसेंस: GPL-3.0-or-later" src="https://img.shields.io/badge/license-GPL--3.0--or--later-2F6FB0?style=for-the-badge"></a>
   <a href="https://tailref.github.io/"><img alt="TailRef Studio वेबसाइट" src="https://img.shields.io/badge/website-tailref.github.io-2F6FB0?style=for-the-badge&logo=githubpages&logoColor=white"></a>
   <a href="https://www.buymeacoffee.com/roxsmb"><img alt="मुझे एक कॉफ़ी पिलाएँ" src="https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black"></a>
@@ -15,7 +15,7 @@
 <h1 align="center">TailRef Studio</h1>
 
 <p align="center">
-  <strong>रेफ़रेंस इकट्ठा करें। उन पर बनाएँ। 3D में पोज़ दें।</strong><br>
+  <strong>रेफ़रेंस इकट्ठा करें। वीडियो चलाएँ। उन पर बनाएँ। 3D में पोज़ दें।</strong><br>
   Windows 10/11, Linux x64 और macOS (Apple silicon और Intel) के लिए मुफ़्त · कोई अकाउंट नहीं, कोई क्लाउड नहीं, कोई टेलीमेट्री नहीं।
 </p>
 
@@ -97,8 +97,18 @@ TailRef रेफ़रेंस से काम करने वाले क�
 <a id="feature-showcase"></a>
 ## फ़ीचर शोकेस
 
-TailRef 1.4.1 में रिकॉर्ड किए गए और तेज़ किए गए आठ छोटे क्लिप। हर फ़्रेम असली
+TailRef 1.4.1 से 1.4.6 तक रिकॉर्ड किए गए नौ छोटे क्लिप। हर फ़्रेम असली
 ऐप है — कोई मॉकअप नहीं, कोई स्टॉक फ़ुटेज नहीं।
+
+### एक साथ छह तक वीडियो रेफ़रेंस चलाएँ
+
+MP4, WebM या MKV क्लिप बोर्ड पर ड्रॉप करें और एक साथ छह तक चलाएँ। स्क्रब करें,
+लूप करें, म्यूट करें, फ़्रेम-दर-फ़्रेम आगे बढ़ें, या वर्तमान फ़्रेम सीधे कैनवास
+पर कैप्चर करें।
+
+![TailRef बोर्ड पर एक साथ चलते छह Big Buck Bunny वीडियो](assets/demos/video-playback.gif)
+
+> डेमो क्लिप: *Big Buck Bunny* © Blender Foundation, [CC-BY 3.0](https://creativecommons.org/licenses/by/3.0/)।
 
 ### 01 — ऐप छोड़े बिना रेफ़रेंस इकट्ठा करें
 
@@ -116,7 +126,7 @@ TailRef 1.4.1 में रिकॉर्ड किए गए और तेज�
 लाइटिंग रिग और HDR एनवायरनमेंट सेट करें। 8K तक beauty, alpha, depth, normal
 और wireframe पास कैप्चर करें और सीधे रेफ़रेंस बोर्ड पर भेजें।
 
-> 1.4.5 में कस्टम FBX/GLTF/OBJ इम्पोर्ट उपलब्ध नहीं है; बंडल किया गया मैनेक्विन
+> 1.4.6 में कस्टम FBX/GLTF/OBJ इम्पोर्ट उपलब्ध नहीं है; बंडल किया गया मैनेक्विन
 > ही समर्थित 3D किरदार है।
 
 ![Pose3D मैनेक्विन रिग, पोज़ लाइब्रेरी और कैप्चर डायलॉग](assets/demos/pose3d.gif)
@@ -175,6 +185,7 @@ halftone और बहुत कुछ लगाएँ। इफ़ेक्ट 
 | क्षेत्र | आपको क्या मिलता है |
 |---|---|
 | **रेफ़रेंस बोर्ड** | अनंत कैनवास, ड्रैग-एंड-ड्रॉप, पेस्ट और मल्टी-फ़ाइल इम्पोर्ट, मूव/स्केल/रोटेट/क्रॉप, ग्रिड और स्टैक लेआउट, समूह, लॉकिंग, z-order, टेक्स्ट नोट्स, लिंक आइटम, रीस्टोर के साथ ट्रैश, इमेज इंस्पेक्टर, पैलेट एक्सट्रैक्शन। |
+| **वीडियो रेफ़रेंस** | MP4, M4V, MOV, WebM, MKV, AVI, WMV, FLV, MPEG और 3GP; नेटिव या H.264/AAC प्रॉक्सी प्लेबैक, कैश किए गए पोस्टर, ऑटो-हाइड के साथ YouTube-शैली के वीडियो-इन-कंट्रोल और फ़्रेम-स्टेपिंग, साथ ही स्वतंत्र वीडियो ज़ूम/पैन। कई वीडियो एक साथ चल सकते हैं, और समूहित सेटिंग्स पैनल वर्तमान फ़्रेम को PNG के रूप में बोर्ड पर जोड़ सकता है। |
 | **इमेज एडिटर** | कितने भी रेफ़रेंस चुनें और उन्हें साथ संपादित करें: saturation, brightness, contrast, warmth और opacity, 90° घुमाएँ, फ़्लिप, क्रॉप प्रीसेट और free crop, पैलेट एक्सट्रैक्शन। |
 | **ड्रॉइंग** | Brush, pencil, eraser, paint bucket, gradient, smudge और liquify; shapes, text, eyedropper; आयताकार और lasso चयन; pressure और tilt, stabilizer, spacing और hardness; symmetry, shape snapping और रेडियल टूल मेन्यू। |
 | **लेयर और FX** | मास्क, ब्लेंड मोड और समूहों वाली लेयर; क्षेत्र-जागरूक undo/redo; प्रीसेट और पहले/बाद पूर्वावलोकन के साथ पोस्ट-प्रोसेसिंग FX स्टैक; Web Worker और वैकल्पिक GL dab प्रोसेसिंग के साथ टाइल-आधारित कैनवास। |
@@ -305,8 +316,8 @@ Get-FileHash .\Windows-TailRef-<version>-Portable.exe -Algorithm SHA256
 ```
 
 ```bash
-sha256sum Linux-TailRef-1.4.5-x86_64.AppImage
-shasum -a 256 macOS-TailRef-1.4.5-arm64.dmg     # macOS
+sha256sum Linux-TailRef-1.4.6-x86_64.AppImage
+shasum -a 256 macOS-TailRef-1.4.6-arm64.dmg     # macOS
 sha256sum -c SHA256SUMS.txt --ignore-missing   # आपकी डाउनलोड की गई फ़ाइलें
 ```
 
@@ -455,7 +466,7 @@ ArtStation और YouTube Music पैनल को इंटरनेट के
 <a id="roadmap"></a>
 ## रोडमैप
 
-TailRef 1.4.5 वर्तमान रिलीज़ है। निकट भविष्य का काम:
+TailRef 1.4.6 वर्तमान रिलीज़ है। निकट भविष्य का काम:
 
 - इंक-इंजन की पॉलिश और
   [`docs/INK_STATUS.md`](docs/INK_STATUS.md) में ट्रैक किए गए शेष समानता आइटम;

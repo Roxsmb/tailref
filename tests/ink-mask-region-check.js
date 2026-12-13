@@ -212,7 +212,12 @@ async function waitForTarget(deadlineMs = 30000) {
       const al = () => ctx.getImageData(0, 0, layerCanvas.width, layerCanvas.height).data;
       const a1 = al();
       inkRerenderLayer(layerId);
-      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      await new Promise(r => {
+        let done = false;
+        const finish = () => { if (!done) { done = true; r(); } };
+        requestAnimationFrame(() => requestAnimationFrame(finish));
+        setTimeout(finish, 250);
+      });
       const a2 = al();
       let diffPix = 0, maxDiff = 0;
       for (let i = 0; i < a1.length; i += 4) {

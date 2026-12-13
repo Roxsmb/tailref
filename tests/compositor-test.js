@@ -46,7 +46,7 @@ function connect(wsUrl) {
   });
 }
 
-const evaluate = (ws, expression, timeout = 900000) => new Promise((resolve, reject) => {
+const evaluate = (ws, expression, timeout = 30000) => new Promise((resolve, reject) => {
   const id = Math.floor(Math.random() * 1e6);
   const timer = setTimeout(() => {
     ws.removeEventListener('message', onMsg);
@@ -111,6 +111,15 @@ function fail(name, detail) { results.push(false); console.log('FAIL', name, '�
     await sleep(2500);
     await evaluate(ws, `(async () => { const w = document.getElementById('persistenceWelcome'); if (w && !w.hidden) { if (typeof closePersistenceWelcome === 'function') closePersistenceWelcome('auto'); } })()`);
     if (!await waitReady(ws)) throw new Error('uygulama hazır olmadı');
+    /* Wayland/Electron bazen kare üretmeyi bırakır: rAF hiç tetiklenmez.
+       Bekleme noktaları kareyi tercih eder, gelmezse kısa bir zamanlayıcıyla
+       devam eder; asıl piksel doğrulamaları değişmez. */
+    await evaluate(ws, `window.__testNextFrame = (limit = 150) => new Promise(resolve => {
+      let done = false;
+      const finish = () => { if (!done) { done = true; resolve(); } };
+      requestAnimationFrame(() => setTimeout(finish, 0));
+      setTimeout(finish, limit);
+    })`);
 
     // --- test görseli ekle ---
     const item1 = await evaluate(ws, `(async () => {
@@ -845,7 +854,7 @@ function fail(name, detail) { results.push(false); console.log('FAIL', name, '�
       undoDiag.itemsAfter = state.items.length;
       // undo yeni state objesi kurar: maske src'si Image'a async çözülür.
       for (let k = 0; k < 12; k++) {
-        await new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
+        await window.__testNextFrame();
         const cur = inkLayerById(layerId);
         if (cur && inkMaskRasterSource(cur)) break;
       }

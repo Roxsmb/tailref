@@ -211,6 +211,20 @@ contextBridge.exposeInMainWorld('tailref', {
     if (typeof cb !== 'function') return;
     ipcRenderer.on('tailref:open-board-file', (_event, p) => cb(p || ''));
   },
+  /* Video referansları. Renderer dosya yolu görmez: içe aktarma yol
+     tabanlıysa ana süreç kopyalar, bayt tabanlıysa sınırlı IPC kullanılır.
+     Dönen asset yalnızca içerik hash'i, meta ve /__media/... adresleri taşır. */
+  videoConfig:       () => ipcRenderer.invoke('video-config'),
+  videoImportPath:   (filePath) => ipcRenderer.invoke('video-import-path', String(filePath || '')),
+  videoImportBytes:  (bytes, name) => ipcRenderer.invoke('video-import-bytes', bytes, String(name || 'video')),
+  videoStatus:       (assetId) => ipcRenderer.invoke('video-status', String(assetId || '')),
+  videoRequestProxy: (assetId) => ipcRenderer.invoke('video-proxy', String(assetId || '')),
+  videoSetPoster:    (assetId, seconds) => ipcRenderer.invoke('video-set-poster', String(assetId || ''), Number(seconds) || 0),
+  videoCancel:       (jobId) => ipcRenderer.invoke('video-cancel', String(jobId || '')),
+  onVideoJob: (cb) => {
+    if (typeof cb !== 'function') return;
+    ipcRenderer.on('video-job', (_event, data) => cb(data || null));
+  },
   // Pinterest paneli (uygulama içi tarayıcı)
   pinterestConfig:   () => ipcRenderer.invoke('pinterest-config'),
   pinterestSession:  () => ipcRenderer.invoke('pinterest-session'),

@@ -83,72 +83,151 @@ export class PoseLibrary {
     this.items = [];
     this._db = null;
     this._opening = null;
+    this._openGeneration = 0;
     this._legacyChecked = false;
+    this._lastMigrationError = null;
   }
 
   /* --- IndexedDB --- */
 
   open() {
-    if (this._db) return Promise.resolve(this._db);
+    /* Migration bitmeden ikinci caller bağlantıyı kullanamaz. */
     if (this._opening) return this._opening;
-    this._opening = new Promise((resolve, reject) => {
-      const request = indexedDB.open(DB_NAME, DB_VERSION);
-      request.onupgradeneeded = () => {
-        const db = request.result;
-        if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE);
+    if (this._db) return Promise.resolve(this._db);
+
+    const generation = ++this._openGeneration;
+    let resolveOpen;
+    let rejectOpen;
+    const opening = new Promise((resolve, reject) => { resolveOpen = resolve; rejectOpen = reject; });
+    this._opening = opening;
+    let settled = false;
+    const settle = (error, value) => {
+      if (settled) return;
+      settled = true;
+      if (this._opening === opening) this._opening = null;
+      if (error) rejectOpen(error);
+      else resolveOpen(value);
+    };
+    const abortError = () => {
+      const error = new Error('Pose library open was cancelled');
+      error.name = 'AbortError';
+      return error;
+    };
+
+    let request;
+    try { request = indexedDB.open(DB_NAME, DB_VERSION); }
+    catch (error) { settle(error); return opening; }
+    request.onupgradeneeded = () => {
+      const db = request.result;
+      if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE);
+    };
+    request.onerror = () => settle(request.error);
+    request.onsuccess = () => {
+      const db = request.result;
+      if (generation !== this._openGeneration) {
+        try { db.close(); } catch { /* zaten kapalı */ }
+        settle(abortError());
+        return;
+      }
+      db.onversionchange = () => {
+        try { db.close(); } catch { /* zaten kapalı */ }
+        if (this._db === db) this._db = null;
       };
-      request.onsuccess = () => {
-        const db = request.result;
-        /* Ana pano veritabanı sürüm yükseltince bu bağlantıyı da kapatır.
-           Ayrı poz DB'si bunu yapmaz. */
-        db.onversionchange = () => {
-          try { db.close(); } catch { /* zaten kapalı */ }
-          this._db = null;
-          this._opening = null;
-        };
-        db.onclose = () => {
-          if (this._db === db) { this._db = null; this._opening = null; }
-        };
+      db.onclose = () => {
+        if (this._db === db) this._db = null;
+      };
+      if (this._legacyChecked) {
         this._db = db;
-        if (this._legacyChecked) {
-          resolve(db);
-          return;
-        }
-        this._migrateLegacy(db)
-          .catch(() => { /* taşınama başarısız olsa da yeni DB kullanılır */ })
-          .finally(() => {
-            this._legacyChecked = true;
-            resolve(db);
-          });
-      };
-      request.onerror = () => reject(request.error);
-    });
-    return this._opening;
+        settle(null, db);
+        return;
+      }
+      this._migrateLegacy(db)
+        .catch(error => {
+          /* Yeni DB kullanılabilir; kaynak korunur ve sonraki yeni instance
+             aktarımı yeniden deneyebilir. Hata teşhis için kaybolmaz. */
+          this._lastMigrationError = error;
+        })
+        .then(() => {
+          if (generation !== this._openGeneration) {
+            try { db.close(); } catch { /* zaten kapalı */ }
+            settle(abortError());
+            return;
+          }
+          this._legacyChecked = true;
+          this._db = db;
+          settle(null, db);
+        });
+    };
+    return opening;
   }
 
-  /* Eski 'tailref' DB'sindeki pozu (varsa) ayrı DB'ye taşır. Ana DB'nin
-     sürümü değiştiğinde bu DB etkilenmez; kullanıcı kayıtları kaybolmaz. */
+  /* Eski 'tailref' DB'sindeki pozu (varsa) ayrı DB'ye taşır. Kaynak asla
+     silinmez; hedefte kayıt (kasıtlı boş liste dahil) varsa eski veri onu
+     ezemez. */
   _migrateLegacy(db) {
     if (typeof indexedDB === 'undefined') return Promise.resolve();
     return new Promise((resolve, reject) => {
-      let legacy = null;
-      try {
-        legacy = indexedDB.open(LEGACY_DB, 1);
-      } catch (error) { reject(error); return; }
-      legacy.onerror = () => reject(legacy.error);
+      let legacy;
+      let created = false;
+      let settled = false;
+      const finish = (error, old) => {
+        if (settled) return;
+        settled = true;
+        if (old) { try { old.close(); } catch { /* zaten kapalı */ } }
+        if (!created) {
+          if (error) reject(error); else resolve();
+          return;
+        }
+        /* Yok sayılan kaynağı yoklamak boş, store'suz bir `tailref` DB'si
+           bırakmasın. Bu yalnızca BU İSTEK tarafından yaratılan boş DB'dir. */
+        let deletion;
+        try { deletion = indexedDB.deleteDatabase(LEGACY_DB); }
+        catch (deleteError) { reject(deleteError); return; }
+        deletion.onsuccess = () => resolve();
+        deletion.onerror = () => reject(deletion.error);
+        deletion.onblocked = () => reject(new Error('Could not remove the empty legacy probe database'));
+      };
+
+      try { legacy = indexedDB.open(LEGACY_DB, 1); }
+      catch (error) { created = false; finish(error, null); return; }
+      legacy.onupgradeneeded = () => { created = true; };
+      legacy.onerror = () => { created = false; finish(legacy.error, null); };
       legacy.onsuccess = () => {
         const old = legacy.result;
-        let raw = null;
-        const getTx = old.transaction(STORE, 'readonly').objectStore(STORE).get(KEY);
-        getTx.onsuccess = () => { raw = getTx.result; };
-        getTx.onerror = () => reject(getTx.error);
-        getTx.oncomplete = () => {
-          old.close();
-          if (!Array.isArray(raw) || !raw.length) { resolve(); return; }
-          const tx = db.transaction(STORE, 'readwrite');
-          tx.objectStore(STORE).put(raw, KEY);
-          tx.oncomplete = resolve;
-          tx.onerror = () => reject(tx.error);
+        if (created) { finish(null, old); return; }
+        if (!old.objectStoreNames.contains(STORE)) { finish(null, old); return; }
+
+        let readTx;
+        let request;
+        let raw;
+        try {
+          readTx = old.transaction(STORE, 'readonly');
+          request = readTx.objectStore(STORE).get(KEY);
+        } catch (error) { finish(error, old); return; }
+        request.onsuccess = () => { raw = request.result; };
+        request.onerror = () => finish(request.error, old);
+        readTx.onerror = () => finish(readTx.error, old);
+        readTx.onabort = () => finish(readTx.error || new Error('Legacy pose read was aborted'), old);
+        readTx.oncomplete = () => {
+          if (settled) return;
+          if (!Array.isArray(raw) || !raw.length) { finish(null, old); return; }
+
+          let writeTx;
+          let existing;
+          try {
+            writeTx = db.transaction(STORE, 'readwrite');
+            const store = writeTx.objectStore(STORE);
+            existing = store.get(KEY);
+            existing.onsuccess = () => {
+              /* `[]` de bilinçli kullanıcı verisidir; yalnız gerçek yokluğu
+                 doldur. Okuma + koşullu yazma aynı transaction'dadır. */
+              if (existing.result === undefined) store.put(raw, KEY);
+            };
+            existing.onerror = () => finish(existing.error, old);
+          } catch (error) { finish(error, old); return; }
+          writeTx.oncomplete = () => finish(null, old);
+          writeTx.onerror = () => finish(writeTx.error, old);
+          writeTx.onabort = () => finish(writeTx.error || new Error('Legacy pose migration was aborted'), old);
         };
       };
     });
@@ -164,9 +243,11 @@ export class PoseLibrary {
       const db = await this.open();
       try {
         return await new Promise((resolve, reject) => {
-          const request = db.transaction(STORE, 'readonly').objectStore(STORE).get(KEY);
+          const tx = db.transaction(STORE, 'readonly');
+          const request = tx.objectStore(STORE).get(KEY);
           request.onsuccess = () => resolve(request.result);
           request.onerror = () => reject(request.error);
+          tx.onabort = () => reject(tx.error || new Error('Pose read was aborted'));
         });
       } catch (error) {
         if (attempt === 0 && PoseLibrary._retryable(error)) { this._db = null; this._opening = null; continue; }
@@ -184,6 +265,7 @@ export class PoseLibrary {
           tx.objectStore(STORE).put(items, KEY);
           tx.oncomplete = () => resolve();
           tx.onerror = () => reject(tx.error);
+          tx.onabort = () => reject(tx.error || new Error('Pose write was aborted'));
         });
       } catch (error) {
         if (attempt === 0 && PoseLibrary._retryable(error)) { this._db = null; this._opening = null; continue; }
@@ -263,6 +345,8 @@ export class PoseLibrary {
   }
 
   dispose() {
+    /* Geç açılan request yeni bir bağlantı kuramasın/migration başlatmasın. */
+    this._openGeneration += 1;
     if (this._db) this._db.close();
     this._db = null;
     this._opening = null;

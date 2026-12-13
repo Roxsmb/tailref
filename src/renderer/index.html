@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="TailRef Studio — offline reference board, pressure-sensitive drawing workspace and 3D posing tool for artists.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.pinterest.com https://*.pinterest.com https://www.artstation.com https://*.artstation.com http://127.0.0.1:*; child-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.pinterest.com https://*.pinterest.com https://www.artstation.com https://*.artstation.com http://127.0.0.1:*">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; font-src 'self' data:; connect-src 'self'; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.pinterest.com https://*.pinterest.com https://www.artstation.com https://*.artstation.com http://127.0.0.1:*; child-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.pinterest.com https://*.pinterest.com https://www.artstation.com https://*.artstation.com http://127.0.0.1:*">
 <title>TailRef Studio</title>
 <link rel="icon" type="image/png" sizes="256x256" href="assets/favicon-light.png" media="(prefers-color-scheme: light)">
 <link rel="icon" type="image/png" sizes="256x256" href="assets/favicon-dark.png" media="(prefers-color-scheme: dark)">
@@ -1369,6 +1369,81 @@
   </div>
 </div>
 
+<!-- Video player: YouTube-style controls docked to the bottom edge of the
+     playing video. No separate window, modal or fixed panel; the board stays
+     fully interactive and the controls fade away while playback runs. -->
+<div id="videoBar" role="toolbar" data-l10n-aria="Video controls" aria-label="Video controls" hidden>
+  <div class="videoBarMain">
+    <button id="videoPlay" class="videoBarBtn videoBarPlay" type="button" data-l10n-title="Play" data-l10n-aria="Play" aria-label="Play">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg>
+    </button>
+    <span id="videoTime" class="videoBarTime" data-l10n-aria="Playback time" aria-label="Playback time">0:00 / 0:00</span>
+    <span class="videoBarSpacer" aria-hidden="true"></span>
+    <button id="videoMute" class="videoBarBtn videoBarIcon" type="button" data-l10n-title="Mute" data-l10n-aria="Mute" aria-label="Mute" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 5 6.5 9H3v6h3.5L11 19z" fill="currentColor" stroke="none"/><path class="videoWave" d="M15 9.5a4 4 0 0 1 0 5"/><path class="videoWave" d="M17.5 7a7.5 7.5 0 0 1 0 10"/></svg>
+    </button>
+    <input id="videoVolume" class="videoBarVolume" type="range" min="0" max="100" step="1" value="100" data-video-undo data-l10n-aria="Volume" aria-label="Volume">
+    <button id="videoMoreBtn" class="videoBarBtn videoBarIcon" type="button" data-l10n-title="Settings" data-l10n-aria="Settings" aria-label="Settings" aria-expanded="false" aria-controls="videoMore">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-gear"/></svg>
+    </button>
+    <button id="videoClose" class="videoBarBtn videoBarIcon" type="button" data-l10n-title="Close player" data-l10n-aria="Close player" aria-label="Close player"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-close"/></svg></button>
+  </div>
+  <div class="videoBarProgress">
+    <input id="videoSeek" class="videoBarSeek" type="range" min="0" max="1000" step="1" value="0" data-l10n-aria="Seek" aria-label="Seek">
+  </div>
+  <div id="videoMore" class="videoBarMore" role="group" data-l10n-aria="Settings" aria-label="Settings" hidden>
+    <section class="videoMoreSection">
+      <span class="videoMoreLabel" data-l10n="Playback">Playback</span>
+      <div class="videoMoreRow">
+        <div class="videoMoreSeg" role="group" data-l10n-aria="Playback" aria-label="Playback">
+          <button id="videoPrevFrame" class="videoBarBtn videoMoreSegBtn" type="button" data-l10n-title="Previous frame" data-l10n-aria="Previous frame" aria-label="Previous frame"><span aria-hidden="true">&#8249;|</span></button>
+          <button id="videoBack5" class="videoBarBtn videoMoreSegBtn" type="button" data-l10n-title="Back 5 seconds" data-l10n-aria="Back 5 seconds" aria-label="Back 5 seconds"><span aria-hidden="true">&#8722;5</span></button>
+          <button id="videoFwd5" class="videoBarBtn videoMoreSegBtn" type="button" data-l10n-title="Forward 5 seconds" data-l10n-aria="Forward 5 seconds" aria-label="Forward 5 seconds"><span aria-hidden="true">+5</span></button>
+          <button id="videoNextFrame" class="videoBarBtn videoMoreSegBtn" type="button" data-l10n-title="Next frame" data-l10n-aria="Next frame" aria-label="Next frame"><span aria-hidden="true">|&#8250;</span></button>
+        </div>
+        <select id="videoSpeed" class="videoMoreSpeed" data-video-undo data-l10n-aria="Playback speed" aria-label="Playback speed">
+          <option value="0.25">0.25&#215;</option>
+          <option value="0.5">0.5&#215;</option>
+          <option value="1" selected>1&#215;</option>
+          <option value="2">2&#215;</option>
+        </select>
+        <button id="videoLoop" class="videoBarChip" type="button" data-l10n-title="Loop" data-l10n-aria="Loop" aria-label="Loop" aria-pressed="false">Loop</button>
+      </div>
+    </section>
+    <section class="videoMoreSection">
+      <span class="videoMoreLabel" data-l10n="View">View</span>
+      <div class="videoMoreRow">
+        <button id="videoZoomOut" class="videoBarBtn videoBarIcon" type="button" data-l10n-title="Zoom out" data-l10n-aria="Zoom out" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-zoom-out"/></svg></button>
+        <button id="videoZoomReset" class="videoBarBtn videoBarZoom" type="button" data-l10n-title="Double-click to fit" data-l10n-aria="Video zoom" aria-label="Video zoom">100%</button>
+        <button id="videoZoomIn" class="videoBarBtn videoBarIcon" type="button" data-l10n-title="Zoom in" data-l10n-aria="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-zoom-in"/></svg></button>
+      </div>
+    </section>
+    <section class="videoMoreSection">
+      <span class="videoMoreLabel" data-l10n="Frame">Frame</span>
+      <div class="videoMoreRow videoMoreActions">
+        <button id="videoAddFrame" class="videoBarAction" type="button" data-l10n-title="Add current frame to board" data-l10n-aria="Add current frame to board" aria-label="Add current frame to board">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-image-down"/></svg>
+          <span data-l10n="Add current frame to board">Add current frame to board</span>
+        </button>
+        <button id="videoSetPoster" class="videoBarAction is-ghost" type="button" data-l10n-title="Set poster from current frame" data-l10n-aria="Set poster from current frame" aria-label="Set poster from current frame">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#icon-image"/></svg>
+          <span data-l10n="Set poster from current frame">Set poster from current frame</span>
+        </button>
+      </div>
+    </section>
+    <div class="videoMoreRow videoMoreExtra">
+      <button id="videoRelink" class="videoBarBtn videoBarText" type="button" data-l10n-title="Relink video" data-l10n-aria="Relink video" aria-label="Relink video" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="vendor/lucide/tailref-sprite.svg#link"/></svg></button>
+      <button id="videoCancelPrep" class="videoBarBtn videoBarText" type="button" data-l10n-title="Cancel preparation" data-l10n-aria="Cancel preparation" aria-label="Cancel preparation" hidden>Cancel</button>
+      <button id="videoRetryPrep" class="videoBarBtn videoBarText" type="button" data-l10n-title="Try again" data-l10n-aria="Try again" aria-label="Try again" hidden>Try again</button>
+    </div>
+  </div>
+  <div class="videoBarFoot">
+    <progress id="videoProgress" max="100" value="0" data-l10n-aria="Preparing video…" aria-label="Preparing video…" hidden></progress>
+    <span id="videoStatus" role="status" aria-live="polite" hidden></span>
+  </div>
+</div>
+<input type="file" id="videoRelinkInput" accept="video/*,.mp4,.m4v,.mov,.webm,.mkv,.avi,.wmv,.flv,.mpg,.mpeg,.3gp" hidden>
+
 <div id="impWheel" hidden>
   <div class="wheelDisc" id="wheelDisc"><i class="wheelDot" id="wheelDot"></i></div>
   <div class="wheelFoot">
@@ -2626,6 +2701,15 @@
     <tr><td>Del</td><td data-l10n="Delete selection">Delete selection</td></tr>
     <tr><td>Ctrl + D</td><td data-l10n="Duplicate">Duplicate</td></tr>
     <tr><td>Ctrl + A</td><td data-l10n="Select all">Select all</td></tr>
+    <tr><td data-l10n="Video (player open)">Video (player open)</td><td data-l10n="Double-click a video to open the player">Double-click a video to open the player</td></tr>
+    <tr><td>Enter</td><td data-l10n="Open the player for the selected video">Open the player for the selected video</td></tr>
+    <tr><td>Space</td><td data-l10n="Play / pause">Play / pause</td></tr>
+    <tr><td>, / .</td><td data-l10n="Previous / next frame (pauses)">Previous / next frame (pauses)</td></tr>
+    <tr><td data-l10n="Left / right arrow">Left / right arrow</td><td data-l10n="Back / forward 5 seconds">Back / forward 5 seconds</td></tr>
+    <tr><td data-l10n="Shift + left / right arrow">Shift + left / right arrow</td><td data-l10n="Back / forward 1 second">Back / forward 1 second</td></tr>
+    <tr><td>+ / &#8722;</td><td data-l10n="Zoom inside the video (100–800%)">Zoom inside the video (100–800%)</td></tr>
+    <tr><td>Ctrl + wheel</td><td data-l10n="Zoom inside the video (100–800%)">Zoom inside the video (100–800%)</td></tr>
+    <tr><td data-l10n="Drag inside a zoomed video">Drag inside a zoomed video</td><td data-l10n="Pan the video (the board does not move)">Pan the video (the board does not move)</td></tr>
     <tr><td>Ctrl + Z / Ctrl + Shift + Z</td><td data-l10n="Undo / Redo">Undo / Redo</td></tr>
     <tr><td data-l10n="Arrow keys">Arrow keys</td><td data-l10n="Nudge 1px (Shift: 10px)">Nudge 1px (Shift: 10px)</td></tr>
     <tr><td>F</td><td data-l10n="Fit selected image to screen (all if none selected)">Fit selected image to screen (all if none selected)</td></tr>
@@ -3009,7 +3093,7 @@
   </div>
 </div>
 
-<input type="file" id="fileInput" accept="image/*" multiple hidden>
+<input type="file" id="fileInput" accept="image/*,video/mp4,video/x-m4v,video/quicktime,video/webm,video/x-matroska,video/x-msvideo,video/x-ms-wmv,video/x-flv,video/mpeg,video/3gpp,.mp4,.m4v,.mov,.webm,.mkv,.avi,.wmv,.flv,.mpg,.mpeg,.3gp" multiple hidden>
 
 <script defer src="app.js"></script>
 <!-- Tur T Faz 4: IRIX kabuk köprüsü — menü çubuğu + görev çubuğu.

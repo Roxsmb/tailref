@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/Roxsmb/tailref/releases/latest"><img alt="Télécharger TailRef Studio pour Windows, Linux et macOS" src="https://img.shields.io/badge/Download-Windows%20%7C%20Linux%20%7C%20macOS-2F6FB0?style=for-the-badge&logo=linux&logoColor=white"></a>
-  <a href="https://github.com/Roxsmb/tailref/releases/latest"><img alt="Dernière version 1.4.5" src="https://img.shields.io/badge/version-1.4.5-1F6FEB?style=for-the-badge"></a>
+  <a href="https://github.com/Roxsmb/tailref/releases/latest"><img alt="Dernière version 1.4.6" src="https://img.shields.io/badge/version-1.4.6-1F6FEB?style=for-the-badge"></a>
   <a href="LICENSE"><img alt="Licence : GPL-3.0-or-later" src="https://img.shields.io/badge/license-GPL--3.0--or--later-2F6FB0?style=for-the-badge"></a>
   <a href="https://tailref.github.io/"><img alt="Site web de TailRef Studio" src="https://img.shields.io/badge/website-tailref.github.io-2F6FB0?style=for-the-badge&logo=githubpages&logoColor=white"></a>
   <a href="https://www.buymeacoffee.com/roxsmb"><img alt="Offrez-moi un café" src="https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black"></a>
@@ -15,7 +15,7 @@
 <h1 align="center">TailRef Studio</h1>
 
 <p align="center">
-  <strong>Rassemblez des références. Dessinez par-dessus. Mettez-les en pose en 3D.</strong><br>
+  <strong>Rassemblez des références. Lisez des vidéos. Dessinez par-dessus. Mettez-les en pose en 3D.</strong><br>
   Gratuit pour Windows 10/11, Linux x64 et macOS (Apple silicon et Intel) · sans compte, sans cloud, sans télémétrie.
 </p>
 
@@ -101,9 +101,19 @@ projets restent sur votre machine.
 <a id="feature-showcase"></a>
 ## Aperçu des fonctionnalités
 
-Huit courts extraits, enregistrés dans TailRef 1.4.1 et accélérés. Chaque image
+Neuf courts extraits, enregistrés de TailRef 1.4.1 à 1.4.6. Chaque image
 provient de la véritable application — aucun maquettage, aucune séquence
 d'archive.
+
+### Lisez jusqu'à six références vidéo en même temps
+
+Déposez des clips MP4, WebM ou MKV sur le tableau et lisez-en jusqu'à six
+ensemble. Parcourez la timeline, activez la boucle, coupez le son, avancez
+image par image ou capturez l'image actuelle directement sur le canevas.
+
+![Six vidéos Big Buck Bunny lues ensemble sur un tableau TailRef](assets/demos/video-playback.gif)
+
+> Clip de démonstration : *Big Buck Bunny* © Blender Foundation, [CC-BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 
 ### 01 — Rassemblez des références sans quitter l'application
 
@@ -122,7 +132,7 @@ caméra, le dispositif d'éclairage et l'environnement HDR. Capturez les passes
 beauty, alpha, depth, normal et wireframe jusqu'en 8K et envoyez-les directement
 au tableau de références.
 
-> L'import personnalisé FBX/GLTF/OBJ n'est pas disponible en 1.4.5 ; le mannequin
+> L'import personnalisé FBX/GLTF/OBJ n'est pas disponible en 1.4.6 ; le mannequin
 > fourni est le personnage 3D pris en charge.
 
 ![Rig du mannequin Pose3D, bibliothèque de poses et boîte de dialogue de capture](assets/demos/pose3d.gif)
@@ -186,6 +196,7 @@ un centre de réglages avec recherche et une carte de raccourcis centralisée.
 | Domaine | Ce que vous obtenez |
 |---|---|
 | **Tableau de références** | Canevas infini, glisser-déposer, collage et import multi-fichiers, déplacement/mise à l'échelle/rotation/recadrage, dispositions en grille et en pile, groupes, verrouillage, ordre de superposition, notes texte, éléments de lien, corbeille avec restauration, inspecteur d'image, extraction de palette. |
+| **Références vidéo** | MP4, M4V, MOV, WebM, MKV, AVI, WMV, FLV, MPEG et 3GP ; lecture native ou proxy H.264/AAC, vignettes en cache, contrôles superposés façon YouTube avec avance image par image et masquage automatique, ainsi qu'un zoom/pan vidéo indépendant. Plusieurs vidéos peuvent être lues simultanément ; un panneau de réglages groupé permet d'ajouter l'image actuelle au tableau en PNG. |
 | **Éditeur d'images** | Sélectionnez autant de références que vous voulez et modifiez-les ensemble : saturation, luminosité, contraste, chaleur et opacité, rotation 90°, retournement, préréglages de recadrage et recadrage libre, extraction de palette. |
 | **Dessin** | Pinceau, crayon, gomme, pot de peinture, dégradé, estompe et liquéfaction ; formes, texte, pipette ; sélection rectangulaire et lasso ; pression et inclinaison, stabilisateur, espacement et dureté ; symétrie, aimantation des formes et menu d'outils radial. |
 | **Calques et FX** | Calques avec masques, modes de fusion et groupes ; annuler/rétablir par région ; pile d'effets de post-traitement avec préréglages et aperçu avant/après ; canevas en tuiles avec Web Worker et traitement de touches GL optionnel. |
@@ -321,8 +332,8 @@ Get-FileHash .\Windows-TailRef-<version>-Portable.exe -Algorithm SHA256
 ```
 
 ```bash
-sha256sum Linux-TailRef-1.4.5-x86_64.AppImage
-shasum -a 256 macOS-TailRef-1.4.5-arm64.dmg     # macOS
+sha256sum Linux-TailRef-1.4.6-x86_64.AppImage
+shasum -a 256 macOS-TailRef-1.4.6-arm64.dmg     # macOS
 sha256sum -c SHA256SUMS.txt --ignore-missing   # the files you downloaded
 ```
 
@@ -479,7 +490,7 @@ d'auteur sur leur travail. Les contributions sont acceptées sous GPL-3.0-or-lat
 <a id="roadmap"></a>
 ## Feuille de route
 
-TailRef 1.4.5 est la version actuelle. Le travail à court terme porte sur :
+TailRef 1.4.6 est la version actuelle. Le travail à court terme porte sur :
 
 - les finitions du moteur d'encre et les éléments de parité restants suivis dans
   [`docs/INK_STATUS.md`](docs/INK_STATUS.md) ;
@@ -529,8 +540,8 @@ npm start
 l'éditez jamais à la main.
 
 ```bash
-npm run gates        # fast chain: 31 pure gates
-npm run gates:full   # full chain: 86 gates (Electron + CDP, slow)
+npm run gates        # fast chain: 33 pure gates
+npm run gates:full   # full chain: 88 gates (Electron + CDP, slow)
 npm run build:portable
 npm run build:setup
 npm run build:linux  # AppImage + deb + rpm (Linux host)

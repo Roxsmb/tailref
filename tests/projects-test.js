@@ -142,7 +142,9 @@ async function readWorkspace(ws) {
   };
   delete env.ELECTRON_RUN_AS_NODE;
 
-  const app = spawn(electronPath(), ['.', `--remote-debugging-port=${PORT}`, '--disable-gpu', '--no-sandbox'], {
+  /* 3D/WebGL köprüsü GPU (veya SwiftShader) ister: --disable-gpu ile
+     __pose3dDebug/rig hiç kurulmuyor ve 3D kontrolleri atlanıyordu. */
+  const app = spawn(electronPath(), ['.', `--remote-debugging-port=${PORT}`, '--no-sandbox'], {
     cwd: ROOT, env, stdio: 'ignore',
   });
 
@@ -190,7 +192,11 @@ async function readWorkspace(ws) {
     await evaluate(ws, `(() => {
       const panel = document.querySelector('#pose3dPanel');
       if (!panel) return false;
-      if (window.tailrefOpenPanel) window.tailrefOpenPanel(panel); else panel.hidden = false;
+      /* tailrefOpenPanel açık paneli KAPATIR (toggle); 3D köprüsü için
+         gerçek mod girişini kullan (pose3d-smoke kalıbı). */
+      if (typeof modeEnter3d === 'function') modeEnter3d();
+      else if (window.tailrefOpenPanel && panel.hidden) window.tailrefOpenPanel(panel);
+      else panel.hidden = false;
       return !panel.hidden;
     })()`).catch(() => null);
     const d3 = Date.now() + 40000;

@@ -26,10 +26,15 @@ if (!(process.versions && process.versions.electron)) {
     process.exit(3);
   }
   const { spawn } = require('child_process');
-  const child = spawn(exe, [path.join(__filename)], {
+  const args = [path.join(__filename)];
+  /* Linux'ta SUID sandbox yardımcısı root'a ait olmadığı için Chromium
+     açılmadan abort eder; diğer Electron kapıları gibi sandbox'sız koş. */
+  if (process.platform !== 'win32') args.push('--no-sandbox');
+  const child = spawn(exe, args, {
     stdio: 'inherit',
   });
-  child.on('exit', code => process.exit(code || 0));
+  child.on('exit', (code, signal) => process.exit(
+    code == null ? (signal ? 1 : 0) : code));
   child.on('error', err => {
     console.error('PARITE: elektron başlatılamadı - ' + err);
     process.exit(5);

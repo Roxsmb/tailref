@@ -170,6 +170,8 @@ stage.addEventListener('dblclick', e => {
     const it = getItem(itemEl.dataset.id);
     // yazıya çift tık -> düzenle, görsele çift tık -> üstüne yazı ekle
     if (it && it.kind === 'text') { startEdit(it); return; }
+    // Video medya düğümü kendi çift-tık dinleyicisinde oynatıcıyı açar.
+    if (it && it.kind === 'video') { e.preventDefault(); return; }
   }
   
   addText(screenToWorld({ x: e.clientX, y: e.clientY }));
@@ -495,10 +497,13 @@ window.addEventListener('paste', e => {
   if (!items) return;
   const files = [];
   for (const it of items) {
-    if (it.kind === 'file' && it.type.startsWith('image/')) {
-      const f = it.getAsFile();
-      if (f) files.push(f);
-    }
+    if (it.kind !== 'file') continue;
+    /* Görsel + video: video kararını ana süreç sihirli baytlarla verir.
+       Panodan gelen videonun disk yolu yoktur; sınırlı IPC yolu kullanılır. */
+    const type = String(it.type || '').toLowerCase();
+    if (!type.startsWith('image/') && !type.startsWith('video/')) continue;
+    const f = it.getAsFile();
+    if (f) files.push(f);
   }
   if (files.length) {
     e.preventDefault();
@@ -585,16 +590,103 @@ function exportComputeBounds(scope, sketchOnly) {
   return { items, b };
 }
 
+const exportVideoPosterCache = new Map(); // cacheKey -> Promise<HTMLImageElement> | HTMLImageElement
+
+function exportVideoCacheKey(it) {
+  const bust = videoState.posterBust.get(it.videoId) || '';
+  return `${it.videoId}?v=${bust}`;
+}
+
+function exportVideoLiveSource(it) {
+  const active = videoState.active && videoState.active.itemId === it.id ? videoState.active : null;
+  const live = active && active.video;
+  return live && live.getAttribute('src') && live.readyState >= 2 && live.videoWidth ? live : null;
+}
+
+function exportVideoSource(it) {
+  const live = exportVideoLiveSource(it);
+  if (live) return live;
+  const el = elMap.get(it.id);
+  const poster = el && el.querySelector('.videoPoster');
+  if (poster && poster.complete && poster.naturalWidth) return poster;
+  const cached = exportVideoPosterCache.get(exportVideoCacheKey(it));
+  return cached && typeof cached.then !== 'function' ? cached : null;
+}
+
+async function ensureVideoExportPoster(it) {
+  if (exportVideoSource(it) || !it.videoId) return;
+  const key = exportVideoCacheKey(it);
+  let task = exportVideoPosterCache.get(key);
+  if (!task) {
+    task = (async () => {
+      const img = new Image();
+      img.src = typeof videoPosterUrl === 'function' ? videoPosterUrl(it) : `/__media/poster/${it.videoId}`;
+      if (typeof img.decode === 'function') await img.decode();
+      else await new Promise((resolve, reject) => {
+        img.onload = resolve;
+        img.onerror = reject;
+      });
+      return img;
+    })();
+    exportVideoPosterCache.set(key, task);
+  }
+  try {
+    const img = await task;
+    exportVideoPosterCache.set(key, img);
+  } catch {
+    exportVideoPosterCache.delete(key);
+  }
+}
+
+window.addEventListener('pagehide', () => exportVideoPosterCache.clear());
+window.addEventListener('tailref-project-changed', () => exportVideoPosterCache.clear());
+
+function drawVideoItemForExport(ctx, it) {
+  const source = exportVideoSource(it);
+  if (!source) return;
+  const live = exportVideoLiveSource(it);
+  let sourceW = Number(source.videoWidth || source.naturalWidth) || it.videoW || it.w;
+  let sourceH = Number(source.videoHeight || source.naturalHeight) || it.videoH || it.h;
+  if (source === live) {
+    const known = videoState.assets.get(it.videoId);
+    const rotation = Number(known && known.asset && known.asset.meta && known.asset.meta.rotation) || 0;
+    if (rotation === 90 || rotation === 270) [sourceW, sourceH] = [sourceH, sourceW];
+  }
+  if (!(sourceW > 0) || !(sourceH > 0)) return;
+  ctx.save();
+  const r = Math.min(3, it.w / 2, it.h / 2);
+  ctx.beginPath();
+  if (typeof ctx.roundRect === 'function') ctx.roundRect(-it.w / 2, -it.h / 2, it.w, it.h, r);
+  else ctx.rect(-it.w / 2, -it.h / 2, it.w, it.h);
+  ctx.clip();
+  const zoom = Math.min(8, Math.max(1, Number(it.videoZoom) || 1));
+  const spanX = Math.max(0, it.w * (zoom - 1) / 2);
+  const spanY = Math.max(0, it.h * (zoom - 1) / 2);
+  const panX = Math.min(1, Math.max(-1, Number(it.videoPanX) || 0)) * spanX;
+  const panY = Math.min(1, Math.max(-1, Number(it.videoPanY) || 0)) * spanY;
+  ctx.translate(panX, panY);
+  ctx.scale(zoom, zoom);
+  /* CSS object-fit: contain — free-resized items must not stretch the source. */
+  const contain = Math.min(it.w / sourceW, it.h / sourceH);
+  const drawW = sourceW * contain;
+  const drawH = sourceH * contain;
+  ctx.drawImage(source, -drawW / 2, -drawH / 2, drawW, drawH);
+  ctx.restore();
+}
+
 /* Verilen öğe listesini ve dünya dikdörtgenini tuvale çizer. Dışa
    aktarma kapsamları ile ayrı penceredeki canlı referans görüntüsü aynı
    çizim hattını paylaşır. opts: {includeInk, pad, finalW, finalH, bg, bgColor} */
 async function renderExportCanvas(items, b, opts) {
   const pad = opts.pad | 0;
 
-  // Dışa aktarımda görsel eksik kalmasın: seçili görselleri önbelleğe al.
-  await Promise.all(items
-    .filter(it => it.kind === 'image' && it.imageId)
-    .map(it => ensureImageCached(it.imageId).catch(() => null)));
+  // Dışa aktarımda görsel/video eksik kalmasın: görselleri ve posterleri
+  // önbelleğe al; poster decode tamamlanmadan canvas çizimine geçme.
+  await Promise.all(items.map(it => {
+    if (it.kind === 'image' && it.imageId) return ensureImageCached(it.imageId).catch(() => null);
+    if (it.kind === 'video') return ensureVideoExportPoster(it).catch(() => null);
+    return null;
+  }));
 
   const W = Math.max(1, Math.ceil(b.w + pad * 2));
   const H = Math.max(1, Math.ceil(b.h + pad * 2));
@@ -698,6 +790,8 @@ async function renderExportCanvas(items, b, opts) {
         ctx.restore();
         if (opts.includeInk !== false && typeof inkDrawAttachedForExport === 'function') inkDrawAttachedForExport(ctx, it);
       }
+    } else if (it.kind === 'video') {
+      drawVideoItemForExport(ctx, it);
     } else {
       drawTextItem(ctx, it);
     }

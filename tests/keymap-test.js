@@ -114,6 +114,8 @@ async function waitForTarget(deadlineMs = 25000) {
     ws = await connect(target.webSocketDebuggerUrl);
     await send(ws, 'Runtime.enable', {});
     await send(ws, 'Page.enable', {});
+    /* textarea odak/blur davranışı arka planda farklılaşmasın. */
+    await send(ws, 'Page.bringToFront', {});
 
     /* keymap hazır olana dek bekle (boot yarışı). */
     let kmReady = false;

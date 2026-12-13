@@ -136,6 +136,8 @@ window.__inkPenLine = function (x0, y0, x1, y1, n) {
   if (!page) throw new Error('pencere açılmadı');
   const ws = new WebSocket(page.webSocketDebuggerUrl);
   await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
+  /* Çizim modu geçişi ve sürükleme olayları için hedefi öne getir. */
+  await send(ws, 'Page.bringToFront', {});
   await sleep(4000);
 
   /* --- yükleme: welcome kapat → çizim modu (tuval modalı dahil).

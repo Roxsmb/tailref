@@ -42,11 +42,12 @@ const evaluate = async (ws, expression, timeout) => {
   return r.result.value;
 };
 
+let app = null;
 (async () => {
   const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'ps-liveparity-'));
   const env = { ...process.env, TailRef_USER_DATA: userData, TailRef_PORT: String(APP_PORT) };
   delete env.ELECTRON_RUN_AS_NODE;
-  const app = spawn(EXE, ['.', `--remote-debugging-port=${PORT}`, '--no-sandbox'], { cwd: ROOT, env, stdio: 'ignore' });
+  app = spawn(EXE, ['.', `--remote-debugging-port=${PORT}`, '--no-sandbox'], { cwd: ROOT, env, stdio: 'ignore' });
   let mainPage = null; let deadline = Date.now() + 70000;
   while (Date.now() < deadline && !mainPage) {
     try {
@@ -62,7 +63,21 @@ const evaluate = async (ws, expression, timeout) => {
   if (!mainPage) throw new Error('ana pencere açılmadı');
   const ws = new WebSocket(mainPage.webSocketDebuggerUrl);
   await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
-  await sleep(4000);
+  /* Sabit 4 sn yerine appReady bekle. İlk navigasyon/init sırasında
+     execution context yok olabilir; bu geçici CDP hatasını yutup yeni
+     bağlamda tekrar dene (zincirde gözlenen "Execution context was
+     destroyed" flake'i). */
+  const readyDeadline = Date.now() + 45000;
+  let isAppReady = false;
+  while (Date.now() < readyDeadline) {
+    try {
+      isAppReady = await evaluate(ws,
+        "typeof appReady !== 'undefined' && appReady === true", 5000);
+    } catch { isAppReady = false; }
+    if (isAppReady) break;
+    await sleep(400);
+  }
+  if (!isAppReady) throw new Error('uygulama hazır olmadı');
   await evaluate(ws, `(async () => {
     const sleep = ms => new Promise(r => setTimeout(r, ms));
     for (let i = 0; i < 24; i++) {
@@ -237,7 +252,12 @@ const evaluate = async (ws, expression, timeout) => {
     }
   }
 
-  try { await evaluate(ws, 'window.close()'); } catch { }
+  /* Pencere kapanırken execution context yok olabilir; CDP yanıtı
+     gelmezse 4 dakikalık varsayılan zaman aşımında asılı kalma. */
+  try {
+    await send(ws, 'Runtime.evaluate',
+      { expression: 'window.close()', returnByValue: true }, 5000);
+  } catch { }
   app.kill();
   setTimeout(() => process.exit(0), 400);
 })().catch(e => {

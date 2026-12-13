@@ -10187,3 +10187,291 @@ svg.toolIcon[aria-hidden="true"],svg.tailrefIcon[aria-hidden="true"]{pointer-eve
   .tailrefPanel{max-width:calc(100vw - 16px);max-height:calc(100vh - 16px)}
 }
 @media (prefers-reduced-motion:reduce){.tailrefPanel,.tailrefToolButton,.tailrefIconButton{transition:none!important}}
+
+/* =========================================================
+   Video reference items + the YouTube-style overlay controls
+   ========================================================= */
+.item.is-video{border-radius:calc(10px * var(--inv))}
+.item .videoMedia{
+  pointer-events:auto;
+  background:#050608;
+  contain:layout paint;
+}
+.item.is-video .videoContent{
+  position:absolute;inset:0;
+  transform-origin:50% 50%;
+  will-change:transform;
+}
+.item .videoPoster,
+.item .videoEl{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  display:block;
+  object-fit:contain;
+  border-radius:inherit;
+  user-select:none;
+  -webkit-user-drag:none;
+}
+.item .videoEl{pointer-events:none;background:#000}
+.item .videoPoster{pointer-events:none;opacity:1;transition:opacity .14s linear}
+.item .videoMedia.has-frame .videoPoster{opacity:0}
+.item .videoEl::-webkit-media-controls{display:none!important}
+.item .videoOverlay{
+  position:absolute;inset:0;z-index:2;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  padding:12px;
+  color:#f4f5f7;text-align:center;
+  background:linear-gradient(180deg,rgba(5,6,8,.42),rgba(5,6,8,.74));
+  pointer-events:none;
+}
+.item .videoOverlay[hidden]{display:none}
+.item .videoOverlayText{
+  max-width:100%;
+  font:600 11px/1.45 inherit;
+  text-shadow:0 1px 2px rgba(0,0,0,.65);
+  overflow-wrap:anywhere;
+}
+.item .videoOverlay.is-error .videoOverlayText{color:#ffd2d2}
+.item .videoSpinner{
+  width:22px;height:22px;border-radius:50%;
+  border:2px solid rgba(255,255,255,.28);
+  border-top-color:#fff;
+  animation:videoSpin .8s linear infinite;
+}
+.item .videoSpinner[hidden]{display:none}
+@keyframes videoSpin{to{transform:rotate(360deg)}}
+.item .videoBadge{
+  position:absolute;left:6px;bottom:6px;z-index:3;
+  max-width:calc(100% - 12px);
+  padding:2px 6px;border-radius:6px;
+  color:#f4f5f7;background:rgba(5,6,8,.68);
+  font:600 10px/1.35 inherit;font-variant-numeric:tabular-nums;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  pointer-events:none;backdrop-filter:blur(4px);
+}
+.item .videoBadge[hidden]{display:none}
+.item .videoBadge.is-muted{box-shadow:inset 0 0 0 1px rgba(255,180,180,.35)}
+.item .videoHint{
+  position:absolute;left:50%;top:50%;z-index:4;
+  max-width:85%;padding:6px 10px;border-radius:8px;
+  color:#fff;background:rgba(5,6,8,.64);
+  font:600 11px/1.35 inherit;text-align:center;
+  pointer-events:none;opacity:0;
+  transform:translate(-50%,-50%);
+  transition:opacity .12s ease;
+  backdrop-filter:blur(5px);
+}
+.item .videoHint[hidden]{display:none}
+.item .videoMedia:hover .videoHint{opacity:1}
+.item .videoHint.is-active{top:auto;bottom:8px;transform:translateX(-50%)}
+#videoBar .videoSeekHint{
+  position:absolute;bottom:calc(100% + 6px);z-index:2;
+  padding:3px 7px;border-radius:6px;
+  color:#fff;background:rgba(14,15,20,.96);
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 8px 22px rgba(0,0,0,.45);
+  font:600 10.5px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+  pointer-events:none;transform:translateX(-50%);
+}
+#videoBar .videoSeekHint[hidden]{display:none}
+.item .videoMedia.can-pan{cursor:grab}
+.item .videoMedia.can-pan:active{cursor:grabbing}
+/* YouTube-style idle: while the controls are hidden during playback the
+   cursor disappears over the video too. Any pointer move brings both back. */
+.item.is-video.is-video-idle,
+.item.is-video.is-video-idle .videoMedia,
+.item.is-video.is-video-idle .videoMedia.can-pan{cursor:none}
+@media (prefers-reduced-motion:reduce){
+  .item .videoSpinner{animation:none}
+  .item .videoPoster{transition:none}
+}
+
+/* YouTube-style overlay: the bar is positioned by videoPositionBar() over
+   the bottom edge of the playing item. It fades out while the video runs and
+   returns as soon as the pointer reaches the video or the bar. */
+#videoBar{
+  position:fixed;
+  left:0;
+  top:0;
+  z-index:calc(var(--layer-toolbar) + 9);
+  display:flex;
+  flex-direction:column;
+  gap:1px;
+  box-sizing:border-box;
+  width:auto;
+  max-width:calc(100vw - 16px);
+  padding:20px 8px 5px;
+  color:#fff;
+  background:linear-gradient(180deg,rgba(6,7,10,0) 0%,rgba(6,7,10,.42) 26%,rgba(6,7,10,.82) 62%,rgba(6,7,10,.94) 100%);
+  border:0;
+  border-radius:10px;
+  box-shadow:none;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+  transform:none;
+  transition:opacity .18s ease,transform .18s ease;
+  user-select:none;
+}
+#videoBar.is-idle{opacity:0;pointer-events:none;transform:translateY(6px)}
+#videoBar[hidden]{display:none!important}
+#videoBar [hidden]{display:none!important}
+#videoBar .videoBarProgress{
+  display:flex;align-items:center;
+  height:14px;padding:0 2px;
+}
+#videoBar .videoBarMain{
+  display:flex;align-items:center;gap:4px;
+  min-width:0;
+}
+#videoBar .videoBarSpacer{flex:1 1 auto;min-width:4px}
+#videoBar .videoBarBtn{
+  flex:0 0 auto;
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:28px;height:28px;padding:0 6px;
+  color:#fff;
+  background:transparent;
+  border:0;
+  border-radius:6px;
+  font:600 11px/1 inherit;
+  cursor:pointer;
+  text-shadow:0 1px 2px rgba(0,0,0,.6);
+}
+#videoBar .videoBarBtn:hover{background:rgba(255,255,255,.16)}
+#videoBar .videoBarBtn:focus-visible{outline:2px solid #fff;outline-offset:1px}
+#videoBar .videoBarBtn[aria-pressed="true"]{
+  color:#0b0c0f;
+  background:color-mix(in srgb,var(--accent) 84%,#fff 16%);
+  text-shadow:none;
+}
+#videoBar .videoBarBtn:disabled{opacity:.4;cursor:not-allowed}
+#videoBar .videoBarBtn svg{
+  width:16px;height:16px;display:block;
+  fill:none;stroke:currentColor;stroke-width:1.8;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+#videoBar .videoBarIcon{width:30px;padding:0}
+#videoBar .videoBarIcon svg{width:18px;height:18px}
+#videoBar .videoBarPlay{min-width:32px;height:32px}
+#videoBar .videoBarPlay svg{width:22px;height:22px;fill:currentColor;stroke:none}
+#videoBar #videoMute{position:relative}
+#videoBar #videoMute .videoWave{transition:opacity .12s ease}
+#videoBar #videoMute[data-muted="true"] .videoWave{opacity:0}
+#videoBar #videoMute[data-muted="true"]::after{
+  content:"";position:absolute;width:19px;height:2px;border-radius:2px;
+  background:currentColor;transform:rotate(-45deg);
+  box-shadow:0 1px 2px rgba(0,0,0,.5);
+}
+#videoBar .videoBarText{min-width:auto}
+#videoBar .videoBarZoom{min-width:48px;font-variant-numeric:tabular-nums}
+#videoBar .videoBarSeek{
+  flex:1 1 auto;width:100%;min-width:0;height:14px;margin:0;
+  accent-color:#ff2d2d;cursor:pointer;background:transparent;
+}
+#videoBar .videoBarVolume{
+  flex:0 0 56px;width:56px;height:26px;margin:0;
+  accent-color:#fff;cursor:pointer;
+}
+#videoBar.is-narrow .videoBarVolume{display:none}
+#videoBar select{
+  height:28px;padding:0 4px;
+  color:#fff;background:rgba(255,255,255,.12);
+  border:0;border-radius:6px;
+  font:600 11px/1 inherit;cursor:pointer;
+}
+#videoBar select option{color:#111;background:#fff}
+#videoBar .videoBarTime{
+  flex:0 1 auto;
+  min-width:0;
+  color:rgba(255,255,255,.94);
+  font:600 10.5px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;overflow:hidden;text-overflow:clip;
+  text-shadow:0 1px 2px rgba(0,0,0,.65);
+}
+#videoBar .videoBarSep{flex:0 0 1px;width:1px;height:18px;margin:0 2px;background:rgba(255,255,255,.22)}
+#videoBar .videoBarMore{
+  position:absolute;right:6px;bottom:calc(100% + 6px);
+  z-index:2;
+  display:flex;flex-direction:column;
+  width:min(304px,calc(100vw - 24px));
+  max-height:calc(100vh - 24px);
+  overflow:auto;
+  padding:10px 12px 12px;
+  color:#fff;
+  background:rgba(14,15,20,.97);
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:12px;
+  box-shadow:0 18px 40px rgba(0,0,0,.55);
+}
+#videoBar.is-more-below .videoBarMore{bottom:auto;top:calc(100% + 6px)}
+#videoBar.is-more-left .videoBarMore{right:auto;left:6px}
+#videoBar .videoMoreSection{
+  display:flex;flex-direction:column;gap:6px;
+  padding:9px 0;
+  border-top:1px solid rgba(255,255,255,.08);
+}
+#videoBar .videoMoreSection:first-of-type{border-top:0;padding-top:2px}
+#videoBar .videoMoreLabel{
+  color:rgba(255,255,255,.55);
+  font:700 9.5px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  letter-spacing:.12em;text-transform:uppercase;
+}
+#videoBar .videoMoreRow{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
+#videoBar .videoMoreSeg{display:flex;gap:2px;padding:2px;background:rgba(255,255,255,.07);border-radius:9px}
+#videoBar .videoMoreSegBtn{width:32px;min-width:32px;height:28px;padding:0;border-radius:7px;font-variant-numeric:tabular-nums}
+#videoBar .videoMoreSpeed{
+  height:28px;min-width:62px;padding:0 6px;
+  color:#fff;background:rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.12);border-radius:7px;
+  font:600 11px/1 inherit;cursor:pointer;
+}
+#videoBar .videoMoreSpeed option{color:#111;background:#fff}
+#videoBar .videoBarChip{
+  height:28px;padding:0 10px;
+  color:rgba(255,255,255,.85);background:transparent;
+  border:1px solid rgba(255,255,255,.18);border-radius:999px;
+  font:600 11px/1 inherit;cursor:pointer;
+}
+#videoBar .videoBarChip:hover{color:#fff;background:rgba(255,255,255,.1)}
+#videoBar .videoBarChip[aria-pressed="true"]{
+  color:#0b0c0f;background:color-mix(in srgb,var(--accent) 84%,#fff 16%);
+  border-color:transparent;
+}
+#videoBar .videoMoreActions{flex-direction:column;align-items:stretch;gap:4px}
+#videoBar .videoBarAction{
+  display:flex;align-items:center;gap:8px;
+  width:100%;min-height:32px;padding:6px 8px;
+  color:#fff;background:rgba(255,255,255,.08);
+  border:0;border-radius:8px;
+  font:600 11.5px/1.25 inherit;text-align:left;cursor:pointer;
+}
+#videoBar .videoBarAction:hover{background:rgba(255,255,255,.15)}
+#videoBar .videoBarAction.is-ghost{color:rgba(255,255,255,.72);background:transparent}
+#videoBar .videoBarAction.is-ghost:hover{color:#fff;background:rgba(255,255,255,.09)}
+#videoBar .videoBarAction svg{
+  flex:0 0 auto;width:16px;height:16px;
+  fill:none;stroke:currentColor;stroke-width:1.7;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+#videoBar .videoMoreExtra{padding-top:8px;margin-top:2px;border-top:1px solid rgba(255,255,255,.08)}
+#videoBar .videoMoreExtra:empty{display:none}
+#videoBar .videoBarFoot{
+  display:flex;align-items:center;gap:8px;
+  min-height:0;padding:0 2px;
+}
+#videoBar .videoBarFoot:empty{display:none}
+#videoBar #videoProgress{flex:1 1 auto;height:3px;accent-color:#ff2d2d}
+#videoBar #videoProgress[hidden]{display:none}
+#videoBar #videoStatus{
+  flex:1 1 auto;
+  color:rgba(255,255,255,.82);
+  font:500 10.5px/1.3 inherit;
+  text-shadow:0 1px 2px rgba(0,0,0,.65);
+}
+#videoBar #videoStatus.is-error{color:#ffb4b4}
+#videoBar #videoStatus[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){
+  #videoBar{transition:none}
+  #videoBar #videoMute .videoWave{transition:none}
+}

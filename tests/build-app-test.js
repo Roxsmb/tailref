@@ -43,5 +43,14 @@ if (exists) {
   check('app.js kaynak içeriğini taşır', !probe || data.includes(probe));
 }
 
+/* Pakete giren kaynakların veri-güvenliği sözleşmesi de aynı hızlı kapıda
+   kalsın; üretilmiş app.js'i elle düzenlemek bu kontrolü atlatmaz. */
+try {
+  require('./ink-stroke-cap-test.js');
+  check('vuruş kotası kaynak sözleşmesi', true);
+} catch (error) {
+  check('vuruş kotası kaynak sözleşmesi', false, error.message);
+}
+
 console.log(`\n${fail === 0 ? 'TÜM TESTLER GEÇTİ' : fail + ' TEST BAŞARISIZ'} (${pass}/${pass + fail})`);
 process.exit(fail === 0 ? 0 : 1);

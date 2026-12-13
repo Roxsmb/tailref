@@ -92,6 +92,32 @@ async function dragWithMouse(ws, x0, y0, x1, y1, steps = 6) {
   await mouse(ws, 'mouseReleased', x1, y1, 1);
 }
 
+/* Başarısız fare adımında olayı kimin aldığını gösterir. Yalnız teşhis
+   amaçlıdır; ölçütleri değiştirmez. */
+const hitDiag = (ws, x, y) => evaluate(ws, `(() => {
+  const describe = el => el ? {
+    id: el.id || '', cls: String(el.className || '').slice(0, 90), tag: el.tagName,
+    pe: getComputedStyle(el).pointerEvents, z: getComputedStyle(el).zIndex,
+  } : null;
+  const hit = document.elementFromPoint(${x}, ${y});
+  const overlays = [...document.querySelectorAll('body *')].filter(el => {
+    if (el.hidden) return false;
+    const cs = getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden' || cs.pointerEvents === 'none') return false;
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return false;
+    return ${x} >= r.left && ${x} <= r.right && ${y} >= r.top && ${y} <= r.bottom
+      && Number(cs.zIndex) >= 1000;
+  }).slice(0, 12).map(describe);
+  return JSON.stringify({
+    hit: describe(hit), overlays, body: document.body.className,
+    active: document.activeElement && (document.activeElement.id || document.activeElement.className),
+    modals: [...document.querySelectorAll('#persistenceWelcome, #newCanvasModal, #exportModal, #settings, #inspector')]
+      .map(el => ({ id: el.id, hidden: el.hidden, z: getComputedStyle(el).zIndex })),
+    mouse: (window.__huntMouse || []).slice(-30),
+  });
+})()`);
+
 const pressKey = async (ws, key, code, vk) => {
   await send(ws, 'Input.dispatchKeyEvent', { type: 'keyDown', key, code, windowsVirtualKeyCode: vk, nativeVirtualKeyCode: vk, text: key.length === 1 ? key : undefined });
   await send(ws, 'Input.dispatchKeyEvent', { type: 'keyUp', key, code, windowsVirtualKeyCode: vk, nativeVirtualKeyCode: vk });
@@ -158,6 +184,9 @@ async function waitForTarget(deadlineMs = 20000) {
   try {
     const page = await waitForTarget();
     ws = await connect(page.webSocketDebuggerUrl);
+    /* CDP fare/odak olayları arka planda kalan hedefe kaybolabiliyor;
+       panel ve çift-tık adımlarından önce sayfayı öne getir. */
+    await send(ws, 'Page.bringToFront', {});
 
     // Renderer hazır olana kadar bekle (init IndexedDB'yi açar, görselleri yükler).
     const ready = Date.now() + 20000;
@@ -296,6 +325,20 @@ async function waitForTarget(deadlineMs = 20000) {
     if (!empty) {
       console.log('UYARI  boş alan bulunamadı — çift tık testi atlandı');
     } else {
+      await evaluate(ws, `(() => {
+        window.__huntMouse = [];
+        for (const type of ['pointerdown', 'pointerup', 'dblclick', 'click']) {
+          window.addEventListener(type, e => {
+            if (window.__huntMouse.length >= 60) return;
+            const t = e.target;
+            window.__huntMouse.push({
+              type, x: Math.round(e.clientX), y: Math.round(e.clientY),
+              target: t && (t.id || String(t.className || '').slice(0, 60) || t.tagName),
+            });
+          }, true);
+        }
+        return true;
+      })()`);
       const before = await evaluate(ws, 'state.items.length');
       await mouse(ws, 'mouseMoved', empty.x, empty.y, 0);
       await mouse(ws, 'mousePressed', empty.x, empty.y, 1);
@@ -313,6 +356,9 @@ async function waitForTarget(deadlineMs = 20000) {
       const box = newId ? await stableRect(ws, newId) : null;
       const scroll = JSON.parse(await evaluate(ws, 'JSON.stringify([stage.scrollLeft, stage.scrollTop])'));
 
+      if (!(count === before + 1 && !!newId)) {
+        console.log('DCLICK-DIAG', await hitDiag(ws, empty.x, empty.y));
+      }
       check('çift tık metin oluşturdu', count === before + 1 && !!newId, `${before} → ${count}`);
       check('metin düzenleme modunda', editing === true, '');
       if (box) {
@@ -425,6 +471,9 @@ async function waitForTarget(deadlineMs = 20000) {
         setZ: Number(getComputedStyle(set).zIndex),
       });
     })()`));
+    if (!(raised.insZ > raised.setZ)) {
+      console.log('RAISE-DIAG', await hitDiag(ws, floating.x, floating.y));
+    }
     check('üst üste binen panel öne alındı',
       raised.insZ > raised.setZ,
       `inspector ${floating.insZ}→${raised.insZ} · settings ${raised.setZ}`);

@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/Roxsmb/tailref/releases/latest"><img alt="Download TailRef Studio for Windows, Linux and macOS" src="https://img.shields.io/badge/Download-Windows%20%7C%20Linux%20%7C%20macOS-2F6FB0?style=for-the-badge&logo=linux&logoColor=white"></a>
-  <a href="https://github.com/Roxsmb/tailref/releases/latest"><img alt="Latest version 1.4.5" src="https://img.shields.io/badge/version-1.4.5-1F6FEB?style=for-the-badge"></a>
+  <a href="https://github.com/Roxsmb/tailref/releases/latest"><img alt="Latest version 1.4.6" src="https://img.shields.io/badge/version-1.4.6-1F6FEB?style=for-the-badge"></a>
   <a href="LICENSE"><img alt="License: GPL-3.0-or-later" src="https://img.shields.io/badge/license-GPL--3.0--or--later-2F6FB0?style=for-the-badge"></a>
   <a href="https://tailref.github.io/"><img alt="TailRef Studio website" src="https://img.shields.io/badge/website-tailref.github.io-2F6FB0?style=for-the-badge&logo=githubpages&logoColor=white"></a>
   <a href="https://www.buymeacoffee.com/roxsmb"><img alt="Buy me a coffee" src="https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black"></a>
@@ -15,7 +15,7 @@
 <h1 align="center">TailRef Studio</h1>
 
 <p align="center">
-  <strong>Collect references. Draw over them. Pose them in 3D.</strong><br>
+  <strong>Collect references. Play videos. Draw over them. Pose them in 3D.</strong><br>
   Free for Windows 10/11, Linux x64 and macOS (Apple silicon and Intel) · no account, no cloud, no telemetry.
 </p>
 
@@ -52,8 +52,9 @@ TailRef is a desktop workspace for artists who work from references. Instead of
 juggling an image viewer, a moodboard, a drawing app and a posing tool, you keep
 the whole loop in one window:
 
-1. **Collect** images on an infinite reference board — drag, paste, import, or
-   send them from the built-in ArtStation and Pinterest panels.
+1. **Collect** images and videos on an infinite reference board — drag, paste,
+   import, or send them from the built-in ArtStation and Pinterest panels.
+   Play up to six videos at once, scrub, loop and capture the current frame.
 2. **Draw** over them with a pressure-sensitive ink engine, layers, masks and a
    brush library that imports and exports Photoshop `.abr` files.
 3. **Pose** the built-in 3D mannequin, set the camera and lighting, then
@@ -96,8 +97,18 @@ projects stay on your machine.
 
 ## Feature showcase
 
-Eight short clips, recorded from TailRef 1.4.1 and sped up. Every frame is the
+Nine short clips, recorded from TailRef 1.4.1 through 1.4.6. Every frame is the
 real application — no mockups, no stock footage.
+
+### Play up to six video references at once
+
+Drop MP4, WebM or MKV clips onto the board and play up to six together. Scrub,
+loop, mute and step frame by frame, or capture the current frame straight to
+the canvas.
+
+![Six Big Buck Bunny videos playing together on a TailRef board](assets/demos/video-playback.gif)
+
+> Demo clip: *Big Buck Bunny* © Blender Foundation, [CC-BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 
 ### 01 — Collect references without leaving the app
 
@@ -114,7 +125,7 @@ gizmos, orbit with Maya or Blender navigation, then set the camera, lighting rig
 and HDR environment. Capture beauty, alpha, depth, normal and wireframe passes up
 to 8K and send them straight to the reference board.
 
-> Custom FBX/GLTF/OBJ import is not available in 1.4.5; the bundled mannequin is
+> Custom FBX/GLTF/OBJ import is not available in 1.4.6; the bundled mannequin is
 > the supported 3D character.
 
 ![Pose3D mannequin rig, pose library and capture dialog](assets/demos/pose3d.gif)
@@ -174,7 +185,8 @@ keymap.
 
 | Area | What you get |
 |---|---|
-| **Reference board** | Infinite canvas, drag-and-drop, paste and multi-file import, move/scale/rotate/crop, grid and stack layouts, groups, locking, z-order, text notes, link items, trash with restore, image inspector, palette extraction. |
+| **Reference board** | Infinite canvas, image/video drag-and-drop, paste and multi-file import, move/scale/rotate/crop, grid and stack layouts, groups, locking, z-order, text notes, link items, trash with restore, image inspector, palette extraction. |
+| **Video references** | MP4, M4V, MOV, WebM, MKV, AVI, WMV, FLV, MPEG and 3GP; native or H.264/AAC proxy playback, cached posters, YouTube-style in-video controls with frame stepping and auto-hide, plus independent video zoom/pan. Several videos can play at once, and a grouped settings panel can add the current frame to the board as a PNG. |
 | **Image editor** | Select any number of references and edit them together: saturation, brightness, contrast, warmth and opacity, rotate 90°, flip, crop presets and free crop, palette extraction. |
 | **Drawing** | Brush, pencil, eraser, paint bucket, gradient, smudge and liquify; shapes, text, eyedropper; rectangular and lasso selection; pressure and tilt, stabilizer, spacing and hardness; symmetry, shape snapping and a radial tool menu. |
 | **Layers & FX** | Layers with masks, blend modes and groups; region-aware undo/redo; a post-processing FX stack with presets and before/after preview; tile-based canvas with Web Worker and optional GL dab processing. |
@@ -302,8 +314,8 @@ Get-FileHash .\Windows-TailRef-<version>-Portable.exe -Algorithm SHA256
 ```
 
 ```bash
-sha256sum Linux-TailRef-1.4.5-x86_64.AppImage
-shasum -a 256 macOS-TailRef-1.4.5-arm64.dmg     # macOS
+sha256sum Linux-TailRef-1.4.6-x86_64.AppImage
+shasum -a 256 macOS-TailRef-1.4.6-arm64.dmg     # macOS
 sha256sum -c SHA256SUMS.txt --ignore-missing   # the files you downloaded
 ```
 
@@ -353,24 +365,26 @@ Other ways to help that cost nothing:
 ## TailRef vs. a dedicated reference board (PureRef)
 
 TailRef is often compared to [PureRef](https://www.pureref.com/), the well-known
-reference-board app. Both let you pin images to an infinite canvas, and TailRef
-is **not affiliated with PureRef** — but they are built for different scopes.
+reference-board app. Both let you pin images to an infinite canvas, but TailRef
+also plays video references, draws over them and poses 3D figures. It is
+**not affiliated with PureRef** — the two apps are built for different scopes.
 
 If all you need is a lightweight pinboard, a dedicated reference board does that
-job well. TailRef is for the case where the reference, the drawing and the pose
-belong to the same project:
+job well. TailRef is for the case where the reference — image or video — the
+drawing and the pose belong to the same project:
 
 | | A reference board only | TailRef |
 |---|---|---|
 | Collect and arrange references | Yes | Yes — plus groups, notes, links and palette extraction |
+| Play video references on the board | No | Up to six at once, with seek, loop, mute, frame stepping and frame capture |
 | Draw on top of references | No | Ink engine, layers, masks, selection and `.abr` brushes |
 | 3D pose and lighting reference | No | Pose3D mannequin, IK and gizmos, 8K captures |
 | Finish without leaving the app | No | Non-destructive FX stack and PDF/image export |
 | Platforms | Windows, macOS, Linux | Windows 10/11, Linux x64, macOS 12+ (Apple silicon and Intel) |
 
 In short: choose a dedicated reference board for a pure pinboard, and TailRef
-when you want the reference board, the drawing workspace and the 3D posing
-studio to share one project and one file.
+when you want the reference board, video review, the drawing workspace and the
+3D posing studio to share one project and one file.
 
 ## FAQ
 
@@ -448,7 +462,7 @@ their work. Contributions are accepted under GPL-3.0-or-later
 
 ## Roadmap
 
-TailRef 1.4.5 is the current release. The near-term work is:
+TailRef 1.4.6 is the current release. The near-term work is:
 
 - ink-engine polish and the remaining parity items tracked in
   [`docs/INK_STATUS.md`](docs/INK_STATUS.md);
@@ -495,8 +509,8 @@ npm start
 hand.
 
 ```bash
-npm run gates        # fast chain: 31 pure gates
-npm run gates:full   # full chain: 86 gates (Electron + CDP, slow)
+npm run gates        # fast chain: 33 pure gates
+npm run gates:full   # full chain: 88 gates (Electron + CDP, slow)
 npm run build:portable
 npm run build:setup
 npm run build:linux  # AppImage + deb + rpm (Linux host)

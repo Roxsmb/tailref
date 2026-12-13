@@ -998,6 +998,9 @@ class TailRefWorkspaceManager {
     const project = this.projects.get(id);
     if (!project) return;
 
+    /* Close against the OLD item set: after project.apply() the close path
+       cannot find the old item and would leave its preparation overlay alive. */
+    if (typeof videoCloseAllPlayers === 'function') videoCloseAllPlayers();
     this.activeId = id;
     project.apply();
     this._resetBoardDom();

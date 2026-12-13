@@ -5,16 +5,16 @@ ready and tested. Nothing here is promised for a specific date.
 
 ## Current state
 
-TailRef 1.4.4 is a Windows, Linux x64 and macOS (Apple silicon + Intel) desktop
+TailRef 1.4.6 is a Windows, Linux x64 and macOS (Apple silicon + Intel) desktop
 app with:
 
-- a reference board, a drawing engine, a brush library with `.abr` import/export,
-  layers and effects;
+- a reference board for images and videos, a drawing engine, a brush library with
+  `.abr` import/export, layers and effects;
 - a lazy-loaded 3D posing module;
 - sandboxed Pinterest/ArtStation/YouTube Music panels;
 - automatic and manual persistence with backups;
 - themes, interface skins, UI packages and 10 UI languages;
-- an 86-gate quality chain.
+- an 88-gate quality chain.
 
 ## Next
 

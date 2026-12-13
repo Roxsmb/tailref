@@ -12,7 +12,7 @@ on:
       tag:
         description: Tag to package
         required: true
-        default: v1.4.4
+        default: v1.4.6
 
 permissions:
   contents: read
@@ -26,8 +26,23 @@ env:
 
 jobs:
   macos:
-    name: Build macOS zips
-    runs-on: macos-15
+    name: Build macOS zips (${{ matrix.arch }})
+    # Each architecture runs on its native host. npm ci installs the matching
+    # @ffprobe-installer package and ffmpeg-static downloads the matching
+    # ffmpeg; cross-building on one host produced a mixed-architecture zip.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            arch: arm64
+            out: mac-arm64
+            artifact: macos-itch-arm64
+          - runner: macos-15-intel
+            arch: x64
+            out: mac
+            artifact: macos-itch-x64
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 45
     steps:
       - name: Checkout
@@ -49,50 +64,31 @@ jobs:
       - name: Build renderer bundle
         run: node scripts/build-app.js
 
-      - name: Build the native inkcore module (arm64)
-        run: node scripts/build-native.js --arch=arm64
+      - name: Build the native inkcore module
+        run: node scripts/build-native.js --arch=${{ matrix.arch }}
 
-      - name: Build the Apple silicon app bundle
-        run: npx electron-builder --mac dir --arm64 --publish never
+      - name: Build the app bundle
+        run: npx electron-builder --mac dir --${{ matrix.arch }} --publish never
 
-      - name: Verify the arm64 payload
-        run: node scripts/verify-package.js dist/mac-arm64
+      - name: Verify the payload
+        run: node scripts/verify-package.js dist/${{ matrix.out }}
 
-      - name: Zip the arm64 app
+      - name: Zip the app
         env:
           VERSION: ${{ inputs.tag }}
+          OUT: ${{ matrix.out }}
+          ARCH: ${{ matrix.arch }}
         run: |
           set -euo pipefail
           VERSION="${VERSION#v}"
           ditto -c -k --sequesterRsrc --keepParent \
-            "dist/mac-arm64/TailRef Studio.app" \
-            "dist/TailRef-${VERSION}-macOS-arm64.zip"
-
-      - name: Build the native inkcore module (x64)
-        run: node scripts/build-native.js --arch=x64
-
-      - name: Build the Intel app bundle
-        run: npx electron-builder --mac dir --x64 --publish never
-
-      - name: Verify the x64 payload
-        run: node scripts/verify-package.js dist/mac
-
-      - name: Zip the x64 app
-        env:
-          VERSION: ${{ inputs.tag }}
-        run: |
-          set -euo pipefail
-          VERSION="${VERSION#v}"
-          ditto -c -k --sequesterRsrc --keepParent \
-            "dist/mac/TailRef Studio.app" \
-            "dist/TailRef-${VERSION}-macOS-x64.zip"
+            "dist/$OUT/TailRef Studio.app" \
+            "dist/TailRef-${VERSION}-macOS-${ARCH}.zip"
 
       - name: Upload macOS zips
         uses: actions/upload-artifact@v7
         with:
-          name: macos-itch
+          name: ${{ matrix.artifact }}
           if-no-files-found: error
           retention-days: 14
-          path: |
-            dist/TailRef-*-macOS-arm64.zip
-            dist/TailRef-*-macOS-x64.zip
+          path: dist/TailRef-*-macOS-${{ matrix.arch }}.zip

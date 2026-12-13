@@ -152,6 +152,21 @@ async function waitForTarget(deadlineMs = 25000) {
     }
     if (!isReady) throw new Error('renderer hazır olmadı');
 
+    /* Wayland/Electron kare üretmeyi bırakabildiği için kare beklemeleri
+       sınırlıdır: gerçek rAF tercih edilir, gelmezse kısa zamanlayıcı
+       devreye girer. Görsel ölçümler değişmez. */
+    await evaluate(ws, `(() => {
+      window.__testNextFrame = (limit = 150) => new Promise(resolve => {
+        let done = false;
+        const finish = () => { if (!done) { done = true; resolve(); } };
+        requestAnimationFrame(() => setTimeout(finish, 0));
+        setTimeout(finish, limit);
+      });
+      window.__testNextFrames = async (n = 2) => {
+        for (let i = 0; i < n; i += 1) await window.__testNextFrame();
+      };
+    })()`);
+
     await evaluate(ws, `(() => {
       const panel = document.querySelector('#pose3dPanel');
       /* Gerçek kullanıcı kapısı: 3D moduna gir. Yalnız paneli açmak modu
@@ -198,7 +213,7 @@ async function waitForTarget(deadlineMs = 25000) {
     check('controller üretildi', dbg.controllers > 0, `${dbg.controllers} adet`);
     check('gizmo sahneye eklendi', !!dbg.gizmoInScene);
 
-    await evaluate(ws, 'new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))');
+    await evaluate(ws, 'window.__testNextFrames(2)');
     /* Kamera tween'leri rAF ile ilerler; pencere arka planda/örtülüyken
        Chromium rAF'ı askıya alabiliyor. Kamera bölümünden önce öne getir. */
     await send(ws, 'Page.bringToFront');
@@ -782,7 +797,7 @@ async function waitForTarget(deadlineMs = 25000) {
       select.dispatchEvent(new Event('change', { bubbles: true }));
       const rendererMapping = d.renderer.toneMapping;
       d.viewport.invalidate();
-      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      await window.__testNextFrames(2);
       const applied = pipeline.outputPass._toneMapping;
       select.value = 'aces';
       select.dispatchEvent(new Event('change', { bubbles: true }));
@@ -1326,15 +1341,22 @@ async function waitForTarget(deadlineMs = 25000) {
       const before = slider.value;
       slider.value = '400';
       slider.dispatchEvent(new Event('input', { bubbles: true }));
-      return new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => {
-        const dist = cam.persp.position.distanceTo(cam.controls.target);
-        cam.persp.updateProjectionMatrix();
-        const fits = cam.persp.far >= dist * 2 && cam.persp.near < dist;
-        const far = cam.persp.far;
-        slider.value = before;
-        slider.dispatchEvent(new Event('input', { bubbles: true }));
-        resolve(JSON.stringify({ dist, far, fits, near: cam.persp.near }));
-      })));
+      return new Promise(resolve => {
+        let done = false;
+        const apply = () => {
+          if (done) return;
+          done = true;
+          const dist = cam.persp.position.distanceTo(cam.controls.target);
+          cam.persp.updateProjectionMatrix();
+          const fits = cam.persp.far >= dist * 2 && cam.persp.near < dist;
+          const far = cam.persp.far;
+          slider.value = before;
+          slider.dispatchEvent(new Event('input', { bubbles: true }));
+          resolve(JSON.stringify({ dist, far, fits, near: cam.persp.near }));
+        };
+        requestAnimationFrame(() => requestAnimationFrame(apply));
+        setTimeout(apply, 300);
+      });
     })()`));
     check('400 mm lens uzak düzlemi mesafeye uyduruyor',
       Number(longLens.far) >= Number(longLens.dist) * 2 && longLens.fits,
@@ -1371,7 +1393,7 @@ async function waitForTarget(deadlineMs = 25000) {
         : G.setMode('scale');
       handle.scale.setScalar(prevScale * 20);
       G.controls.dispatchEvent({ type: 'objectChange' });
-      await new Promise(r => requestAnimationFrame(r));
+      await window.__testNextFrame();
       const scaleAfterFrame = handle.scale.x;
       G.setMode(prevMode);
       G.detach();
@@ -1398,7 +1420,7 @@ async function waitForTarget(deadlineMs = 25000) {
       G.attach(handle);
       const before = handle.position.clone();
       d.posing.resetBase();
-      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      await window.__testNextFrames(2);
       const after = handle.position.clone();
       /* Bone'un gerçek dünya konumu: import edilen Vector3 ile hesapla. */
       const T = await import('/vendor/three.module.js');
@@ -1520,7 +1542,7 @@ async function waitForTarget(deadlineMs = 25000) {
       if (!male?.ready || !male.graph?.root) return JSON.stringify({ skipped: true });
       const base = male.graph.root.scale.x;
       const set = mgr.setScale ? mgr.setScale('male', 5) : null;
-      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      await window.__testNextFrames(2);
       const devScaled = male.graph.root.scale.x;
       /* Kaydırıcı UI*: erkek satırındaki input gerçekten var mı? */
       const slider = document.querySelector('#poseCharList input[data-char-id="male"]');
@@ -1604,7 +1626,7 @@ async function waitForTarget(deadlineMs = 25000) {
       cm.setScale('male', 5);
       const grown = Number((male.graph.root.scale.x / base).toFixed(2));
       d.panelController.posing.undo();
-      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      await window.__testNextFrames(2);
       const undone = Number((male.graph.root.scale.x / base).toFixed(2));
       const slider = document.querySelector('#poseCharList input[data-char-id="male"]');
       const sliderVal = Number(slider?.value);
@@ -1664,11 +1686,11 @@ async function waitForTarget(deadlineMs = 25000) {
       cm.setScale('male', 5);
       const evUndo = new KeyboardEvent('keydown', { key: 'z', ctrlKey: true, bubbles: true, cancelable: true });
       window.dispatchEvent(evUndo);
-      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      await window.__testNextFrames(2);
       const undone = Number((male.graph.root.scale.x / base).toFixed(2));
       const evRedo = new KeyboardEvent('keydown', { key: 'z', ctrlKey: true, shiftKey: true, bubbles: true, cancelable: true });
       window.dispatchEvent(evRedo);
-      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      await window.__testNextFrames(2);
       const redone = Number((male.graph.root.scale.x / base).toFixed(2));
       cm.setScale('male', 1, { noHistory: true });
       out.undoRedo = undone === 1 && redone === 5;

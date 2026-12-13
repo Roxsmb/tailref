@@ -3706,6 +3706,10 @@ function inkEditorBeginPaint(event, local, pending) {
 
   const layer = inkEditorResolvePaintLayer();
   if (!layer || layer.locked) return false;
+  if (!inkLayerStrokeCapacityAvailable(layer)) {
+    inkShowLayerStrokeLimitNotice();
+    return false;
+  }
   if (tool === 'fill' && layer.kind !== 'attached') {
     if (typeof showProjectNotice === 'function') {
       showProjectNotice('The paint bucket currently works only on image-linked layers.', 3200);
@@ -5366,8 +5370,9 @@ function inkEditorCommitStroke() {
 
   if (typeof inkPushUndoStroke === 'function') inkPushUndoStroke(layer, stroke);
   else if (typeof pushUndo === 'function') pushUndo();
+  /* Kota vuruş başında uygulanır; önceki kaynak vuruşlar commit sırasında
+     sessizce budanmaz (rebuild/undo/save aynı kayıtları kullanır). */
   layer.strokes.push(stroke);
-  if (layer.strokes.length > 5000) layer.strokes.splice(0, layer.strokes.length - 5000);
 
   // FAZ 1B (Layer Mask): maskeli katmanda artımlı yama maskeyi iki kez
   // çarpar (tuval pikselleri zaten maskeli). Kaynak vuruşlardan tam

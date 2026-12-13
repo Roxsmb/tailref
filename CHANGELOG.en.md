@@ -7,6 +7,118 @@ the project changelog in [`CHANGELOG.md`](CHANGELOG.md) is kept in Turkish.
 
 Add a `## [X.Y.Z] — YYYY-MM-DD` section here for every release.
 
+## [1.4.6] — 2026-12-13
+
+### Added — Video references
+
+- **Video is now a board item:** import MP4, M4V, MOV, WebM, MKV, AVI, WMV,
+  FLV, MPEG and 3GP through the import menu, drag and drop, or clipboard
+  paste. Videos support selection, moving, deletion, duplication, layering
+  and aspect-preserving resize like other board items.
+- **YouTube-style player:** double-click plays the video and docks its
+  controls to the bottom edge of the item. The controls fade out after the
+  pointer rests and return as soon as it reaches the video. They provide
+  play/pause, a seek timeline, `d:dd:ff` time display, frame stepping,
+  ±5 seconds, Shift+arrow for ±1 second, speed, volume, mute, optional
+  looping and video zoom. A second double-click or Esc closes the focused
+  player; drawing on the board, selecting another item or duplicating one no
+  longer stops playback. Up to six videos can play at once, each keeping its
+  own decoder while the most recently focused video owns the control bar and
+  keyboard shortcuts; beyond the cap the least recently focused video stops.
+  No separate window or modal is opened.
+- **Redesigned video settings:** the overflow button in the control bar opens
+  a labelled panel grouped into Playback, View and Frame sections, collecting
+  speed, frame stepping, loop, zoom, poster and the new frame action in one
+  place. Near the top edge the panel opens below the bar; it also flips below
+  the main toolbar and clamps its height in short windows.
+- **Add the current frame to the board:** a dedicated action captures the
+  playing video's current frame as a PNG image and places it to the right of
+  the source video; setting the current frame as the poster stays a separate
+  action.
+- **Native playback plus a safe proxy:** compatible MP4/M4V/MOV/WebM files
+  play natively after a full codec-string check. Other videos are converted
+  in the main process to an H.264/yuv420p/AAC MP4 proxy. Resolution and FPS
+  are preserved, with only oversized sources capped to a 1920-pixel long
+  edge. Transcoding has a queue, progress and cancellation.
+- **Managed media storage:** originals live under `<userData>/Media` with a
+  SHA-256 content id. Proxies and posters use the same id and are regenerated
+  from the original when missing. The renderer never receives a filesystem
+  path; media is served from the same-origin `/__media/` route with Range/206
+  support.
+- **Poster, zoom and persistence:** the first frame or a user-selected frame
+  becomes the poster. Video zoom (100–800%), fit, drag-to-pan and reset are
+  independent of board zoom. Source id, geometry, speed, volume, mute, loop,
+  zoom and pan are optional `.tail` fields and participate in undo/redo;
+  playback position is never persisted. Existing `.tail` files open without
+  migration.
+- **Missing-source repair:** if the managed media folder is unavailable, the
+  item reports that it cannot play and can be relinked without losing its
+  board identity.
+- **Bundled ffmpeg/ffprobe:** media validation and conversion use packaged
+  binaries for the target platform, so no system installation is required.
+  They run only in the main process, without a shell and with fixed argument
+  arrays. Electron sandbox, fuses and CSP remain intact; media access is
+  limited to `media-src 'self'`.
+- **Localization and tests:** every video string and shortcut help entry is
+  available in all 10 languages. New gates cover formats, hash caching,
+  cancellation, queueing, byte ranges, multiple sessions and the LRU cap,
+  frame capture, undo and packaged playback/seeking.
+
+### Fixed — Stability
+
+- **Ink stroke caps:** cap source data is preserved through board and editor
+  paths, with the mask exception kept separate.
+- **PoseLibrary resilience:** missing stores, empty probes, late connections
+  and migration races no longer leave the library stuck or overwrite the
+  user's empty list.
+- **State database migration:** failed copies keep the source intact, existing
+  destinations are not overwritten, and connection errors are not cached
+  permanently.
+- **ffmpeg transcode flag:** the bundled ffmpeg 6.1.1 rejects an explicit
+  `-autorotate` flag, which made every proxy-only container and poster
+  generation fail with `video-error-transcode`. The flag is removed;
+  autorotation is on by default, so rotation metadata is still honored.
+  Video torture passes 131/131 and the packaged Windows proxy/poster smoke
+  passes 7/7.
+- **Consecutive video imports:** differently sized videos were placed at the
+  exact same centre, covering each other so the newest import looked missing.
+  A new item is now moved to the nearest free spot using its real size; when
+  no fully visible spot exists, the view zooms out so every item stays usable.
+- **FLV/MPEG poster generation:** the default poster no longer uses a
+  redundant `-ss 0`, which could return success with zero frames for FLV
+  streams starting at 25 ms. JPEG posters now use full-range `yuvj420p`.
+- **Video lifecycle races:** a failed re-import no longer deletes an existing
+  source, and a manifest write failure is not reported as a successful import.
+  Import completion is applied to the live item after undo/delete/redo. Proxy
+  IPC responses and terminal job events are accepted only by their owning
+  playback session; starting-state cancellation and double finalization are
+  prevented. Poster writes are serialized per asset and poster HTTP responses
+  use `no-store`.
+- **Board export:** video items render their poster or the open player's
+  current frame, including video zoom/pan, in PNG exports and the detached
+  reference panel instead of being treated as empty text.
+- **Offline Flatpak build:** npm cache sources cover the new dependencies; the
+  ffmpeg binary has a separate SHA-256-pinned source and its network install
+  script is skipped during the offline build.
+- **Package verification:** `verify-package` now checks that ffmpeg and
+  ffprobe are present under `app.asar.unpacked` and have the correct binary
+  format and CPU architecture for the target platform. The macOS jobs now run
+  each architecture on its native runner, so the packaged media tools match
+  the app instead of carrying the build host's architecture.
+- **Windows icons:** the NSIS installer points Start menu and desktop
+  shortcuts, the taskbar AUMID and the running window at
+  `resources\icon.ico`. Setup also repairs the `.tail` ProgId `DefaultIcon`
+  registration to the TailRef icon and refreshes Explorer.
+
+### Known limitations (1.4.6)
+
+- `win.signAndEditExecutable` stays off because of B9. The icon embedded in
+  `TailRef Studio.exe` and the executable inside the portable package still
+  show the Electron logo. Shortcuts, the taskbar, the window and the `.tail`
+  association installed by the NSIS Setup use the TailRef icon. The safe
+  rcedit experiment is tracked in
+  [`WINDOWS_ICON_TEST.md`](docs/WINDOWS_ICON_TEST.md).
+
 ## [1.4.5] — 2026-12-08
 
 ### Fixed — 3D posing: first drag, rig integrity and bone binding

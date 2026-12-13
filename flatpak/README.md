@@ -48,9 +48,15 @@ node ../scripts/fix-flatpak-sources.js
 Without it, a manifest generated on Windows creates directories whose names
 contain literal backslashes.
 
+`ffmpeg-sources.json` is pinned separately because `ffmpeg-static` normally
+downloads its executable in an npm install script. Offline builds run
+`npm ci --ignore-scripts`, then decompress this pinned binary into
+`node_modules/ffmpeg-static/ffmpeg`. When `ffmpeg-static` is upgraded, update
+the matching release URL and SHA-256 in that file as well.
+
 ## Tag
 
-`com.tailref.studio.yml` points at `tag: v1.4.4`, the first tag that contains
+`com.tailref.studio.yml` points at `tag: v1.4.6`; that release must contain
 `build/icon.png`, `build/linux/` and this directory (v1.4.2 predates them).
 Update `tag:` and the AppStream `<release>` entry when a newer release is
 tagged, and regenerate `generated-sources.json` from the same commit.

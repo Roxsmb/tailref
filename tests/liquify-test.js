@@ -83,7 +83,20 @@ const check = (name, ok, detail = '') => {
   if (!page) throw new Error('pencere açılmadı');
   const ws = new WebSocket(page.webSocketDebuggerUrl);
   await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
-  await sleep(4000);
+  /* Sabit 4 sn yerine uygulamanın gerçekten hazır olmasını bekle: yüklü
+     makinede kalıcılık/DB açılışı gecikince denek öğe geç yükleme
+     tarafından siliniyor ve karşılama penceresi sonradan açılıyordu. */
+  const appDeadline = Date.now() + 30000;
+  let appOk = false;
+  while (Date.now() < appDeadline) {
+    try {
+      appOk = await evaluate(ws,
+        "typeof appReady !== 'undefined' && appReady === true");
+    } catch { appOk = false; }
+    if (appOk) break;
+    await sleep(300);
+  }
+  if (!appOk) throw new Error('uygulama hazır olmadı (appReady)');
 
   await send(ws, 'Emulation.setDeviceMetricsOverride',
     { width: 1500, height: 940, deviceScaleFactor: 1, mobile: false });

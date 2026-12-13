@@ -4873,6 +4873,51 @@ async function canvasesReady(ws) {
       p3.pathPlain === true && p3.pathSpeed === false,
       `yol ${p3.pathPlain} → ${p3.pathSpeed}`);
 
+    const strokeCap = JSON.parse(await evaluate(ws, `(() => {
+      const ink = inkState();
+      inkCancelStroke();
+      const prevActive = ink.activeLayerId;
+      const prevAuto = ink.autoAttach;
+      const prevMaskEdit = ink.maskEditId;
+      if (inkRuntime.imageScopeId) inkExitImageScope();
+      ink.autoAttach = false;
+      const layer = inkMakeLayer({ kind: 'global', plane: 'above', name: 'Stroke cap test' });
+      layer.strokes = Array.from({ length: INK_LAYER_STROKE_LIMIT }, (_, i) => ({
+        id: 'cap_' + i, kind: 'stroke', tool: 'brush', points: [{ x: i, y: 0 }],
+      }));
+      ink.layers.push(layer);
+      ink.activeLayerId = layer.id;
+      const rect = stage.getBoundingClientRect();
+      const event = {
+        pointerType: 'pen', pressure: 0.5,
+        clientX: rect.left + rect.width / 2,
+        clientY: rect.top + rect.height / 2,
+        timeStamp: performance.now(), tiltX: 0, tiltY: 0,
+      };
+      const began = inkBeginFreehand(event, 'brush', screenToWorld({
+        x: event.clientX, y: event.clientY,
+      }));
+      const preserved = layer.strokes.length === INK_LAYER_STROKE_LIMIT &&
+        layer.strokes[0].id === 'cap_0' && !began && !inkPointer;
+      const maskLayer = {
+        id: 'cap_mask', kind: 'attached', mask: { src: 'data:image/png;base64,AA==' },
+        strokes: layer.strokes,
+      };
+      ink.maskEditId = maskLayer.id;
+      const maskAllowed = inkLayerStrokeCapacityAvailable(maskLayer);
+      ink.maskEditId = 'another-layer';
+      const normalBlocked = !inkLayerStrokeCapacityAvailable(maskLayer);
+      ink.maskEditId = prevMaskEdit;
+      inkRemoveLayer(layer.id);
+      ink.activeLayerId = prevActive;
+      ink.autoAttach = prevAuto;
+      return JSON.stringify({ preserved, maskAllowed, normalBlocked, count: layer.strokes.length });
+    })()`));
+    check('vuruş kotası eski kayıtları silmeden yeni vuruşu durduruyor',
+      strokeCap.preserved && strokeCap.maskAllowed && strokeCap.normalBlocked &&
+      strokeCap.count === 5000,
+      `kayıt=${strokeCap.count} · maske=${strokeCap.maskAllowed} · normalEngel=${strokeCap.normalBlocked}`);
+
     // ---------------------------------------------------------------
     // 18) P2: gerçek çift fırça ucu (ikinci `samp` bitmap'i)
     // ---------------------------------------------------------------

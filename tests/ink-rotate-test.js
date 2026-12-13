@@ -76,7 +76,7 @@ const check = (name, ok, detail = '') => {
   const env = { ...process.env, TailRef_USER_DATA: userData, TailRef_PORT: String(APP_PORT) };
   delete env.ELECTRON_RUN_AS_NODE;
   const app = spawn(EXE, ['.', `--remote-debugging-port=${PORT}`,
-    '--disable-gpu', '--no-sandbox'], { cwd: ROOT, env, stdio: 'ignore' });
+    '--no-sandbox'], { cwd: ROOT, env, stdio: 'ignore' });
   let page = null; const deadline = Date.now() + 40000;
   while (Date.now() < deadline && !page) {
     try {
@@ -88,13 +88,38 @@ const check = (name, ok, detail = '') => {
   if (!page) throw new Error('pencere açılmadı');
   const ws = new WebSocket(page.webSocketDebuggerUrl);
   await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
-  await sleep(4000);
+  /* Sabit 4 sn yerine uygulamanın gerçekten hazır olmasını bekle; yüklü
+     makinede kalıcılık/DB açılışı gecikince ilk tıklamalar kayboluyordu. */
+  const readyDeadline = Date.now() + 30000;
+  let ready = false;
+  while (Date.now() < readyDeadline) {
+    try {
+      ready = await evaluate(ws,
+        '!!(window.__tailrefWorkspace && window.__tailrefWorkspace.ready)');
+    } catch { ready = false; }
+    if (ready) break;
+    await sleep(300);
+  }
+  if (!ready) throw new Error('uygulama hazır olmadı');
+  await sleep(600);
 
   await send(ws, 'Emulation.setDeviceMetricsOverride',
     { width: 1500, height: 940, deviceScaleFactor: 1, mobile: false });
   await sleep(600);
   await evaluate(ws, `(async () => { const w = document.getElementById('persistenceWelcome'); if (w && !w.hidden) { if (typeof closePersistenceWelcome === 'function') closePersistenceWelcome('auto'); } })()`);
   await sleep(900);
+  /* Taze profil açılışında kendiliğinden açılabilen "yeni tuval" penceresi
+     üstte kalırsa işaretçi olaylarını yutar; denek görseli doğrudan
+     tahtaya eklendiği için pencereyi kapat. */
+  await evaluate(ws, `(() => {
+    const m = document.getElementById('newCanvasModal');
+    if (m && !m.hidden) {
+      if (typeof newCanvasClose === 'function') newCanvasClose();
+      else m.hidden = true;
+    }
+    return true;
+  })()`);
+  await sleep(200);
 
   // ---- Denek görüntü + modal editör açılışı (ink-smoke yolu) -----
   const opened = await evaluate(ws, `(async () => {

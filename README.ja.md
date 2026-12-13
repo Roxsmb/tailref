@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/Roxsmb/tailref/releases/latest"><img alt="Windows、Linux、macOS 用 TailRef Studio のダウンロード" src="https://img.shields.io/badge/Download-Windows%20%7C%20Linux%20%7C%20macOS-2F6FB0?style=for-the-badge&logo=linux&logoColor=white"></a>
-  <a href="https://github.com/Roxsmb/tailref/releases/latest"><img alt="最新バージョン 1.4.5" src="https://img.shields.io/badge/version-1.4.5-1F6FEB?style=for-the-badge"></a>
+  <a href="https://github.com/Roxsmb/tailref/releases/latest"><img alt="最新バージョン 1.4.6" src="https://img.shields.io/badge/version-1.4.6-1F6FEB?style=for-the-badge"></a>
   <a href="LICENSE"><img alt="ライセンス：GPL-3.0-or-later" src="https://img.shields.io/badge/license-GPL--3.0--or--later-2F6FB0?style=for-the-badge"></a>
   <a href="https://tailref.github.io/"><img alt="TailRef Studio のウェブサイト" src="https://img.shields.io/badge/website-tailref.github.io-2F6FB0?style=for-the-badge&logo=githubpages&logoColor=white"></a>
   <a href="https://www.buymeacoffee.com/roxsmb"><img alt="コーヒーをおごって支援" src="https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black"></a>
@@ -15,7 +15,7 @@
 <h1 align="center">TailRef Studio</h1>
 
 <p align="center">
-  <strong>リファレンスを集めて、その上に描き、3D でポーズをとる。</strong><br>
+  <strong>リファレンスを集め、動画を再生し、その上に描いて、3D でポーズ。</strong><br>
   Windows 10/11、Linux x64、macOS（Apple silicon および Intel）で無料 · アカウント不要、クラウド不要、テレメトリーなし。
 </p>
 
@@ -87,7 +87,15 @@ TailRef は、リファレンスをもとに制作するアーティストのた
 <a id="feature-showcase"></a>
 ## 機能紹介
 
-TailRef 1.4.1 で録画し、再生速度を上げた 8 本の短いクリップです。すべてのフレームが実際のアプリケーションで、モックアップもストック映像もありません。
+TailRef 1.4.1 から 1.4.6 までに録画した 9 本の短いクリップです。すべてのフレームが実際のアプリケーションで、モックアップもストック映像もありません。
+
+### 最大 6 本の動画リファレンスを同時再生
+
+MP4、WebM、MKV クリップをボードにドロップすると、最大 6 本まで一緒に再生できます。シーク、ループ、ミュート、フレーム送りを使い、現在のフレームをそのままキャンバスに取り込めます。
+
+![TailRef ボードで 6 本の Big Buck Bunny 動画を同時再生しているところ](assets/demos/video-playback.gif)
+
+> デモクリップ：*Big Buck Bunny* © Blender Foundation、[CC-BY 3.0](https://creativecommons.org/licenses/by/3.0/)。
 
 ### 01 — アプリを離れずにリファレンスを集める
 
@@ -99,7 +107,7 @@ TailRef 1.4.1 で録画し、再生速度を上げた 8 本の短いクリップ
 
 内蔵の 2 体マネキン（Girl と Boy）を使います。IK とギズモでボーンを動かし、Maya または Blender のナビゲーションでオービットし、カメラ、ライティングリグ、HDR 環境を設定できます。ビューティー、アルファ、デプス、ノーマル、ワイヤーフレームのパスを最大 8K でキャプチャし、リファレンスボードに直接送れます。
 
-> カスタムの FBX/GLTF/OBJ インポートは 1.4.5 では利用できません。同梱のマネキンがサポート対象の 3D キャラクターです。
+> カスタムの FBX/GLTF/OBJ インポートは 1.4.6 では利用できません。同梱のマネキンがサポート対象の 3D キャラクターです。
 
 ![Pose3D のマネキンリグ、ポーズライブラリ、キャプチャダイアログ](assets/demos/pose3d.gif)
 
@@ -144,6 +152,7 @@ TailRef 1.4.1 で録画し、再生速度を上げた 8 本の短いクリップ
 | 分野 | 内容 |
 |---|---|
 | **リファレンスボード** | 無限キャンバス、ドラッグ＆ドロップ、貼り付けと複数ファイルのインポート、移動／拡大縮小／回転／トリミング、グリッドとスタックのレイアウト、グループ、ロック、Z オーダー、テキストメモ、リンクアイテム、復元可能なゴミ箱、画像インスペクター、パレット抽出。 |
+| **動画リファレンス** | MP4、M4V、MOV、WebM、MKV、AVI、WMV、FLV、MPEG、3GP。ネイティブまたは H.264/AAC プロキシ再生、キャッシュされたポスター、自動非表示付きの YouTube 風映像内コントロールとフレーム送り、動画独自のズーム／パン。複数の動画を同時再生でき、グループ化された設定パネルから現在のフレームを PNG としてボードに追加できます。 |
 | **画像エディター** | 任意の数のリファレンスを選択してまとめて編集：彩度、明るさ、コントラスト、暖色度、不透明度、90° 回転、反転、トリミングプリセットと自由トリミング、パレット抽出。 |
 | **描画** | ブラシ、鉛筆、消しゴム、塗りつぶし、グラデーション、スマッジ、リキファイ、図形、テキスト、スポイト、矩形選択と投げ縄選択、筆圧と傾き、手ブレ補正、間隔と硬さ、対称、図形スナップ、ラジアルツールメニュー。 |
 | **レイヤー＆FX** | マスク、ブレンドモード、グループを備えたレイヤー、領域対応の元に戻す／やり直し、プリセットとビフォー／アフタープレビュー付きのポストプロセス FX スタック、Web Worker と任意の GL ダブ処理を用いたタイルベースのキャンバス。 |
@@ -257,8 +266,8 @@ Get-FileHash .\Windows-TailRef-<version>-Portable.exe -Algorithm SHA256
 ```
 
 ```bash
-sha256sum Linux-TailRef-1.4.5-x86_64.AppImage
-shasum -a 256 macOS-TailRef-1.4.5-arm64.dmg     # macOS
+sha256sum Linux-TailRef-1.4.6-x86_64.AppImage
+shasum -a 256 macOS-TailRef-1.4.6-arm64.dmg     # macOS
 sha256sum -c SHA256SUMS.txt --ignore-missing   # the files you downloaded
 ```
 
@@ -363,7 +372,7 @@ TailRef は Windows 10/11、Linux x86_64（AppImage、deb、rpm）、macOS 12 �
 <a id="roadmap"></a>
 ## ロードマップ
 
-TailRef 1.4.5 が現在のリリースです。当面の作業は次のとおりです：
+TailRef 1.4.6 が現在のリリースです。当面の作業は次のとおりです：
 
 - インクエンジンの仕上げと、[`docs/INK_STATUS.md`](docs/INK_STATUS.md) で追跡されている残りの同等性項目。
 - 現在既知のギャップであるマジックワンド選択ツール。
@@ -392,8 +401,8 @@ npm start
 `npm start` はレンダラーバンドルを再生成し、Electron を起動します。生成される `src/renderer/app.js` は `src/renderer/core/*.js` からビルドされます。手で編集しないでください。
 
 ```bash
-npm run gates        # fast chain: 31 pure gates
-npm run gates:full   # full chain: 86 gates (Electron + CDP, slow)
+npm run gates        # fast chain: 33 pure gates
+npm run gates:full   # full chain: 88 gates (Electron + CDP, slow)
 npm run build:portable
 npm run build:setup
 npm run build:linux  # AppImage + deb + rpm (Linux host)

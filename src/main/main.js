@@ -16,9 +16,11 @@ const { normalizeExternalUrl } = require('./external-links');
 const ipcGuard = require('./ipc-guard');
 const {
   isTailFilePath,
+  isAbsoluteLocalPath,
   normalizeExportDir,
   isAllowedExportDir,
 } = require('./path-policy');
+const { MediaLibrary } = require('./media-library');
 
 /* Ana-süreç diyalog yerelleştirmesi (dil renderer'dan gelir). */
 const dialogL10n = require('./dialog-l10n');
@@ -217,6 +219,7 @@ if (!userDataOverride) {
 /* MIME tablosu ve dosya sunumu static-server.js içinde. */
 
 let win  = null;
+let mediaLibrary = null;
 let winFullscreen = false;
 /* Ayrı panel pencerelerinin tek yetkili yöneticisi (panel-window-manager.js).
    Örnek, tüm yardımcı fonksiyonlar tanımlandıktan sonra oluşturulur. */
@@ -1878,6 +1881,105 @@ ipcGuard.handle(ipcMain, 'open-archive', () => {
 });
 
 
+/* ---------------- video referansları ----------------
+   Tüm medya işlemleri ana süreçte kalır. Renderer yalnızca içerik-hash
+   kimliği, güvenli meta ve aynı origin'deki /__media/... adresini görür;
+   hiçbir dosya sistemi yolu renderer'a dönmez. */
+function mediaRoot() {
+  return path.join(app.getPath('userData'), 'Media');
+}
+
+async function initMediaLibrary() {
+  if (mediaLibrary) return mediaLibrary;
+  const library = new MediaLibrary({
+    root: mediaRoot(),
+    resourcesPath: app.isPackaged ? process.resourcesPath : '',
+    logger: console,
+    onEvent: payload => {
+      if (!win || win.isDestroyed()) return;
+      try { win.webContents.send('video-job', payload); } catch { /* pencere kapanıyor */ }
+    },
+  });
+  try {
+    await library.init();
+    mediaLibrary = library;
+  } catch (error) {
+    console.warn('[video] media library could not start:', error && error.message);
+    mediaLibrary = null;
+  }
+  return mediaLibrary;
+}
+
+function videoLibraryError() {
+  return { ok: false, code: 'video-error-unavailable' };
+}
+
+ipcGuard.handle(ipcMain, 'video-config', () => {
+  if (!mediaLibrary) return { ...videoLibraryError(), config: null };
+  return { ok: true, config: mediaLibrary.getConfig() };
+});
+
+ipcGuard.handle(ipcMain, 'video-import-path', async (_event, filePath) => {
+  if (!mediaLibrary) return videoLibraryError();
+  /* Renderer'dan gelen yol güvenilmez: yalnızca yerel/mutlak yol kabul
+     edilir; UNC ve aygıt yolları reddedilir. */
+  if (!isAbsoluteLocalPath(filePath)) return { ok: false, code: 'video-error-path' };
+  try {
+    return await mediaLibrary.importFromPath(String(filePath).trim());
+  } catch (error) {
+    console.warn('[video] import failed:', error && error.message);
+    return { ok: false, code: 'video-error-io' };
+  }
+});
+
+ipcGuard.handle(ipcMain, 'video-import-bytes', async (_event, bytes, name) => {
+  if (!mediaLibrary) return videoLibraryError();
+  try {
+    return await mediaLibrary.importFromBytes(bytes, name);
+  } catch (error) {
+    console.warn('[video] byte import failed:', error && error.message);
+    return { ok: false, code: 'video-error-io' };
+  }
+});
+
+ipcGuard.handle(ipcMain, 'video-status', async (_event, assetId) => {
+  if (!mediaLibrary) return videoLibraryError();
+  try {
+    return await mediaLibrary.assetStatus(assetId);
+  } catch {
+    return { ok: false, code: 'video-error-io' };
+  }
+});
+
+ipcGuard.handle(ipcMain, 'video-proxy', async (_event, assetId) => {
+  if (!mediaLibrary) return videoLibraryError();
+  try {
+    return await mediaLibrary.requestProxy(assetId);
+  } catch (error) {
+    console.warn('[video] proxy failed:', error && error.message);
+    return { ok: false, code: 'video-error-transcode' };
+  }
+});
+
+ipcGuard.handle(ipcMain, 'video-set-poster', async (_event, assetId, seconds) => {
+  if (!mediaLibrary) return videoLibraryError();
+  try {
+    return await mediaLibrary.setPoster(assetId, Number(seconds) || 0);
+  } catch (error) {
+    console.warn('[video] poster failed:', error && error.message);
+    return { ok: false, code: 'video-error-transcode' };
+  }
+});
+
+ipcGuard.handle(ipcMain, 'video-cancel', async (_event, jobId) => {
+  if (!mediaLibrary) return false;
+  try {
+    return await mediaLibrary.cancel(String(jobId || ''));
+  } catch {
+    return false;
+  }
+});
+
 /* ---------------- yaşam döngüsü ---------------- */
 const gotLock = app.requestSingleInstanceLock();
 
@@ -1905,7 +2007,12 @@ async function startServerWithRetry(attempts = 6, delayMs = 350) {
   let lastError = null;
   for (let i = 0; i < attempts; i++) {
     try {
-      srv = await startStaticServer({ root: ROOT, port: PORT, host: HOST });
+      srv = await startStaticServer({
+        root: ROOT,
+        port: PORT,
+        host: HOST,
+        mediaHandler: (req, res) => (mediaLibrary ? mediaLibrary.handleRequest(req, res) : false),
+      });
       return srv;
     } catch (e) {
       lastError = e;
@@ -1967,6 +2074,8 @@ if (!gotLock) {
     registerArtStation({ isTest: TEST_ENV });
     installGuestGuards({ isTest: TEST_ENV });
 
+    await initMediaLibrary();
+
     try {
       await startServerWithRetry();
     } catch (e) {
@@ -2006,6 +2115,7 @@ if (!gotLock) {
 
   app.on('before-quit', () => {
     if (updateManager) { try { updateManager.stop(); } catch { /* sessiz */ } }
+    try { if (mediaLibrary) mediaLibrary.dispose(); } catch { /* sessiz */ }
     try { backupInspector.dispose(); } catch { /* sessiz */ }
     finishInstallHandshake(false);
     // Yükleme sürerken pencereleri kapatmak Electron'da iç bir kapanış

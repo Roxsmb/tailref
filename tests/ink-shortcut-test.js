@@ -61,7 +61,18 @@ const failNoExit = () => { results.failcnt = (results.failcnt || 0) + 1; };
   if (!page) throw new Error('pencere açılmadı');
   const ws = new WebSocket(page.webSocketDebuggerUrl);
   await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
-  await sleep(4000);
+  /* Sabit 4 sn yerine appReady: yüklü makinede kalıcılık/DB açılışı
+     gecikirse modeDrawBtn ve modal yarışı ilk koşuyu boşa düşürür. */
+  const readyDeadline = Date.now() + 45000;
+  let ready = false;
+  while (Date.now() < readyDeadline) {
+    try {
+      ready = await evaluate(ws, "typeof appReady !== 'undefined' && appReady === true");
+    } catch { ready = false; }
+    if (ready) break;
+    await sleep(350);
+  }
+  if (!ready) throw new Error('uygulama hazır olmadı');
 
   /* --- giriş: welcome kapat → çizim moduna geç (modal varsa tuval kur).
      Welcome diyaloğu init() sonrası asenkron açılır; yavaş yüklemde
@@ -83,35 +94,17 @@ const failNoExit = () => { results.failcnt = (results.failcnt || 0) + 1; };
     }
     return false;
   })()`);
-  await sleep(900);
+  await sleep(300);
   await evaluate(ws, `document.getElementById('modeDrawBtn')?.click()`);
-  await sleep(900);
-  let boot = await evaluate(ws, `(() => {
-    if (document.body.classList.contains('mode-draw')) return 'draw';
-    const modal = document.getElementById('newCanvasModal');
-    if (modal && !modal.hidden) {
-      const wEl = document.getElementById('newCanvasW');
-      const hEl = document.getElementById('newCanvasH');
-      const nameEl = document.getElementById('newCanvasName');
-      if (wEl && !wEl.value) wEl.value = '800';
-      if (hEl && !hEl.value) hEl.value = '600';
-      if (nameEl && !nameEl.value) nameEl.value = 'Kısayol Tuvali';
-      const form = document.getElementById('newCanvasForm');
-      const submit = form?.querySelector('button[type="submit"], .pwPrimary, button:not([type="button"])')
-        || document.getElementById('newCanvasCreate');
-      if (submit) submit.click(); else if (form) form.requestSubmit();
-      return 'submitted';
-    }
-    return 'unknown';
-  })()`);
-  /* Unknown ise bir kez daha dene: modeDrawBtn click diyalog yarışına
-     denk gelebilir; welcome kapalıyken tekrar güvenli. */
-  for (let i = 0; i < 3 && boot === 'unknown'; i++) {
-    await sleep(700);
-    await evaluate(ws, `document.getElementById('modeDrawBtn')?.click()`);
-    await sleep(900);
-    boot = await evaluate(ws, `(() => {
-      if (document.body.classList.contains('mode-draw')) return 'draw';
+  /* Draw veya yeni-tuval modalı hangisi önce gelirse onu işle; sabit
+     sleep/submit yerine gerçek editör açılışını bekle. */
+  let boot = 'unknown';
+  let inDraw = false;
+  const drawDeadline = Date.now() + 20000;
+  while (Date.now() < drawDeadline && !inDraw) {
+    boot = await evaluate(ws, `(async () => {
+      if (document.body.classList.contains('mode-draw') &&
+          (typeof inkEditorIsOpen !== 'function' || inkEditorIsOpen())) return 'draw';
       const modal = document.getElementById('newCanvasModal');
       if (modal && !modal.hidden) {
         const wEl = document.getElementById('newCanvasW');
@@ -126,11 +119,12 @@ const failNoExit = () => { results.failcnt = (results.failcnt || 0) + 1; };
         if (submit) submit.click(); else if (form) form.requestSubmit();
         return 'submitted';
       }
+      document.getElementById('modeDrawBtn')?.click();
       return 'unknown';
     })()`);
+    inDraw = boot === 'draw';
+    if (!inDraw) await sleep(500);
   }
-  await sleep(1500);
-  let inDraw = await evaluate(ws, `document.body.classList.contains('mode-draw') && (typeof inkEditorIsOpen !== 'function' || inkEditorIsOpen())`);
   check('çizim moduna giriş (modal yolu dahil)', !!inDraw, `yol=${boot}`);
 
   if (inDraw) {

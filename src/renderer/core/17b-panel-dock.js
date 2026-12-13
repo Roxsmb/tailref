@@ -638,22 +638,37 @@ function handleDetachedPanelClosed(data) {
     prepareFloatingPanel(panel);
     raiseFloatingPanel(panel);
     if (dockScroll) {
+      /* Kapanış anındaki ana kopya değerleri: geri yükleme yalnız bunlar
+         değişmediyse uygulanır. Kullanıcı dock'tan sonra kaydırırsa onun
+         yeni konumu zamanlanmış tekrarlarla ezilmez. */
+      const baseline = new Map();
+      for (const id of Object.keys(dockScroll)) {
+        const el = document.getElementById(id);
+        if (el) baseline.set(id, { top: el.scrollTop, left: el.scrollLeft });
+      }
       const restore = () => {
         for (const [id, pos] of Object.entries(dockScroll)) {
           const el = document.getElementById(id);
           if (!el) continue;
+          const base = baseline.get(id);
+          const atTarget = el.scrollTop === pos.top && el.scrollLeft === pos.left;
+          const atBaseline = !!base && el.scrollTop === base.top && el.scrollLeft === base.left;
+          /* Layout kırpması tabana döndüyse hedefi tekrar uygula; arada
+             farklı bir değer varsa bu kullanıcı müdahalesidir, ezme. */
+          if (!atTarget && !atBaseline) continue;
           if (Number.isFinite(pos.top)) el.scrollTop = pos.top;
           if (Number.isFinite(pos.left)) el.scrollLeft = pos.left;
         }
       };
       /* Panel boyutu/gösterimi oturmadan kaydırma ataması kırpılabilir.
-         Bir sonraki kare ve kısa düzen kontrolünde geri yüklemeyi tekrar dene. */
-      requestAnimationFrame(() => {
-        restore();
-        requestAnimationFrame(restore);
-        setTimeout(restore, 120);
-        setTimeout(restore, 250);
-      });
+         Bir sonraki kare ve kısa düzen kontrolünde geri yüklemeyi tekrar dene.
+         rAF (Wayland/Electron'da bazen durur) tek kapı olmasın: zamanlayıcılar
+         bağımsız çalışır; restore idempotent olduğundan tekrarlar zararsızdır. */
+      restore();
+      if (typeof requestAnimationFrame === 'function') requestAnimationFrame(restore);
+      setTimeout(restore, 60);
+      setTimeout(restore, 120);
+      setTimeout(restore, 250);
     }
     /* Ayrı penceredeki oynatıcı kapandı; sesin kesilmemesi için ana
        penceredeki oynatıcı kaldığı yerden devam eder. */

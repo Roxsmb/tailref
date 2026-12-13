@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/Roxsmb/tailref/releases/latest"><img alt="نزّل TailRef Studio لأنظمة Windows وLinux وmacOS" src="https://img.shields.io/badge/Download-Windows%20%7C%20Linux%20%7C%20macOS-2F6FB0?style=for-the-badge&logo=linux&logoColor=white"></a>
-  <a href="https://github.com/Roxsmb/tailref/releases/latest"><img alt="أحدث إصدار 1.4.5" src="https://img.shields.io/badge/version-1.4.5-1F6FEB?style=for-the-badge"></a>
+  <a href="https://github.com/Roxsmb/tailref/releases/latest"><img alt="أحدث إصدار 1.4.6" src="https://img.shields.io/badge/version-1.4.6-1F6FEB?style=for-the-badge"></a>
   <a href="LICENSE"><img alt="الترخيص: GPL-3.0-or-later" src="https://img.shields.io/badge/license-GPL--3.0--or--later-2F6FB0?style=for-the-badge"></a>
   <a href="https://tailref.github.io/"><img alt="موقع TailRef Studio" src="https://img.shields.io/badge/website-tailref.github.io-2F6FB0?style=for-the-badge&logo=githubpages&logoColor=white"></a>
   <a href="https://www.buymeacoffee.com/roxsmb"><img alt="اشترِ لي قهوة" src="https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black"></a>
@@ -15,7 +15,7 @@
 <h1 align="center">TailRef Studio</h1>
 
 <p align="center">
-  <strong>اجمع المراجع. ارسم فوقها. اضبط الأوضاع ثلاثية الأبعاد.</strong><br>
+  <strong>اجمع المراجع. شغّل الفيديوهات. ارسم فوقها. اضبط الأوضاع ثلاثية الأبعاد.</strong><br>
   مجاني لأنظمة Windows 10/11 وLinux x64 وmacOS (Apple silicon وIntel) · بلا حساب، بلا سحابة، بلا تتبّع.
 </p>
 
@@ -96,8 +96,18 @@ TailRef مساحة عمل مكتبية للفنانين الذين يعملون 
 <a id="feature-showcase"></a>
 ## عرض الميزات
 
-ثمانية مقاطع قصيرة، سُجّلت من TailRef 1.4.1 وسُرّعت. كل إطار هو التطبيق الحقيقي
+تسعة مقاطع قصيرة، سُجّلت من TailRef 1.4.1 إلى 1.4.6. كل إطار هو التطبيق الحقيقي
 — بلا نماذج أولية ولا لقطات جاهزة.
+
+### شغّل حتى ستة مراجع فيديو في وقت واحد
+
+أفلِت مقاطع MP4 أو WebM أو MKV على اللوحة وشغّل حتى ستة مقاطع معًا. حرّك شريط
+التقدّم، وفعّل التكرار، واكتم الصوت، وتقدّم إطارًا بإطار، أو أضف الإطار الحالي
+مباشرة إلى القماش.
+
+![ستة فيديوهات Big Buck Bunny تُشغَّل معًا على لوحة TailRef](assets/demos/video-playback.gif)
+
+> مقطع تجريبي: *Big Buck Bunny* © Blender Foundation، [CC-BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 
 ### 01 — اجمع المراجع دون مغادرة التطبيق
 
@@ -114,7 +124,7 @@ IK والمقابض، ودُر حول المشهد بملاحة Maya أو Blende
 الإضاءة وبيئة HDR. التقط تمريرات beauty وalpha وdepth وnormal وwireframe بدقة
 تصل إلى 8K وأرسلها مباشرة إلى لوحة المراجع.
 
-> استيراد FBX/GLTF/OBJ المخصّص غير متاح في 1.4.5؛ المجسّم المرفق هو الشخصية
+> استيراد FBX/GLTF/OBJ المخصّص غير متاح في 1.4.6؛ المجسّم المرفق هو الشخصية
 > ثلاثية الأبعاد المدعومة.
 
 ![هيكل مجسّم Pose3D ومكتبة الأوضاع ونافذة الالتقاط](assets/demos/pose3d.gif)
@@ -172,6 +182,7 @@ IK والمقابض، ودُر حول المشهد بملاحة Maya أو Blende
 | المجال | ما تحصل عليه |
 |---|---|
 | **لوحة المراجع** | قماش لا نهائي، سحب وإفلات، لصق واستيراد متعدد الملفات، نقل/تكبير/تدوير/اقتصاص، تخطيطات شبكية ومكدّسة، مجموعات، قفل، ترتيب Z، ملاحظات نصية، عناصر روابط، سلة مهملات مع استعادة، مفتّش صور، استخراج لوحة ألوان. |
+| **مراجع الفيديو** | MP4 وM4V وMOV وWebM وMKV وAVI وWMV وFLV وMPEG و3GP؛ تشغيل أصلي أو عبر وكيل H.264/AAC، وملصقات مخزّنة مؤقتًا، وعناصر تحكم مدمجة بنمط YouTube مع خطوة إطار بإطار وإخفاء تلقائي، وتكبير/تحريك مستقل للفيديو. يمكن تشغيل عدة فيديوهات في وقت واحد، ولوحة إعدادات مجمّعة تتيح إضافة الإطار الحالي إلى اللوحة بصيغة PNG. |
 | **محرّر الصور** | حدّد أي عدد من المراجع وحرّرها معًا: التشبّع والسطوع والتباين والدفء والعتامة، والدوران 90°، والقلب، وإعدادات الاقتصاص والاقتصاص الحر، واستخراج لوحة الألوان. |
 | **الرسم** | فرشاة وقلم وممحاة ودلو طلاء وتدرّج وتمويه وإسالة؛ أشكال ونصوص وقطّارة ألوان؛ تحديد مستطيل ومغوّل؛ الضغط والإمالة والمثبّت والتباعد والصلابة؛ التماثل والتقاط الأشكال وقائمة أدوات دائرية. |
 | **الطبقات والتأثيرات** | طبقات بأقنعة وأوضاع دمج ومجموعات؛ تراجع/إعادة واعٍ بالمناطق؛ حزمة تأثيرات معالجة لاحقة بإعدادات مسبقة ومعاينة قبل/بعد؛ قماش قائم على البلاط مع Web Worker ومعالجة GL اختيارية. |
@@ -299,8 +310,8 @@ Get-FileHash .\Windows-TailRef-<version>-Portable.exe -Algorithm SHA256
 ```
 
 ```bash
-sha256sum Linux-TailRef-1.4.5-x86_64.AppImage
-shasum -a 256 macOS-TailRef-1.4.5-arm64.dmg     # macOS
+sha256sum Linux-TailRef-1.4.6-x86_64.AppImage
+shasum -a 256 macOS-TailRef-1.4.6-arm64.dmg     # macOS
 sha256sum -c SHA256SUMS.txt --ignore-missing   # الملفات التي نزّلتها
 ```
 
@@ -441,7 +452,7 @@ AppImage، أو بتنزيل صورة القرص الجديدة. راجع
 <a id="roadmap"></a>
 ## خارطة الطريق
 
-TailRef 1.4.5 هو الإصدار الحالي. العمل القريب:
+TailRef 1.4.6 هو الإصدار الحالي. العمل القريب:
 
 - صقل محرك الحبر وعناصر التكافؤ المتبقية المتتبّعة في
   [`docs/INK_STATUS.md`](docs/INK_STATUS.md)؛

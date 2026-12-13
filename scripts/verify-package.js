@@ -102,27 +102,50 @@ const archivePath = f => f.split('/').join(path.sep);
    `dist/mac-arm64/*.app/Contents/Resources` içinde olduğu için iki üst
    dizine bakmak yanıltıcıdır; platformu `dist/` altındaki çıktı dizininden
    okuruz. */
-function expectedFormat(archive) {
+function outputDirectoryName(archive) {
   const parts = path.resolve(archive).split(path.sep);
   const distIndex = parts.lastIndexOf('dist');
-  const dirName = distIndex >= 0 ? String(parts[distIndex + 1] || '').toLowerCase() : '';
+  return distIndex >= 0 ? String(parts[distIndex + 1] || '').toLowerCase() : '';
+}
+
+function expectedFormat(archive) {
+  const dirName = outputDirectoryName(archive);
   if (dirName.startsWith('win')) return 'pe';
   if (dirName.startsWith('linux')) return 'elf';
   if (dirName.startsWith('mac')) return 'macho';
   return null;
 }
 
-/* İlk baytlardan ikili biçim: PE (MZ), ELF, Mach-O. */
-function binaryFormat(head) {
-  if (head.length >= 2 && head[0] === 0x4d && head[1] === 0x5a) return 'pe';
-  if (head.length >= 4 && head[0] === 0x7f && head[1] === 0x45 &&
-      head[2] === 0x4c && head[3] === 0x46) return 'elf';
-  const magic = head.length >= 4 ? head.readUInt32BE(0) : 0;
-  if ([0xfeedface, 0xfeedfacf, 0xcefaedfe, 0xcffaedfe, 0xcafebabe].includes(magic)) {
-    return 'macho';
-  }
+function expectedVideoTools(archive) {
+  const dirName = outputDirectoryName(archive);
+  const executable = dirName.startsWith('win') ? '.exe' : '';
+  let ffprobePackage = '';
+  if (dirName.startsWith('win')) ffprobePackage = 'win32-x64';
+  else if (dirName.startsWith('linux')) ffprobePackage = 'linux-x64';
+  else if (dirName === 'mac-arm64') ffprobePackage = 'darwin-arm64';
+  else if (dirName.startsWith('mac')) ffprobePackage = 'darwin-x64';
+  if (!ffprobePackage) return [];
+  return [
+    ['ffmpeg', path.join('node_modules', 'ffmpeg-static', 'ffmpeg' + executable)],
+    ['ffprobe', path.join('node_modules', '@ffprobe-installer', ffprobePackage, 'ffprobe' + executable)],
+  ];
+}
+
+/* Paket hedefinin CPU mimarisi. Windows ve Linux yalnız x64 yayınlar;
+   macOS'ta `mac-arm64` arm64, `mac` (ve `mac-x64`) x64'tür. */
+function expectedArch(archive) {
+  const dirName = outputDirectoryName(archive);
+  if (dirName.startsWith('win') || dirName.startsWith('linux')) return 'x64';
+  if (dirName === 'mac-arm64') return 'arm64';
+  if (dirName.startsWith('mac')) return 'x64';
   return null;
 }
+
+const {
+  binaryFormat,
+  binaryArchitecture,
+  architectureMatches,
+} = require('./package-arch');
 
 (async () => {
   if (!fs.existsSync(ARCHIVE)) throw new Error('app.asar bulunamadı: ' + ARCHIVE);
@@ -161,15 +184,41 @@ function binaryFormat(head) {
   const nativePath = path.join(resourcesDir, 'app.asar.unpacked',
     'native', 'inkcore', 'build', 'Release', 'inkcore.node');
   const expected = expectedFormat(ARCHIVE);
+  const wantArch = expectedArch(ARCHIVE);
   if (!fs.existsSync(nativePath)) {
     console.log('OK   native/inkcore · yok (JS yedeği kullanılır)');
   } else if (!expected) {
     console.log('OK   native/inkcore · platform tanınmadı, biçim denetlenmedi');
   } else {
-    const actual = binaryFormat(fs.readFileSync(nativePath).subarray(0, 8));
-    const same = actual === expected;
+    const head = fs.readFileSync(nativePath).subarray(0, 4096);
+    const actual = binaryFormat(head);
+    const arch = binaryArchitecture(head, actual);
+    const same = actual === expected && architectureMatches(arch, wantArch);
     console.log(`${same ? 'OK  ' : 'FAIL'} native/inkcore · ${actual || 'bilinmeyen'}`
-      + ` (beklenen ${expected})`);
+      + `/${arch || 'bilinmeyen'} (beklenen ${expected}/${wantArch || 'herhangi'})`);
+    if (!same) fail += 1;
+  }
+
+  /* Video araçları paketin parçasıdır: asar içindeki bir executable doğrudan
+     spawn edilemeyeceği için iki ikili de app.asar.unpacked altında ve hedef
+     platform biçiminde olmalı. */
+  const videoTools = expectedVideoTools(ARCHIVE);
+  if (!videoTools.length) {
+    console.log('OK   video tools · platform tanınmadı, biçim denetlenmedi');
+  }
+  for (const [label, relative] of videoTools) {
+    const toolPath = path.join(resourcesDir, 'app.asar.unpacked', relative);
+    if (!fs.existsSync(toolPath)) {
+      console.log(`FAIL ${label} · app.asar.unpacked içinde yok: ${relative}`);
+      fail += 1;
+      continue;
+    }
+    const head = fs.readFileSync(toolPath).subarray(0, 4096);
+    const actual = binaryFormat(head);
+    const arch = binaryArchitecture(head, actual);
+    const same = (!expected || actual === expected) && architectureMatches(arch, wantArch);
+    console.log(`${same ? 'OK  ' : 'FAIL'} ${label} · ${actual || 'bilinmeyen'}`
+      + `/${arch || 'bilinmeyen'} · ${(fs.statSync(toolPath).size / (1024 * 1024)).toFixed(1)} MB`);
     if (!same) fail += 1;
   }
 

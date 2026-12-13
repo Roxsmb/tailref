@@ -61,7 +61,24 @@ const check = (name, ok, detail = '') => {
   if (!page) throw new Error('pencere açılmadı');
   const ws = new WebSocket(page.webSocketDebuggerUrl);
   await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
-  await sleep(4000);
+  /* Fare/odak olayları arka planda kalırsa mode-draw geçişi ve bar
+     ölçümleri ilk koşuda boşuna kırmızıya düşüyor. */
+  await send(ws, 'Page.bringToFront', {});
+  /* Sabit 4 sn yerine uygulamanın hazır olmasını bekle: kalıcılık/DB
+     açılışı gecikince karşılama penceresi testin kapatmasından SONRA
+     açılıyor ve görünmez bir örtü gibi işaretçi olaylarını yutuyordu. */
+  const readyDeadline = Date.now() + 30000;
+  let ready = false;
+  while (Date.now() < readyDeadline) {
+    try {
+      ready = await evaluate(ws,
+        '!!(window.__tailrefWorkspace && window.__tailrefWorkspace.ready)');
+    } catch { ready = false; }
+    if (ready) break;
+    await sleep(300);
+  }
+  if (!ready) throw new Error('uygulama hazır olmadı');
+  await sleep(600);
 
   await setWidth(ws, 1500, 940);
   await evaluate(ws, `(async () => { const w = document.getElementById('persistenceWelcome'); if (w && !w.hidden) { if (typeof closePersistenceWelcome === 'function') closePersistenceWelcome('auto'); } })()`);
@@ -213,7 +230,12 @@ const check = (name, ok, detail = '') => {
     ed.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
     // K12 · blur senkron ama DOM boşaltma/balon repaintribi mikro-görevi
     // gecikebilir; gerçek kullanıcı okuması gibi bir tık bekleyip oku.
-    await new Promise(r => requestAnimationFrame(() => setTimeout(r, 40)));
+    await new Promise(r => {
+      let done = false;
+      const finish = () => { if (!done) { done = true; r(); } };
+      requestAnimationFrame(() => setTimeout(finish, 40));
+      setTimeout(finish, 200);
+    });
     const after = inkState().size;
     const outText = out.textContent;
     return { ok: true, state: after, outText };

@@ -7,20 +7,23 @@ developer who has never seen the project.
 ## At a glance
 
 TailRef is an **Electron desktop application** written in **plain JavaScript**.
-There is no framework, no bundler and no runtime npm dependency. The renderer is
-served from local files, the drawing engine is custom Canvas2D/WebGL code, and
-the optional 3D module uses a vendored copy of three.js.
+There is no framework and no renderer bundler. The renderer is served from
+local files, the drawing engine is custom Canvas2D/WebGL code, and the optional
+3D module uses a vendored copy of three.js. Runtime npm dependencies are limited
+to main-process services: automatic updates and the packaged ffmpeg/ffprobe
+video tools.
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
 │ Main process (Node.js)                                      │
 │  main.js · windows · IPC · .tail files · static server      │
 │  panel-window-manager · guest guards · native ink host      │
+│  media-library · video-formats · ffmpeg/ffprobe tools       │
 └───────────────▲──────────────────────────────┬──────────────┘
                 │ contextBridge (preload)      │ IPC
 ┌───────────────┴──────────────────────────────▼──────────────┐
 │ Renderer (Chromium, sandboxed, no Node)                     │
-│  index.html · app.js (73 core modules) · draw-v5.js         │
+│  index.html · app.js (77 core modules) · draw-v5.js         │
 │  board · ink editor · layers · brushes · colors · settings  │
 │  pose3d/ (ES modules, lazy loaded)                          │
 └─────────────────────────────────────────────────────────────┘
@@ -46,6 +49,9 @@ tailref/
 │   │   ├── backup-health.js   worker-based backup inspection
 │   │   ├── tail-format.js     .tail container validation
 │   │   ├── static-server.js   tiny dependency-free static file server
+│   │   ├── media-library.js   hash-addressed originals, proxies, posters, Range
+│   │   ├── video-formats.js   ten-container registry and ffprobe normalization
+│   │   ├── video-tools.js     shell-free packaged ffmpeg/ffprobe processes
 │   │   ├── server.js          browser-only dev entry (node server.js)
 │   │   ├── panel-window-manager.js  detached panel windows
 │   │   ├── pinterest.js       Pinterest panel: session, allow-list, auth popups
@@ -62,7 +68,7 @@ tailref/
 │   └── renderer/
 │       ├── index.html         single-page shell (board, ink, settings, panels)
 │       ├── app.js             GENERATED bundle — do not edit
-│       ├── core/              73 numbered modules, concatenated into app.js
+│       ├── core/              77 numbered modules, concatenated into app.js
 │       ├── canvas/draw-v5.js  canvas editor (tools, layers, compositor, FX)
 │       ├── workers/           Web Workers (ink tiles, region processing)
 │       ├── pose3d/            3D posing module (ES modules, lazy loaded)
@@ -177,7 +183,7 @@ mirrors the panel DOM and forwards interaction through IPC.
 
 ## IPC boundary
 
-All 82 privileged channels in the six main-process modules are registered
+All 89 privileged channels in the six main-process modules are registered
 through `src/main/ipc-guard.js`; nothing calls `ipcMain.handle/on` directly.
 A call is accepted only when all of these hold:
 
@@ -192,6 +198,41 @@ fire-and-forget channels, and the log is rate-limited per channel. Guest
 `<webview>` pages never had the `window.tailref` bridge and cannot reach
 `ipcMain`. `tests/ipc-guard-test.js` exercises the rules and
 `tests/ipc-sender-gate-test.js` fails if a new channel bypasses the guard.
+
+## Managed video media
+
+Video files never enter the renderer as filesystem paths or base64 project
+payloads. `media-library.js` copies an accepted original into
+`<userData>/Media/sources/<sha256>.<ext>` after magic-byte detection and
+ffprobe validation. The renderer receives only the content id, bounded metadata
+and same-origin `/__media/source|proxy|poster/<id>` URLs. Optional `.tail` item
+fields refer to that id, so old projects remain readable and playback position
+is never persisted.
+
+Native playback is chosen in the renderer with the full `canPlayType` codec
+string. Other containers/codecs use a queued main-process transcode to
+H.264/yuv420p/AAC. The original is the durable asset; proxies and posters are
+hash-addressed caches and can always be regenerated. ffmpeg and ffprobe run as
+packaged executables under `app.asar.unpacked`, without a shell or interpolated
+command strings. The existing loopback server provides byte-range responses
+for seeking, while the document CSP keeps `media-src 'self'`.
+
+`06b-video.js` owns the board tile and the YouTube-style control overlay.
+`videoState.sessions` maps item ids to open decoder sessions (bounded to
+`VIDEO_MAX_SESSIONS = 6`, with the least recently focused session evicted
+first), while `videoState.active` is the focused session that owns the single
+visible control bar and the keyboard shortcuts. The bar is positioned over
+the bottom edge of the focused item, fades out during playback and returns on
+pointer movement; it is not bound to the selection, so drawing or selecting
+another item does not stop any video. A second double-click, Esc or the close
+button closes only the focused video and promotes the next session. Video
+elements have `preload="none"` and receive a source only while their session
+is open; closing pauses the element, removes `src` and calls `load()` to
+release the decoder without cancelling a transcode another live session still
+waits for. The current frame can be exported as a PNG board image via
+`canvas.drawImage()` on the same-origin `/__media/` element. Geometry,
+playback settings and video zoom/pan use normal state snapshots for undo/redo;
+transient playback time and preparation jobs do not.
 
 ## Automatic updates
 
@@ -231,9 +272,9 @@ checks that the packaged `package.json` version matches. It prints
 
 `scripts/run-gates.js` runs the quality gates:
 
-- **PURE** (31 gates): pure Node checks - unit tests, format validators, color
+- **PURE** (33 gates): pure Node checks - unit tests, format validators, color
   math, static analysis, package verification.
-- **FULL** (`--full`, 86 gates total): adds Electron + CDP channels that drive
+- **FULL** (`--full`, 88 gates total): adds Electron + CDP channels that drive
   the real app — drawing parity, undo, layers, panels, persistence, themes,
   smoke tests.
 

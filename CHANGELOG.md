@@ -5,6 +5,110 @@ Format bu repo için sadeleştirilmiş Keep a Changelog'dur; sürümler
 
 ## [Unreleased]
 
+## [1.4.6] — 2026-12-13
+
+### Added — Video referansları
+
+- **Video artık bir pano öğesi:** MP4, M4V, MOV, WebM, MKV, AVI, WMV, FLV,
+  MPEG ve 3GP dosyaları içe aktarma menüsünden, sürükle-bırak ile veya
+  panodan yapıştırılarak eklenebilir. Videolar seçme, taşıma, silme,
+  çoğaltma, katmanlama ve en-boy oranlı yeniden boyutlandırma davranışlarını
+  paylaşır.
+- **YouTube tarzı oynatıcı:** Çift tık videoyu oynatır ve denetimleri
+  videonun alt kenarına yerleştirir. Oynatma sırasında fare durunca denetimler
+  kaybolur, videoya gelince geri gelir. Oynat/duraklat, zaman çizelgesi,
+  `d:dd:ff` zaman göstergesi, kare adımı, ±5 saniye, Shift+ok ile ±1 saniye,
+  hız, ses, sessize alma, isteğe bağlı döngü ve video zoom'u desteklenir.
+  İkinci çift tık veya Esc odaklanan oynatıcıyı kapatır; panoda çizim yapmak,
+  başka öğe seçmek veya çoğaltmak oynatmayı durdurmaz. Aynı anda en fazla altı
+  video oynayabilir; her video kendi decoder'ını korur, en son odaklanan video
+  denetim çubuğunu ve klavye kısayollarını sahiplenir. Sınır aşılırsa en eski
+  odaklanan video durdurulur. Ayrı pencere veya modal açılmaz.
+- **Yeniden tasarlanan video ayarları:** Denetim çubuğundaki taşma düğmesi
+  Oynatma, Görünüm ve Kare bölümlerine ayrılmış etiketli bir panel açar; hız,
+  kare adımı, döngü, zoom, poster ve yeni kare eylemi tek yerde gruplanır.
+  Panel üst kenara yakınken çubuğun altına açılır; ana araç çubuğunun altına
+  girecek konumlarda da aşağı açılır ve kısa pencerelerde yüksekliği kırpılır.
+- **Geçerli kareyi panoya ekleme:** Ayrı eylem, oynatılan videonun o anki
+  karesini PNG görsel olarak panoya, kaynak videonun sağına hizalayarak ekler;
+  geçerli kareyi poster yapma eylemi ayrı kalır.
+- **Native oynatma + güvenli proxy:** Uyumlu MP4/M4V/MOV/WebM dosyaları tam
+  codec dizesiyle native oynatılır. Diğerleri ana süreçte H.264/yuv420p/AAC
+  MP4 proxy'ye dönüştürülür; çözünürlük/FPS korunur, yalnız büyük kaynaklar
+  1920 piksel uzun kenara indirilir. Dönüştürme kuyruğu, ilerleme ve iptal
+  desteklenir.
+- **Yönetilen medya deposu:** Özgün video SHA-256 kimliğiyle
+  `<userData>/Media` altında saklanır; proxy ve poster aynı kimlikle
+  önbelleğe alınır ve eksikse özgünden yeniden üretilir. Renderer dosya yolu
+  görmez; medya aynı origin'deki `/__media/` rotasından Range/206 desteğiyle
+  servis edilir.
+- **Poster, zoom ve kalıcılık:** İlk kare veya kullanıcının seçtiği kare
+  poster olur. Video içi zoom %100–800, fit, sürükleyerek pan ve çift tıkla
+  sıfırlama board zoom'undan bağımsızdır. Kaynak kimliği, geometri, hız,
+  ses, mute, loop, zoom ve pan `.tail` içinde isteğe bağlı alanlar olarak
+  saklanır ve undo/redo'ya katılır; oynatma konumu saklanmaz. Eski `.tail`
+  dosyaları değişiklik gerektirmeden açılır.
+- **Eksik kaynak onarımı:** Medya deposu taşınmadığında öğe "oynatılamıyor"
+  durumuna düşer ve aynı öğe kimliğini koruyarak yeniden bağlanabilir.
+- **Paketli ffmpeg/ffprobe:** Video doğrulama ve dönüştürme araçları hedef
+  platformun paketlenmiş ikilileri olarak gelir; sistem kurulumu gerekmez.
+  Araçlar yalnız ana süreçte, shell olmadan sabit argüman dizileriyle
+  çalışır. Electron sandbox, fuse ve CSP güvenlik duruşu korunur;
+  `media-src 'self'` dışında yeni medya kaynağı açılmaz.
+- **Yerelleştirme ve testler:** Bütün video metinleri ve kısayol yardımı
+  10 dilde tamamlandı. Format, hash-cache, iptal, kuyruk, Range, çoklu
+  oturum/LRU, kare yakalama, undo ve paketli playback/seek için yeni kapılar
+  eklendi.
+
+### Fixed — Kararlılık
+
+- **Mürekkep vuruşu uçları:** Stroke cap kaynak verisi board ve editor
+  yollarında korunur; maske istisnası ayrı tutulur.
+- **PoseLibrary dayanıklılığı:** Eksik depo, boş probe, geç bağlantı ve
+  migration yarışları artık kütüphaneyi takılı bırakmaz veya kullanıcının
+  boş listesini ezmez.
+- **Durum veritabanı migration:** Başarısız kopyada kaynak korunur, mevcut
+  hedef ezilmez ve bağlantı hataları kalıcı cache'lenmez.
+- **ffmpeg dönüştürme bayrağı:** Paketlenen ffmpeg 6.1.1 açık `-autorotate`
+  bayrağını reddediyordu; proxy gerektiren tüm container'lar ve poster üretimi
+  `video-error-transcode` ile düşüyordu. Bayrak kaldırıldı; autorotate zaten
+  varsayılan açık olduğu için dönüş meta verisi korunur. Video torture
+  131/131, paketli Windows proxy/poster smoke 7/7.
+- **Ard arda eklenen videolar:** Farklı boyutlardaki videolar tam olarak aynı
+  merkeze yerleşip birbirini örtüyor, yeni video eklenmemiş gibi görünüyordu.
+  Yeni öğe artık gerçek boyutuyla en yakın boş alana taşınır; tam görünür bir
+  yer yoksa görünüm tüm öğeleri sığdıracak şekilde ölçeklenir.
+- **FLV/MPEG poster üretimi:** İlk karede gereksiz `-ss 0` kaldırıldı;
+  25 ms ile başlayan FLV akışlarında sıfır kareyle başarılı görünen çıktı
+  engellendi. JPEG posterler tam aralıklı `yuvj420p` ile üretilir.
+- **Video yaşam döngüsü yarışları:** Başarısız yeniden içe aktarım artık
+  mevcut kaynağı silmiyor; manifest yazılamazsa import başarılı sayılmıyor.
+  Undo/delete/redo sonrası import sonucu canlı öğeye uygulanıyor. Proxy IPC
+  yanıtları ve terminal job olayları yalnız sahiplenilen oynatma oturumuna
+  uygulanıyor; starting iptali ve çift finalize engelleniyor. Poster yazımları
+  varlık başına seri ve poster HTTP yanıtları `no-store`.
+- **Board export:** Video öğeleri PNG export ve ayrı referans panelinde metin
+  yerine poster veya açık oynatıcının geçerli karesiyle, zoom/pan dahil çizilir.
+- **Flatpak çevrimdışı derleme:** npm cache kayıtları yeni bağımlılıkları
+  kapsıyor; ffmpeg ikilisi ayrı SHA-256 pinli kaynak olarak açılır ve npm
+  install scripti ağ erişimi olmadan atlanır.
+- **Paket doğrulaması:** `verify-package` artık ffmpeg/ffprobe ikililerinin
+  `app.asar.unpacked` içinde, doğru platform biçiminde ve hedef CPU
+  mimarisinde olduğunu denetler.
+- **Windows simgeleri:** NSIS kurulumu başlat menüsü ve masaüstü
+  kısayollarını, görev çubuğu AUMID'sini ve çalışan pencereyi
+  `resources\icon.ico`ya bağlar. Kurulum ayrıca `.tail` ProgId'sinin
+  `DefaultIcon` kaydını TailRef ikonuna çeker ve Explorer'ı yeniler.
+
+### Known limitations (1.4.6)
+
+- `win.signAndEditExecutable` B9 nedeniyle kapalıdır. Bu yüzden
+  `TailRef Studio.exe` dosyasının içine gömülü simge ile portable paketin
+  içindeki exe hâlâ Electron logosunu gösterir. NSIS Setup ile kurulan
+  kısayollar, görev çubuğu, pencere ve `.tail` dosya ilişkilendirmesi TailRef
+  simgesini kullanır. Güvenli rcedit deneyi
+  [`WINDOWS_ICON_TEST.md`](docs/WINDOWS_ICON_TEST.md) içinde izlenmektedir.
+
 ## [1.4.5] — 2026-12-08
 
 ### Fixed — 3B pozlama: ilk sürükleme, rig bütünlüğü ve doğru kemiğe bağlama
