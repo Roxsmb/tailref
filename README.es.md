@@ -53,8 +53,10 @@ referencias. En lugar de saltar entre un visor de imágenes, un moodboard, una
 aplicación de dibujo y una herramienta de posing, mantienes todo el ciclo en una
 sola ventana:
 
-1. **Recopila** imágenes en un tablero de referencias infinito: arrastra, pega,
-   importa o envíalas desde los paneles integrados de ArtStation y Pinterest.
+1. **Recopila** imágenes y vídeos en un tablero de referencias infinito: arrastra,
+   pega, importa o envíalos desde los paneles integrados de ArtStation y Pinterest.
+   Reproduce hasta seis vídeos a la vez, desplázate, activa el bucle y captura el
+   fotograma actual.
 2. **Dibuja** encima con un motor de tinta sensible a la presión, capas, máscaras
    y una biblioteca de pinceles que importa y exporta archivos Photoshop `.abr`.
 3. **Posa** el maniquí 3D integrado, ajusta la cámara y la iluminación y captura
@@ -81,6 +83,7 @@ permanecen en tu equipo.
 | Ventaja | Por qué importa |
 |---|---|
 | **🔎 Tus referencias se quedan en el proyecto** | Ya no tienes que cambiar a un navegador o a una carpeta. Las imágenes, las notas y el dibujo viven en el mismo tablero. |
+| **🎬 Los vídeos se reproducen en el tablero** | Reproduce hasta seis clips a la vez, desplázate, activa el bucle, silencia, avanza fotograma a fotograma y captura un fotograma — sin salir del tablero. |
 | **✏️ Puedes dibujar sobre la referencia** | Calca, pinta, anota y corrige directamente sobre la imagen, por capas, sin exportar a otra aplicación. |
 | **🧍 Posa antes de decidir** | Bloquea una pose, comprueba la anatomía y la iluminación desde cualquier ángulo y captúrala como nueva referencia en el tablero. |
 | **🎨 Se ve como tú quieres** | Diez temas integrados, paletas personalizadas, máscaras de interfaz y diez idiomas de interfaz. |
@@ -91,6 +94,7 @@ permanecen en tu equipo.
 | El flujo habitual | Con TailRef |
 |---|---|
 | Referencias dispersas entre carpetas, pestañas del navegador y tableros de Pinterest | Un tablero infinito por proyecto, con búsqueda, grupos, bloqueo y notas |
+| Abrir un reproductor de vídeo aparte para estudiar el movimiento | Reproduce hasta seis vídeos en el tablero, con avance fotograma a fotograma, bucle y captura de fotogramas |
 | Cambiar a una aplicación de dibujo para abocetar sobre una referencia | Dibuja encima en el mismo lugar, con capas, máscaras y pinceles `.abr` |
 | Abrir un DCC completo solo para comprobar una pose | Posa un maniquí en Pose3D y captúralo al tablero en segundos |
 | Reconstruir el mismo aspecto con una pila de filtros | Una pila de FX no destructiva con ajustes preestablecidos y vista antes/después |
@@ -381,24 +385,26 @@ Otras formas de ayudar que no cuestan nada:
 
 A TailRef se le compara a menudo con [PureRef](https://www.pureref.com/), la
 conocida aplicación de tableros de referencia. Ambas permiten fijar imágenes en
-un lienzo infinito, y TailRef **no está afiliada a PureRef**, pero están
-diseñadas para ámbitos diferentes.
+un lienzo infinito, pero TailRef también reproduce referencias de vídeo, dibuja
+sobre ellas y posa figuras 3D. **No está afiliada a PureRef**; las dos
+aplicaciones están diseñadas para ámbitos diferentes.
 
 Si todo lo que necesitas es un tablero de corcho ligero, un tablero de
 referencias dedicado hace bien ese trabajo. TailRef es para el caso en que la
-referencia, el dibujo y la pose pertenecen al mismo proyecto:
+referencia —imagen o vídeo—, el dibujo y la pose pertenecen al mismo proyecto:
 
 | | Solo un tablero de referencias | TailRef |
 |---|---|---|
 | Recopilar y ordenar referencias | Sí | Sí — además grupos, notas, enlaces y extracción de paleta |
+| Reproducir referencias de vídeo en el tablero | No | Hasta seis a la vez, con desplazamiento, bucle, silencio, avance fotograma a fotograma y captura de fotogramas |
 | Dibujar encima de las referencias | No | Motor de tinta, capas, máscaras, selección y pinceles `.abr` |
 | Referencia de pose e iluminación 3D | No | Maniquí Pose3D, IK y gizmos, capturas 8K |
 | Terminar sin salir de la aplicación | No | Pila de FX no destructiva y exportación PDF/imagen |
 | Plataformas | Windows, macOS, Linux | Windows 10/11, Linux x64, macOS 12+ (Apple silicon e Intel) |
 
 En resumen: elige un tablero de referencias dedicado para un pinboard puro, y
-TailRef cuando quieras que el tablero de referencias, el espacio de dibujo y el
-estudio de posing 3D compartan un proyecto y un archivo.
+TailRef cuando quieras que el tablero de referencias, la revisión de vídeo, el
+espacio de dibujo y el estudio de posing 3D compartan un proyecto y un archivo.
 
 <a id="faq"></a>
 ## FAQ
@@ -433,6 +439,14 @@ desactivadas; actualiza mediante tu gestor de paquetes, sustituyendo el AppImage
 o descargando la nueva imagen de disco. Consulta
 [`docs/LINUX_INSTALLATION.md`](docs/LINUX_INSTALLATION.md) y
 [`docs/MACOS.md`](docs/MACOS.md).
+
+### ¿TailRef reproduce vídeos?
+
+Sí. Arrastra clips MP4, M4V, MOV, WebM, MKV, AVI, WMV, FLV, MPEG o 3GP al tablero
+y reproduce hasta seis a la vez. Desplázate, activa el bucle, silencia, avanza
+fotograma a fotograma y captura el fotograma actual como PNG. La reproducción es
+nativa cuando el sistema admite el códec; los demás archivos se convierten
+localmente a un proxy H.264/AAC, así que no se sube nada.
 
 ### ¿TailRef necesita conexión a internet?
 

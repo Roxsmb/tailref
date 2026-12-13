@@ -81,6 +81,7 @@ makinenizde kalır.
 | Avantaj | Neden önemli |
 |---|---|
 | **🔎 Referanslarınız projede kalır** | Tarayıcıya veya klasöre geçiş yapmanız gerekmez. Görseller, notlar ve çizim aynı panoda yaşar. |
+| **🎬 Video referansları panoda oynar** | Aynı anda altı klibe kadar oynatın; zaman çubuğunda gezinin, döngüyü açın, sesi kapatın, kare kare ilerleyin ve kareyi yakalayın — panodan ayrılmadan. |
 | **✏️ Referansın üzerine çizebilirsiniz** | Doğrudan görselin üzerinde, katmanlarla, başka bir uygulamaya aktarmadan çizin, boyayın, not ekleyin ve düzeltin. |
 | **🧍 Karar vermeden önce pozlayın** | Bir pozu bloklayın, anatomiyi ve ışığı her açıdan kontrol edin, ardından panoya yeni bir referans olarak aktarın. |
 | **🎨 İstediğiniz gibi görünür** | On yerleşik tema, özel paletler, arayüz kaplamaları ve on arayüz dili. |
@@ -91,6 +92,7 @@ makinenizde kalır.
 | Alışılmış iş akışı | TailRef ile |
 |---|---|
 | Klasörlere, tarayıcı sekmelerine ve Pinterest panolarına dağılmış referanslar | Proje başına arama, gruplar, kilitleme ve notlarla tek sonsuz pano |
+| Hareketi incelemek için ayrı bir video oynatıcı açmak | Panoda altıya kadar videoyu kare adımı, döngü ve kare yakalama ile oynatmak |
 | Referansın üzerine eskiz yapmak için çizim uygulamasına geçmek | Yerinde çizin; katmanlar, maskeler ve `.abr` fırçalarla |
 | Sadece bir pozu kontrol etmek için tam bir DCC açmak | Pose3D'de bir mankeni pozlayın ve saniyeler içinde panoya aktarın |
 | Aynı görünümü bir filtre yığınıyla yeniden kurmak | Hazır ayarlar ve öncesi/sonrası önizlemesi olan yıkıcı olmayan bir FX yığını |
@@ -426,6 +428,14 @@ uygulama içi otomatik güncellemeler devre dışıdır; paket yöneticinizden, 
 dosyasını değiştirerek veya yeni disk imajını indirerek güncelleyin. Bkz.
 [`docs/LINUX_INSTALLATION.md`](docs/LINUX_INSTALLATION.md) ve
 [`docs/MACOS.md`](docs/MACOS.md).
+
+### TailRef video oynatır mı?
+
+Evet. MP4, M4V, MOV, WebM, MKV, AVI, WMV, FLV, MPEG veya 3GP klipleri panoya
+bırakın ve aynı anda altıya kadar oynatın. Zaman çubuğunda gezinin, döngüyü açın,
+sesi kapatın, kare kare ilerleyin ve geçerli kareyi PNG olarak yakalayın. Sistem
+codec'i destekliyorsa oynatma yereldir; diğer dosyalar makinenizde H.264/AAC
+proxy'sine dönüştürülür, hiçbir şey yüklenmez.
 
 ### TailRef'in internet bağlantısına ihtiyacı var mı?
 

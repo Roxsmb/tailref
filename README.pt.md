@@ -53,8 +53,10 @@ referências. Em vez de alternar entre um visualizador de imagens, um moodboard,
 um aplicativo de desenho e uma ferramenta de pose, você mantém todo o ciclo em
 uma única janela:
 
-1. **Reúna** imagens em uma prancheta de referências infinita — arraste, cole,
-   importe ou envie dos painéis integrados do ArtStation e do Pinterest.
+1. **Reúna** imagens e vídeos em uma prancheta de referências infinita — arraste,
+   cole, importe ou envie dos painéis integrados do ArtStation e do Pinterest.
+   Reproduza até seis vídeos ao mesmo tempo, navegue, ative o loop e capture o
+   quadro atual.
 2. **Desenhe** sobre elas com um motor de tinta sensível à pressão, camadas,
    máscaras e uma biblioteca de pincéis que importa e exporta arquivos
    Photoshop `.abr`.
@@ -82,6 +84,7 @@ na sua máquina.
 | Vantagem | Por que importa |
 |---|---|
 | **🔎 Suas referências ficam no projeto** | Nada de alternar para um navegador ou uma pasta. As imagens, as notas e o desenho vivem na mesma prancheta. |
+| **🎬 Os vídeos são reproduzidos na prancheta** | Reproduza até seis clipes ao mesmo tempo, navegue, ative o loop, silencie, avance quadro a quadro e capture um quadro — sem sair da prancheta. |
 | **✏️ Você pode desenhar sobre a referência** | Decalque, pinte, anote e corrija diretamente na imagem, em camadas, sem exportar para outro aplicativo. |
 | **🧍 Posicione antes de decidir** | Bloqueie uma pose, confira anatomia e iluminação de qualquer ângulo e capture como nova referência na prancheta. |
 | **🎨 Ele fica do seu jeito** | Dez temas integrados, paletas personalizadas, skins de interface e dez idiomas de interface. |
@@ -92,6 +95,7 @@ na sua máquina.
 | O fluxo habitual | Com o TailRef |
 |---|---|
 | Referências espalhadas por pastas, abas do navegador e pranchetas do Pinterest | Uma prancheta infinita por projeto, com busca, grupos, bloqueio e notas |
+| Abrir um player de vídeo separado para estudar o movimento | Reproduza até seis vídeos na prancheta, com avanço quadro a quadro, loop e captura de quadros |
 | Trocar para um aplicativo de desenho para esboçar sobre uma referência | Desenhe sobre ela no próprio lugar, com camadas, máscaras e pincéis `.abr` |
 | Abrir um DCC completo só para conferir uma pose | Posicione um manequim no Pose3D e capture para a prancheta em segundos |
 | Recriar o mesmo visual com uma pilha de filtros | Uma pilha de FX não destrutiva com presets e prévia antes/depois |
@@ -381,24 +385,26 @@ Outras formas de ajudar que não custam nada:
 
 O TailRef é frequentemente comparado ao [PureRef](https://www.pureref.com/), o
 conhecido aplicativo de prancheta de referências. Ambos permitem fixar imagens
-em uma tela infinita, e o TailRef **não é afiliado ao PureRef** — mas foram
-criados para escopos diferentes.
+em uma tela infinita, mas o TailRef também reproduz referências de vídeo, desenha
+sobre elas e posiciona figuras 3D. Ele **não é afiliado ao PureRef** — os dois
+aplicativos foram criados para escopos diferentes.
 
 Se tudo o que você precisa é de um mural leve, uma prancheta de referências
-dedicada faz esse trabalho bem. O TailRef é para quando a referência, o desenho
-e a pose pertencem ao mesmo projeto:
+dedicada faz esse trabalho bem. O TailRef é para quando a referência — imagem ou
+vídeo —, o desenho e a pose pertencem ao mesmo projeto:
 
 | | Apenas uma prancheta de referências | TailRef |
 |---|---|---|
 | Reunir e organizar referências | Sim | Sim — além de grupos, notas, links e extração de paleta |
+| Reproduzir referências de vídeo na prancheta | Não | Até seis ao mesmo tempo, com navegação, loop, mudo, avanço quadro a quadro e captura de quadros |
 | Desenhar sobre as referências | Não | Motor de tinta, camadas, máscaras, seleção e pincéis `.abr` |
 | Referência de pose e iluminação 3D | Não | Manequim Pose3D, IK e gizmos, capturas 8K |
 | Finalizar sem sair do aplicativo | Não | Pilha de FX não destrutiva e exportação PDF/imagem |
 | Plataformas | Windows, macOS, Linux | Windows 10/11, Linux x64, macOS 12+ (Apple silicon e Intel) |
 
 Em resumo: escolha uma prancheta de referências dedicada para um mural puro, e o
-TailRef quando quiser que a prancheta de referências, o espaço de desenho e o
-estúdio de pose 3D compartilhem um projeto e um arquivo.
+TailRef quando quiser que a prancheta de referências, a revisão de vídeo, o
+espaço de desenho e o estúdio de pose 3D compartilhem um projeto e um arquivo.
 
 <a id="faq"></a>
 ## FAQ
@@ -431,6 +437,14 @@ e no macOS, as atualizações automáticas dentro do aplicativo estão desativad
 atualize pelo gerenciador de pacotes, substituindo o AppImage ou baixando a nova
 imagem de disco. Consulte [`docs/LINUX_INSTALLATION.md`](docs/LINUX_INSTALLATION.md)
 e [`docs/MACOS.md`](docs/MACOS.md).
+
+### O TailRef reproduz vídeos?
+
+Sim. Solte clipes MP4, M4V, MOV, WebM, MKV, AVI, WMV, FLV, MPEG ou 3GP na
+prancheta e reproduza até seis ao mesmo tempo. Navegue, ative o loop, silencie,
+avance quadro a quadro e capture o quadro atual como PNG. A reprodução é nativa
+quando o sistema oferece suporte ao codec; os outros arquivos são convertidos
+localmente em um proxy H.264/AAC, então nada é enviado.
 
 ### O TailRef precisa de conexão com a internet?
 

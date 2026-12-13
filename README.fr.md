@@ -53,9 +53,10 @@ partir de références. Au lieu de jongler entre une visionneuse d'images, un
 moodboard, une application de dessin et un outil de pose, vous gardez toute la
 boucle dans une seule fenêtre :
 
-1. **Rassemblez** des images sur un tableau de références infini — glissez-déposez,
-   collez, importez ou envoyez-les depuis les panneaux ArtStation et Pinterest
-   intégrés.
+1. **Rassemblez** des images et des vidéos sur un tableau de références infini —
+   glissez-déposez, collez, importez ou envoyez-les depuis les panneaux ArtStation
+   et Pinterest intégrés. Lisez jusqu'à six vidéos en même temps, parcourez,
+   activez la boucle et capturez l'image courante.
 2. **Dessinez** par-dessus avec un moteur d'encre sensible à la pression, des
    calques, des masques et une bibliothèque de pinceaux qui importe et exporte les
    fichiers Photoshop `.abr`.
@@ -83,6 +84,7 @@ projets restent sur votre machine.
 | Avantage | Pourquoi c'est important |
 |---|---|
 | **🔎 Vos références restent dans le projet** | Fini les allers-retours vers un navigateur ou un dossier. Les images, les notes et le dessin vivent sur le même tableau. |
+| **🎬 Les vidéos se lisent sur le tableau** | Lisez jusqu'à six clips à la fois, parcourez, activez la boucle, coupez le son, avancez image par image et capturez une image — sans quitter le tableau. |
 | **✏️ Vous pouvez dessiner sur la référence** | Décalquez, peignez par-dessus, annotez et corrigez — directement sur l'image, en calques, sans exporter vers une autre application. |
 | **🧍 Posez avant de valider** | Bloquez une pose, vérifiez l'anatomie et l'éclairage sous n'importe quel angle, puis capturez-la comme nouvelle référence sur le tableau. |
 | **🎨 Il s'affiche comme vous voulez** | Dix thèmes intégrés, palettes personnalisées, habillages d'interface et dix langues d'interface. |
@@ -93,6 +95,7 @@ projets restent sur votre machine.
 | Le flux de travail habituel | Avec TailRef |
 |---|---|
 | Des références éparpillées dans des dossiers, des onglets de navigateur et des tableaux Pinterest | Un tableau infini par projet, avec recherche, groupes, verrouillage et notes |
+| Ouvrir un lecteur vidéo séparé pour étudier le mouvement | Lisez jusqu'à six vidéos sur le tableau, avec avance image par image, boucle et capture d'image |
 | Changer d'application pour esquisser par-dessus une référence | Dessinez dessus sur place, avec calques, masques et pinceaux `.abr` |
 | Ouvrir un DCC complet juste pour vérifier une pose | Posez un mannequin dans Pose3D et capturez-le sur le tableau en quelques secondes |
 | Reconstruire le même rendu avec une pile de filtres | Une pile d'effets non destructive avec préréglages et aperçu avant/après |
@@ -388,25 +391,27 @@ D'autres façons d'aider qui ne coûtent rien :
 
 TailRef est souvent comparé à [PureRef](https://www.pureref.com/), l'application
 de tableau de références bien connue. Les deux permettent d'épingler des images
-sur un canevas infini, et TailRef **n'est pas affilié à PureRef** — mais ils sont
-conçus pour des usages différents.
+sur un canevas infini, mais TailRef lit aussi des références vidéo, dessine
+par-dessus et pose des figures 3D. Il **n'est pas affilié à PureRef** — les deux
+applications sont conçues pour des usages différents.
 
 Si tout ce dont vous avez besoin est un tableau d'épinglage léger, un tableau de
 références dédié fait très bien le travail. TailRef est fait pour le cas où la
-référence, le dessin et la pose appartiennent au même projet :
+référence — image ou vidéo —, le dessin et la pose appartiennent au même projet :
 
 | | Un tableau de références seul | TailRef |
 |---|---|---|
 | Rassembler et organiser des références | Oui | Oui — plus les groupes, notes, liens et l'extraction de palette |
+| Lire des références vidéo sur le tableau | Non | Jusqu'à six à la fois, avec navigation, boucle, sourdine, avance image par image et capture d'image |
 | Dessiner par-dessus les références | Non | Moteur d'encre, calques, masques, sélection et pinceaux `.abr` |
 | Référence de pose et d'éclairage en 3D | Non | Mannequin Pose3D, IK et gizmos, captures 8K |
 | Finaliser sans quitter l'application | Non | Pile d'effets non destructive et export PDF/image |
 | Plateformes | Windows, macOS, Linux | Windows 10/11, Linux x64, macOS 12+ (Apple silicon et Intel) |
 
 En bref : choisissez un tableau de références dédié pour un simple tableau
-d'épinglage, et TailRef lorsque vous voulez que le tableau de références, l'espace
-de travail de dessin et le studio de pose 3D partagent un seul projet et un seul
-fichier.
+d'épinglage, et TailRef lorsque vous voulez que le tableau de références, la
+lecture vidéo, l'espace de travail de dessin et le studio de pose 3D partagent un
+seul projet et un seul fichier.
 
 <a id="faq"></a>
 ## FAQ
@@ -440,6 +445,14 @@ via votre gestionnaire de paquets, en remplaçant l'AppImage ou en téléchargea
 nouvelle image disque. Voir
 [`docs/LINUX_INSTALLATION.md`](docs/LINUX_INSTALLATION.md) et
 [`docs/MACOS.md`](docs/MACOS.md).
+
+### TailRef lit-il des vidéos ?
+
+Oui. Déposez des clips MP4, M4V, MOV, WebM, MKV, AVI, WMV, FLV, MPEG ou 3GP sur le
+tableau et lisez jusqu'à six à la fois. Parcourez, activez la boucle, coupez le
+son, avancez image par image et capturez l'image courante en PNG. La lecture est
+native lorsque le système prend en charge le codec ; les autres fichiers sont
+convertis localement en proxy H.264/AAC, donc rien n'est envoyé.
 
 ### TailRef a-t-il besoin d'une connexion internet ?
 

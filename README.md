@@ -80,6 +80,7 @@ projects stay on your machine.
 | Benefit | Why it matters |
 |---|---|
 | **🔎 Your references stay in the project** | No more alt-tabbing to a browser or a folder. The images, the notes and the drawing live on the same board. |
+| **🎬 Video references play in place** | Play up to six clips at once, scrub, loop, mute, step frame by frame and capture a still — without leaving the board. |
 | **✏️ You can draw on the reference** | Trace, paint over, annotate and correct — directly on the image, in layers, without exporting to another app. |
 | **🧍 Pose before you commit** | Block a pose, check anatomy and lighting from any angle, then capture it as a new reference on the board. |
 | **🎨 It looks the way you want** | Ten built-in themes, custom palettes, interface skins and ten UI languages. |
@@ -90,6 +91,7 @@ projects stay on your machine.
 | The usual workflow | With TailRef |
 |---|---|
 | References scattered across folders, browser tabs and Pinterest boards | One infinite board per project, with search, groups, locking and notes |
+| Open a separate video player to study motion | Play up to six videos on the board, with frame stepping, looping and frame capture |
 | Switch to a drawing app to sketch over a reference | Draw over it in place, with layers, masks and `.abr` brushes |
 | Open a full DCC just to check a pose | Pose a mannequin in Pose3D and capture it to the board in seconds |
 | Rebuild the same look with a stack of filters | A non-destructive FX stack with presets and before/after preview |
@@ -415,6 +417,14 @@ automatic in-app updates are disabled; update through your package manager, by
 replacing the AppImage or by downloading the new disk image. See
 [`docs/LINUX_INSTALLATION.md`](docs/LINUX_INSTALLATION.md) and
 [`docs/MACOS.md`](docs/MACOS.md).
+
+### Does TailRef play videos?
+
+Yes. Drop MP4, M4V, MOV, WebM, MKV, AVI, WMV, FLV, MPEG or 3GP clips onto the
+board and play up to six at once. Scrub, loop, mute, step frame by frame and
+capture the current frame as a PNG. Playback is native when the system supports
+the codec; other files are converted to an H.264/AAC proxy locally, so nothing is
+uploaded.
 
 ### Does TailRef need an internet connection?
 
