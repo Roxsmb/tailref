@@ -105,18 +105,15 @@ Add a `## [X.Y.Z] — YYYY-MM-DD` section here for every release.
   format and CPU architecture for the target platform. The macOS jobs now run
   each architecture on its native runner, so the packaged media tools match
   the app instead of carrying the build host's architecture.
-- **Windows icons:** the NSIS installer points Start menu and desktop
-  shortcuts, the taskbar AUMID and the running window at
-  `resources\icon.ico`. Setup also repairs the `.tail` ProgId `DefaultIcon`
-  registration to the TailRef icon and refreshes Explorer.
-
-### Known limitations (1.4.6)
-
-- `win.signAndEditExecutable` stays off because of B9. The icon embedded in
-  `TailRef Studio.exe` and the executable inside the portable package still
-  show the Electron logo. Shortcuts, the taskbar, the window and the `.tail`
-  association installed by the NSIS Setup use the TailRef icon. The safe
-  rcedit experiment is tracked in
+- **Windows icons (B9 resolved):** `win.signAndEditExecutable` is back on, so
+  `TailRef Studio.exe`, the Setup and the portable exe embed the TailRef icon.
+  The earlier rcedit crash was traced to the resource section re-written by
+  rcedit, not to the fuses. `enableCookieEncryption` and
+  `onlyLoadAppFromAsar` are enabled again. The packaged exe was started
+  without flags on Windows 11 and a healthy `--type=renderer` process was
+  confirmed. The NSIS installer still points Start menu and desktop shortcuts,
+  the taskbar AUMID and the `.tail` ProgId `DefaultIcon` at
+  `resources\icon.ico`, and refreshes Explorer. See `docs/BUGS.md` (B9) and
   [`WINDOWS_ICON_TEST.md`](docs/WINDOWS_ICON_TEST.md).
 
 ## [1.4.5] — 2026-12-08

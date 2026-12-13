@@ -118,7 +118,7 @@
     ],
     "win": {
       "icon": "build/icon.ico",
-      "signAndEditExecutable": false,
+      "signAndEditExecutable": true,
       "requestedExecutionLevel": "asInvoker",
       "extraResources": [
         {
@@ -275,10 +275,10 @@
     "compression": "normal",
     "electronFuses": {
       "runAsNode": false,
-      "enableCookieEncryption": false,
+      "enableCookieEncryption": true,
       "enableNodeOptionsEnvironmentVariable": false,
       "enableNodeCliInspectArguments": false,
-      "onlyLoadAppFromAsar": false
+      "onlyLoadAppFromAsar": true
     }
   },
   "allowScripts": {

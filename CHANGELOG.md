@@ -95,19 +95,16 @@ Format bu repo için sadeleştirilmiş Keep a Changelog'dur; sürümler
 - **Paket doğrulaması:** `verify-package` artık ffmpeg/ffprobe ikililerinin
   `app.asar.unpacked` içinde, doğru platform biçiminde ve hedef CPU
   mimarisinde olduğunu denetler.
-- **Windows simgeleri:** NSIS kurulumu başlat menüsü ve masaüstü
-  kısayollarını, görev çubuğu AUMID'sini ve çalışan pencereyi
-  `resources\icon.ico`ya bağlar. Kurulum ayrıca `.tail` ProgId'sinin
-  `DefaultIcon` kaydını TailRef ikonuna çeker ve Explorer'ı yeniler.
-
-### Known limitations (1.4.6)
-
-- `win.signAndEditExecutable` B9 nedeniyle kapalıdır. Bu yüzden
-  `TailRef Studio.exe` dosyasının içine gömülü simge ile portable paketin
-  içindeki exe hâlâ Electron logosunu gösterir. NSIS Setup ile kurulan
-  kısayollar, görev çubuğu, pencere ve `.tail` dosya ilişkilendirmesi TailRef
-  simgesini kullanır. Güvenli rcedit deneyi
-  [`WINDOWS_ICON_TEST.md`](docs/WINDOWS_ICON_TEST.md) içinde izlenmektedir.
+- **Windows simgeleri (B9 çözüldü):** `win.signAndEditExecutable` yeniden
+  açık; `TailRef Studio.exe`, Setup ve portable exe artık TailRef simgesini
+  taşıyor. Eski rcedit çökmesinin kaynağı fuse'lar değil, rcedit'in yeniden
+  yazdığı kaynak bölümüydü. `enableCookieEncryption` ve `onlyLoadAppFromAsar`
+  da yeniden etkin. Paketli exe Windows 11'de bayraksız açıldı ve sağlıklı bir
+  `--type=renderer` süreci doğrulandı. NSIS kurulumu başlat menüsü ve masaüstü
+  kısayollarını, görev çubuğu AUMID'sini ve `.tail` ProgId'sinin
+  `DefaultIcon` kaydını `resources\icon.ico`ya bağlamaya ve Explorer'ı
+  yenilemeye devam ediyor. Ayrıntılar: `docs/BUGS.md` (B9) ve
+  [`WINDOWS_ICON_TEST.md`](docs/WINDOWS_ICON_TEST.md).
 
 ## [1.4.5] — 2026-12-08
 

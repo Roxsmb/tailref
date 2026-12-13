@@ -654,7 +654,25 @@ jobs:
             "dist/macOS-TailRef-${VERSION}-x64.dmg"
             dist/SHA256SUMS.txt
           )
-          if [ "$DRAFT" = "true" ]; then
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists; replacing its assets in place."
+            gh release upload "$TAG" "${args[@]:1}" --clobber
+            edit=(--title "TailRef Studio $TAG" --notes-file dist/RELEASE_NOTES.md)
+            if [ "$DRAFT" = "true" ]; then
+              edit+=(--draft)
+            else
+              edit+=(--draft=false)
+            fi
+            if [ "$PRERELEASE" = "true" ]; then
+              edit+=(--prerelease)
+            else
+              edit+=(--prerelease=false)
+            fi
+            if [ "$DRAFT" != "true" ] && [ "$PRERELEASE" != "true" ]; then
+              edit+=(--latest)
+            fi
+            gh release edit "$TAG" "${edit[@]}"
+          elif [ "$DRAFT" = "true" ]; then
             gh release create "${args[@]}" \
               --title "TailRef Studio $TAG" \
               --notes-file dist/RELEASE_NOTES.md \

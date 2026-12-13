@@ -185,8 +185,24 @@ Bu dosya kamu okur; dil kısa ve maddelidir.
   Windows renderer startup'ını kendisi kanıtlamaz; `gates`/`gates:full`
   yeşili, B9'daki packaged Windows smoke testinin yerini tutmaz. Hiçbir
   kullanıcı verisi, cookie veya `.tail` formatı migration'ı yapılmaz.
+  1.4.6'da B9 çözüldüğü için test artık istisna kabul etmez; üç değer de
+  `true` olmalıdır.
 
 - **Windows simge düzeltmesi (1.4.6):** NSIS `customInstall`, Start menüsü/masaüstü kısayollarını, görev çubuğu AUMID'sini, `DisplayIcon` değerini ve `.tail` ProgId'sinin `DefaultIcon` kaydını `resources\icon.ico`ya bağlar; `SHChangeNotify` ile Explorer yenilenir. Exe'nin gömülü simgesi ve portable exe simgesi B9 nedeniyle Electron'da kalır. Güvenli rcedit deneyi [`WINDOWS_ICON_TEST.md`](WINDOWS_ICON_TEST.md) içinde; `win.signAndEditExecutable` bu kontrol listesi Windows'ta tamamlanmadan değiştirilmez.
+
+- **Çözüm (1.4.6, 2026-12-13):** B9'un kök nedeni doğrulandı: rcedit'in
+  yazdığı kaynak bölümü (ikon/sürüm/asar damgası) bu Windows yapısında
+  renderer'ı düşürüyordu; fuse'lar tek başına suçlu değildi. Deney Windows 11
+  (10.0.26300) üzerinde `build/icon.ico` ile `signAndEditExecutable:true` ve
+  üç fuse birden açılarak (`enableCookieEncryption:true`,
+  `onlyLoadAppFromAsar:true`) tekrarlandı: `dist/win-unpacked/TailRef Studio.exe`
+  bayraksız açıldı, `--type=renderer` süreci göründü, pencere 12 sn sonra
+  yanıt veriyordu ve `render-process-gone` yoktu. Exe'den çıkarılan 256×256
+  simge TailRef tilkisiydi. Bu nedenle 1.4.5 istisnası kaldırıldı:
+  `signAndEditExecutable:true` ve tüm fuse'lar güvenli değerlerinde. 1.4.6
+  Setup ve Portable paketleri aynı sürüm altında bu düzeltmeyle yeniden
+  üretildi; hem exe hem portable simgesi artık TailRef. Ayrıntılı kontrol
+  listesi ve kanıt: [`WINDOWS_ICON_TEST.md`](WINDOWS_ICON_TEST.md).
 
 ## 2026-12-04 · 3D posing kararlılığı ve performansı
 

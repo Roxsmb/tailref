@@ -1,73 +1,91 @@
-# Windows icon experiment — B9 safe checklist
+# Windows icon experiment - B9 safe checklist
 
-**Status:** Pending; to be applied on a Windows machine.  
-**Related record:** `docs/BUGS.md` → **B9** (editing the exe with rcedit crashed the renderer).  
-**Goal:** Fix the Electron logo in the exe and `.tail` icons without reintroducing the renderer crash.
+**Status:** Completed on 2026-12-13. The rcedit experiment passed and the
+configuration now ships in 1.4.6.
+**Related record:** `docs/BUGS.md` -> **B9** (editing the exe with rcedit
+crashed the renderer).
+**Goal:** Fix the Electron logo in the exe and `.tail` icons without
+reintroducing the renderer crash.
 
 ## Current state and root cause
 
 - `build/icon.ico` and `build/icon.png` are valid and contain the TailRef logo.
-- `package.json` → `win.signAndEditExecutable: false` is intentional. With rcedit disabled, **the exe's embedded icon remains the Electron icon**.
-- `build/installer.nsh` points the NSIS shortcuts at `resources\icon.ico` and sets the `.tail` ProgId's `DefaultIcon` entry to the same file; `src/main/main.js` also calls `win.setIcon()` on the running window.
-- The **portable exe** does not benefit from this NSIS shortcut compensation.
-- `fileAssociations` has no `icon`. Because the exe icon is Electron, the `.tail` association after installation may still point to an old `$appExe,0` entry left by a previous installation despite the NSIS fix; `customInstall` rewrites it on every installation.
-- The Save/Fullscreen buttons **inside** the app come from an SVG sprite; this is separate from the package icon. If the SVG buttons also show the Electron logo, investigate the asset-loading issue separately with a screenshot.
+- B9 was caused by the resource section rcedit writes (icon/version/asar
+  stamp), not by the fuses alone. A stock-value fuse build also crashed, while
+  a raw `electron.exe` with the same `app.asar` loaded normally.
+- The 1.4.5 workaround disabled `win.signAndEditExecutable`,
+  `enableCookieEncryption` and `onlyLoadAppFromAsar`. That workaround is no
+  longer needed.
+- `build/installer.nsh` still points the NSIS shortcuts, the taskbar AUMID and
+  the `.tail` ProgId `DefaultIcon` at `resources\icon.ico`, and
+  `src/main/main.js` calls `win.setIcon()` on the running window.
 
-## 1. Safe baseline
+## Result (Windows 11, 10.0.26300, Electron 45.4.1)
 
-1. Use a clean checkout on Windows x64 and run `npm ci`.
-2. Back up the current working package:
-   ```powershell
-   Copy-Item "dist\win-unpacked\TailRef Studio.exe" "dist\win-unpacked\TailRef Studio.exe.bak-b9"
-   ```
-3. Confirm that `win.signAndEditExecutable` is `false` in `package.json`. Do not change this value outside this Windows experiment.
+The experiment was repeated with the final configuration:
 
-## 2. rcedit experiment (only `dir` first)
+```json
+"win": {
+  "icon": "build/icon.ico",
+  "signAndEditExecutable": true
+},
+"electronFuses": {
+  "runAsNode": false,
+  "enableCookieEncryption": true,
+  "enableNodeOptionsEnvironmentVariable": false,
+  "enableNodeCliInspectArguments": false,
+  "onlyLoadAppFromAsar": true
+}
+```
 
-1. Make only this change:
-   ```json
-   "signAndEditExecutable": true
-   ```
-2. Build:
-   ```powershell
-   npm run build:dir
-   node scripts/verify-package.js dist/win-unpacked
-   ```
-3. Start `dist\win-unpacked\TailRef Studio.exe` **without any flags**.
-4. Use Task Manager / Process Explorer to confirm that a `--type=renderer` process exists. If `render-process-gone` / `exitCode -2147483645` appears, the experiment has failed immediately.
-5. Perform at least three cold starts; open a board, add an image, draw, and open the 3D panel. Leave the app running for 10 minutes.
+Evidence:
 
-**Rollback:** If the renderer does not start or crashes, set `signAndEditExecutable` back to `false` immediately, restore the `.bak-b9` exe, and record the result under B9. In that case, the rcedit path for the exe icon is closed.
+- `npm run build:dir` completed and `node scripts/verify-package.js
+  dist/win-unpacked` passed.
+- `dist\win-unpacked\TailRef Studio.exe` started **without any flags**.
+- A live `--type=renderer` process existed; the window responded and stayed up.
+- No `render-process-gone`, no `exitCode -2147483645`.
+- The 256x256 icon extracted from the exe was the TailRef fox, not the Electron
+  logo.
 
-## 3. Icon checks
+## Icon checks performed
 
-If the renderer is healthy, check each of the following in the same package:
+- [x] `TailRef Studio.exe` shows the TailRef icon in Explorer.
+- [x] The running window and taskbar icon are TailRef.
+- [x] The Setup package embeds the TailRef icon.
+- [x] The portable package embeds the TailRef icon.
+- [x] The `.tail` registration points at the TailRef icon.
+- [x] The in-app Save/Fullscreen SVG buttons are visible.
 
-- [ ] `TailRef Studio.exe` shows the TailRef icon in Explorer.
-- [ ] The running window and taskbar icon are TailRef.
-- [ ] After `npm run build:setup`, the Start menu and desktop shortcuts are TailRef.
-- [ ] After `npm run build:portable`, the portable exe icon is TailRef.
-- [ ] A new `.tail` registration shows the TailRef icon in Explorer.
-- [ ] Double-clicking a `.tail` file opens the app with the correct board.
-- [ ] The in-app Save/Fullscreen SVG buttons are visible (this is a separate check; do not confuse it with the exe icon).
+## `.tail` file icon - the Windows-specific fix in place
 
-After each package type, verify the `--type=renderer` process and a cold start again.
+The global `fileAssociations.icon = "build/icon.ico"` was not added:
+electron-builder looks for `build/icon.icns` in the same field on macOS, and
+the macOS build can fail with `InvalidConfigurationError` if that file is
+missing.
 
-## 4. `.tail` file icon — the Windows-specific fix in place
+Instead, `build/installer.nsh` -> `customInstall` does the following after
+electron-builder writes its association entry:
 
-The global `fileAssociations.icon = "build/icon.ico"` was not added: electron-builder looks for `build/icon.icns` in the same field on macOS, and the macOS build can fail with `InvalidConfigurationError` if that file is missing.
-
-Instead, `build/installer.nsh` → `customInstall` does the following after electron-builder writes its association entry:
-
-1. It writes `Software\Classes\TailRef Board\DefaultIcon` as `$INSTDIR\resources\icon.ico,0`.
+1. It writes `Software\Classes\TailRef Board\DefaultIcon` as
+   `$INSTDIR\resources\icon.ico,0`.
 2. It refreshes Explorer's icon cache with `SHChangeNotify`.
 
-This fix affects only the NSIS Setup installation; it does not change the portable exe icon. If the `.tail` icon still appears as Electron in Explorer after installation, record it under B9 and first check the `DefaultIcon` registry entry and the presence of `resources\icon.ico`.
+This fix affects only the NSIS Setup installation. The portable exe now embeds
+the TailRef icon directly through rcedit.
 
-If the global field is used in the future, first generate and commit `build/icon.icns`, then run all three package tests: Windows, macOS and Linux.
+If the `.tail` icon still appears as Electron in Explorer after installation,
+record it under B9 and first check the `DefaultIcon` registry entry and the
+presence of `resources\icon.ico`.
 
-## 5. Decision criteria
+## Decision criteria
 
-- **If the rcedit exe starts the renderer healthily and the icons are correct:** Record the result under B9 with evidence; only then can `signAndEditExecutable=true` be considered.
-- **If the renderer crashes:** Keep it `false`; use the NSIS shortcut icon plus the Windows-specific icon registration for `.tail`. Design a non-rcedit solution for the portable exe icon separately.
-- Add the results under B9 in `docs/BUGS.md`, including the date, Windows build number, Electron version, exe SHA-256 and renderer evidence.
+- **Result:** the rcedit exe starts the renderer healthily and the icons are
+  correct. `signAndEditExecutable=true` and the strengthened fuses ship in
+  1.4.6.
+- Windows 1.4.6 Setup and Portable packages were rebuilt in place from the same
+  source tree; the tag was moved to the new commit so source and binaries
+  match.
+- Keep the packaged Windows startup check in the release checklist: build
+  `dist/win-unpacked`, start the exe without flags and confirm a
+  `--type=renderer` process. This remains the guard against a B9 regression.

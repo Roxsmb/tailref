@@ -29,8 +29,9 @@ job layout and manual test builds are in
       `npm run test:pose3d:matrix` and `npm run test:pose3d:torture`.
 - [ ] `npm run build:dir` succeeds and the packaged app launches.
 - [ ] The packaged exe starts **without flags** and a `--type=renderer` process
-      exists (see B9 in [`BUGS.md`](BUGS.md): the rcedit-ed exe crashed the
-      renderer on Windows). `win.signAndEditExecutable` must stay `false`.
+      exists (see B9 in [`BUGS.md`](BUGS.md); B9 was resolved on 2026-12-13).
+      `win.signAndEditExecutable` must stay `true` and the packaged Windows
+      startup check must still pass.
 - [ ] `npm run test:package` prints `PAKET GÜNCEL`.
 - [ ] On Linux: `npm run build:linux` produces the AppImage, deb and rpm, and
       `node scripts/verify-package.js dist/linux-unpacked` passes. The release
