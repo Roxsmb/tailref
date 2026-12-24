@@ -4,7 +4,7 @@
    Elle düzenlemeyin; locales/*.json'u değiştirip yeniden üretin.
    ========================================================= */
 window.TailRefLocales = {
-  /* de — 1758 anahtar */
+  /* de — 1759 anahtar */
   "de": {
   " (Ctrl+Shift+S also works). Choose size and background in the dialog,": " drücken (Strg+Umschalt+S funktioniert auch). Wähle Größe und Hintergrund im Dialog,",
   " hardness": " Härte",
@@ -1557,6 +1557,7 @@ window.TailRefLocales = {
   "Update downloaded. Restart TailRef to install version {v}.": "Update heruntergeladen. Starte TailRef neu, um Version {v} zu installieren.",
   "Update {v}": "Update {v}",
   "Updates": "Updates",
+  "Updates are delivered by the Microsoft Store.": "Updates werden über den Microsoft Store bereitgestellt.",
   "Upload an image first": "Zuerst ein Bild hochladen",
   "Upload image…": "Bild hochladen…",
   "Use a PNG, JPG or WEBP image as the theme backdrop, or extract a color palette from it locally. Nothing is uploaded; everything stays on this computer.": "Verwende ein PNG-, JPG- oder WEBP-Bild als Theme-Hintergrund oder extrahiere lokal eine Farbpalette daraus. Nichts wird hochgeladen; alles bleibt auf diesem Computer.",
@@ -1807,7 +1808,7 @@ window.TailRefLocales = {
   "text_other": "texts",
   "“{key}” is already used by “{action}”.": "“{key}” is already used by “{action}”.",
   },
-  /* es — 1758 anahtar */
+  /* es — 1759 anahtar */
   "es": {
   " (Ctrl+Shift+S also works). Choose size and background in the dialog,": " (Ctrl+Mayús+S también funciona). Elige tamaño y fondo en el diálogo,",
   " hardness": " dureza",
@@ -3360,6 +3361,7 @@ window.TailRefLocales = {
   "Update downloaded. Restart TailRef to install version {v}.": "Actualización descargada. Reinicia TailRef para instalar la versión {v}.",
   "Update {v}": "Actualización {v}",
   "Updates": "Actualizaciones",
+  "Updates are delivered by the Microsoft Store.": "Las actualizaciones se distribuyen a través de Microsoft Store.",
   "Upload an image first": "Primero sube una imagen",
   "Upload image…": "Subir imagen…",
   "Use a PNG, JPG or WEBP image as the theme backdrop, or extract a color palette from it locally. Nothing is uploaded; everything stays on this computer.": "Usa una imagen PNG, JPG o WEBP como fondo del tema, o extrae localmente una paleta de colores. No se sube nada; todo se queda en este equipo.",
@@ -3568,7 +3570,7 @@ window.TailRefLocales = {
   "⟲ Reset everything": "⟲ Restablecer todo",
   "⟳ Rotate gizmo": "⟳ Rotar manipulador",
   },
-  /* fr — 1758 anahtar */
+  /* fr — 1759 anahtar */
   "fr": {
   " (Ctrl+Shift+S also works). Choose size and background in the dialog,": " (Ctrl+Maj+S fonctionne aussi). Choisis taille et arrière-plan dans la boîte de dialogue,",
   " hardness": " dureté",
@@ -5121,6 +5123,7 @@ window.TailRefLocales = {
   "Update downloaded. Restart TailRef to install version {v}.": "Mise à jour téléchargée. Redémarrez TailRef pour installer la version {v}.",
   "Update {v}": "Mise à jour {v}",
   "Updates": "Mises à jour",
+  "Updates are delivered by the Microsoft Store.": "Les mises à jour sont fournies par le Microsoft Store.",
   "Upload an image first": "Téléversez d'abord une image",
   "Upload image…": "Téléverser une image…",
   "Use a PNG, JPG or WEBP image as the theme backdrop, or extract a color palette from it locally. Nothing is uploaded; everything stays on this computer.": "Utilisez une image PNG, JPG ou WEBP comme fond du thème, ou en extrayez localement une palette de couleurs. Rien n'est téléversé ; tout reste sur cet ordinateur.",
@@ -5329,7 +5332,7 @@ window.TailRefLocales = {
   "⟲ Reset everything": "⟲ Tout réinitialiser",
   "⟳ Rotate gizmo": "⟳ Tourner le gimbal",
   },
-  /* ja — 1758 anahtar */
+  /* ja — 1759 anahtar */
   "ja": {
   " (Ctrl+Shift+S also works). Choose size and background in the dialog,": " を押す（Ctrl+Shift+S でも可）。ダイアログでサイズと背景を選んで",
   " hardness": " 硬度",
@@ -6882,6 +6885,7 @@ window.TailRefLocales = {
   "Update downloaded. Restart TailRef to install version {v}.": "アップデートをダウンロードしました。TailRef を再起動してバージョン {v} をインストールしてください。",
   "Update {v}": "アップデート {v}",
   "Updates": "アップデート",
+  "Updates are delivered by the Microsoft Store.": "更新は Microsoft Store から配信されます。",
   "Upload an image first": "先に画像をアップロードしてください",
   "Upload image…": "画像をアップロード…",
   "Use a PNG, JPG or WEBP image as the theme backdrop, or extract a color palette from it locally. Nothing is uploaded; everything stays on this computer.": "PNG、JPG、WEBP 画像をテーマの背景として使うか、ローカルでカラーパレットを抽出できます。何もアップロードされず、すべてこのコンピューター内に留まります。",
@@ -7090,7 +7094,7 @@ window.TailRefLocales = {
   "⟲ Reset everything": "⟲ すべてリセット",
   "⟳ Rotate gizmo": "⟳ ギズモを回す",
   },
-  /* ko — 1758 anahtar */
+  /* ko — 1759 anahtar */
   "ko": {
   " (Ctrl+Shift+S also works). Choose size and background in the dialog,": " (Ctrl+Shift+S 로도 가능). 대화상자에서 크기와 배경을 고르고,",
   " hardness": " 경도",
@@ -8643,6 +8647,7 @@ window.TailRefLocales = {
   "Update downloaded. Restart TailRef to install version {v}.": "업데이트를 다운로드했습니다. TailRef를 재시작하여 버전 {v}을(를) 설치하세요.",
   "Update {v}": "업데이트 {v}",
   "Updates": "업데이트",
+  "Updates are delivered by the Microsoft Store.": "업데이트는 Microsoft Store를 통해 제공됩니다.",
   "Upload an image first": "먼저 이미지를 업로드하세요",
   "Upload image…": "이미지 업로드…",
   "Use a PNG, JPG or WEBP image as the theme backdrop, or extract a color palette from it locally. Nothing is uploaded; everything stays on this computer.": "PNG, JPG 또는 WEBP 이미지를 테마 배경으로 사용하거나 로컬에서 색상 팔레트를 추출하세요. 아무것도 업로드되지 않으며 모든 것이 이 컴퓨터에 남습니다.",
@@ -8851,7 +8856,7 @@ window.TailRefLocales = {
   "⟲ Reset everything": "⟲ 모두 초기화",
   "⟳ Rotate gizmo": "⟳ 기즈모 회전",
   },
-  /* pt-BR — 1758 anahtar */
+  /* pt-BR — 1759 anahtar */
   "pt-BR": {
   " (Ctrl+Shift+S also works). Choose size and background in the dialog,": " (Ctrl+Shift+S também funciona). Escolha tamanho e fundo no diálogo,",
   " hardness": " dureza",
@@ -10404,6 +10409,7 @@ window.TailRefLocales = {
   "Update downloaded. Restart TailRef to install version {v}.": "Atualização baixada. Reinicie o TailRef para instalar a versão {v}.",
   "Update {v}": "Atualização {v}",
   "Updates": "Atualizações",
+  "Updates are delivered by the Microsoft Store.": "As atualizações são fornecidas pela Microsoft Store.",
   "Upload an image first": "Envie uma imagem primeiro",
   "Upload image…": "Enviar imagem…",
   "Use a PNG, JPG or WEBP image as the theme backdrop, or extract a color palette from it locally. Nothing is uploaded; everything stays on this computer.": "Use uma imagem PNG, JPG ou WEBP como plano de fundo do tema, ou extraia localmente uma paleta de cores dela. Nada é enviado; tudo fica neste computador.",
@@ -10612,7 +10618,7 @@ window.TailRefLocales = {
   "⟲ Reset everything": "⟲ Redefinir tudo",
   "⟳ Rotate gizmo": "⟳ Rotacionar gizmo",
   },
-  /* ru — 1758 anahtar */
+  /* ru — 1759 anahtar */
   "ru": {
   " (Ctrl+Shift+S also works). Choose size and background in the dialog,": " (Ctrl+Shift+S тоже работает). Выберите размер и фон в диалоге,",
   " hardness": " жёсткость",
@@ -12165,6 +12171,7 @@ window.TailRefLocales = {
   "Update downloaded. Restart TailRef to install version {v}.": "Обновление скачано. Перезапустите TailRef, чтобы установить версию {v}.",
   "Update {v}": "Обновление {v}",
   "Updates": "Обновления",
+  "Updates are delivered by the Microsoft Store.": "Обновления предоставляются через Microsoft Store.",
   "Upload an image first": "Сначала загрузите изображение",
   "Upload image…": "Загрузить изображение…",
   "Use a PNG, JPG or WEBP image as the theme backdrop, or extract a color palette from it locally. Nothing is uploaded; everything stays on this computer.": "Используйте изображение PNG, JPG или WEBP как фон темы или извлеките из него палитру локально. Ничего не загружается; всё остаётся на этом компьютере.",
@@ -12373,7 +12380,7 @@ window.TailRefLocales = {
   "⟲ Reset everything": "⟲ Сбросить всё",
   "⟳ Rotate gizmo": "⟳ Поворот гизмо",
   },
-  /* tr — 1758 anahtar */
+  /* tr — 1759 anahtar */
   "tr": {
   " (Ctrl+Shift+S also works). Choose size and background in the dialog,": "'ya bas (Ctrl+Shift+S de çalışır). Pencerede ölçü ve arka plan seç,",
   " hardness": " sertlik",
@@ -13926,6 +13933,7 @@ window.TailRefLocales = {
   "Update downloaded. Restart TailRef to install version {v}.": "Güncelleme indirildi. {v} sürümünü kurmak için TailRef'i yeniden başlatın.",
   "Update {v}": "Güncelleme {v}",
   "Updates": "Güncellemeler",
+  "Updates are delivered by the Microsoft Store.": "Güncellemeler Microsoft Store üzerinden sağlanır.",
   "Upload an image first": "Önce görsel yükleyin",
   "Upload image…": "Görsel yükle…",
   "Use a PNG, JPG or WEBP image as the theme backdrop, or extract a color palette from it locally. Nothing is uploaded; everything stays on this computer.": "PNG, JPG veya WEBP görselini tema arka planı olarak kullanın ya da renk paletini yerel olarak çıkarın. Hiçbir şey yüklenmez; her şey bu bilgisayarda kalır.",
@@ -14134,7 +14142,7 @@ window.TailRefLocales = {
   "⟲ Reset everything": "⟲ Her şeyi sıfırla",
   "⟳ Rotate gizmo": "⟳ Döndürme gizmosu",
   },
-  /* zh-CN — 1758 anahtar */
+  /* zh-CN — 1759 anahtar */
   "zh-CN": {
   " (Ctrl+Shift+S also works). Choose size and background in the dialog,": "（也可按 Ctrl+Shift+S）。在对话框中选择尺寸与背景，",
   " hardness": " 硬度",
@@ -15687,6 +15695,7 @@ window.TailRefLocales = {
   "Update downloaded. Restart TailRef to install version {v}.": "更新已下载。重启 TailRef 以安装版本 {v}。",
   "Update {v}": "更新 {v}",
   "Updates": "更新",
+  "Updates are delivered by the Microsoft Store.": "更新由 Microsoft Store 提供。",
   "Upload an image first": "请先上传图片",
   "Upload image…": "上传图片…",
   "Use a PNG, JPG or WEBP image as the theme backdrop, or extract a color palette from it locally. Nothing is uploaded; everything stays on this computer.": "使用 PNG、JPG 或 WEBP 图片作为主题背景，或在本地从中提取调色板。不会上传任何内容；一切都在此电脑上。",

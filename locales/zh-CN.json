@@ -1482,6 +1482,7 @@
   "Update downloaded. Restart TailRef to install version {v}.": "更新已下载。重启 TailRef 以安装版本 {v}。",
   "Update {v}": "更新 {v}",
   "Updates": "更新",
+  "Updates are delivered by the Microsoft Store.": "更新由 Microsoft Store 提供。",
   "Upload an image first": "请先上传图片",
   "Upload image…": "上传图片…",
   "Use a PNG, JPG or WEBP image as the theme backdrop, or extract a color palette from it locally. Nothing is uploaded; everything stays on this computer.": "使用 PNG、JPG 或 WEBP 图片作为主题背景，或在本地从中提取调色板。不会上传任何内容；一切都在此电脑上。",

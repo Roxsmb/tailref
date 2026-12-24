@@ -30,6 +30,9 @@
       if (s.reason === 'portable') {
         return t('Portable build - download the new version from GitHub to update.');
       }
+      if (s.reason === 'store') {
+        return t('Updates are delivered by the Microsoft Store.');
+      }
       if (s.reason === 'platform') {
         /* macOS ve Linux'ta güncelleyici kapalı; her platform kendi
            güncelleme yolunu söyler. */
@@ -114,6 +117,10 @@
       auto.setAttribute('aria-label', t('Automatic update checks'));
     }
 
+    /* Store builds have no update preference to toggle. */
+    const autoRow = byId('settingsUpdateAutoRow');
+    if (autoRow) autoRow.hidden = next.reason === 'store';
+
     const panel = byId('settingsUpdatePanel');
     if (panel) panel.dataset.status = next.status || 'idle';
 
@@ -165,7 +172,8 @@
     setHidden(byId('settingsUpdateDownload'), next.status !== 'available');
     setHidden(byId('settingsUpdateInstall'), !(next.status === 'downloaded' && next.canInstall));
     setHidden(byId('settingsUpdateSkip'), next.status !== 'available');
-    setHidden(byId('settingsUpdatePage'), isSupported(next) && next.status !== 'error');
+    setHidden(byId('settingsUpdatePage'),
+      next.reason === 'store' || (isSupported(next) && next.status !== 'error'));
 
     renderChip(next);
   }

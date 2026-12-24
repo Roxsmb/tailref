@@ -34,6 +34,7 @@
     "build": "node scripts/build-app.js && node scripts/build-native.js && electron-builder --win",
     "build:portable": "node scripts/build-app.js && node scripts/build-native.js && electron-builder --win portable",
     "build:setup": "node scripts/build-app.js && node scripts/build-native.js && electron-builder --win nsis",
+    "build:appx": "node scripts/build-app.js && node scripts/build-native.js && electron-builder --win appx",
     "build:dir": "node scripts/build-app.js && node scripts/build-native.js && electron-builder --win dir",
     "build:linux": "node scripts/build-app.js && node scripts/build-native.js && electron-builder --linux --publish never",
     "build:linux:dir": "node scripts/build-app.js && node scripts/build-native.js && electron-builder --linux dir",
@@ -161,6 +162,17 @@
       "installerHeaderIcon": "build/icon.ico",
       "runAfterFinish": true,
       "include": "build/installer.nsh"
+    },
+    "appx": {
+      "applicationId": "TailRef",
+      "identityName": "TailRefStudio.TailRefStudio",
+      "publisher": "CN=08D57609-BE91-474B-AD5A-7A698E680EDA",
+      "publisherDisplayName": "TailRef Studio",
+      "displayName": "TailRef Studio",
+      "backgroundColor": "#FAFAF8",
+      "minVersion": "10.0.19041.0",
+      "maxVersionTested": "10.0.26100.0",
+      "artifactName": "TailRef-Studio-${version}.${ext}"
     },
     "linux": {
       "icon": "build/icon.png",

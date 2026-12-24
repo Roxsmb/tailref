@@ -127,6 +127,7 @@ function makeManager(opts = {}) {
     autoUpdater,
     getMainWindow: () => win,
     isPortable: !!opts.portable,
+    isStore: !!opts.store,
     onInstallRequest: opts.onInstallRequest || (async () => true),
     openExternal: opts.openExternal || null,
     now: () => nowValue,
@@ -162,6 +163,13 @@ function makeManager(opts = {}) {
     const { manager } = makeManager({ portable: true });
     const state = manager.getSnapshot();
     ok('portable build is disabled', state.supported === false && state.reason === 'portable');
+  }
+  {
+    const { manager, autoUpdater } = makeManager({ store: true });
+    const state = manager.getSnapshot();
+    ok('store build is disabled', state.supported === false && state.reason === 'store');
+    await manager.checkForUpdates({ manual: true });
+    ok('store build never calls updater', autoUpdater.checkCalls === 0);
   }
 
   /* --- updater configuration --- */
