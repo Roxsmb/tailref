@@ -1482,6 +1482,7 @@
   "Update downloaded. Restart TailRef to install version {v}.": "Update heruntergeladen. Starte TailRef neu, um Version {v} zu installieren.",
   "Update {v}": "Update {v}",
   "Updates": "Updates",
+  "Updates are delivered by the Microsoft Store.": "Updates werden über den Microsoft Store bereitgestellt.",
   "Upload an image first": "Zuerst ein Bild hochladen",
   "Upload image…": "Bild hochladen…",
   "Use a PNG, JPG or WEBP image as the theme backdrop, or extract a color palette from it locally. Nothing is uploaded; everything stays on this computer.": "Verwende ein PNG-, JPG- oder WEBP-Bild als Theme-Hintergrund oder extrahiere lokal eine Farbpalette daraus. Nichts wird hochgeladen; alles bleibt auf diesem Computer.",

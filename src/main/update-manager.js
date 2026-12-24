@@ -47,6 +47,7 @@ function createUpdateManager(options) {
     autoUpdater,
     getMainWindow,
     isPortable = false,
+    isStore = false,
     onInstallRequest = async () => true,
     openExternal = null,
     log = console,
@@ -68,8 +69,13 @@ function createUpdateManager(options) {
   let prefs = loadPreferences();
 
   const portable = typeof isPortable === 'function' ? !!isPortable() : !!isPortable;
+  const store = typeof isStore === 'function' ? !!isStore() : !!isStore;
   let reason = '';
   if (!app.isPackaged) reason = 'development';
+  /* Store (MSIX) builds are updated by the Microsoft Store. electron-updater
+     must not run: the package directory is read-only and the Store owns
+     every future version. */
+  else if (store) reason = 'store';
   else if (portable) reason = 'portable';
   else if (platform !== 'win32') reason = 'platform';
   const supported = !reason;

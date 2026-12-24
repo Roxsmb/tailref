@@ -55,8 +55,10 @@ if (process.platform === 'linux' && process.env.FLATPAK_ID &&
 }
 /* Windows görev çubuğu: NSIS kısayolu ile pencere aynı AppUserModelID'yi
    kullanmalı. Exe artık TailRef simgesini taşıyor (B9 çözüldü); AUMID
-   eşleşmesi pencereyi doğru gruplar ve kısayol simgesini korur. */
-if (process.platform === 'win32') {
+   eşleşmesi pencereyi doğru gruplar ve kısayol simgesini korur.
+   MSIX paketinde AUMID'i Store manifesti atar; özel kimlik bildirmek
+   görev çubuğu gruplamasını ve bildirimleri bozar. */
+if (process.platform === 'win32' && !process.windowsStore) {
   app.setAppUserModelId('com.tailref.studio');
 }
 const path = require('path');
@@ -2091,6 +2093,7 @@ if (!gotLock) {
     createWindow();
 
     /* Otomatik güncelleme: yalnızca kurulumlu (NSIS) pakette etkin.
+       MSIX/Store paketinde güncellemeyi Microsoft Store yönetir.
        Başlatmayı bloklamaz; ilk kontrol gecikmeli yapılır. */
     try {
       updateManager = createUpdateManager({
@@ -2099,6 +2102,7 @@ if (!gotLock) {
         autoUpdater,
         getMainWindow: () => win,
         isPortable: () => isPortableEnv(process.env),
+        isStore: () => process.windowsStore === true,
         onInstallRequest: requestInstallHandshake,
         openExternal: url => shell.openExternal(url),
       });
