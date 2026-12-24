@@ -294,7 +294,7 @@
     }
   },
   "allowScripts": {
-    "electron@45.4.1": true
+    "electron@45.7.0": true
   },
   "dependencies": {
     "@ffprobe-installer/ffprobe": "^2.1.2",

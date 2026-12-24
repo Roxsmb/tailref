@@ -138,7 +138,7 @@ node scripts/fix-flatpak-sources.js
 matters when the generator runs on Windows; flatpak-builder would otherwise
 create directories with literal backslashes in their names.
 
-The generated file currently pins Electron `45.4.1` and the exact npm tarballs
+The generated file currently pins Electron `45.7.0` and the exact npm tarballs
 from `package-lock.json`. It includes the Electron x64 zip, the matching
 headers archive and the npm cache entries.
 

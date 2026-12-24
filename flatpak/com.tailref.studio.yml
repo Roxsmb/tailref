@@ -65,12 +65,12 @@ modules:
         ELECTRON_CACHE: /run/build/tailref/flatpak-node/cache/electron
         ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
         # node-gyp builds against the declared Electron headers archive.
-        TAILREF_NODEDIR: /run/build/tailref/flatpak-node/cache/node-gyp/45.4.1
+        TAILREF_NODEDIR: /run/build/tailref/flatpak-node/cache/node-gyp/45.7.0
     build-commands:
       # generated-sources.json drops the headers tarball as a file; node-gyp
       # needs the extracted include/ tree.
-      - tar -xzf flatpak-node/cache/node-gyp/45.4.1/node-v45.4.1-headers.tar.gz
-        -C flatpak-node/cache/node-gyp/45.4.1 --strip-components=1
+      - tar -xzf flatpak-node/cache/node-gyp/45.7.0/node-v45.7.0-headers.tar.gz
+        -C flatpak-node/cache/node-gyp/45.7.0 --strip-components=1
       # ffmpeg-static downloads its executable in an install script. That is
       # not allowed in an offline Flathub build; ffmpeg-sources.json pins the
       # same release and the next commands install it without network access.

@@ -38,7 +38,7 @@ redistribution are listed under
 
 | Component | Version | License | Location / notes |
 |---|---|---|---|
-| Electron | 45.4.1 | MIT | `node_modules/electron`; `LICENSE.electron.txt` is shipped by electron-builder |
+| Electron | 45.7.0 | MIT | `node_modules/electron`; `LICENSE.electron.txt` is shipped by electron-builder |
 | Chromium | bundled with Electron 45 | BSD-3-Clause + third-party licenses | `LICENSES.chromium.html` is shipped by electron-builder |
 | three.js | r170 | MIT | `src/renderer/vendor/three.module.js` and `vendor/**` (examples, postprocessing, shaders) |
 | fflate | 0.8.2 | MIT | `src/renderer/vendor/libs/fflate.module.js` |

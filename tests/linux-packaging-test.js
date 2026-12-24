@@ -269,9 +269,10 @@ ok('Flatpak extracts the pinned Electron headers', /--strip-components=1/.test(m
 const flathubJson = JSON.parse(read('flatpak/flathub.json'));
 ok('Flathub build is limited to x86_64', flathubJson['only-arches'].join(',') === 'x86_64');
 const sources = JSON.parse(read('flatpak/generated-sources.json'));
-const electronZip = sources.find((s) => s['dest-filename'] === 'electron-v45.4.1-linux-x64.zip');
+const electronVersion = JSON.parse(read('package.json')).devDependencies.electron;
+const electronZip = sources.find((s) => s['dest-filename'] === `electron-v${electronVersion}-linux-x64.zip`);
 ok('pinned sources include the Electron x64 zip',
-  !!electronZip && electronZip.url.includes('/electron/releases/download/v45.4.1/') &&
+  !!electronZip && electronZip.url.includes(`/electron/releases/download/v${electronVersion}/`) &&
   /^[a-f0-9]{64}$/.test(electronZip.sha256 || ''));
 ok('pinned sources include Electron headers',
   sources.some((s) => s.type === 'archive' && /headers\.tar\.gz$/.test(s.url || '')));
